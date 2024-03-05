@@ -3,7 +3,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ExerciseTest {
-
+    //lksrfezlm
     @Test
     public void testGetterSetterName() {
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy");
