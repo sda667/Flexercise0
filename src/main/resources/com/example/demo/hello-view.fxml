@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections ?>
+
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demo.HelloController">
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Exit"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox fx:id="sidePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
+            <Label text="Nom de l'exercice"/>
+            <TextField fx:id="nomExerciceTextField" promptText="Nom de l'exercice"/>
+
+            <Label text="Muscles travaillés"/>
+            <TextField fx:id="musclesTravaillesTextField" promptText="Muscles travaillés"/>
+
+            <Label text="Description"/>
+            <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description"/>
+
+            <Label text="Difficulté"/>
+            <ComboBox fx:id="difficulteComboBox">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Facile"/>
+                        <String fx:value="Moyen"/>
+                        <String fx:value="Difficile"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+            <Button fx:id="saveButton" text="Save" onAction="#save"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox alignment="CENTER" spacing="10">
+            <Button text="Show Side Pane" onAction="#showSidePane"/>
+        </VBox>
+    </center>
+</BorderPane>
