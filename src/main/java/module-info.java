@@ -11,6 +11,9 @@ module infof307 {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
 
+    requires java.sql;
+    requires org.xerial.sqlitejdbc;
+
     exports ulb;
     opens ulb to javafx.fxml;
 }
