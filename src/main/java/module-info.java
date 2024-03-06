@@ -10,7 +10,6 @@ module infof307 {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
-    requires java.desktop;
 
     exports ulb;
     opens ulb to javafx.fxml;
