@@ -4,32 +4,32 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-public class ExerciseDatabase {
 
-    private Connection connect() {
-        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/ulb/exercises.db";
-        Connection conn = null;
+public class ExerciseDatabase {
+    /*
+    Class creating the exercises database and interacting with it
+     */
+    String url = "jdbc:sqlite:src/main/resources/ulb/exercises.db";
+
+    private void connect() {
+        // Connecting to the existing database or creating it if not created yet
         try {
-            conn = DriverManager.getConnection(url);
+            DriverManager.getConnection(url);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
-        return conn;
     }
 
-    public void createNewTable() {
-        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/ulb/exercises.db";
-        String sql = "CREATE TABLE IF NOT EXISTS exercises (\n"
-                + " id integer PRIMARY KEY,\n"
-                + " name text NOT NULL,\n"
-                + " description text NOT NULL,\n"
-                + " category text NOT NULL,\n"
-                + " difficulty text NOT NULL,\n"
-                + " duration integer NOT NULL,\n"
-                + " equipment text NOT NULL,\n"
-                + " image text NOT NULL\n"
-                + ");";
+    public void createExerciseTable() {
+        /*
+        Create the exercise table if not already existing
+         */
+        String sql = """
+                CREATE TABLE IF NOT EXISTS Exercises (
+                 name text PRIMARY KEY,
+                 description text NOT NULL,
+                 difficulty text NOT NULL
+                );"""; //Fields for the table values
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
@@ -38,36 +38,28 @@ public class ExerciseDatabase {
         }
     }
 
-    public void addNewExercise(int id_value, String name, String description, String category, String difficulty, int duration, String equipment, String image) {
-        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/ulb/exercises.db";
-        String sql = "INSERT INTO exercises(id, name, description, category, difficulty, duration, equipment, image) VALUES(?,?,?,?,?,?,?,?)";
+    public void addNewExercise(String name, String description, String difficulty) {
+        /*
+        Add a new exercise to the table with his values (name, description and difficulty)
+         */
+        String sql = "INSERT INTO Exercises(name, description, difficulty) VALUES(?,?,?)";
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setInt(1, id_value);
-            pstmt.setString(2, name);
-            pstmt.setString(3, description);
-            pstmt.setString(4, category);
-            pstmt.setString(5, difficulty);
-            pstmt.setInt(6, duration);
-            pstmt.setString(7, equipment);
-            pstmt.setString(8, image);
-
+            pstmt.setString(1, name);
+            pstmt.setString(2, description);
+            pstmt.setString(3, difficulty);
             pstmt.executeUpdate();
-
-            System.out.println("Nouvel exercice ajouté avec succès !");
+            System.out.println("New exercise added with success !");
         } catch (SQLException e) {
-            System.out.println("Erreur lors de l'ajout d'un nouvel exercice : " + e.getMessage());
+            System.out.println("An error occurred during the process: " + e.getMessage());
         }
-
     }
 
 
     public static void main (String[] args) {
         ExerciseDatabase app = new ExerciseDatabase();
         app.connect();
-        app.addNewExercise(1,"abdos", "abdos", "abdos", "abdos", 10, "abdos", "abdos");
+        app.createExerciseTable();
+        app.addNewExercise("Po","10 répétitions mains au niveau des épaules", "Facile");
     }
 }
-
-
-
