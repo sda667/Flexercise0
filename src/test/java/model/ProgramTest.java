@@ -9,17 +9,36 @@ public class ProgramTest {
 
     @Test
     public void testProgramInitialization() {
-        Program program = new Program("Title", "Description", 3); // Creating a new Program object
+        Program program = new Program("Title", "Description", 3);
 
-        // Checking if the initialization is correct
         assertEquals("Title", program.getTitle());
         assertEquals("Description", program.getDescription());
         assertEquals(3, program.getDifficulty());
 
-        // Checking if the exercises list is initialized and empty
         List<Exercise> exercises = program.getExercises();
         assertNotNull(exercises);
         assertTrue(exercises.isEmpty());
+    }
+
+    @Test
+    public void testSetTitle() {
+        Program program = new Program("Initial Title", "Description", 3);
+        program.setTitle("New Title");
+        assertEquals("New Title", program.getTitle());
+    }
+
+    @Test
+    public void testSetDescription() {
+        Program program = new Program("Title", "Initial Description", 3);
+        program.setDescription("New Description");
+        assertEquals("New Description", program.getDescription());
+    }
+
+    @Test
+    public void testSetDifficulty() {
+        Program program = new Program("Title", "Description", 1);
+        program.setDifficulty(5);
+        assertEquals(5, program.getDifficulty());
     }
 
     @Test
@@ -29,7 +48,6 @@ public class ProgramTest {
 
         program.addExercise(exercise);
 
-        // Checking if the exercise is added to the list
         List<Exercise> exercises = program.getExercises();
         assertEquals(1, exercises.size());
         assertTrue(exercises.contains(exercise));
@@ -43,7 +61,6 @@ public class ProgramTest {
 
         program.removeExercise(exercise);
 
-        // Checking if the exercise is removed from the list
         List<Exercise> exercises = program.getExercises();
         assertTrue(exercises.isEmpty());
     }
