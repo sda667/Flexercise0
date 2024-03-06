@@ -10,8 +10,5 @@
         <module name="demo" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="infof307" target="17" />
-    </bytecodeTargetLevel>
   </component>
 </project>
