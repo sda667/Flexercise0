@@ -11,6 +11,8 @@ module infof307 {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
 
-    exports ulb;
-    opens ulb to javafx.fxml;
+    exports view;
+    opens view to javafx.fxml;
+    exports controller;
+    opens controller to javafx.fxml;
 }
