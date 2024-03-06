@@ -1,4 +1,4 @@
-package com.example.demo;
+package ulb;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;

@@ -1,4 +1,4 @@
-module com.example.demo {
+module infof307 {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
@@ -12,6 +12,6 @@ module com.example.demo {
     requires com.almasb.fxgl.all;
     requires java.desktop;
 
-    opens com.example.demo to javafx.fxml;
-    exports com.example.demo;
+    exports ulb;
+    opens ulb to javafx.fxml;
 }
