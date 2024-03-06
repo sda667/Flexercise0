@@ -1,4 +1,4 @@
-package ulb.models;
+package modele;
 
 import java.util.ArrayList;
 import java.util.List;
