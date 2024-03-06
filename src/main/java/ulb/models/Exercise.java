@@ -7,7 +7,7 @@ public class Exercise {
     private String name;
     private String description;
     private String difficulty;
-    private List<String> muscles; // Field to store the list of muscles
+    private final List<String> muscles; // Field to store the list of muscles
 
     public Exercise(String name, String description, String difficulty){
         this.name = name;
