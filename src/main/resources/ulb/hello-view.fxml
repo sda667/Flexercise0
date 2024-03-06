@@ -11,8 +11,9 @@
             fx:controller="ulb.HelloController">
     <top>
         <MenuBar>
-            <Menu text="File">
+            <Menu text="exercices">
                 <MenuItem text="Exit"/>
+                <MenuItem text="create new exercise" onAction="#showSidePane"/>
             </Menu>
         </MenuBar>
     </top>
@@ -41,10 +42,4 @@
             <Button fx:id="saveButton" text="Save" onAction="#save"/>
         </VBox>
     </left>
-
-    <center>
-        <VBox alignment="CENTER" spacing="10">
-            <Button text="Show Side Pane" onAction="#showSidePane"/>
-        </VBox>
-    </center>
 </BorderPane>
