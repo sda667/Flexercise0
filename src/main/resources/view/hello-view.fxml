@@ -8,7 +8,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="ulb.HelloController">
+            fx:controller="controller.DisplayController">
     <top>
         <MenuBar>
             <Menu text="exercises">

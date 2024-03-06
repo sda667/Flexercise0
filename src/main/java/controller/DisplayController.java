@@ -1,9 +1,9 @@
-package ulb;
+package controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 
-public class HelloController {
+public class DisplayController {
     @FXML
     private VBox sidePane;
 
