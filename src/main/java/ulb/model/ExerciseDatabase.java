@@ -1,28 +1,45 @@
-package ulb.models;
+package ulb.model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
+import java.util.Arrays;
 
 public class ExerciseDatabase {
-    /*
+    /**
+     *
     Class creating the exercises database and interacting with it
      */
     String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/exercises.db";
 
     private void connect() {
-        // Connecting to the existing database or creating it if not created yet
+        /*
+        Connect to the database
+         */
         try {
             DriverManager.getConnection(url);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
     }
-
+    private String arrayToString(String[] array) {
+        /*
+        @input array of strings
+        @return a string with the values of the array separated by a comma
+         */
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < array.length; i++) {
+            if (i > 0) {
+                builder.append(",");
+            }
+            builder.append(array[i]);
+        }
+        return builder.toString();
+    }
     public void createExerciseTable() {
         /*
-        Create the exercise table if not already existing
+        @Create the exercise table if not already existing
          */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Exercises (
@@ -38,19 +55,11 @@ public class ExerciseDatabase {
             System.out.println(e.getMessage());
         }
     }
-    private String arrayToString(String[] array) {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < array.length; i++) {
-            if (i > 0) {
-                builder.append(",");
-            }
-            builder.append(array[i]);
-        }
-        return builder.toString();
-    }
+
     public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
         /*
-        Add a new exercise to the table with his values (name, description and difficulty)
+        @input name of the exercise, muscles, description and difficulty
+        @add a new exercise to the table
          */
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
         try (Connection conn = DriverManager.getConnection(url);
@@ -69,7 +78,8 @@ public class ExerciseDatabase {
 
     public void deleteExercise(String name) {
         /*
-        Delete an exercise from the table
+        @input name of the exercise
+        @delete the exercise from the table
          */
         String sql = "DELETE FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -84,7 +94,8 @@ public class ExerciseDatabase {
 
     public String[] getExerciseMuscles(String name) {
         /*
-        Get the muscles of an exercise
+        @input name of the exercise
+        @return the muscles of the exercise
          */
         String sql = "SELECT muscles FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -99,7 +110,8 @@ public class ExerciseDatabase {
 
     public String getExerciseDescription(String name) {
         /*
-        Get the description of an exercise
+        @input name of the exercise
+        @return the description of the exercise
          */
         String sql = "SELECT description FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -112,9 +124,10 @@ public class ExerciseDatabase {
         }
     }
 
+
     public String[] getAllExercises() {
         /*
-        Get all the exercises from the table
+        @return all the exercises from the table
          */
         String sql = "SELECT name FROM Exercises";
         try (Connection conn = DriverManager.getConnection(url);
@@ -128,7 +141,7 @@ public class ExerciseDatabase {
 
     public String[] getAllMuscles() {
         /*
-        Get all the muscles from the table
+        @return all the muscles from the table
          */
         String sql = "SELECT muscles FROM Exercises";
         try (Connection conn = DriverManager.getConnection(url);
@@ -146,7 +159,7 @@ public class ExerciseDatabase {
         app.createExerciseTable();
         String[] muscles = {"biceps", "triceps"};
         app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
-        System.out.println(app.getAllMuscles());
+        System.out.println(Arrays.toString(app.getAllMuscles()));
         //app.deleteExercise("Po");
 
     }
