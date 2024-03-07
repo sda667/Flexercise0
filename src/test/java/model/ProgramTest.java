@@ -1,67 +1,53 @@
 package model;
 
+import javafx.util.Pair;
 import org.junit.jupiter.api.Test;
+import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.List;
 
 public class ProgramTest {
 
     @Test
-    public void testProgramInitialization() {
-        Program program = new Program("Title", "Description", 3);
-
-        assertEquals("Title", program.getTitle());
-        assertEquals("Description", program.getDescription());
-        assertEquals(3, program.getDifficulty());
-
-        List<Exercise> exercises = program.getExercises();
-        assertNotNull(exercises);
-        assertTrue(exercises.isEmpty());
-    }
-
-    @Test
-    public void testSetTitle() {
-        Program program = new Program("Initial Title", "Description", 3);
-        program.setTitle("New Title");
-        assertEquals("New Title", program.getTitle());
-    }
-
-    @Test
-    public void testSetDescription() {
-        Program program = new Program("Title", "Initial Description", 3);
-        program.setDescription("New Description");
-        assertEquals("New Description", program.getDescription());
-    }
-
-    @Test
-    public void testSetDifficulty() {
-        Program program = new Program("Title", "Description", 1);
-        program.setDifficulty(5);
-        assertEquals(5, program.getDifficulty());
-    }
-
-    @Test
     public void testAddExercise() {
-        Program program = new Program("Title", "Description", 3);
-        Exercise exercise = new Exercise("Exercise 1", "Exercise description", "1");
+        Program program = new Program("Test Program", "Description", 3);
 
-        program.addExercise(exercise);
+        Exercise exercise1 = new Exercise("Push up", "Description", "Easy");
+        Exercise exercise2 = new Exercise("Squats", "Description", "Easy");
 
-        List<Exercise> exercises = program.getExercises();
-        assertEquals(1, exercises.size());
-        assertTrue(exercises.contains(exercise));
+        program.addExercise(exercise1, 30, 10);
+        program.addExercise(exercise2, 60, 15);
+
+        Map<Exercise, Pair<Integer, Integer>> exerciseDetails = program.getExerciseDetails();
+
+        assertEquals(2, exerciseDetails.size());
+        assertTrue(exerciseDetails.containsKey(exercise1));
+        assertTrue(exerciseDetails.containsKey(exercise2));
+
+        Pair<Integer, Integer> exercise1Details = exerciseDetails.get(exercise1);
+        assertEquals(30, exercise1Details.getKey());
+        assertEquals(10, exercise1Details.getValue());
+
+        Pair<Integer, Integer> exercise2Details = exerciseDetails.get(exercise2);
+        assertEquals(60, exercise2Details.getKey());
+        assertEquals(15, exercise2Details.getValue());
     }
 
     @Test
     public void testRemoveExercise() {
-        Program program = new Program("Title", "Description", 3);
-        Exercise exercise = new Exercise("Exercise 1", "Exercise description", "1");
-        program.addExercise(exercise);
+        Program program = new Program("Test Program", "Description", 3);
 
-        program.removeExercise(exercise);
+        Exercise exercise1 = new Exercise("Push up", "Description", "Easy");
+        Exercise exercise2 = new Exercise("Squats", "Description", "Easy");
 
-        List<Exercise> exercises = program.getExercises();
-        assertTrue(exercises.isEmpty());
+        program.addExercise(exercise1, 30, 10);
+        program.addExercise(exercise2, 60, 15);
+
+        program.removeExercise(exercise1);
+
+        Map<Exercise, Pair<Integer, Integer>> exerciseDetails = program.getExerciseDetails();
+
+        assertEquals(1, exerciseDetails.size());
+        assertFalse(exerciseDetails.containsKey(exercise1));
+        assertTrue(exerciseDetails.containsKey(exercise2));
     }
 }
