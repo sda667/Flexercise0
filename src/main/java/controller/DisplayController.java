@@ -16,9 +16,15 @@ import javafx.scene.text.Text;
 import javafx.stage.Popup;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.scene.control.ListView;
+import javafx.scene.control.SelectionMode;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class DisplayController {
     @FXML
@@ -45,6 +51,66 @@ public class DisplayController {
     @FXML
     protected void showSidePane() {
         sidePane.setVisible(true);
+    }
+
+    private String autoCompleteVariable = "";
+    private ListView<String> suggestionListView;
+    private Popup suggestionPopup;
+    private List<String> suggestions;
+
+    @FXML
+    public void initialize() {
+        // Add a listener to the textProperty of workedMusclesTextField
+        workedMusclesTextField.textProperty().addListener(new ChangeListener<String>() {
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                // Update the autoCompleteVariable whenever the text changes
+                autoCompleteVariable = newValue;
+                System.out.println(autoCompleteVariable);
+
+                // Perform auto-completion logic
+                //handleSuggestion(); //Handle the autocompletion process
+            }
+        });
+        List<String> suggestions = new ArrayList<>();
+        suggestions.add("Biceps");
+        suggestions.add("Triceps");
+        suggestions.add("Quadriceps");
+        suggestions.add("Hamstrings");
+        // Create a ListView to display suggestions
+        ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
+        suggestionListView.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+
+        // Set up a popup to display the suggestions
+        Popup suggestionPopup = new Popup();
+        suggestionPopup.setAutoHide(true);
+        suggestionPopup.getContent().add(suggestionListView);
+
+        // Add a listener to the suggestionListView to handle selection
+        suggestionListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                // Set the selected suggestion in the workedMusclesTextField
+                workedMusclesTextField.setText(newValue);
+                // Close the suggestionPopup
+                suggestionPopup.hide();
+            }
+        });
+
+        // Add a listener to the workedMusclesTextField to show the suggestionPopup
+        workedMusclesTextField.setOnMouseClicked(event -> {
+            suggestionPopup.show(workedMusclesTextField, event.getScreenX(), event.getScreenY());
+        });
+    }
+
+    private void handleSuggestion(){
+        List<String> filteredSuggestions = suggestions.stream()
+                .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
+                .collect(Collectors.toList());
+
+        // Update the suggestionListView with filtered suggestions
+        suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
+
+        // Show or hide the suggestionPopup based on the number of filtered suggestions
     }
 
     @FXML
