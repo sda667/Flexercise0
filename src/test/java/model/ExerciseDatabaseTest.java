@@ -33,6 +33,18 @@ public class ExerciseDatabaseTest {
         assertNull(actualDescription);
     }
 
+
+    @Test
+    public void testGetExerciseDescription(){
+        ExerciseDatabase app = new ExerciseDatabase();
+        app.connect();
+        app.createExerciseTable();
+        String[] muscles = {"biceps"};
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
+        String description = app.getExerciseDescription("TestExercise");
+        assertEquals("Exercise for a test", description);
+    }
+
     private String getDescriptionFromQuery(ExerciseDatabase app, String sql) {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
