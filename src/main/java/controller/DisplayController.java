@@ -1,13 +1,29 @@
 package controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
+import javafx.stage.Popup;
+import model.Exercise;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DisplayController {
+    @FXML
+    private BorderPane mainPane;
+
     @FXML
     private VBox sidePane;
 
@@ -23,8 +39,8 @@ public class DisplayController {
     @FXML
     private ComboBox<String> difficultyComboBox;
 
-    @FXML
-    private Button saveButton;
+
+    private final List<Exercise> exercises = new ArrayList<>();
 
     @FXML
     protected void showSidePane() {
@@ -37,15 +53,10 @@ public class DisplayController {
         String workedMuscles = workedMusclesTextField.getText();
         String description = descriptionTextArea.getText();
         String difficulty = difficultyComboBox.getValue();
-
-        System.out.println("Exercise Name: " + exerciseName);
-        System.out.println("Worked Muscles: " + workedMuscles);
-        System.out.println("Description: " + description);
-        System.out.println("Difficulty: " + difficulty);
-
-
-
-        reintiliaseField();
+        Exercise exercise = new Exercise(exerciseName, description, difficulty);
+        exercises.add(exercise);
+        updateExercises();
+        reinitialiseField();
     }
 
     @FXML
@@ -53,11 +64,42 @@ public class DisplayController {
         sidePane.setVisible(false);
     }
 
-    private void reintiliaseField() {
+    private void reinitialiseField() {
         // Réinitialisation des champs
         exerciseNameTextField.setText("");
         workedMusclesTextField.setText("");
         descriptionTextArea.setText("");
         difficultyComboBox.getSelectionModel().clearSelection();
+    }
+    private void updateExercises() {
+        HBox hBox = new HBox(10);
+        hBox.setPadding(new Insets(10));
+        hBox.setAlignment(Pos.TOP_LEFT);
+        for (Exercise exercise : exercises) {
+            Rectangle rectangle = new Rectangle(100, 50);
+            rectangle.setStyle("-fx-fill: lightgreen; -fx-stroke: black; -fx-stroke-width: 2px;");
+            Text text = new Text(exercise.getName());
+            StackPane stackPane = new StackPane(rectangle, text);
+            stackPane.setOnMouseClicked(this::showExerciseDetails);
+            hBox.getChildren().add(stackPane);
+        }
+        mainPane.setCenter(hBox);
+    }
+    private void showExerciseDetails(@NotNull MouseEvent mouseEvent) {
+        StackPane stackPane = (StackPane) mouseEvent.getSource();
+        Exercise exercise = exercises.get(stackPane.getChildren().indexOf(mouseEvent.getTarget()));
+        Popup popup = new Popup();
+        popup.setAutoHide(true);
+        TextArea popupTextArea = new TextArea();
+        popupTextArea.setEditable(false);
+        popupTextArea.setPrefWidth(200);
+        popupTextArea.setWrapText(true);
+        popupTextArea.setText("Name : " + exercise.getName() + "\n"
+                + "Description : " + exercise.getDescription() + "\n"
+                + "Difficulty : " + exercise.getDifficulty());
+
+        popup.getContent().add(popupTextArea);
+        popup.show(mainPane.getScene().getWindow(), mouseEvent.getSceneX(), mouseEvent.getSceneY());
+
     }
 }
