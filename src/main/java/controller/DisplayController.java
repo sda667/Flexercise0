@@ -23,6 +23,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -54,14 +55,21 @@ public class DisplayController {
     }
 
     private String autoCompleteVariable = "";
-    private ListView<String> suggestionListView;
+   // private ListView<String> suggestionListView;
     private Popup suggestionPopup;
-    private List<String> suggestions;
+   // private List<String> suggestions;
+
 
     @FXML
     public void initialize() {
+
         // Add a listener to the textProperty of workedMusclesTextField
+
+        List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
+
+        ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
         workedMusclesTextField.textProperty().addListener(new ChangeListener<String>() {
+            @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                 // Update the autoCompleteVariable whenever the text changes
                 autoCompleteVariable = newValue;
@@ -69,15 +77,21 @@ public class DisplayController {
 
                 // Perform auto-completion logic
                 //handleSuggestion(); //Handle the autocompletion process
+                //System.out.println(suggestions);
+                if (suggestions != null){
+
+                    List<String> filteredSuggestions = suggestions.stream()
+                            .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
+                            .collect(Collectors.toList());
+                        //System.out.println(filteredSuggestions);
+
+
+                    // Update the suggestionListView with filtered suggestions
+                    suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));}
             }
         });
-        List<String> suggestions = new ArrayList<>();
-        suggestions.add("Biceps");
-        suggestions.add("Triceps");
-        suggestions.add("Quadriceps");
-        suggestions.add("Hamstrings");
+
         // Create a ListView to display suggestions
-        ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
         suggestionListView.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
         // Set up a popup to display the suggestions
@@ -89,8 +103,11 @@ public class DisplayController {
         suggestionListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+
                 // Set the selected suggestion in the workedMusclesTextField
+                TextField workedMusclesTextField = new TextField();
                 workedMusclesTextField.setText(newValue);
+                System.out.println(workedMusclesTextField.getText());
                 // Close the suggestionPopup
                 suggestionPopup.hide();
             }
@@ -100,18 +117,10 @@ public class DisplayController {
         workedMusclesTextField.setOnMouseClicked(event -> {
             suggestionPopup.show(workedMusclesTextField, event.getScreenX(), event.getScreenY());
         });
+
     }
 
-    private void handleSuggestion(){
-        List<String> filteredSuggestions = suggestions.stream()
-                .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
-                .collect(Collectors.toList());
 
-        // Update the suggestionListView with filtered suggestions
-        suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
-
-        // Show or hide the suggestionPopup based on the number of filtered suggestions
-    }
 
     @FXML
     protected void save() {
@@ -133,7 +142,7 @@ public class DisplayController {
     private void reinitialiseField() {
         // Réinitialisation des champs
         exerciseNameTextField.setText("");
-        workedMusclesTextField.setText("");
+        workedMusclesTextField.clear();
         descriptionTextArea.setText("");
         difficultyComboBox.getSelectionModel().clearSelection();
     }
