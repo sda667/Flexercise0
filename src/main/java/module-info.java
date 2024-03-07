@@ -10,6 +10,7 @@ module infof307 {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires annotations;
 
     exports view;
     opens view to javafx.fxml;
