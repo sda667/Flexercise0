@@ -34,6 +34,8 @@
 
             <Label text="Worked muscles" />
             <TextField fx:id="workedMusclesTextField" promptText="Worked muscles" />
+            <Label text="Muscles worked" fx:id="musclesSelected" />
+
 
             <Label text="Description" />
             <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description" />

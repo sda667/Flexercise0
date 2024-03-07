@@ -3,9 +3,7 @@ package controller;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -19,8 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
-import javafx.scene.control.ListView;
-import javafx.scene.control.SelectionMode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -28,6 +24,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class DisplayController {
+    @FXML
+    private Label musclesSelected;
+
     @FXML
     private BorderPane mainPane;
 
@@ -55,9 +54,9 @@ public class DisplayController {
     }
 
     private String autoCompleteVariable = "";
-   // private ListView<String> suggestionListView;
-    private Popup suggestionPopup;
-   // private List<String> suggestions;
+
+
+   private String musclesUsed;
 
 
     @FXML
@@ -67,8 +66,9 @@ public class DisplayController {
 
         List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
 
+
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
-        workedMusclesTextField.textProperty().addListener(new ChangeListener<String>() {
+        workedMusclesTextField.textProperty().addListener(new ChangeListener<>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                 // Update the autoCompleteVariable whenever the text changes
@@ -76,19 +76,12 @@ public class DisplayController {
                 System.out.println(autoCompleteVariable);
 
                 // Perform auto-completion logic
-                //handleSuggestion(); //Handle the autocompletion process
-                //System.out.println(suggestions);
-                if (suggestions != null){
+                List<String> filteredSuggestions = suggestions.stream()
+                        .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
+                        .collect(Collectors.toList());
 
-                    List<String> filteredSuggestions = suggestions.stream()
-                            .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
-                            .collect(Collectors.toList());
-                        //System.out.println(filteredSuggestions);
-
-
-                    // Update the suggestionListView with filtered suggestions
-                    suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));}
-            }
+                // Update the suggestionListView with filtered suggestions
+                suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));}
         });
 
         // Create a ListView to display suggestions
@@ -100,18 +93,26 @@ public class DisplayController {
         suggestionPopup.getContent().add(suggestionListView);
 
         // Add a listener to the suggestionListView to handle selection
-        suggestionListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+        suggestionListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
 
                 // Set the selected suggestion in the workedMusclesTextField
                 TextField workedMusclesTextField = new TextField();
                 workedMusclesTextField.setText(newValue);
-                System.out.println(workedMusclesTextField.getText());
+                if (musclesUsed == null && newValue != null){
+                    musclesUsed = newValue + '\n';
+                }
+                else if(newValue != null){
+                musclesUsed += newValue + '\n';}
+                musclesSelected.setText(musclesUsed);
+                System.out.println(newValue);
                 // Close the suggestionPopup
                 suggestionPopup.hide();
             }
-        });
+
+        })
+        ;
 
         // Add a listener to the workedMusclesTextField to show the suggestionPopup
         workedMusclesTextField.setOnMouseClicked(event -> {
@@ -145,6 +146,8 @@ public class DisplayController {
         workedMusclesTextField.clear();
         descriptionTextArea.setText("");
         difficultyComboBox.getSelectionModel().clearSelection();
+        musclesSelected.setText("");
+        musclesUsed = "";
     }
     private void updateExercises() {
         HBox hBox = new HBox(10);
