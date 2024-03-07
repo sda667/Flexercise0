@@ -1,4 +1,4 @@
-package ulb.model;
+package model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -13,7 +13,7 @@ public class ExerciseDatabase {
      */
     String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/exercises.db";
 
-    private void connect() {
+    public void connect() {
         /*
         Connect to the database
          */
