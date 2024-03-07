@@ -26,6 +26,8 @@ public class DisplayController {
 
     @FXML
     private VBox sidePane;
+    @FXML
+    private VBox sidePanePro;
 
     @FXML
     private TextField exerciseNameTextField;
@@ -39,12 +41,34 @@ public class DisplayController {
     @FXML
     private ComboBox<String> difficultyComboBox;
 
-
-    private final List<Exercise> exercises = new ArrayList<>();
+    @FXML
+    private TextField programNameTextField;
 
     @FXML
-    protected void showSidePane() {
+    private TextArea descriptionTextAreaPro;
+
+
+    private final List<Exercise> exercises = new ArrayList<>();
+    @FXML
+    protected void showSidePaneEx() {
+        sidePanePro.setVisible(false);
         sidePane.setVisible(true);
+    }
+    @FXML
+    protected void showSidePanePro() {
+        sidePane.setVisible(false);
+        sidePanePro.setVisible(true);
+    }
+
+    @FXML
+    protected void closePro(){
+        sidePanePro.setVisible(false);
+    }
+
+    @FXML
+    protected void savePro(){
+        String programName = programNameTextField.getText();
+        String programDescription = descriptionTextAreaPro.getText();
     }
 
     @FXML
