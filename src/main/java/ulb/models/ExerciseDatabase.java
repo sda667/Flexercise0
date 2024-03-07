@@ -9,7 +9,7 @@ public class ExerciseDatabase {
     /*
     Class creating the exercises database and interacting with it
      */
-    String url = "jdbc:sqlite:src/main/resources/ulb/exercises.db";
+    String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/ulb/exercises.db";
 
     private void connect() {
         // Connecting to the existing database or creating it if not created yet
@@ -27,6 +27,7 @@ public class ExerciseDatabase {
         String sql = """
                 CREATE TABLE IF NOT EXISTS Exercises (
                  name text PRIMARY KEY,
+                 muscles text[] NOT NULL,
                  description text NOT NULL,
                  difficulty text NOT NULL
                 );"""; //Fields for the table values
@@ -37,21 +38,91 @@ public class ExerciseDatabase {
             System.out.println(e.getMessage());
         }
     }
-
-    public void addNewExercise(String name, String description, String difficulty) {
+    private String arrayToString(String[] array) {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < array.length; i++) {
+            if (i > 0) {
+                builder.append(",");
+            }
+            builder.append(array[i]);
+        }
+        return builder.toString();
+    }
+    public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
         /*
         Add a new exercise to the table with his values (name, description and difficulty)
          */
-        String sql = "INSERT INTO Exercises(name, description, difficulty) VALUES(?,?,?)";
+        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            pstmt.setString(2, description);
-            pstmt.setString(3, difficulty);
+            String musclesStr = arrayToString(muscles);
+            pstmt.setString(2, musclesStr);
+            pstmt.setString(3, description);
+            pstmt.setString(4, difficulty);
             pstmt.executeUpdate();
             System.out.println("New exercise added with success !");
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
+    public void deleteExercise(String name) {
+        /*
+        Delete an exercise from the table
+         */
+        String sql = "DELETE FROM Exercises WHERE name = ?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            pstmt.executeUpdate();
+            System.out.println("Exercise deleted with success !");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
+    public String[] getExerciseMuscles(String name) {
+        /*
+        Get the muscles of an exercise
+         */
+        String sql = "SELECT muscles FROM Exercises WHERE name = ?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getString(1).split(",");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public String getExerciseDescription(String name) {
+        /*
+        Get the description of an exercise
+         */
+        String sql = "SELECT description FROM Exercises WHERE name = ?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getString(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public String[] getAllExercises() {
+        /*
+        Get all the exercises from the table
+         */
+        String sql = "SELECT name FROM Exercises";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            return pstmt.executeQuery().getString(1).split(",");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return null;
         }
     }
 
@@ -60,6 +131,8 @@ public class ExerciseDatabase {
         ExerciseDatabase app = new ExerciseDatabase();
         app.connect();
         app.createExerciseTable();
-        app.addNewExercise("Po","10 répétitions mains au niveau des épaules", "Facile");
+        String[] muscles = {"biceps", "triceps"};
+        app.addNewExercise("Po",muscles, "10 répétitions mains au niveau des épaules", "Facile");
+        //app.deleteExercise("Po");
     }
 }
