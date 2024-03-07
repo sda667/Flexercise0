@@ -9,7 +9,7 @@ public class ExerciseDatabase {
     /*
     Class creating the exercises database and interacting with it
      */
-    String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/ulb/exercises.db";
+    String url = "jdbc:sqlite:src/main/resources/ulb/exercises.db";
 
     private void connect() {
         // Connecting to the existing database or creating it if not created yet
@@ -131,8 +131,9 @@ public class ExerciseDatabase {
         ExerciseDatabase app = new ExerciseDatabase();
         app.connect();
         app.createExerciseTable();
-        String[] muscles = {"biceps", "triceps"};
-        app.addNewExercise("Po",muscles, "10 répétitions mains au niveau des épaules", "Facile");
-        //app.deleteExercise("Po");
+        //String[] muscles = {"biceps", "triceps"};
+        //app.addNewExercise("Po",muscles, "10 répétitions mains au niveau des épaules", "Facile");
+        app.deleteExercise("Po");
+
     }
 }
