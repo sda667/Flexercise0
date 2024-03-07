@@ -9,7 +9,7 @@ public class ExerciseDatabase {
     /*
     Class creating the exercises database and interacting with it
      */
-    String url = "jdbc:sqlite:src/main/resources/ulb/exercises.db";
+    String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/exercises.db";
 
     private void connect() {
         // Connecting to the existing database or creating it if not created yet
@@ -126,14 +126,28 @@ public class ExerciseDatabase {
         }
     }
 
+    public String[] getAllMuscles() {
+        /*
+        Get all the muscles from the table
+         */
+        String sql = "SELECT muscles FROM Exercises";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            return pstmt.executeQuery().getString(1).split(",");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return null;
+        }
+    }
 
     public static void main (String[] args) {
         ExerciseDatabase app = new ExerciseDatabase();
         app.connect();
         app.createExerciseTable();
-        //String[] muscles = {"biceps", "triceps"};
-        //app.addNewExercise("Po",muscles, "10 répétitions mains au niveau des épaules", "Facile");
-        app.deleteExercise("Po");
+        String[] muscles = {"biceps", "triceps"};
+        app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
+        System.out.println(app.getAllMuscles());
+        //app.deleteExercise("Po");
 
     }
 }
