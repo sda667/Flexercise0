@@ -7,11 +7,11 @@
 <BorderPane fx:id="mainPane" prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
     <top>
         <MenuBar>
-            <Menu text="exercises">
-                <MenuItem onAction="#showExercisePane" text="create" />
+            <Menu text="Exercises">
+                <MenuItem onAction="#showExercisePane" text="Create" />
             </Menu>
-            <Menu text="programs">
-                <MenuItem onAction="#showProgramPane" text="create" />
+            <Menu text="Programs">
+                <MenuItem onAction="#showProgramPane" text="Create" />
             </Menu>
         </MenuBar>
     </top>
