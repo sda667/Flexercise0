@@ -52,18 +52,20 @@ public class DisplayController {
     @FXML
     protected void showSidePaneEx() {
         sidePanePro.setVisible(false);
-        this.reinitialiseField();
+        this.resetExerciseFields();
         sidePane.setVisible(true);
     }
     @FXML
     protected void showSidePanePro() {
         sidePane.setVisible(false);
+        this.resetProgramFields();
         sidePanePro.setVisible(true);
     }
 
     @FXML
     protected void closePro(){
         sidePanePro.setVisible(false);
+        this.resetProgramFields();
     }
 
     @FXML
@@ -81,7 +83,7 @@ public class DisplayController {
         Exercise exercise = new Exercise(exerciseName, description, difficulty);
         exercises.add(exercise);
         updateExercises();
-        reinitialiseField();
+        resetExerciseFields();
     }
 
     @FXML
@@ -89,13 +91,20 @@ public class DisplayController {
         sidePane.setVisible(false);
     }
 
-    private void reinitialiseField() {
-        // Réinitialisation des champs
+    private void resetExerciseFields() {
+        // Réinitialisation des champs d'exercice
         exerciseNameTextField.setText("");
         workedMusclesTextField.setText("");
         descriptionTextArea.setText("");
         difficultyComboBox.getSelectionModel().clearSelection();
     }
+
+    private void resetProgramFields() {
+        // Réinitialisation des champs de programme
+        programNameTextField.setText("");
+        descriptionTextAreaPro.setText("");
+    }
+
     private void updateExercises() {
         HBox hBox = new HBox(10);
         hBox.setPadding(new Insets(10));

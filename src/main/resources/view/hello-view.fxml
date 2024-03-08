@@ -17,6 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.layout.StackPane?>
 <BorderPane fx:id="mainPane" prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
     <top>
         <MenuBar>
@@ -30,44 +31,47 @@
     </top>
 
     <left>
-        <VBox fx:id="sidePanePro" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
-            <Label text="Program name" />
-            <TextField fx:id="programNameTextField" promptText="Program name" />
+        <StackPane>
+            <VBox fx:id="sidePanePro" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
+                <Label text="Program name" />
+                <TextField fx:id="programNameTextField" promptText="Program name" />
 
-            <Label text="Description" />
-            <TextArea fx:id="descriptionTextAreaPro" prefHeight="100" promptText="Description" />
+                <Label text="Description" />
+                <TextArea fx:id="descriptionTextAreaPro" prefHeight="100" promptText="Description" />
 
-            <HBox alignment="CENTER" spacing="10">
-                <Button fx:id="saveButtonPro" onAction="#savePro" text="Save" />
-                <Button fx:id="closeButtonPro" onAction="#closePro" text="Close" />
-            </HBox>
-        </VBox>
-        <VBox fx:id="sidePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
-            <Label text="Exercise name" />
-            <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
+                <HBox alignment="CENTER" spacing="10">
+                    <Button fx:id="saveButtonPro" onAction="#savePro" text="Save" />
+                    <Button fx:id="closeButtonPro" onAction="#closePro" text="Close" />
+                </HBox>
+            </VBox>
 
-            <Label text="Worked muscles" />
-            <TextField fx:id="workedMusclesTextField" promptText="Worked muscles" />
+            <VBox fx:id="sidePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
+                <Label text="Exercise name" />
+                <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
-            <Label text="Description" />
-            <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description" />
+                <Label text="Worked muscles" />
+                <TextField fx:id="workedMusclesTextField" promptText="Worked muscles" />
 
-            <Label text="Difficulty" />
-            <ComboBox fx:id="difficultyComboBox">
-                <items>
-                    <FXCollections fx:factory="observableArrayList">
-                        <String fx:value="Easy" />
-                        <String fx:value="Medium" />
-                        <String fx:value="Hard" />
-                    </FXCollections>
-                </items>
-            </ComboBox>
+                <Label text="Description" />
+                <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description" />
 
-            <HBox alignment="CENTER" spacing="10">
-                <Button fx:id="saveButton" onAction="#save" text="Save" />
-                <Button fx:id="closeButton" onAction="#close" text="Close" />
-            </HBox>
-        </VBox>
+                <Label text="Difficulty" />
+                <ComboBox fx:id="difficultyComboBox">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Easy" />
+                            <String fx:value="Medium" />
+                            <String fx:value="Hard" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <HBox alignment="CENTER" spacing="10">
+                    <Button fx:id="saveButton" onAction="#save" text="Save" />
+                    <Button fx:id="closeButton" onAction="#close" text="Close" />
+                </HBox>
+            </VBox>
+        </StackPane>
     </left>
     <right>
 
