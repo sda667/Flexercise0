@@ -126,14 +126,50 @@ public class DisplayController {
 
         }
 
-     }
+    }
 
     @FXML
     protected void saveProgram(){
         String programName = programNameTextField.getText();
         String programDescription = descriptionTextAreaPro.getText();
-        int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
-        Program program = new Program(programName, programDescription, programDifficulty);
+        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        Boolean isAnyFieldEmpty = false;
+
+        if (programNameTextField.getText().isEmpty()) {
+            programNameTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            programNameTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (descriptionTextAreaPro.getText().isEmpty()) {
+            descriptionTextAreaPro.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            descriptionTextAreaPro.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        int programDifficulty = 0; // Initialiser avec une valeur par défaut ou appropriée
+        if (difficultyValue == null || difficultyValue.isEmpty()) {
+            programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge
+            isAnyFieldEmpty = true;
+        } else {
+            try {
+                programDifficulty = Integer.parseInt(difficultyValue);
+                programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;"); // Réinitialiser la couleur si valide
+            } catch (NumberFormatException e) {
+                programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge si ce n'est pas un nombre valide
+                isAnyFieldEmpty = true;
+                // Afficher un message d'erreur ou une alerte ici si nécessaire
+            }
+        }
+
+        if (!isAnyFieldEmpty) {
+            Program program = new Program(programName, programDescription, programDifficulty);
+            System.out.print("program created");
+            resetProgramFields();
+
+        }
     }
 
     private void resetExerciseFields() {
