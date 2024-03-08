@@ -52,6 +52,7 @@ public class DisplayController {
     @FXML
     protected void showSidePaneEx() {
         sidePanePro.setVisible(false);
+        this.reinitialiseField();
         sidePane.setVisible(true);
     }
     @FXML
