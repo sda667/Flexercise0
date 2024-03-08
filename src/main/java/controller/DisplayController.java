@@ -1,9 +1,11 @@
 package controller;
 
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
@@ -50,6 +52,9 @@ public class DisplayController {
     @FXML
     public ComboBox<String> programDifficultyComboBox;
 
+    @FXML
+    private Label errorLabel;
+
 
     private final List<Exercise> exercises = new ArrayList<>();
     @FXML
@@ -83,11 +88,45 @@ public class DisplayController {
         String workedMuscles = workedMusclesTextField.getText();
         String description = descriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
-        Exercise exercise = new Exercise(exerciseName, description, difficulty);
-        exercises.add(exercise);
-        updateExercises();
-        resetExerciseFields();
-    }
+        Boolean isAnyFieldEmpty = false;
+
+        if (exerciseNameTextField.getText().isEmpty()) {
+            exerciseNameTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (workedMusclesTextField.getText().isEmpty()) {
+            workedMusclesTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            workedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (descriptionTextArea.getText().isEmpty()) {
+            descriptionTextArea.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            descriptionTextArea.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (exerciseDifficultyComboBox.getValue() == null) {
+            exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            exerciseDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (!isAnyFieldEmpty) {
+            Exercise exercise = new Exercise(exerciseName, description, difficulty);
+            exercises.add(exercise);
+            updateExercises();
+            resetExerciseFields();
+
+        }
+
+     }
 
     @FXML
     protected void saveProgram(){
@@ -143,4 +182,6 @@ public class DisplayController {
         popup.show(mainPane.getScene().getWindow(), mouseEvent.getSceneX(), mouseEvent.getSceneY());
 
     }
+
+
 }
