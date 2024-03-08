@@ -8,30 +8,17 @@
     <top>
         <MenuBar>
             <Menu text="exercises">
-                <MenuItem onAction="#showSidePaneEx" text="create" />
+                <MenuItem onAction="#showExercisePane" text="create" />
             </Menu>
             <Menu text="programs">
-                <MenuItem onAction="#showSidePanePro" text="create" />
+                <MenuItem onAction="#showProgramPane" text="create" />
             </Menu>
         </MenuBar>
     </top>
 
     <left>
         <StackPane>
-            <VBox fx:id="sidePanePro" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
-                <Label text="Program name" />
-                <TextField fx:id="programNameTextField" promptText="Program name" />
-
-                <Label text="Description" />
-                <TextArea fx:id="descriptionTextAreaPro" prefHeight="100" promptText="Description" />
-
-                <HBox alignment="CENTER" spacing="10">
-                    <Button onAction="#savePro" text="Save" />
-                    <Button onAction="#closePro" text="Close" />
-                </HBox>
-            </VBox>
-
-            <VBox fx:id="sidePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
+            <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
                 <Label text="Exercise name" />
                 <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
@@ -42,7 +29,7 @@
                 <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description" />
 
                 <Label text="Difficulty" />
-                <ComboBox fx:id="difficultyComboBox">
+                <ComboBox fx:id="exerciseDifficultyComboBox">
                     <items>
                         <FXCollections fx:factory="observableArrayList">
                             <String fx:value="Easy" />
@@ -53,10 +40,40 @@
                 </ComboBox>
 
                 <HBox alignment="CENTER" spacing="10">
-                    <Button onAction="#save" text="Save" />
-                    <Button onAction="#close" text="Close" />
+                    <Button onAction="#saveExercise" text="Save" />
+                    <Button onAction="#hideExercisePane" text="Close" />
                 </HBox>
             </VBox>
+
+
+            <VBox fx:id="newProgramPane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
+                <Label text="Program name" />
+                <TextField fx:id="programNameTextField" promptText="Program name" />
+
+                <Label text="Description" />
+                <TextArea fx:id="descriptionTextAreaPro" prefHeight="100" promptText="Description" />
+
+                <Label text="Difficulty" />
+                <ComboBox fx:id="programDifficultyComboBox">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="1" />
+                            <String fx:value="2" />
+                            <String fx:value="3" />
+                            <String fx:value="4" />
+                            <String fx:value="5" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <HBox alignment="CENTER" spacing="10">
+                    <Button onAction="#saveProgram" text="Save" />
+                    <Button onAction="#hideProgramPane" text="Close" />
+                </HBox>
+
+
+            </VBox>
+
         </StackPane>
     </left>
     <right>

@@ -15,6 +15,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Popup;
 import model.Exercise;
+import model.Program;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -25,9 +26,9 @@ public class DisplayController {
     private BorderPane mainPane;
 
     @FXML
-    private VBox sidePane;
+    private VBox newExercisePane;
     @FXML
-    private VBox sidePanePro;
+    private VBox newProgramPane;
 
     @FXML
     private TextField exerciseNameTextField;
@@ -38,7 +39,7 @@ public class DisplayController {
     private TextArea descriptionTextArea;
 
     @FXML
-    private ComboBox<String> difficultyComboBox;
+    private ComboBox<String> exerciseDifficultyComboBox;
 
     @FXML
     private TextField programNameTextField;
@@ -46,39 +47,42 @@ public class DisplayController {
     @FXML
     private TextArea descriptionTextAreaPro;
 
+    @FXML
+    public ComboBox<String> programDifficultyComboBox;
+
 
     private final List<Exercise> exercises = new ArrayList<>();
     @FXML
-    protected void showSidePaneEx() {
-        sidePanePro.setVisible(false);
+    protected void showExercisePane() {
+        newProgramPane.setVisible(false);
         this.resetExerciseFields();
-        sidePane.setVisible(true);
+        newExercisePane.setVisible(true);
+    }
+
+    @FXML
+    protected void hideExercisePane() {
+        newExercisePane.setVisible(false);
+        this.resetExerciseFields();
     }
     @FXML
-    protected void showSidePanePro() {
-        sidePane.setVisible(false);
+    protected void showProgramPane() {
+        newExercisePane.setVisible(false);
         this.resetProgramFields();
-        sidePanePro.setVisible(true);
+        newProgramPane.setVisible(true);
     }
 
     @FXML
-    protected void closePro(){
-        sidePanePro.setVisible(false);
+    protected void hideProgramPane(){
+        newProgramPane.setVisible(false);
         this.resetProgramFields();
     }
 
     @FXML
-    protected void savePro(){
-        String programName = programNameTextField.getText();
-        String programDescription = descriptionTextAreaPro.getText();
-    }
-
-    @FXML
-    protected void save() {
+    protected void saveExercise() {
         String exerciseName = exerciseNameTextField.getText();
         String workedMuscles = workedMusclesTextField.getText();
         String description = descriptionTextArea.getText();
-        String difficulty = difficultyComboBox.getValue();
+        String difficulty = exerciseDifficultyComboBox.getValue();
         Exercise exercise = new Exercise(exerciseName, description, difficulty);
         exercises.add(exercise);
         updateExercises();
@@ -86,8 +90,11 @@ public class DisplayController {
     }
 
     @FXML
-    private void close(){
-        sidePane.setVisible(false);
+    protected void saveProgram(){
+        String programName = programNameTextField.getText();
+        String programDescription = descriptionTextAreaPro.getText();
+        int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
+        Program program = new Program(programName, programDescription, programDifficulty);
     }
 
     private void resetExerciseFields() {
@@ -95,13 +102,14 @@ public class DisplayController {
         exerciseNameTextField.setText("");
         workedMusclesTextField.setText("");
         descriptionTextArea.setText("");
-        difficultyComboBox.getSelectionModel().clearSelection();
+        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
     }
 
     private void resetProgramFields() {
         // Réinitialisation des champs de programme
         programNameTextField.setText("");
         descriptionTextAreaPro.setText("");
+        programDifficultyComboBox.getSelectionModel().clearSelection();
     }
 
     private void updateExercises() {
