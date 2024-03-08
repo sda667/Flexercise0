@@ -10,8 +10,9 @@ module infof307 {
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
+    requires java.sql;
+    requires org.xerial.sqlitejdbc;
     requires annotations;
-
     exports view;
     opens view to javafx.fxml;
     exports controller;
