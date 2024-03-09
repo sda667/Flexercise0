@@ -1,14 +1,10 @@
 package controller;
 
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
@@ -21,11 +17,22 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class DisplayController {
+
+    private int currentColumnIndex = 0;
+    private int currentRowIndex = 0;
+
     @FXML
     private GridPane programGrid;
     @FXML
     private GridPane exerciseGrid;
+
+    @FXML
+    private VBox exerciseMenu;
+    @FXML
+    private VBox programMenu;
+
     @FXML
     private BorderPane mainPane;
 
@@ -123,7 +130,8 @@ public class DisplayController {
         if (!isAnyFieldEmpty) {
             Exercise exercise = new Exercise(exerciseName, description, difficulty);
             exercises.add(exercise);
-            updateExercises();
+            updateExerciseGrid(exercise);
+            //updateExercises();
             resetExerciseFields();
 
         }
@@ -189,6 +197,26 @@ public class DisplayController {
         programDifficultyComboBox.getSelectionModel().clearSelection();
     }
 
+    private void updateExerciseGrid(Exercise newExercise){
+        Button newExerciseButton = new Button(newExercise.getName());
+        newExerciseButton.setPrefWidth(100);
+        newExerciseButton.setPrefHeight(100);
+
+        // Add the new button to the GridPane at the current column and row indices
+        GridPane.setColumnIndex(newExerciseButton, this.currentColumnIndex);
+        GridPane.setRowIndex(newExerciseButton, this.currentRowIndex);
+        exerciseGrid.getChildren().add(newExerciseButton);
+
+        // Update the column and row indices for the next button
+        currentColumnIndex++;
+        if (currentColumnIndex >= 5) {
+            currentColumnIndex = 0;
+            currentRowIndex++;
+        }
+
+    }
+
+
     private void updateExercises() {
         HBox hBox = new HBox(10);
         hBox.setPadding(new Insets(10));
@@ -203,6 +231,7 @@ public class DisplayController {
         }
         mainPane.setCenter(hBox);
     }
+
     private void showExerciseDetails(@NotNull MouseEvent mouseEvent) {
         StackPane stackPane = (StackPane) mouseEvent.getSource();
         Exercise exercise = exercises.get(stackPane.getChildren().indexOf(mouseEvent.getTarget()));
@@ -222,14 +251,13 @@ public class DisplayController {
     }
 
 
-    public void showProgramGrid(ActionEvent actionEvent) {
-        exerciseGrid.setVisible(false);
-        programGrid.setVisible(true);
+    public void showProgramMenu(ActionEvent actionEvent) {
+        exerciseMenu.setVisible(false);
+        programMenu.setVisible(true);
     }
 
-    public void showExerciseGrid(ActionEvent actionEvent) {
-        programGrid.setVisible(false);
-        exerciseGrid.setVisible(true);
-
+    public void showExerciseMenu(ActionEvent actionEvent) {
+        programMenu.setVisible(false);
+        exerciseMenu.setVisible(true);
     }
 }
