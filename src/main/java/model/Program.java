@@ -1,9 +1,8 @@
 package model;
 
 import javafx.util.Pair;
-import java.util.ArrayList;
+
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Program {
@@ -20,7 +19,7 @@ public class Program {
     }
 
     // Setters and getters for title, description and difficulty.
-    public String getTitle() {
+    public String getName() {
         return title;
     }
 

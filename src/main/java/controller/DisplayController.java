@@ -20,8 +20,11 @@ import java.util.stream.Collectors;
 
 public class DisplayController {
 
-    private int currentColumnIndex = 0;
-    private int currentRowIndex = 0;
+    private int exerciceCurrentColumnIndex = 0;
+    private int exerciseCurrentRowIndex = 0;
+
+    private int programCurrentColumnIndex = 0;
+    private int programCurrentRowIndex = 0;
 
     @FXML
     private GridPane programGrid;
@@ -38,6 +41,8 @@ public class DisplayController {
 
     @FXML
     private Label exerciseDetailsLabel;
+    @FXML
+    private Label programDetailsLabel;
 
     @FXML
     private VBox newExercisePane;
@@ -67,6 +72,7 @@ public class DisplayController {
 
 
     private List<Exercise> exercises = new ArrayList<>();
+    private List<Program> programs = new ArrayList<>();
 
     @FXML
     protected void showExercisePane() {
@@ -140,7 +146,6 @@ public class DisplayController {
                     muscles.add(newValue);
                 musclesUsed += newValue + '\n';}
                 exerciseMusclesSelected.setText(musclesUsed);
-                System.out.println(newValue);
                 // Close the suggestionPopup
                 suggestionPopup.hide();
             }
@@ -210,8 +215,8 @@ public class DisplayController {
 
         if (!isAnyFieldEmpty) {
             Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
-            exercises.add(currentExercise);
-            updateExerciseGrid(currentExercise);
+            this.exercises.add(currentExercise);
+            this.updateExerciseGrid(currentExercise);
             resetExerciseFields();
         }
     }
@@ -253,12 +258,14 @@ public class DisplayController {
         }
 
         if (!isAnyFieldEmpty) {
-            Program program = new Program(programName, programDescription, programDifficulty);
-            System.out.print("program created");
+            Program currentProgram = new Program(programName, programDescription, programDifficulty);
+            this.programs.add(currentProgram);
+            this.updateProgramsGrid(currentProgram);
             resetProgramFields();
 
         }
     }
+
 
     private void resetExerciseFields() {
         // Réinitialisation des champs d'exercice
@@ -293,17 +300,38 @@ public class DisplayController {
         newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
 
         // Add the new button to the GridPane at the current column and row indices
-        GridPane.setColumnIndex(newExerciseButton, this.currentColumnIndex);
-        GridPane.setRowIndex(newExerciseButton, this.currentRowIndex);
+        GridPane.setColumnIndex(newExerciseButton, this.exerciceCurrentColumnIndex);
+        GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
         exerciseGrid.getChildren().add(newExerciseButton);
 
         // Update the column and row indices for the next button
-        currentColumnIndex++;
-        if (currentColumnIndex >= 5) {
-            currentColumnIndex = 0;
-            currentRowIndex++;
+        exerciceCurrentColumnIndex++;
+        if (exerciceCurrentColumnIndex >= 5) {
+            exerciceCurrentColumnIndex = 0;
+            exerciseCurrentRowIndex++;
         }
 
+    }
+
+
+    private void updateProgramsGrid(Program newProgram) {
+        Button newProgramButton = new Button(newProgram.getName());
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+
+        newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
+
+        // Add the new button to the GridPane at the current column and row indices
+        GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
+        GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
+        programGrid.getChildren().add(newProgramButton);
+
+        // Update the column and row indices for the next button
+        programCurrentColumnIndex++;
+        if (programCurrentColumnIndex >= 3) {
+            programCurrentColumnIndex = 0;
+            programCurrentRowIndex++;
+        }
     }
 
     private void showExerciseDetails(Exercise selectedExercise) {
@@ -312,6 +340,10 @@ public class DisplayController {
                 "Difficulty : " + selectedExercise.getDifficulty());
     }
 
+
+    private void showProgramDetails(Program selectedProgram) {
+
+    }
 
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
