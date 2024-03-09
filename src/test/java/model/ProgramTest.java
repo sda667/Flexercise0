@@ -3,6 +3,8 @@ package model;
 import javafx.util.Pair;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.Arrays;
 import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,8 +17,8 @@ class ProgramTest {
     @BeforeEach
     void setUp() {
         program = new Program("Test Program", "Description", 3);
-        exercise1 = new Exercise("Push up", "Description", "Easy");
-        exercise2 = new Exercise("Squats", "Description", "Easy");
+        exercise1 = new Exercise("Push up", "Description", "Easy", Arrays.asList("biceps", "triceps"));
+        exercise2 = new Exercise("Squats", "Description", "Easy",Arrays.asList("biceps", "triceps"));
     }
 
     @Test
