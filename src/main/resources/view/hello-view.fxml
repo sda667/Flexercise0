@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import java.lang.String?>
-<BorderPane fx:id="mainPane" prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
+<BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
     <top>
         <MenuBar>
             <Menu text="Exercises">
@@ -95,26 +95,14 @@
         <StackPane>
             <VBox fx:id="exerciseMenu" alignment="TOP_CENTER">
                 <Label text="Exercises" style="-fx-font-size: 50px"/>
-                <GridPane fx:id="exerciseGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10" >
-                    <Button GridPane.columnIndex="0" GridPane.rowIndex="0" text="Exercise 1"/>
-                    <Button GridPane.columnIndex="1" GridPane.rowIndex="0" text="Exercise 2"/>
-                    <Button GridPane.columnIndex="0" GridPane.rowIndex="1" text="Exercise 3"/>
-                    <Button GridPane.columnIndex="1" GridPane.rowIndex="1" text="Exercise 4"/>
-                    <Label GridPane.columnIndex="0" GridPane.rowIndex="2" text="Label 1"/>
-                    <Label GridPane.columnIndex="1" GridPane.rowIndex="2" text="Label 2"/>
-                </GridPane>
+                <GridPane fx:id="exerciseGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10"/>
+                <Label fx:id="exerciseDetailsLabel"/>
+
             </VBox>
 
             <VBox fx:id="programMenu" visible="false" alignment="TOP_CENTER">
                 <Label text="Programs" style="-fx-font-size: 50px"/>
-                <GridPane fx:id="programGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10">
-                    <Button GridPane.columnIndex="0" GridPane.rowIndex="0" text="Program 1"/>
-                    <Button GridPane.columnIndex="1" GridPane.rowIndex="0" text="Program 2"/>
-                    <Button GridPane.columnIndex="0" GridPane.rowIndex="1" text="Program 3"/>
-                    <Button GridPane.columnIndex="1" GridPane.rowIndex="1" text="Program 4"/>
-                    <Label GridPane.columnIndex="0" GridPane.rowIndex="2" text="Label 1"/>
-                    <Label GridPane.columnIndex="1" GridPane.rowIndex="2" text="Label 2"/>
-                </GridPane>
+                <GridPane fx:id="programGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10"/>
             </VBox>
         </StackPane>
 

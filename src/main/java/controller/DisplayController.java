@@ -2,17 +2,10 @@ package controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
-import javafx.stage.Popup;
 import model.Exercise;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +27,7 @@ public class DisplayController {
     private VBox programMenu;
 
     @FXML
-    private BorderPane mainPane;
+    private Label exerciseDetailsLabel;
 
     @FXML
     private VBox newExercisePane;
@@ -61,11 +54,9 @@ public class DisplayController {
     @FXML
     public ComboBox<String> programDifficultyComboBox;
 
-    @FXML
-    private Label errorLabel;
-
 
     private final List<Exercise> exercises = new ArrayList<>();
+
     @FXML
     protected void showExercisePane() {
         newProgramPane.setVisible(false);
@@ -97,7 +88,7 @@ public class DisplayController {
         String workedMuscles = workedMusclesTextField.getText();
         String description = descriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
-        Boolean isAnyFieldEmpty = false;
+        boolean isAnyFieldEmpty = false;
 
         if (exerciseNameTextField.getText().isEmpty()) {
             exerciseNameTextField.setStyle("-fx-border-color: red;");
@@ -143,7 +134,7 @@ public class DisplayController {
         String programName = programNameTextField.getText();
         String programDescription = descriptionTextAreaPro.getText();
         String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
-        Boolean isAnyFieldEmpty = false;
+        boolean isAnyFieldEmpty = false;
 
         if (programNameTextField.getText().isEmpty()) {
             programNameTextField.setStyle("-fx-border-color: red;");
@@ -202,6 +193,8 @@ public class DisplayController {
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
 
+        newExerciseButton.setOnAction(_ -> showExerciseDetails(newExercise));
+
         // Add the new button to the GridPane at the current column and row indices
         GridPane.setColumnIndex(newExerciseButton, this.currentColumnIndex);
         GridPane.setRowIndex(newExerciseButton, this.currentRowIndex);
@@ -216,47 +209,17 @@ public class DisplayController {
 
     }
 
-
-    private void updateExercises() {
-        HBox hBox = new HBox(10);
-        hBox.setPadding(new Insets(10));
-        hBox.setAlignment(Pos.TOP_LEFT);
-        for (Exercise exercise : exercises) {
-            Rectangle rectangle = new Rectangle(100, 50);
-            rectangle.setStyle("-fx-fill: lightgreen; -fx-stroke: black; -fx-stroke-width: 2px;");
-            Text text = new Text(exercise.getName());
-            StackPane stackPane = new StackPane(rectangle, text);
-            stackPane.setOnMouseClicked(this::showExerciseDetails);
-            hBox.getChildren().add(stackPane);
-        }
-        mainPane.setCenter(hBox);
-    }
-
-    private void showExerciseDetails(@NotNull MouseEvent mouseEvent) {
-        StackPane stackPane = (StackPane) mouseEvent.getSource();
-        Exercise exercise = exercises.get(stackPane.getChildren().indexOf(mouseEvent.getTarget()));
-        Popup popup = new Popup();
-        popup.setAutoHide(true);
-        TextArea popupTextArea = new TextArea();
-        popupTextArea.setEditable(false);
-        popupTextArea.setPrefWidth(200);
-        popupTextArea.setWrapText(true);
-        popupTextArea.setText("Name : " + exercise.getName() + "\n"
-                + "Description : " + exercise.getDescription() + "\n"
-                + "Difficulty : " + exercise.getDifficulty());
-
-        popup.getContent().add(popupTextArea);
-        popup.show(mainPane.getScene().getWindow(), mouseEvent.getSceneX(), mouseEvent.getSceneY());
-
+    private void showExerciseDetails(Exercise selectedExercise) {
+        exerciseDetailsLabel.setText(STR."Name : \{selectedExercise.getName()}\nDescription : \{selectedExercise.getDescription()}\nDifficulty : \{selectedExercise.getDifficulty()}");
     }
 
 
-    public void showProgramMenu(ActionEvent actionEvent) {
+    public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
     }
 
-    public void showExerciseMenu(ActionEvent actionEvent) {
+    public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
     }
