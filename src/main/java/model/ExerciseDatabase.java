@@ -11,7 +11,7 @@ public class ExerciseDatabase {
      *
     Class creating the exercises database and interacting with it
      */
-    String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/exercises.db";
+    String url = "jdbc:sqlite:src/main/resources/exercises.db";
 
     public void connect() {
         /*
@@ -158,7 +158,7 @@ public class ExerciseDatabase {
         app.connect();
         app.createExerciseTable();
         String[] muscles = {"biceps", "triceps"};
-        app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
+        //app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
         System.out.println(Arrays.toString(app.getAllMuscles()));
         //app.deleteExercise("Po");
 

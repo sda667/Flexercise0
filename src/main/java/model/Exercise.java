@@ -9,11 +9,11 @@ public class Exercise {
     private String difficulty;
     private final List<String> muscles; // Field to store the list of muscles
 
-    public Exercise(String name, String description, String difficulty){
+    public Exercise(String name, String description, String difficulty, List<String> muscles){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
-        this.muscles = new ArrayList<>(); // Initializing the list of muscles
+        this.muscles = muscles;
     }
 
     // Setters and getters for name, description, and difficulty

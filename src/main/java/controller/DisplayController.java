@@ -82,11 +82,16 @@ public class DisplayController {
 
 
    private String musclesUsed;
-   private ExerciseDatabase database;
+
+    List<String> muscles = new ArrayList<>();
+
+
 
 
     @FXML
     public void initialize() {
+        ExerciseDatabase database = new ExerciseDatabase();
+
 
 
         // Add a listener to the textProperty of workedMusclesTextField
@@ -130,10 +135,12 @@ public class DisplayController {
                 // Set the selected suggestion in the workedMusclesTextField
                 TextField workedMusclesTextField = new TextField();
                 workedMusclesTextField.setText(newValue);
-                if (musclesUsed == null && newValue != null){
-                    musclesUsed = newValue + '\n';
+                if (musclesUsed == null && newValue != null && !muscles.contains(newValue)){
+                    muscles.add(newValue);
+                    musclesUsed += newValue + '\n';
                 }
-                else if(newValue != null){
+                else if(newValue != null && !muscles.contains(newValue)){
+                    muscles.add(newValue);
                 musclesUsed += newValue + '\n';}
                 musclesSelected.setText(musclesUsed);
                 System.out.println(newValue);
@@ -150,8 +157,6 @@ public class DisplayController {
         });
 
     }
-
-
 
     @FXML
     protected void hideExercisePane() {
@@ -174,7 +179,6 @@ public class DisplayController {
     @FXML
     protected void saveExercise() {
         String exerciseName = exerciseNameTextField.getText();
-        String workedMuscles = workedMusclesTextField.getText();
         String description = descriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
         Boolean isAnyFieldEmpty = false;
@@ -208,9 +212,11 @@ public class DisplayController {
         }
 
         if (!isAnyFieldEmpty) {
-            Exercise exercise = new Exercise(exerciseName, description, difficulty);
-            exercises.add(exercise);
+            Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
+            exercises.add(currentExercise);
+
             updateExercises();
+
             resetExerciseFields();
 
         }
@@ -265,6 +271,7 @@ public class DisplayController {
         // Réinitialisation des champs d'exercice
         exerciseNameTextField.setText("");
         workedMusclesTextField.clear();
+        muscles = new ArrayList<>();
         descriptionTextArea.setText("");
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         musclesSelected.setText("");
@@ -294,7 +301,7 @@ public class DisplayController {
     }
     private void showExerciseDetails(@NotNull MouseEvent mouseEvent) {
         StackPane stackPane = (StackPane) mouseEvent.getSource();
-        Exercise exercise = exercises.get(stackPane.getChildren().indexOf(mouseEvent.getTarget()));
+        Exercise exercise = exercises.get(stackPane.getChildren().indexOf(mouseEvent.getTarget())); //TODO: Correct error
         Popup popup = new Popup();
         popup.setAutoHide(true);
         TextArea popupTextArea = new TextArea();
@@ -303,12 +310,15 @@ public class DisplayController {
         popupTextArea.setWrapText(true);
         popupTextArea.setText("Name : " + exercise.getName() + "\n"
                 + "Description : " + exercise.getDescription() + "\n"
-                + "Difficulty : " + exercise.getDifficulty());
+                + "Difficulty : " + exercise.getDifficulty() + "\n"
+                + "Muscles :" + exercise.getMuscles())
+        ;
 
         popup.getContent().add(popupTextArea);
         popup.show(mainPane.getScene().getWindow(), mouseEvent.getSceneX(), mouseEvent.getSceneY());
 
     }
+
 
 
 }
