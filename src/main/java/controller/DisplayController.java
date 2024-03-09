@@ -292,6 +292,11 @@ public class DisplayController {
         programNameTextField.setStyle("");
     }
 
+    private void resetDetailsLabels(){
+        programDetailsLabel.setText("");
+        exerciseDetailsLabel.setText("");
+    }
+
     private void updateExerciseGrid(Exercise newExercise){
         Button newExerciseButton = new Button(newExercise.getName());
         newExerciseButton.setPrefWidth(100);
@@ -342,16 +347,20 @@ public class DisplayController {
 
 
     private void showProgramDetails(Program selectedProgram) {
-
+        programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
+                "Description : " + selectedProgram.getDescription() + "\n" +
+                "Difficulty : " + selectedProgram.getDifficulty());
     }
 
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
+        this.resetDetailsLabels();
     }
 
     public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
+        this.resetDetailsLabels();
     }
 }
