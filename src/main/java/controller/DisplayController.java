@@ -1,5 +1,8 @@
 package controller;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -18,8 +21,11 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Popup;
 import model.Exercise;
+import model.ExerciseDatabase;
 import model.Program;
 import org.jetbrains.annotations.NotNull;
+import javafx.collections.FXCollections.*;
+
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,6 +46,7 @@ public class DisplayController {
 
     @FXML
     private TextField exerciseNameTextField;
+
     @FXML
     private TextField workedMusclesTextField;
 
@@ -75,14 +82,19 @@ public class DisplayController {
 
 
    private String musclesUsed;
+   private ExerciseDatabase database;
 
 
     @FXML
     public void initialize() {
 
-        // Add a listener to the textProperty of workedMusclesTextField
 
-        List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
+        // Add a listener to the textProperty of workedMusclesTextField
+        database.connect();
+
+
+        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
+        List<String> suggestions = Arrays.asList(database.getAllMuscles());
 
 
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
@@ -174,12 +186,12 @@ public class DisplayController {
             exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
 
-        if (workedMusclesTextField.getText().isEmpty()) {
-            workedMusclesTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
-        } else {
-            workedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
-        }
+        //if (workedMusclesTextField.getText().isEmpty()) {
+        //    workedMusclesTextField.setStyle("-fx-border-color: red;");
+        //    isAnyFieldEmpty = true;
+        //} else {
+        //    workedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
+        //}
 
         if (descriptionTextArea.getText().isEmpty()) {
             descriptionTextArea.setStyle("-fx-border-color: red;");
