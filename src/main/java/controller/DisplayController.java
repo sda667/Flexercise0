@@ -1,22 +1,25 @@
 package controller;
 
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Popup;
 import model.Exercise;
+import model.Program;
 import org.jetbrains.annotations.NotNull;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,11 +34,12 @@ public class DisplayController {
     private BorderPane mainPane;
 
     @FXML
-    private VBox sidePane;
+    private VBox newExercisePane;
+    @FXML
+    private VBox newProgramPane;
 
     @FXML
     private TextField exerciseNameTextField;
-
     @FXML
     private TextField workedMusclesTextField;
 
@@ -43,14 +47,28 @@ public class DisplayController {
     private TextArea descriptionTextArea;
 
     @FXML
-    private ComboBox<String> difficultyComboBox;
+    private ComboBox<String> exerciseDifficultyComboBox;
+
+    @FXML
+    private TextField programNameTextField;
+
+    @FXML
+    private TextArea descriptionTextAreaPro;
+
+    @FXML
+    public ComboBox<String> programDifficultyComboBox;
+
+    @FXML
+    private Label errorLabel;
 
 
     private final List<Exercise> exercises = new ArrayList<>();
 
     @FXML
-    protected void showSidePane() {
-        sidePane.setVisible(true);
+    protected void showExercisePane() {
+        newProgramPane.setVisible(false);
+        this.resetExerciseFields();
+        newExercisePane.setVisible(true);
     }
 
     private String autoCompleteVariable = "";
@@ -124,31 +142,130 @@ public class DisplayController {
 
 
     @FXML
-    protected void save() {
-        String exerciseName = exerciseNameTextField.getText();
-        String workedMuscles = workedMusclesTextField.getText();
-        String description = descriptionTextArea.getText();
-        String difficulty = difficultyComboBox.getValue();
-        Exercise exercise = new Exercise(exerciseName, description, difficulty);
-        exercises.add(exercise);
-        updateExercises();
-        reinitialiseField();
+    protected void hideExercisePane() {
+        newExercisePane.setVisible(false);
+        this.resetExerciseFields();
+    }
+    @FXML
+    protected void showProgramPane() {
+        newExercisePane.setVisible(false);
+        this.resetProgramFields();
+        newProgramPane.setVisible(true);
     }
 
     @FXML
-    private void close(){
-        sidePane.setVisible(false);
+    protected void hideProgramPane(){
+        newProgramPane.setVisible(false);
+        this.resetProgramFields();
     }
 
-    private void reinitialiseField() {
-        // Réinitialisation des champs
+    @FXML
+    protected void saveExercise() {
+        String exerciseName = exerciseNameTextField.getText();
+        String workedMuscles = workedMusclesTextField.getText();
+        String description = descriptionTextArea.getText();
+        String difficulty = exerciseDifficultyComboBox.getValue();
+        Boolean isAnyFieldEmpty = false;
+
+        if (exerciseNameTextField.getText().isEmpty()) {
+            exerciseNameTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (workedMusclesTextField.getText().isEmpty()) {
+            workedMusclesTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            workedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (descriptionTextArea.getText().isEmpty()) {
+            descriptionTextArea.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            descriptionTextArea.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (exerciseDifficultyComboBox.getValue() == null) {
+            exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            exerciseDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (!isAnyFieldEmpty) {
+            Exercise exercise = new Exercise(exerciseName, description, difficulty);
+            exercises.add(exercise);
+            updateExercises();
+            resetExerciseFields();
+
+        }
+
+    }
+
+    @FXML
+    protected void saveProgram(){
+        String programName = programNameTextField.getText();
+        String programDescription = descriptionTextAreaPro.getText();
+        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        Boolean isAnyFieldEmpty = false;
+
+        if (programNameTextField.getText().isEmpty()) {
+            programNameTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            programNameTextField.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        if (descriptionTextAreaPro.getText().isEmpty()) {
+            descriptionTextAreaPro.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            descriptionTextAreaPro.setStyle("-fx-border-color: lightgreen;");
+        }
+
+        int programDifficulty = 0; // Initialiser avec une valeur par défaut ou appropriée
+        if (difficultyValue == null || difficultyValue.isEmpty()) {
+            programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge
+            isAnyFieldEmpty = true;
+        } else {
+            try {
+                programDifficulty = Integer.parseInt(difficultyValue);
+                programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;"); // Réinitialiser la couleur si valide
+            } catch (NumberFormatException e) {
+                programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge si ce n'est pas un nombre valide
+                isAnyFieldEmpty = true;
+                // Afficher un message d'erreur ou une alerte ici si nécessaire
+            }
+        }
+
+        if (!isAnyFieldEmpty) {
+            Program program = new Program(programName, programDescription, programDifficulty);
+            System.out.print("program created");
+            resetProgramFields();
+
+        }
+    }
+
+    private void resetExerciseFields() {
+        // Réinitialisation des champs d'exercice
         exerciseNameTextField.setText("");
         workedMusclesTextField.clear();
         descriptionTextArea.setText("");
-        difficultyComboBox.getSelectionModel().clearSelection();
+        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         musclesSelected.setText("");
         musclesUsed = "";
     }
+
+    private void resetProgramFields() {
+        // Réinitialisation des champs de programme
+        programNameTextField.setText("");
+        descriptionTextAreaPro.setText("");
+        programDifficultyComboBox.getSelectionModel().clearSelection();
+    }
+
     private void updateExercises() {
         HBox hBox = new HBox(10);
         hBox.setPadding(new Insets(10));
@@ -180,4 +297,6 @@ public class DisplayController {
         popup.show(mainPane.getScene().getWindow(), mouseEvent.getSceneX(), mouseEvent.getSceneY());
 
     }
+
+
 }
