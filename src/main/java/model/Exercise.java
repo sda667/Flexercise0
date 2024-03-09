@@ -7,13 +7,13 @@ public class Exercise {
     private String name;
     private String description;
     private String difficulty;
-    private final List<String> muscles; // Field to store the list of muscles
+    private final List<String> muscles;
 
-    public Exercise(String name, String description, String difficulty){
+    public Exercise(String name, String description, String difficulty, List<String> muscles){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
-        this.muscles = new ArrayList<>(); // Initializing the list of muscles
+        this.muscles = muscles != null ? muscles : new ArrayList<>();
     }
 
     // Setters and getters for name, description, and difficulty
