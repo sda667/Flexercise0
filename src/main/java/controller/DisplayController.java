@@ -26,7 +26,7 @@ public class DisplayController {
     @FXML
     private GridPane programGrid;
     @FXML
-    private Label musclesSelected;
+    private Label exerciseMusclesSelected;
 
     @FXML
     private GridPane exerciseGrid;
@@ -48,7 +48,7 @@ public class DisplayController {
     private TextField exerciseNameTextField;
 
     @FXML
-    private TextField workedMusclesTextField;
+    private TextField exerciseWorkedMusclesTextField;
 
     @FXML
     private TextArea descriptionTextArea;
@@ -100,7 +100,7 @@ public class DisplayController {
 
 
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
-        workedMusclesTextField.textProperty().addListener(new ChangeListener<>() {
+        exerciseWorkedMusclesTextField.textProperty().addListener(new ChangeListener<>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
                 // Update the autoCompleteVariable whenever the text changes
@@ -139,7 +139,7 @@ public class DisplayController {
                 else if(newValue != null && !muscles.contains(newValue)){
                     muscles.add(newValue);
                 musclesUsed += newValue + '\n';}
-                musclesSelected.setText(musclesUsed);
+                exerciseMusclesSelected.setText(musclesUsed);
                 System.out.println(newValue);
                 // Close the suggestionPopup
                 suggestionPopup.hide();
@@ -149,8 +149,8 @@ public class DisplayController {
         ;
 
         // Add a listener to the workedMusclesTextField to show the suggestionPopup
-        workedMusclesTextField.setOnMouseClicked(event -> {
-            suggestionPopup.show(workedMusclesTextField, event.getScreenX(), event.getScreenY());
+        exerciseWorkedMusclesTextField.setOnMouseClicked(event -> {
+            suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY());
         });
 
     }
@@ -187,12 +187,12 @@ public class DisplayController {
             exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
 
-        //if (workedMusclesTextField.getText().isEmpty()) {
-        //    workedMusclesTextField.setStyle("-fx-border-color: red;");
-        //    isAnyFieldEmpty = true;
-        //} else {
-        //    workedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
-        //}
+        if (exerciseMusclesSelected.getText().isEmpty()) {
+            exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
+            isAnyFieldEmpty = true;
+        } else {
+            exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
+        }
 
         if (descriptionTextArea.getText().isEmpty()) {
             descriptionTextArea.setStyle("-fx-border-color: red;");
@@ -263,12 +263,16 @@ public class DisplayController {
     private void resetExerciseFields() {
         // Réinitialisation des champs d'exercice
         exerciseNameTextField.setText("");
-        workedMusclesTextField.clear();
+        exerciseWorkedMusclesTextField.clear();
         muscles = new ArrayList<>();
         descriptionTextArea.setText("");
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
-        musclesSelected.setText("");
+        exerciseMusclesSelected.setText("");
         musclesUsed = "";
+        exerciseDifficultyComboBox.setStyle("");
+        descriptionTextArea.setStyle("");
+        exerciseNameTextField.setStyle("");
+        exerciseWorkedMusclesTextField.setStyle("");
     }
 
     private void resetProgramFields() {
@@ -276,6 +280,9 @@ public class DisplayController {
         programNameTextField.setText("");
         descriptionTextAreaPro.setText("");
         programDifficultyComboBox.getSelectionModel().clearSelection();
+        programDifficultyComboBox.setStyle("");
+        descriptionTextAreaPro.setStyle("");
+        programNameTextField.setStyle("");
     }
 
     private void updateExerciseGrid(Exercise newExercise){
