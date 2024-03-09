@@ -9,6 +9,8 @@ public class Program {
     private String title;
     private String description;
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
+
+    private String[] exerciseList; //Only the names of the exercises
     private final Map<Exercise, Pair<Integer, Integer>> exerciseDetails; // Mapping each exercise to its rest and repetitions.
 
     public Program(String title, String description, int difficulty) {
@@ -54,6 +56,14 @@ public class Program {
 
     public void removeExercise(Exercise exercise) {
         this.exerciseDetails.remove(exercise);
+    }
+
+    public void setExerciseList(String[] exerciseList){
+        this.exerciseList = exerciseList;
+    }
+
+    public String[] getExerciseList(){
+        return this.exerciseList;
     }
 }
 
