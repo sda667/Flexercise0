@@ -1,5 +1,6 @@
 package controller;
 
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -9,10 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Popup;
@@ -24,6 +22,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DisplayController {
+    @FXML
+    private GridPane programGrid;
+    @FXML
+    private GridPane exerciseGrid;
     @FXML
     private BorderPane mainPane;
 
@@ -220,4 +222,14 @@ public class DisplayController {
     }
 
 
+    public void showProgramGrid(ActionEvent actionEvent) {
+        exerciseGrid.setVisible(false);
+        programGrid.setVisible(true);
+    }
+
+    public void showExerciseGrid(ActionEvent actionEvent) {
+        programGrid.setVisible(false);
+        exerciseGrid.setVisible(true);
+
+    }
 }
