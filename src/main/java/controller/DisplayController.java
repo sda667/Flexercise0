@@ -193,7 +193,7 @@ public class DisplayController {
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
 
-        newExerciseButton.setOnAction(_ -> showExerciseDetails(newExercise));
+        newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
 
         // Add the new button to the GridPane at the current column and row indices
         GridPane.setColumnIndex(newExerciseButton, this.currentColumnIndex);
@@ -210,7 +210,9 @@ public class DisplayController {
     }
 
     private void showExerciseDetails(Exercise selectedExercise) {
-        exerciseDetailsLabel.setText(STR."Name : \{selectedExercise.getName()}\nDescription : \{selectedExercise.getDescription()}\nDifficulty : \{selectedExercise.getDifficulty()}");
+        exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
+                "Description : " + selectedExercise.getDescription() + "\n" +
+                "Difficulty : " + selectedExercise.getDifficulty());
     }
 
 
