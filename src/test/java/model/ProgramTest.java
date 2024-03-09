@@ -87,4 +87,11 @@ class ProgramTest {
         assertFalse(exerciseDetails.containsKey(exercise1));
         assertTrue(exerciseDetails.containsKey(exercise2));
     }
+
+    @Test
+    public void testSetExerciseList(){
+        program.setExerciseList(new String[]{exercise1.getName(), exercise2.getName()});
+        assertEquals("Push up", program.getExerciseList()[0]);
+        assertEquals("Squats", program.getExerciseList()[1]);
+    }
 }
