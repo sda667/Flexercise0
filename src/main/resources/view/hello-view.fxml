@@ -23,8 +23,8 @@
                 <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
                 <Label text="Worked muscles" />
-                <TextField fx:id="workedMusclesTextField" promptText="Worked muscles" />
-            <Label text="Muscles worked" fx:id="musclesSelected" />
+                <TextField fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
+            <Label text="Muscles worked" fx:id="exerciseMusclesSelected" />
 
                 <Label text="Description" />
                 <TextArea fx:id="descriptionTextArea" prefHeight="100" promptText="Description" />
@@ -54,6 +54,21 @@
                 <Label text="Description" />
                 <TextArea fx:id="descriptionTextAreaPro" prefHeight="100" promptText="Description" />
 
+                <Label text="List of exercises"/>
+                <HBox>
+                    <ComboBox fx:id="programExerciseListComboBox">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Pause" />
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                    <Button text="+" onAction="#updateSelectedExercisesList"/>
+                </HBox>
+                <Label fx:id="programExerciseListLabel"/>
+
+                <Label/>
+
                 <Label text="Difficulty" />
                 <ComboBox fx:id="programDifficultyComboBox">
                     <items>
@@ -68,8 +83,8 @@
                 </ComboBox>
 
                 <HBox alignment="CENTER" spacing="10">
-                    <Button onAction="#saveProgram" text="Save" />
-                    <Button onAction="#hideProgramPane" text="Close" />
+                    <Button text="Save" onAction="#saveProgram" />
+                    <Button text="Close" onAction="#hideProgramPane" />
                 </HBox>
 
 
@@ -104,6 +119,7 @@
             <VBox fx:id="programMenu" visible="false" alignment="TOP_CENTER">
                 <Label text="Programs" style="-fx-font-size: 50px"/>
                 <GridPane fx:id="programGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10"/>
+                <Label fx:id="programDetailsLabel"/>
             </VBox>
         </StackPane>
 

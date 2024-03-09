@@ -1,15 +1,16 @@
 package model;
 
 import javafx.util.Pair;
-import java.util.ArrayList;
+
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Program {
     private String title;
     private String description;
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
+
+    private String[] exerciseList; //Only the names of the exercises
     private final Map<Exercise, Pair<Integer, Integer>> exerciseDetails; // Mapping each exercise to its rest and repetitions.
 
     public Program(String title, String description, int difficulty) {
@@ -20,11 +21,11 @@ public class Program {
     }
 
     // Setters and getters for title, description and difficulty.
-    public String getTitle() {
+    public String getName() {
         return title;
     }
 
-    public void setTitle(String title) {
+    public void setName(String title) {
         this.title = title;
     }
 
@@ -55,6 +56,14 @@ public class Program {
 
     public void removeExercise(Exercise exercise) {
         this.exerciseDetails.remove(exercise);
+    }
+
+    public void setExerciseList(String[] exerciseList){
+        this.exerciseList = exerciseList;
+    }
+
+    public String[] getExerciseList(){
+        return this.exerciseList;
     }
 }
 

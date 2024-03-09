@@ -23,8 +23,8 @@ class ProgramTest {
 
     @Test
     void testSetTitle() {
-        program.setTitle("New Title");
-        assertEquals("New Title", program.getTitle());
+        program.setName("New Title");
+        assertEquals("New Title", program.getName());
     }
 
     @Test
@@ -41,7 +41,7 @@ class ProgramTest {
 
     @Test
     void testGetTitle() {
-        assertEquals("Test Program", program.getTitle());
+        assertEquals("Test Program", program.getName());
     }
 
     @Test
@@ -86,5 +86,12 @@ class ProgramTest {
         assertEquals(1, exerciseDetails.size());
         assertFalse(exerciseDetails.containsKey(exercise1));
         assertTrue(exerciseDetails.containsKey(exercise2));
+    }
+
+    @Test
+    public void testSetExerciseList(){
+        program.setExerciseList(new String[]{exercise1.getName(), exercise2.getName()});
+        assertEquals("Push up", program.getExerciseList()[0]);
+        assertEquals("Squats", program.getExerciseList()[1]);
     }
 }
