@@ -3,28 +3,14 @@ package controller;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.control.*;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
-import javafx.collections.FXCollections.*;
-
+import javafx.stage.Popup;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -80,7 +66,7 @@ public class DisplayController {
     public ComboBox<String> programDifficultyComboBox;
 
 
-    private final List<Exercise> exercises = new ArrayList<>();
+    private List<Exercise> exercises = new ArrayList<>();
 
     @FXML
     protected void showExercisePane() {
@@ -223,19 +209,11 @@ public class DisplayController {
         }
 
         if (!isAnyFieldEmpty) {
-            Exercise exercise = new Exercise(exerciseName, description, difficulty);
-            exercises.add(exercise);
-            updateExerciseGrid(exercise);
-            //updateExercises();
             Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
             exercises.add(currentExercise);
-
-            updateExercises();
-
+            updateExerciseGrid(currentExercise);
             resetExerciseFields();
-
         }
-
     }
 
     @FXML
