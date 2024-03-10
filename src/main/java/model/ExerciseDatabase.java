@@ -65,8 +65,12 @@ public class ExerciseDatabase {
             pstmt.setString(2, musclesStr);
             pstmt.setString(3, description);
             pstmt.setString(4, difficulty);
-            pstmt.executeUpdate();
-            System.out.println("New exercise added with success !");
+            int created = pstmt.executeUpdate();
+            if (created > 0) {
+                System.out.println("New exercise added with success !");
+            } else {
+                System.out.println("An exercise with the same name already exists.");
+            }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
         }
@@ -84,8 +88,8 @@ public class ExerciseDatabase {
             pstmt.setString(2, newDescription);
             pstmt.setString(3, newDifficulty);
             pstmt.setString(4, name);
-            int rowsUpdated = pstmt.executeUpdate();
-            if (rowsUpdated > 0) {
+            int updated = pstmt.executeUpdate();
+            if (updated > 0) {
                 System.out.println("Exercise updated with success !");
             } else {
                 System.out.println("No exercise found with the specified name.");
@@ -103,12 +107,17 @@ public class ExerciseDatabase {
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            pstmt.executeUpdate();
-            System.out.println("Exercise deleted with success !");
+            int deleted = pstmt.executeUpdate();
+            if (deleted > 0) {
+                System.out.println("Exercise deleted with success !");
+            } else {
+                System.out.println("No exercise found with the specified name.");
+            }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
+
 
     public String[] getExerciseMuscles(String name) {
         /*
@@ -177,8 +186,8 @@ public class ExerciseDatabase {
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        //app.addNewExercise("Test", muscles, "Test Exercise", "Beta");
+        //app.addNewExercise("Test", muscles, "Test Exercise", "Alpha");
+        //app.updateExercise("Test", muscles, "Update Done", "Beta");
         //app.deleteExercise("Test");
-        //app.updateExercise("Test", muscles, "Update Done", "Medium");
     }
 }
