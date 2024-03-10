@@ -112,6 +112,9 @@ public class DisplayController {
 
         // Add a listener to the textProperty of workedMusclesTextField
         database.connect();
+        database.createExerciseTable();
+        String[] muscles_list = {"Biceps", "Triceps", "Quadriceps"};
+        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
 
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
