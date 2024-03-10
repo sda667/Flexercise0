@@ -77,6 +77,9 @@ public class DisplayController {
     @FXML
     private ComboBox<String> programDifficultyComboBox;
 
+    @FXML
+    private Button exerciseModifyButton;
+
 
     private List<Exercise> exercises = new ArrayList<>();
     private List<Program> programs = new ArrayList<>();
@@ -361,6 +364,7 @@ public class DisplayController {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty());
+        exerciseModifyButton.setVisible(true);
     }
 
 
@@ -380,6 +384,7 @@ public class DisplayController {
     public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
+        exerciseModifyButton.setVisible(false);
         this.resetDetailsLabels();
     }
 
