@@ -12,6 +12,7 @@ import javafx.stage.Popup;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
+import org.w3c.dom.ls.LSOutput;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,7 +58,7 @@ public class DisplayController {
     private TextField exerciseWorkedMusclesTextField;
 
     @FXML
-    private TextArea descriptionTextArea;
+    private TextArea exerciseDescriptionTextArea;
 
     @FXML
     private ComboBox<String> exerciseDifficultyComboBox;
@@ -66,7 +67,7 @@ public class DisplayController {
     private TextField programNameTextField;
 
     @FXML
-    private TextArea descriptionTextAreaPro;
+    private TextArea programDescriptionTextArea;
 
     @FXML
     private ComboBox<String> programExerciseListComboBox;
@@ -77,12 +78,17 @@ public class DisplayController {
     @FXML
     private ComboBox<String> programDifficultyComboBox;
 
+    @FXML
+    private Button exerciseModifyButton;
+
+    private Exercise lastExerciseSelected;
+
 
     private List<Exercise> exercises = new ArrayList<>();
     private List<Program> programs = new ArrayList<>();
 
     @FXML
-    protected void showExercisePane() {
+    protected void showNewExercisePane() {
         newProgramPane.setVisible(false);
         this.resetExerciseFields();
         newExercisePane.setVisible(true);
@@ -168,19 +174,19 @@ public class DisplayController {
     }
 
     @FXML
-    protected void hideExercisePane() {
+    protected void hideNewExercisePane() {
         newExercisePane.setVisible(false);
         this.resetExerciseFields();
     }
     @FXML
-    protected void showProgramPane() {
+    protected void showNewProgramPane() {
         newExercisePane.setVisible(false);
         this.resetProgramFields();
         newProgramPane.setVisible(true);
     }
 
     @FXML
-    protected void hideProgramPane(){
+    protected void hideNewProgramPane(){
         newProgramPane.setVisible(false);
         this.resetProgramFields();
     }
@@ -188,7 +194,7 @@ public class DisplayController {
     @FXML
     protected void saveExercise() {
         String exerciseName = exerciseNameTextField.getText();
-        String description = descriptionTextArea.getText();
+        String description = exerciseDescriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
         boolean isAnyFieldEmpty = false;
 
@@ -206,11 +212,11 @@ public class DisplayController {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
         }
 
-        if (descriptionTextArea.getText().isEmpty()) {
-            descriptionTextArea.setStyle("-fx-border-color: red;");
+        if (exerciseDescriptionTextArea.getText().isEmpty()) {
+            exerciseDescriptionTextArea.setStyle("-fx-border-color: red;");
             isAnyFieldEmpty = true;
         } else {
-            descriptionTextArea.setStyle("-fx-border-color: lightgreen;");
+            exerciseDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
 
         if (exerciseDifficultyComboBox.getValue() == null) {
@@ -224,7 +230,8 @@ public class DisplayController {
             Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
             this.exercises.add(currentExercise);
             this.updateExerciseListComboBox(currentExercise);
-            this.updateExerciseGrid(currentExercise);
+            this.updateExerciseGrid();
+            //TODO update database
             resetExerciseFields();
         }
     }
@@ -232,7 +239,7 @@ public class DisplayController {
     @FXML
     protected void saveProgram(){
         String programName = programNameTextField.getText();
-        String programDescription = descriptionTextAreaPro.getText();
+        String programDescription = programDescriptionTextArea.getText();
         String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
         boolean isAnyFieldEmpty = false;
 
@@ -243,11 +250,11 @@ public class DisplayController {
             programNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
 
-        if (descriptionTextAreaPro.getText().isEmpty()) {
-            descriptionTextAreaPro.setStyle("-fx-border-color: red;");
+        if (programDescriptionTextArea.getText().isEmpty()) {
+            programDescriptionTextArea.setStyle("-fx-border-color: red;");
             isAnyFieldEmpty = true;
         } else {
-            descriptionTextAreaPro.setStyle("-fx-border-color: lightgreen;");
+            programDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
 
         if (programExerciseListLabel.getText().isEmpty()) {
@@ -277,6 +284,7 @@ public class DisplayController {
             currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
             this.programs.add(currentProgram);
             this.updateProgramsGrid(currentProgram);
+            //TODO update database
             resetProgramFields();
 
         }
@@ -288,12 +296,12 @@ public class DisplayController {
         exerciseNameTextField.setText("");
         exerciseWorkedMusclesTextField.clear();
         muscles = new ArrayList<>();
-        descriptionTextArea.setText("");
+        exerciseDescriptionTextArea.setText("");
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         exerciseMusclesSelected.setText("");
         musclesUsed = "";
         exerciseDifficultyComboBox.setStyle("");
-        descriptionTextArea.setStyle("");
+        exerciseDescriptionTextArea.setStyle("");
         exerciseNameTextField.setStyle("");
         exerciseWorkedMusclesTextField.setStyle("");
     }
@@ -301,10 +309,10 @@ public class DisplayController {
     private void resetProgramFields() {
         // Réinitialisation des champs de programme
         programNameTextField.setText("");
-        descriptionTextAreaPro.setText("");
+        programDescriptionTextArea.setText("");
         programDifficultyComboBox.getSelectionModel().clearSelection();
         programDifficultyComboBox.setStyle("");
-        descriptionTextAreaPro.setStyle("");
+        programDescriptionTextArea.setStyle("");
         programNameTextField.setStyle("");
         programExerciseListComboBox.setStyle("");
         programExerciseListLabel.setText("");
@@ -315,7 +323,7 @@ public class DisplayController {
         exerciseDetailsLabel.setText("");
     }
 
-    private void updateExerciseGrid(Exercise newExercise){
+    private void addExerciseToGrid(Exercise newExercise){
         Button newExerciseButton = new Button(newExercise.getName());
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
@@ -333,7 +341,15 @@ public class DisplayController {
             exerciceCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }
+    }
 
+    private void updateExerciseGrid(){
+        exerciceCurrentColumnIndex = 0;
+        exerciseCurrentRowIndex = 0;
+        exerciseGrid.getChildren().clear();
+        for (Exercise exercise : exercises){
+            addExerciseToGrid(exercise);
+        }
     }
 
 
@@ -361,8 +377,9 @@ public class DisplayController {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty());
+        exerciseModifyButton.setVisible(true);
+        lastExerciseSelected = selectedExercise;
     }
-
 
     private void showProgramDetails(Program selectedProgram) {
         programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
@@ -370,6 +387,7 @@ public class DisplayController {
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseList()) + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty());
     }
+
 
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
@@ -380,6 +398,7 @@ public class DisplayController {
     public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
+        exerciseModifyButton.setVisible(false);
         this.resetDetailsLabels();
     }
 
@@ -390,5 +409,16 @@ public class DisplayController {
 
     public void updateSelectedExercisesList() {
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+    }
+
+    public void modifyExercise() {
+        showNewExercisePane();
+        exerciseNameTextField.setText(lastExerciseSelected.getName());
+        exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
+        exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
+        exercises.remove(lastExerciseSelected);
+        resetDetailsLabels();
+        updateExerciseGrid();
+        //TODO remove from database
     }
 }
