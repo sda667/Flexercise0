@@ -97,7 +97,7 @@ public class DisplayController {
     private String autoCompleteVariable = "";
 
 
-   private String musclesUsed;
+    private String musclesUsed;
 
     List<String> muscles = new ArrayList<>();
 
@@ -157,7 +157,7 @@ public class DisplayController {
                 }
                 else if(newValue != null && !muscles.contains(newValue)){
                     muscles.add(newValue);
-                musclesUsed += newValue + '\n';}
+                    musclesUsed += newValue + '\n';}
                 exerciseMusclesSelected.setText(musclesUsed);
                 // Close the suggestionPopup
                 suggestionPopup.hide();
