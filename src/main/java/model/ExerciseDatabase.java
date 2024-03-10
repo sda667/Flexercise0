@@ -76,6 +76,35 @@ public class ExerciseDatabase {
         }
     }
 
+    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty) {
+        /*
+        @input name of the exercise, new muscles, new description, and new difficulty
+        @update an existing exercise in the table based on its name
+        */
+        String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=? WHERE name=?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            // Serialize the newMuscles array to a string
+            String newMusclesStr = arrayToString(newMuscles);
+
+            pstmt.setString(1, newMusclesStr);
+            pstmt.setString(2, newDescription);
+            pstmt.setString(3, newDifficulty);
+            pstmt.setString(4, name);
+
+            int rowsUpdated = pstmt.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                System.out.println("Exercise updated with success !");
+            } else {
+                System.out.println("No exercise found with the specified name.");
+            }
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
     public void deleteExercise(String name) {
         /*
         @input name of the exercise
@@ -158,9 +187,10 @@ public class ExerciseDatabase {
         app.connect();
         app.createExerciseTable();
         String[] muscles = {"biceps", "triceps"};
-        app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
+        //app.addNewExercise("Pop",muscles, "10 répétitions mains au niveau des épaules", "Facile");
         System.out.println(Arrays.toString(app.getAllMuscles()));
-        //app.deleteExercise("Po");
+        app.deleteExercise("Pop");
+        //app.updateExercise("Pop", muscles, "Mise à jour effectuée", "Medium");
 
     }
 }
