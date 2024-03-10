@@ -7,7 +7,7 @@ import java.sql.PreparedStatement;
 
 public class ExerciseDatabase {
     /**
-    Class creating the exercises database and interacting with it
+     Class creating the exercises database and interacting with it
      **/
     String url = "jdbc:sqlite:src/main/resources/exercises.db";
 
