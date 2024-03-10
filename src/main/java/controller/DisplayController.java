@@ -344,6 +344,8 @@ public class DisplayController {
     }
 
     private void updateExerciseGrid(){
+        exerciceCurrentColumnIndex = 0;
+        exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         for (Exercise exercise : exercises){
             addExerciseToGrid(exercise);
@@ -379,13 +381,13 @@ public class DisplayController {
         lastExerciseSelected = selectedExercise;
     }
 
-
     private void showProgramDetails(Program selectedProgram) {
         programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseList()) + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty());
     }
+
 
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
