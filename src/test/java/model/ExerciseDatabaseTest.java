@@ -12,6 +12,7 @@ import java.util.Arrays;
 public class ExerciseDatabaseTest {
 
     String url = "jdbc:sqlite:src/main/resources/exercises.db";
+
     @Test
     public void testAddNewExercise() {
         ExerciseDatabase app = new ExerciseDatabase();
@@ -50,7 +51,6 @@ public class ExerciseDatabaseTest {
         assertNull(actualDescription);
     }
 
-
     @Test
     public void testGetExerciseDescription(){
         ExerciseDatabase app = new ExerciseDatabase();
@@ -74,7 +74,6 @@ public class ExerciseDatabaseTest {
         app.deleteExercise("TestExercise");
         assertEquals(Arrays.toString(muscles), muscle_get);
     }
-
 
     private String getDescriptionFromQuery(ExerciseDatabase app, String sql) {
         try (Connection conn = DriverManager.getConnection(url);

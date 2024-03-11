@@ -138,7 +138,7 @@ public class ProgramDatabase {
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            return pstmt.executeQuery().getString("exercises").split(",");
+            return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
             return null;
