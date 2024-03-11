@@ -178,54 +178,89 @@ public class DisplayController {
     }
 
     @FXML
-    protected void hideNewProgramPane(){
+    protected void hideNewProgramPane() {
         newProgramPane.setVisible(false);
         this.resetProgramFields();
     }
-
     @FXML
-    protected void saveExercise() {
-        String exerciseName = exerciseNameTextField.getText();
-        String description = exerciseDescriptionTextArea.getText();
-        String difficulty = exerciseDifficultyComboBox.getValue();
-        boolean isAnyFieldEmpty = false;
-
+    protected boolean isExerciseNameEmpty() {
         if (exerciseNameTextField.getText().isEmpty()) {
             exerciseNameTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
-        if (exerciseMusclesSelected.getText().isEmpty()) {
+    @FXML
+    protected boolean isExerciseMusclesEmpty() {
+        if (exerciseWorkedMusclesTextField.getText().isEmpty()) {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    protected boolean isExerciseDescriptionEmpty() {
         if (exerciseDescriptionTextArea.getText().isEmpty()) {
             exerciseDescriptionTextArea.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    protected boolean isExerciseDifficultyEmpty() {
         if (exerciseDifficultyComboBox.getValue() == null) {
             exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isAnyExerciseFieldEmpty() {
+        boolean isExerciseNameEmpty;
+        boolean isExerciseMusclesEmpty;
+        boolean isExerciseDescriptionEmpty;
+        boolean isExerciseDifficultyEmpty;
+        isExerciseNameEmpty = isExerciseNameEmpty();
+        isExerciseMusclesEmpty = isExerciseMusclesEmpty();
+        isExerciseDescriptionEmpty = isExerciseDescriptionEmpty();
+        isExerciseDifficultyEmpty = isExerciseDifficultyEmpty();
+        return (isExerciseNameEmpty || isExerciseMusclesEmpty || isExerciseDescriptionEmpty || isExerciseDifficultyEmpty);
+    }
+
+    @FXML
+    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) {
         if (!isAnyFieldEmpty) {
-            Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
+            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles);
             this.exercises.add(currentExercise);
             this.updateExerciseListComboBox(currentExercise);
             this.updateExerciseGrid();
             //TODO update database
             resetExerciseFields();
         }
+    }
+    @FXML
+    protected void saveExercise() {
+        /*
+        Check if any field is empty and if not, add the exercise to the list
+         */
+        String exerciseName = exerciseNameTextField.getText();
+        String description = exerciseDescriptionTextArea.getText();
+        String difficulty = exerciseDifficultyComboBox.getValue();
+        boolean isAnyFieldEmpty;
+
+        isAnyFieldEmpty = isAnyExerciseFieldEmpty();
+        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles);
+
     }
     @FXML
     protected boolean isProgramNameEmpty(){
@@ -305,7 +340,9 @@ public class DisplayController {
     }
     @FXML
     protected void saveProgram(){
-        // Get the values from the text fields and combo boxes
+        /*
+        Check if any field is empty and if not, add the program to the list
+         */
         String programName = programNameTextField.getText();
         String programDescription = programDescriptionTextArea.getText();
         boolean isAnyFieldEmpty;
