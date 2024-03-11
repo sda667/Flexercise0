@@ -106,9 +106,8 @@ public class DisplayController {
 
     @FXML
     public void initialize() {
+
         ExerciseDatabase database = new ExerciseDatabase();
-
-
 
         // Add a listener to the textProperty of workedMusclesTextField
         database.connect();
@@ -238,50 +237,74 @@ public class DisplayController {
             resetExerciseFields();
         }
     }
-
     @FXML
-    protected void saveProgram(){
-        String programName = programNameTextField.getText();
-        String programDescription = programDescriptionTextArea.getText();
-        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
-        boolean isAnyFieldEmpty = false;
-
+    protected boolean isProgramNameEmpty(){
         if (programNameTextField.getText().isEmpty()) {
             programNameTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isProgramDescriptionEmpty(){
         if (programDescriptionTextArea.getText().isEmpty()) {
             programDescriptionTextArea.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isProgramListLabelEmpty(){
         if (programExerciseListLabel.getText().isEmpty()) {
             programExerciseListComboBox.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programExerciseListComboBox.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
-        int programDifficulty = 0; // Initialiser avec une valeur par défaut ou appropriée
+    @FXML
+    protected boolean isDifficultyEmpty(String difficultyValue, int programDifficulty) {
         if (difficultyValue == null || difficultyValue.isEmpty()) {
             programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             try {
                 programDifficulty = Integer.parseInt(difficultyValue);
                 programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;"); // Réinitialiser la couleur si valide
             } catch (NumberFormatException e) {
                 programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge si ce n'est pas un nombre valide
-                isAnyFieldEmpty = true;
+                return true;
                 // Afficher un message d'erreur ou une alerte ici si nécessaire
             }
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isAnyProgramFieldEmpty(int programDifficulty) {
+        boolean isAnyFieldEmpty = false;
+        boolean isProgramNameEmpty = false;
+        boolean isProgramDescriptionEmpty = false;
+        boolean isProgramListLabelEmpty = false;
+        boolean isDifficultyEmpty = false;
+        isProgramNameEmpty = isProgramNameEmpty();
+        isProgramDescriptionEmpty = isProgramDescriptionEmpty();
+        isProgramListLabelEmpty = isProgramListLabelEmpty();
+        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        isDifficultyEmpty = isDifficultyEmpty(difficultyValue, programDifficulty);
+        return (isProgramNameEmpty || isProgramDescriptionEmpty || isProgramListLabelEmpty || isDifficultyEmpty);
+    }
+
+    @FXML
+    private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty) {
         if (!isAnyFieldEmpty) {
             Program currentProgram = new Program(programName, programDescription, programDifficulty);
             currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
@@ -292,6 +315,18 @@ public class DisplayController {
 
         }
     }
+    @FXML
+    protected void saveProgram(){
+        String programName = programNameTextField.getText();
+        String programDescription = programDescriptionTextArea.getText();
+        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        boolean isAnyFieldEmpty = false;
+        int programDifficulty = 0;
+
+        isAnyFieldEmpty = isAnyProgramFieldEmpty(programDifficulty);
+        addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty);
+    }
+
 
 
     private void resetExerciseFields() {
