@@ -77,11 +77,8 @@ public class ProgramDatabaseTest {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
              ResultSet resultSet = stmt.executeQuery(sql)) {
-            if (resultSet.next()) {
-                return resultSet.getString("description");
-            } else {
-                return null;
-            }
+            return resultSet.getString("description");
+
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             return null;
