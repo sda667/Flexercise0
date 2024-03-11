@@ -10,7 +10,6 @@ import javafx.stage.Popup;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -100,7 +99,17 @@ public class DisplayController {
     @FXML
     public void initialize() {
 
-        List<String> suggestions = getSuggestions();
+        ExerciseDatabase database = new ExerciseDatabase();
+
+        // Add a listener to the textProperty of workedMusclesTextField
+        database.connect();
+        database.createExerciseTable();
+        String[] muscles_list = {"Biceps", "Triceps", "Quadriceps"};
+        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
+
+
+        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
+        List<String> suggestions = Arrays.asList(database.getAllMuscles());
 
 
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
