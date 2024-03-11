@@ -11,7 +11,7 @@ public class ProgramDatabase {
     /**
      Class creating the programs database and interacting with it
      **/
-    String url = "jdbc:sqlite:src/main/resources/programs.db";
+    String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/programs.db";
 
     public void connect() {
         /*
