@@ -22,19 +22,8 @@ public class ExerciseDatabase {
             System.out.println(e.getMessage());
         }
     }
-    private String arrayToString(String[] array) {
-        /*
-        Return a string with the values of the array separated by a comma
-         */
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < array.length; i++) {
-            if (i > 0) {
-                builder.append(",");
-            }
-            builder.append(array[i]);
-        }
-        return builder.toString();
-    }
+
+
     public void createExerciseTable() {
         /*
         @Create the exercise table if not already existing
@@ -54,15 +43,17 @@ public class ExerciseDatabase {
         }
     }
 
+
     public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
         /*
         Add a new exercise to the table
         */
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
+        ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            String musclesStr = arrayToString(muscles);
+            String musclesStr = util.arrayToString(muscles);
             pstmt.setString(2, musclesStr);
             pstmt.setString(3, description);
             pstmt.setString(4, difficulty);
@@ -77,14 +68,16 @@ public class ExerciseDatabase {
         }
     }
 
+
     public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty) {
         /*
         Update an existing exercise in the table based on its name
         */
         String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=? WHERE name=?";
+        ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            String newMusclesStr = arrayToString(newMuscles);
+            String newMusclesStr = util.arrayToString(newMuscles);
             pstmt.setString(1, newMusclesStr);
             pstmt.setString(2, newDescription);
             pstmt.setString(3, newDifficulty);
@@ -99,6 +92,7 @@ public class ExerciseDatabase {
             System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
+
 
     public void deleteExercise(String name) {
         /*
@@ -135,6 +129,7 @@ public class ExerciseDatabase {
         }
     }
 
+
     public String getExerciseDescription(String name) {
         /*
         Get a specific exercise description
@@ -165,6 +160,7 @@ public class ExerciseDatabase {
         }
     }
 
+
     public String[] getAllMuscles() {
         /*
         Return all the muscles stocked in the table
@@ -179,6 +175,7 @@ public class ExerciseDatabase {
         }
     }
 
+
     public static void main (String[] args) {
         ExerciseDatabase app = new ExerciseDatabase();
         // Always use these statements
@@ -187,8 +184,11 @@ public class ExerciseDatabase {
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        //app.addNewExercise("Test", muscles, "Test Exercise", "Alpha");
-        //app.updateExercise("Test", muscles, "Update Done", "Beta");
+        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha");
+        app.updateExercise("Test", muscles, "Update Exercise", "Beta");
+        System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
+        System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
+        System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
         //app.deleteExercise("Test");
     }
 }

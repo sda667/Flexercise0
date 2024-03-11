@@ -6,6 +6,7 @@ import java.sql.Statement;
 import java.sql.PreparedStatement;
 import java.util.Arrays;
 
+
 public class ProgramDatabase {
     /**
      Class creating the programs database and interacting with it
@@ -22,6 +23,7 @@ public class ProgramDatabase {
             System.out.println(e.getMessage());
         }
     }
+
 
     public void createProgramTable() {
         /*
@@ -42,15 +44,17 @@ public class ProgramDatabase {
         }
     }
 
+
     public void addNewProgram(String name, String[] exercises, String description, int difficulty) {
         /*
         Add a new program to the table
         */
         String sql = "INSERT INTO Programs(name, exercises, description, difficulty) VALUES(?,?,?,?)";
+        ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            pstmt.setString(2, arrayToString(exercises));
+            pstmt.setString(2, util.arrayToString(exercises));
             pstmt.setString(3, description);
             pstmt.setInt(4, difficulty);
             int created = pstmt.executeUpdate();
@@ -64,14 +68,16 @@ public class ProgramDatabase {
         }
     }
 
+
     public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty) {
         /*
         Update an existing exercise in the table based on its name
         */
         String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=? WHERE name=?";
+        ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            String newMusclesStr = arrayToString(exercises);
+            String newMusclesStr = util.arrayToString(exercises);
             pstmt.setString(1, newMusclesStr);
             pstmt.setString(2, newDescription);
             pstmt.setInt(3, newDifficulty);
@@ -86,6 +92,7 @@ public class ProgramDatabase {
             System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
+
 
     public void deleteProgram(String name) {
         /*
@@ -106,6 +113,7 @@ public class ProgramDatabase {
         }
     }
 
+
     public String getDescription(String name) {
         /*
         Return the description of the program with the given name
@@ -120,6 +128,7 @@ public class ProgramDatabase {
             return null;
         }
     }
+
 
     public String[] getExercises(String name) {
         /*
@@ -137,32 +146,18 @@ public class ProgramDatabase {
     }
 
 
-
-    private String arrayToString(String[] array) {
-        /*
-        Return a string with the values of the array separated by a comma
-         */
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < array.length; i++) {
-            if (i > 0) {
-                builder.append(",");
-            }
-            builder.append(array[i]);
-        }
-        return builder.toString();
-    }
-
     public static void main (String[] args) {
         ProgramDatabase db = new ProgramDatabase();
         // Always use these statements
         db.connect();
         db.createProgramTable();
-        String[] exercises = {"Push up x10", "Pause 30", "Curls x10", "Pause 60"};
+        String[] exercises = {"Exercise 1", "Pause1", "Exercise2", "Pause2"};
 
         // [(Un)comment these method calls for tests]
         db.addNewProgram("Test", exercises, "Test Program", 1);
-        db.updateProgram("Test", exercises, "Update Done", 0);
+        db.updateProgram("Test", exercises, "Update Program", 0);
+        System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
+        System.out.println("Description: " + db.getDescription("Test"));
         db.deleteProgram("Test");
     }
 }
-
