@@ -1,5 +1,4 @@
 package model;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -54,9 +53,14 @@ public class ProgramDatabase {
             pstmt.setString(2, arrayToString(exercises));
             pstmt.setString(3, description);
             pstmt.setInt(4, difficulty);
-            pstmt.executeUpdate();
+            int created = pstmt.executeUpdate();
+            if (created > 0) {
+                System.out.println("New program added with success !");
+            } else {
+                System.out.println("A program with the same name already exists.");
+            }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
 
@@ -72,9 +76,14 @@ public class ProgramDatabase {
             pstmt.setString(2, newDescription);
             pstmt.setInt(3, newDifficulty);
             pstmt.setString(4, name);
-            pstmt.executeUpdate();
+            int updated = pstmt.executeUpdate();
+            if (updated > 0) {
+                System.out.println("Program updated with success !");
+            } else {
+                System.out.println("No program found with the specified name.");
+            }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
 
@@ -86,9 +95,14 @@ public class ProgramDatabase {
         try (Connection conn = DriverManager.getConnection(url);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            pstmt.executeUpdate();
+            int deleted = pstmt.executeUpdate();
+            if (deleted > 0) {
+                System.out.println("Program deleted with success !");
+            } else {
+                System.out.println("No program found with the specified name.");
+            }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
 
@@ -146,9 +160,9 @@ public class ProgramDatabase {
         String[] exercises = {"Push up x10", "Pause 30", "Curls x10", "Pause 60"};
 
         // [(Un)comment these method calls for tests]
-        //db.addNewProgram("Test", exercises, "Test Program", 1);
-        //db.updateProgram("Test", exercises, "Update Done", 0);
-        //db.deleteProgram("Test");
+        db.addNewProgram("Test", exercises, "Test Program", 1);
+        db.updateProgram("Test", exercises, "Update Done", 0);
+        db.deleteProgram("Test");
     }
 }
 
