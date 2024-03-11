@@ -60,6 +60,38 @@ public class ProgramDatabase {
         }
     }
 
+    public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty) {
+        /*
+        Update an existing exercise in the table based on its name
+        */
+        String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=? WHERE name=?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            String newMusclesStr = arrayToString(exercises);
+            pstmt.setString(1, newMusclesStr);
+            pstmt.setString(2, newDescription);
+            pstmt.setInt(3, newDifficulty);
+            pstmt.setString(4, name);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void deleteProgram(String name) {
+        /*
+        Delete the program from the table
+         */
+        String sql = "DELETE FROM Programs WHERE name = ?";
+        try (Connection conn = DriverManager.getConnection(url);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
     public String getDescription(String name) {
         /*
         Return the description of the program with the given name
@@ -114,8 +146,8 @@ public class ProgramDatabase {
         String[] exercises = {"Push up x10", "Pause 30", "Curls x10", "Pause 60"};
 
         // [(Un)comment these method calls for tests]
-        db.addNewProgram("Test", exercises, "Test Program", 2);
-        //db.updateProgram("Test", muscles, "Update Done", "Beta");
+        //db.addNewProgram("Test", exercises, "Test Program", 1);
+        //db.updateProgram("Test", exercises, "Update Done", 0);
         //db.deleteProgram("Test");
     }
 }
