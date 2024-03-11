@@ -238,13 +238,14 @@ public class DisplayController {
      */
     @FXML
     protected boolean isExerciseMusclesEmpty() {
-        if (exerciseMusclesSelected.getText().isEmpty()) {
-            exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
-        }
         return false;
+        //if (exerciseMusclesSelected.getText().isEmpty()) {
+        //    exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
+        //    return true;
+        //} else {
+        //    exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
+        //}
+        //return false;
     }
 
     /**

@@ -19,7 +19,7 @@
     <left>
         <StackPane>
             <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
-                <Label text="Exercise name" />
+                <Label text="Exercise nameAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" />
                 <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
                 <Label text="Worked muscles" />
