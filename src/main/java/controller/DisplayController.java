@@ -305,6 +305,7 @@ public class DisplayController {
     }
     @FXML
     protected void saveProgram(){
+        // Get the values from the text fields and combo boxes
         String programName = programNameTextField.getText();
         String programDescription = programDescriptionTextArea.getText();
         boolean isAnyFieldEmpty;
