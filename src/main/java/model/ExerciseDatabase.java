@@ -189,6 +189,6 @@ public class ExerciseDatabase {
         System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
-        //app.deleteExercise("Test");
+        app.deleteExercise("Test");
     }
 }
