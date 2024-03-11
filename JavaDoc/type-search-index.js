@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"model","l":"ArrayUtil"},{"p":"view","l":"DisplayApplication"},{"p":"controller","l":"DisplayController"},{"p":"model","l":"Exercise"},{"p":"model","l":"ExerciseDatabase"},{"p":"model","l":"Program"},{"p":"model","l":"ProgramDatabase"}];updateSearchResults();
