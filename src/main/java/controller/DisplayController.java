@@ -238,7 +238,7 @@ public class DisplayController {
      */
     @FXML
     protected boolean isExerciseMusclesEmpty() {
-        if (exerciseWorkedMusclesTextField.getText().isEmpty()) {
+        if (exerciseMusclesSelected.getText().isEmpty()) {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
             return true;
         } else {
