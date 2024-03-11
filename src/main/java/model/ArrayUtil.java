@@ -1,13 +1,16 @@
 package model;
 
+/**
+ * Utility class to avoid code duplication with Arrays
+ */
 public class ArrayUtil {
-    /*
-    Utility class to avoid code duplication with Arrays
+
+    /**
+     * Return a string with the values of the array separated by a comma
+     * @param array Array to be returned as string
+     * @return String of the elements of the array
      */
     public  String arrayToString(String[] array) {
-        /*
-        Return a string with the values of the array separated by a comma
-         */
         StringBuilder builder = new StringBuilder();
         for (int i = 0; i < array.length; i++) {
             if (i > 0) {
