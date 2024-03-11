@@ -558,6 +558,7 @@ public class DisplayController {
     private void showExerciseDetails(Exercise selectedExercise) {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
+                "Muscles : " + selectedExercise.getMuscles() + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty());
         exerciseModifyButton.setVisible(true);
         lastExerciseSelected = selectedExercise;
