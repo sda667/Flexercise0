@@ -323,6 +323,7 @@ public class DisplayController {
         boolean isAnyFieldEmpty = false;
         int programDifficulty = 0;
 
+
         isAnyFieldEmpty = isAnyProgramFieldEmpty(programDifficulty);
         addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty);
     }
