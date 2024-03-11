@@ -1,7 +1,5 @@
 package controller;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -86,12 +84,6 @@ public class DisplayController {
     private final List<Exercise> exercises = new ArrayList<>();
     private final List<Program> programs = new ArrayList<>();
 
-    @FXML
-    protected void showNewExercisePane() {
-        newProgramPane.setVisible(false);
-        this.resetExerciseFields();
-        newExercisePane.setVisible(true);
-    }
 
     private String autoCompleteVariable = "";
 
@@ -101,8 +93,9 @@ public class DisplayController {
     List<String> muscles = new ArrayList<>();
 
 
-
-
+    /**
+     * Connects to database and performs all initializing functions
+     */
     @FXML
     public void initialize() {
 
@@ -165,11 +158,28 @@ public class DisplayController {
 
     }
 
+    /**
+     * Opens side pane on the left of the window to add new exercises
+     */
+    @FXML
+    protected void showNewExercisePane() {
+        newProgramPane.setVisible(false);
+        this.resetExerciseFields();
+        newExercisePane.setVisible(true);
+    }
+
+    /**
+     * Closes side pane on the left of the window to add new exercises
+     */
     @FXML
     protected void hideNewExercisePane() {
         newExercisePane.setVisible(false);
         this.resetExerciseFields();
     }
+
+    /**
+     * Opens side pane on the left of the window to add new programs
+     */
     @FXML
     protected void showNewProgramPane() {
         newExercisePane.setVisible(false);
@@ -177,11 +187,20 @@ public class DisplayController {
         newProgramPane.setVisible(true);
     }
 
+    /**
+     * Opens side pane on the left of the window to add new programs
+     */
     @FXML
     protected void hideNewProgramPane() {
         newProgramPane.setVisible(false);
         this.resetProgramFields();
     }
+
+
+    /**
+     * Checks if name field for new exercise is empty and changes border color to green or red accordingly
+     * @return true if name field for new exercise is empty, else false
+     */
     @FXML
     protected boolean isExerciseNameEmpty() {
         if (exerciseNameTextField.getText().isEmpty()) {
@@ -193,6 +212,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if muscle worked field for new exercise is empty and changes border color to green or red accordingly
+     * @return true if muscle worked field for new exercise is empty, else false
+     */
     @FXML
     protected boolean isExerciseMusclesEmpty() {
         if (exerciseWorkedMusclesTextField.getText().isEmpty()) {
@@ -204,6 +227,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if exercise description field for new exercise is empty and changes border color to green or red accordingly
+     * @return true if exercise description field for new exercise is empty, else false
+     */
     protected boolean isExerciseDescriptionEmpty() {
         if (exerciseDescriptionTextArea.getText().isEmpty()) {
             exerciseDescriptionTextArea.setStyle("-fx-border-color: red;");
@@ -214,6 +241,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if exercise difficulty field for new exercise is empty and changes border color to green or red accordingly
+     * @return true if exercise difficulty field for new exercise is empty, else false
+     */
     protected boolean isExerciseDifficultyEmpty() {
         if (exerciseDifficultyComboBox.getValue() == null) {
             exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
@@ -224,6 +255,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if all fields for new exercise creation are filled
+     * @return true if any field is empty, false otherwise
+     */
     @FXML
     protected boolean isAnyExerciseFieldEmpty() {
         boolean isExerciseNameEmpty;
@@ -237,6 +272,14 @@ public class DisplayController {
         return (isExerciseNameEmpty || isExerciseMusclesEmpty || isExerciseDescriptionEmpty || isExerciseDifficultyEmpty);
     }
 
+    /**
+     * Add a new exercise according to parameter checks
+     * @param isAnyFieldEmpty Check that all fields are filled
+     * @param exerciseName Name of exercise
+     * @param description Description of exercise
+     * @param difficulty Difficulty of exercise
+     * @param muscles Muscles worked by exercise
+     */
     @FXML
     protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) {
         if (!isAnyFieldEmpty) {
@@ -248,11 +291,13 @@ public class DisplayController {
             resetExerciseFields();
         }
     }
+
+
+    /**
+     * Gather inputs and save exercise
+     */
     @FXML
     protected void saveExercise() {
-        /*
-        Check if any field is empty and if not, add the exercise to the list
-         */
         String exerciseName = exerciseNameTextField.getText();
         String description = exerciseDescriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
@@ -262,6 +307,11 @@ public class DisplayController {
         addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles);
 
     }
+
+    /**
+     * Checks if name field for new program is empty and changes border color to green or red accordingly
+     * @return true if name field for new program is empty, else false
+     */
     @FXML
     protected boolean isProgramNameEmpty(){
         if (programNameTextField.getText().isEmpty()) {
@@ -273,6 +323,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if description field for new program is empty and changes border color to green or red accordingly
+     * @return true if description field for new program is empty, else false
+     */
     @FXML
     protected boolean isProgramDescriptionEmpty(){
         if (programDescriptionTextArea.getText().isEmpty()) {
@@ -284,6 +338,10 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if exercise list for new program is empty and changes border color to green or red accordingly
+     * @return true if exercise list for new program is empty, else false
+     */
     @FXML
     protected boolean isProgramListLabelEmpty(){
         if (programExerciseListLabel.getText().isEmpty()) {
@@ -295,23 +353,30 @@ public class DisplayController {
         return false;
     }
 
+    /**
+     * Checks if difficulty field for new program is empty and changes border color to green or red accordingly
+     * @return true if difficulty field for new program is empty, else false
+     */
     @FXML
     protected boolean isDifficultyEmpty(String difficultyValue) {
         if (difficultyValue == null || difficultyValue.isEmpty()) {
-            programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge
+            programDifficultyComboBox.setStyle("-fx-border-color: red;");
             return true;
         } else {
             try {
-                programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;"); // Réinitialiser la couleur si valide
+                programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
             } catch (NumberFormatException e) {
-                programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge si ce n'est pas un nombre valide
+                programDifficultyComboBox.setStyle("-fx-border-color: red;");
                 return true;
-                // Afficher un message d'erreur ou une alerte ici si nécessaire
             }
         }
         return false;
     }
 
+    /**
+     * Checks if all fields for new program creation are filled
+     * @return true if any fields is empty, false otherwise
+     */
     @FXML
     protected boolean isAnyProgramFieldEmpty() {
         boolean isProgramNameEmpty;
@@ -321,23 +386,35 @@ public class DisplayController {
         isProgramNameEmpty = isProgramNameEmpty();
         isProgramDescriptionEmpty = isProgramDescriptionEmpty();
         isProgramListLabelEmpty = isProgramListLabelEmpty();
-        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        String difficultyValue = programDifficultyComboBox.getValue();
         isDifficultyEmpty = isDifficultyEmpty(difficultyValue);
         return (isProgramNameEmpty || isProgramDescriptionEmpty || isProgramListLabelEmpty || isDifficultyEmpty);
     }
 
+    /**
+     * Add a new program according to parameter checks
+     * @param isAnyFieldEmpty Check that all fields are filled
+     * @param programName Program name
+     * @param programDescription Program description
+     * @param programDifficulty Program difficulty
+     */
     @FXML
     private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty) {
         if (!isAnyFieldEmpty) {
             Program currentProgram = new Program(programName, programDescription, programDifficulty);
             currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
             this.programs.add(currentProgram);
-            this.updateProgramsGrid(currentProgram);
+            this.addProgramToGrid(currentProgram);
             //TODO update database
             resetProgramFields();
 
         }
     }
+
+
+    /**
+     * Gather inputs and save program
+     */
     @FXML
     protected void saveProgram(){
         /*
@@ -353,8 +430,10 @@ public class DisplayController {
         addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty);
     }
 
+    /**
+     * Reset all previous inputs for a clean interface in the exercise menu
+     */
     private void resetExerciseFields() {
-        // Réinitialisation des champs d'exercice
         exerciseNameTextField.setText("");
         exerciseWorkedMusclesTextField.clear();
         muscles = new ArrayList<>();
@@ -368,8 +447,10 @@ public class DisplayController {
         exerciseWorkedMusclesTextField.setStyle("");
     }
 
+    /**
+     * Reset all previous inputs for a clean interface in the program menu
+     */
     private void resetProgramFields() {
-        // Réinitialisation des champs de programme
         programNameTextField.setText("");
         programDescriptionTextArea.setText("");
         programDifficultyComboBox.getSelectionModel().clearSelection();
@@ -380,11 +461,18 @@ public class DisplayController {
         programExerciseListLabel.setText("");
     }
 
+    /**
+     * Remove exercise and program details from interface
+     */
     private void resetDetailsLabels(){
         programDetailsLabel.setText("");
         exerciseDetailsLabel.setText("");
     }
 
+    /**
+     * Add an exercise to the grid in the exercise menu
+     * @param newExercise Exercise being added
+     */
     private void addExerciseToGrid(Exercise newExercise){
         Button newExerciseButton = new Button(newExercise.getName());
         newExerciseButton.setPrefWidth(100);
@@ -405,6 +493,9 @@ public class DisplayController {
         }
     }
 
+    /**
+     * Reload exercise grid with all existing exercises
+     */
     private void updateExerciseGrid(){
         exerciceCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
@@ -415,7 +506,11 @@ public class DisplayController {
     }
 
 
-    private void updateProgramsGrid(Program newProgram) {
+    /**
+     * Add a program to the grid in the program menu
+     * @param newProgram Program being added
+     */
+    private void addProgramToGrid(Program newProgram) {
         Button newProgramButton = new Button(newProgram.getName());
         newProgramButton.setPrefWidth(200);
         newProgramButton.setPrefHeight(200);
@@ -435,6 +530,10 @@ public class DisplayController {
         }
     }
 
+    /**
+     * Show details of an exercise on the app
+     * @param selectedExercise Exercise with the details to be shown
+     */
     private void showExerciseDetails(Exercise selectedExercise) {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
@@ -443,6 +542,10 @@ public class DisplayController {
         lastExerciseSelected = selectedExercise;
     }
 
+    /**
+     * Show details of a program on the app
+     * @param selectedProgram Program with the details to be shown
+     */
     private void showProgramDetails(Program selectedProgram) {
         programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
@@ -451,12 +554,18 @@ public class DisplayController {
     }
 
 
+    /**
+     * Change view to program menu
+     */
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         this.resetDetailsLabels();
     }
 
+    /**
+     * Change view to exercise menu
+     */
     public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
@@ -464,15 +573,26 @@ public class DisplayController {
         this.resetDetailsLabels();
     }
 
+    /**
+     * Add new exercise to list of known exercises that can be selected when creating a program
+     * @param newExercise Exercise to be added
+     */
     private void updateExerciseListComboBox(Exercise newExercise){
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
     }
 
+    /**
+     * Visually update which exercises have been selected for a program
+     */
     public void updateSelectedExercisesList() {
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
     }
 
+    /**
+     * Modify an already existing exercise by deleting it and creating a new one
+     * with prefilled fields from the previous one
+     */
     public void modifyExercise() {
         showNewExercisePane();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
