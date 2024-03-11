@@ -12,7 +12,6 @@ import javafx.stage.Popup;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
-import org.w3c.dom.ls.LSOutput;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -84,8 +83,8 @@ public class DisplayController {
     private Exercise lastExerciseSelected;
 
 
-    private List<Exercise> exercises = new ArrayList<>();
-    private List<Program> programs = new ArrayList<>();
+    private final List<Exercise> exercises = new ArrayList<>();
+    private final List<Program> programs = new ArrayList<>();
 
     @FXML
     protected void showNewExercisePane() {
@@ -106,9 +105,8 @@ public class DisplayController {
 
     @FXML
     public void initialize() {
+
         ExerciseDatabase database = new ExerciseDatabase();
-
-
 
         // Add a listener to the textProperty of workedMusclesTextField
         database.connect();
@@ -122,21 +120,18 @@ public class DisplayController {
 
 
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
-        exerciseWorkedMusclesTextField.textProperty().addListener(new ChangeListener<>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                // Update the autoCompleteVariable whenever the text changes
-                autoCompleteVariable = newValue;
-                System.out.println(autoCompleteVariable);
+        exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            // Update the autoCompleteVariable whenever the text changes
+            autoCompleteVariable = newValue;
+            System.out.println(autoCompleteVariable);
 
-                // Perform auto-completion logic
-                List<String> filteredSuggestions = suggestions.stream()
-                        .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
-                        .collect(Collectors.toList());
+            // Perform auto-completion logic
+            List<String> filteredSuggestions = suggestions.stream()
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
+                    .collect(Collectors.toList());
 
-                // Update the suggestionListView with filtered suggestions
-                suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));}
-        });
+            // Update the suggestionListView with filtered suggestions
+            suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));});
 
         // Create a ListView to display suggestions
         suggestionListView.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
@@ -147,32 +142,26 @@ public class DisplayController {
         suggestionPopup.getContent().add(suggestionListView);
 
         // Add a listener to the suggestionListView to handle selection
-        suggestionListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+        suggestionListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
 
-                // Set the selected suggestion in the workedMusclesTextField
-                TextField workedMusclesTextField = new TextField();
-                workedMusclesTextField.setText(newValue);
-                if (musclesUsed == null && newValue != null && !muscles.contains(newValue)){
-                    muscles.add(newValue);
-                    musclesUsed += newValue + '\n';
-                }
-                else if(newValue != null && !muscles.contains(newValue)){
-                    muscles.add(newValue);
-                    musclesUsed += newValue + '\n';}
-                exerciseMusclesSelected.setText(musclesUsed);
-                // Close the suggestionPopup
-                suggestionPopup.hide();
+            // Set the selected suggestion in the workedMusclesTextField
+            TextField workedMusclesTextField = new TextField();
+            workedMusclesTextField.setText(newValue);
+            if (musclesUsed == null && newValue != null && !muscles.contains(newValue)){
+                muscles.add(newValue);
+                musclesUsed += newValue + '\n';
             }
-
+            else if(newValue != null && !muscles.contains(newValue)){
+                muscles.add(newValue);
+                musclesUsed += newValue + '\n';}
+            exerciseMusclesSelected.setText(musclesUsed);
+            // Close the suggestionPopup
+            suggestionPopup.hide();
         })
         ;
 
         // Add a listener to the workedMusclesTextField to show the suggestionPopup
-        exerciseWorkedMusclesTextField.setOnMouseClicked(event -> {
-            suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY());
-        });
+        exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
 
     }
 
@@ -189,48 +178,69 @@ public class DisplayController {
     }
 
     @FXML
-    protected void hideNewProgramPane(){
+    protected void hideNewProgramPane() {
         newProgramPane.setVisible(false);
         this.resetProgramFields();
     }
-
     @FXML
-    protected void saveExercise() {
-        String exerciseName = exerciseNameTextField.getText();
-        String description = exerciseDescriptionTextArea.getText();
-        String difficulty = exerciseDifficultyComboBox.getValue();
-        boolean isAnyFieldEmpty = false;
-
+    protected boolean isExerciseNameEmpty() {
         if (exerciseNameTextField.getText().isEmpty()) {
             exerciseNameTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
-        if (exerciseMusclesSelected.getText().isEmpty()) {
+    @FXML
+    protected boolean isExerciseMusclesEmpty() {
+        if (exerciseWorkedMusclesTextField.getText().isEmpty()) {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    protected boolean isExerciseDescriptionEmpty() {
         if (exerciseDescriptionTextArea.getText().isEmpty()) {
             exerciseDescriptionTextArea.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    protected boolean isExerciseDifficultyEmpty() {
         if (exerciseDifficultyComboBox.getValue() == null) {
             exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             exerciseDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isAnyExerciseFieldEmpty() {
+        boolean isExerciseNameEmpty;
+        boolean isExerciseMusclesEmpty;
+        boolean isExerciseDescriptionEmpty;
+        boolean isExerciseDifficultyEmpty;
+        isExerciseNameEmpty = isExerciseNameEmpty();
+        isExerciseMusclesEmpty = isExerciseMusclesEmpty();
+        isExerciseDescriptionEmpty = isExerciseDescriptionEmpty();
+        isExerciseDifficultyEmpty = isExerciseDifficultyEmpty();
+        return (isExerciseNameEmpty || isExerciseMusclesEmpty || isExerciseDescriptionEmpty || isExerciseDifficultyEmpty);
+    }
+
+    @FXML
+    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) {
         if (!isAnyFieldEmpty) {
-            Exercise currentExercise = new Exercise(exerciseName, description, difficulty,muscles);
+            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles);
             this.exercises.add(currentExercise);
             this.updateExerciseListComboBox(currentExercise);
             this.updateExerciseGrid();
@@ -238,50 +248,86 @@ public class DisplayController {
             resetExerciseFields();
         }
     }
-
     @FXML
-    protected void saveProgram(){
-        String programName = programNameTextField.getText();
-        String programDescription = programDescriptionTextArea.getText();
-        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
-        boolean isAnyFieldEmpty = false;
+    protected void saveExercise() {
+        /*
+        Check if any field is empty and if not, add the exercise to the list
+         */
+        String exerciseName = exerciseNameTextField.getText();
+        String description = exerciseDescriptionTextArea.getText();
+        String difficulty = exerciseDifficultyComboBox.getValue();
+        boolean isAnyFieldEmpty;
 
+        isAnyFieldEmpty = isAnyExerciseFieldEmpty();
+        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles);
+
+    }
+    @FXML
+    protected boolean isProgramNameEmpty(){
         if (programNameTextField.getText().isEmpty()) {
             programNameTextField.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programNameTextField.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isProgramDescriptionEmpty(){
         if (programDescriptionTextArea.getText().isEmpty()) {
             programDescriptionTextArea.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isProgramListLabelEmpty(){
         if (programExerciseListLabel.getText().isEmpty()) {
             programExerciseListComboBox.setStyle("-fx-border-color: red;");
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             programExerciseListComboBox.setStyle("-fx-border-color: lightgreen;");
         }
+        return false;
+    }
 
-        int programDifficulty = 0; // Initialiser avec une valeur par défaut ou appropriée
+    @FXML
+    protected boolean isDifficultyEmpty(String difficultyValue) {
         if (difficultyValue == null || difficultyValue.isEmpty()) {
             programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge
-            isAnyFieldEmpty = true;
+            return true;
         } else {
             try {
-                programDifficulty = Integer.parseInt(difficultyValue);
                 programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;"); // Réinitialiser la couleur si valide
             } catch (NumberFormatException e) {
                 programDifficultyComboBox.setStyle("-fx-border-color: red;"); // Mettre en évidence en rouge si ce n'est pas un nombre valide
-                isAnyFieldEmpty = true;
+                return true;
                 // Afficher un message d'erreur ou une alerte ici si nécessaire
             }
         }
+        return false;
+    }
 
+    @FXML
+    protected boolean isAnyProgramFieldEmpty() {
+        boolean isProgramNameEmpty;
+        boolean isProgramDescriptionEmpty;
+        boolean isProgramListLabelEmpty;
+        boolean isDifficultyEmpty;
+        isProgramNameEmpty = isProgramNameEmpty();
+        isProgramDescriptionEmpty = isProgramDescriptionEmpty();
+        isProgramListLabelEmpty = isProgramListLabelEmpty();
+        String difficultyValue = programDifficultyComboBox.getValue(); // obtenir la valeur de la ComboBox
+        isDifficultyEmpty = isDifficultyEmpty(difficultyValue);
+        return (isProgramNameEmpty || isProgramDescriptionEmpty || isProgramListLabelEmpty || isDifficultyEmpty);
+    }
+
+    @FXML
+    private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty) {
         if (!isAnyFieldEmpty) {
             Program currentProgram = new Program(programName, programDescription, programDifficulty);
             currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
@@ -292,7 +338,20 @@ public class DisplayController {
 
         }
     }
+    @FXML
+    protected void saveProgram(){
+        /*
+        Check if any field is empty and if not, add the program to the list
+         */
+        String programName = programNameTextField.getText();
+        String programDescription = programDescriptionTextArea.getText();
+        boolean isAnyFieldEmpty;
+        int programDifficulty = 0;
 
+
+        isAnyFieldEmpty = isAnyProgramFieldEmpty();
+        addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty);
+    }
 
     private void resetExerciseFields() {
         // Réinitialisation des champs d'exercice
