@@ -10,6 +10,7 @@ import javafx.stage.Popup;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,7 +20,7 @@ import java.util.stream.Collectors;
 
 public class DisplayController {
 
-    private int exerciceCurrentColumnIndex = 0;
+    private int exerciseCurrentColumnIndex = 0;
     private int exerciseCurrentRowIndex = 0;
 
     private int programCurrentColumnIndex = 0;
@@ -99,37 +100,7 @@ public class DisplayController {
     @FXML
     public void initialize() {
 
-        ExerciseDatabase database = new ExerciseDatabase();
-
-        // Add a listener to the textProperty of workedMusclesTextField
-        database.connect();
-        database.createExerciseTable();
-        String[] muscles_list = {
-                "Pectoralis major",
-                "Latissimus dorsi",
-                "Deltoids",
-                "Biceps",
-                "Triceps",
-                "Rectus abdominis",
-                "Obliques",
-                "Quadriceps",
-                "Hamstrings",
-                "Gluteus maximus",
-                "Gastrocnemius",
-                "Soleus",
-                "Trapezius",
-                "Rhomboids",
-                "Erector spinae",
-                "Serratus anterior",
-                "Transverse abdominis",
-                "Adductors",
-                "Abductor muscles",
-                "Tibialis anterior"};
-        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
-
-
-        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
-        List<String> suggestions = Arrays.asList(database.getAllMuscles());
+        List<String> suggestions = getSuggestions();
 
 
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
@@ -178,6 +149,23 @@ public class DisplayController {
 
     }
 
+    @NotNull
+    private static List<String> getSuggestions() {
+        ExerciseDatabase database = new ExerciseDatabase();
+
+        // Add a listener to the textProperty of workedMusclesTextField
+        database.connect();
+        database.createExerciseTable();
+        String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
+                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
+                "Tibialis anterior"};
+        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
+
+        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
+        return Arrays.asList(database.getAllMuscles());
+    }
+
     /**
      * Opens side pane on the left of the window to add new exercises
      */
@@ -216,18 +204,37 @@ public class DisplayController {
         this.resetProgramFields();
     }
 
-
-    /**
-     * Checks if name field for new exercise is empty and changes border color to green or red accordingly
-     * @return true if name field for new exercise is empty, else false
-     */
-    @FXML
-    protected boolean isExerciseNameEmpty() {
-        if (exerciseNameTextField.getText().isEmpty()) {
-            exerciseNameTextField.setStyle("-fx-border-color: red;");
+    private boolean isFieldEmpty(TextField field) {
+        if (field.getText().isEmpty()) {
+            field.setStyle("-fx-border-color: red;");
             return true;
         } else {
-            exerciseNameTextField.setStyle("-fx-border-color: lightgreen;");
+            field.setStyle("-fx-border-color: lightgreen;");
+            return false;
+        }
+    }
+
+    private boolean isAreaEmpty(TextArea area){
+        if (area.getText().isEmpty()) {
+            area.setStyle("-fx-border-color: red;");
+            return true;
+        } else {
+            area.setStyle("-fx-border-color: lightgreen;");
+            return false;
+        }
+    }
+
+    private boolean isComboEmpty(ComboBox<String> box){
+        if (box.getValue() == null || box.getValue().isEmpty()) {
+            box.setStyle("-fx-border-color: red;");
+            return true;
+        } else {
+            try {
+                box.setStyle("-fx-border-color: lightgreen;");
+            } catch (NumberFormatException e) {
+                box.setStyle("-fx-border-color: red;");
+                return true;
+            }
         }
         return false;
     }
@@ -239,7 +246,7 @@ public class DisplayController {
     @FXML
     protected boolean isExerciseMusclesEmpty() {
         return false;
-        //if (exerciseMusclesSelected.getText().isEmpty()) {
+        // if (exerciseMusclesSelected.getText().isEmpty()) {
         //    exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
         //    return true;
         //} else {
@@ -249,48 +256,17 @@ public class DisplayController {
     }
 
     /**
-     * Checks if exercise description field for new exercise is empty and changes border color to green or red accordingly
-     * @return true if exercise description field for new exercise is empty, else false
-     */
-    protected boolean isExerciseDescriptionEmpty() {
-        if (exerciseDescriptionTextArea.getText().isEmpty()) {
-            exerciseDescriptionTextArea.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            exerciseDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
-        }
-        return false;
-    }
-
-    /**
-     * Checks if exercise difficulty field for new exercise is empty and changes border color to green or red accordingly
-     * @return true if exercise difficulty field for new exercise is empty, else false
-     */
-    protected boolean isExerciseDifficultyEmpty() {
-        if (exerciseDifficultyComboBox.getValue() == null) {
-            exerciseDifficultyComboBox.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            exerciseDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
-        }
-        return false;
-    }
-
-    /**
      * Checks if all fields for new exercise creation are filled
      * @return true if any field is empty, false otherwise
      */
     @FXML
     protected boolean isAnyExerciseFieldEmpty() {
-        boolean isExerciseNameEmpty;
-        boolean isExerciseMusclesEmpty;
-        boolean isExerciseDescriptionEmpty;
-        boolean isExerciseDifficultyEmpty;
-        isExerciseNameEmpty = isExerciseNameEmpty();
-        isExerciseMusclesEmpty = isExerciseMusclesEmpty();
-        isExerciseDescriptionEmpty = isExerciseDescriptionEmpty();
-        isExerciseDifficultyEmpty = isExerciseDifficultyEmpty();
-        return (isExerciseNameEmpty || isExerciseMusclesEmpty || isExerciseDescriptionEmpty || isExerciseDifficultyEmpty);
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
+        isAnyFieldEmpty |= isAreaEmpty(exerciseDescriptionTextArea);
+        isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
+        isAnyFieldEmpty &= isExerciseMusclesEmpty();
+        return isAnyFieldEmpty;
     }
 
     /**
@@ -330,36 +306,6 @@ public class DisplayController {
     }
 
     /**
-     * Checks if name field for new program is empty and changes border color to green or red accordingly
-     * @return true if name field for new program is empty, else false
-     */
-    @FXML
-    protected boolean isProgramNameEmpty(){
-        if (programNameTextField.getText().isEmpty()) {
-            programNameTextField.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            programNameTextField.setStyle("-fx-border-color: lightgreen;");
-        }
-        return false;
-    }
-
-    /**
-     * Checks if description field for new program is empty and changes border color to green or red accordingly
-     * @return true if description field for new program is empty, else false
-     */
-    @FXML
-    protected boolean isProgramDescriptionEmpty(){
-        if (programDescriptionTextArea.getText().isEmpty()) {
-            programDescriptionTextArea.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            programDescriptionTextArea.setStyle("-fx-border-color: lightgreen;");
-        }
-        return false;
-    }
-
-    /**
      * Checks if exercise list for new program is empty and changes border color to green or red accordingly
      * @return true if exercise list for new program is empty, else false
      */
@@ -375,41 +321,17 @@ public class DisplayController {
     }
 
     /**
-     * Checks if difficulty field for new program is empty and changes border color to green or red accordingly
-     * @return true if difficulty field for new program is empty, else false
-     */
-    @FXML
-    protected boolean isDifficultyEmpty(String difficultyValue) {
-        if (difficultyValue == null || difficultyValue.isEmpty()) {
-            programDifficultyComboBox.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            try {
-                programDifficultyComboBox.setStyle("-fx-border-color: lightgreen;");
-            } catch (NumberFormatException e) {
-                programDifficultyComboBox.setStyle("-fx-border-color: red;");
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * Checks if all fields for new program creation are filled
      * @return true if any fields is empty, false otherwise
      */
     @FXML
     protected boolean isAnyProgramFieldEmpty() {
-        boolean isProgramNameEmpty;
-        boolean isProgramDescriptionEmpty;
-        boolean isProgramListLabelEmpty;
-        boolean isDifficultyEmpty;
-        isProgramNameEmpty = isProgramNameEmpty();
-        isProgramDescriptionEmpty = isProgramDescriptionEmpty();
-        isProgramListLabelEmpty = isProgramListLabelEmpty();
-        String difficultyValue = programDifficultyComboBox.getValue();
-        isDifficultyEmpty = isDifficultyEmpty(difficultyValue);
-        return (isProgramNameEmpty || isProgramDescriptionEmpty || isProgramListLabelEmpty || isDifficultyEmpty);
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= isFieldEmpty(programNameTextField);
+        isAnyFieldEmpty |= isAreaEmpty(programDescriptionTextArea);
+        isAnyFieldEmpty |= isProgramListLabelEmpty();
+        isAnyFieldEmpty |= isComboEmpty(programDifficultyComboBox);
+        return isAnyFieldEmpty;
     }
 
     /**
@@ -502,14 +424,14 @@ public class DisplayController {
         newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
 
         // Add the new button to the GridPane at the current column and row indices
-        GridPane.setColumnIndex(newExerciseButton, this.exerciceCurrentColumnIndex);
+        GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
         GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
         exerciseGrid.getChildren().add(newExerciseButton);
 
         // Update the column and row indices for the next button
-        exerciceCurrentColumnIndex++;
-        if (exerciceCurrentColumnIndex >= 5) {
-            exerciceCurrentColumnIndex = 0;
+        exerciseCurrentColumnIndex++;
+        if (exerciseCurrentColumnIndex >= 5) {
+            exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }
     }
@@ -518,7 +440,7 @@ public class DisplayController {
      * Reload exercise grid with all existing exercises
      */
     private void updateExerciseGrid(){
-        exerciceCurrentColumnIndex = 0;
+        exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         for (Exercise exercise : exercises){
