@@ -19,80 +19,55 @@ import java.util.stream.Collectors;
 
 
 public class DisplayController {
-
-    private int exerciseCurrentColumnIndex = 0;
-    private int exerciseCurrentRowIndex = 0;
-
-    private int programCurrentColumnIndex = 0;
-    private int programCurrentRowIndex = 0;
-
     @FXML
     private GridPane programGrid;
     @FXML
     private Label exerciseMusclesSelected;
-
     @FXML
     private GridPane exerciseGrid;
-
     @FXML
     private VBox exerciseMenu;
     @FXML
     private VBox programMenu;
-
     @FXML
     private Label exerciseDetailsLabel;
     @FXML
     private Label programDetailsLabel;
-
     @FXML
     private VBox newExercisePane;
     @FXML
     private VBox newProgramPane;
-
     @FXML
     private TextField exerciseNameTextField;
-
     @FXML
     private TextField exerciseWorkedMusclesTextField;
-
     @FXML
     private TextArea exerciseDescriptionTextArea;
-
     @FXML
     private ComboBox<String> exerciseDifficultyComboBox;
-
     @FXML
     private TextField programNameTextField;
-
     @FXML
     private TextArea programDescriptionTextArea;
-
     @FXML
     private ComboBox<String> programExerciseListComboBox;
     @FXML
     private Label programExerciseListLabel;
-
-
     @FXML
     private ComboBox<String> programDifficultyComboBox;
-
     @FXML
     private Button exerciseModifyButton;
 
     private Exercise lastExerciseSelected;
-
-
     private final List<Exercise> exercises = new ArrayList<>();
     private final List<Program> programs = new ArrayList<>();
-
-
     private String autoCompleteVariable = "";
-
-
     private String musclesUsed;
-
-    List<String> muscles = new ArrayList<>();
-
+    private List<String> muscles = new ArrayList<>();
+    private int exerciseCurrentColumnIndex = 0;
+    private int exerciseCurrentRowIndex = 0;
+    private int programCurrentColumnIndex = 0;
+    private int programCurrentRowIndex = 0;
 
     /**
      * Connects to database and performs all initializing functions
@@ -265,8 +240,7 @@ public class DisplayController {
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
         isAnyFieldEmpty |= isAreaEmpty(exerciseDescriptionTextArea);
         isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
-        isAnyFieldEmpty &= isExerciseMusclesEmpty();
-        return isAnyFieldEmpty;
+        return isAnyFieldEmpty || isExerciseMusclesEmpty();
     }
 
     /**
