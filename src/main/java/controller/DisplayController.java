@@ -74,54 +74,44 @@ public class DisplayController {
      */
     @FXML
     public void initialize() {
+        setupMusclesSuggestions();
+    }
 
+    private void setupMusclesSuggestions() {
         List<String> suggestions = getSuggestions();
-
-
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
-        exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
-            // Update the autoCompleteVariable whenever the text changes
-            autoCompleteVariable = newValue;
-            System.out.println(autoCompleteVariable);
-
-            // Perform auto-completion logic
-            List<String> filteredSuggestions = suggestions.stream()
-                    .filter(suggestion -> suggestion.toLowerCase().startsWith(autoCompleteVariable.toLowerCase()))
-                    .collect(Collectors.toList());
-
-            // Update the suggestionListView with filtered suggestions
-            suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));});
-
-        // Create a ListView to display suggestions
-        suggestionListView.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
-
-        // Set up a popup to display the suggestions
+        setupMusclesAutoCompletion(suggestionListView);
         Popup suggestionPopup = new Popup();
         suggestionPopup.setAutoHide(true);
         suggestionPopup.getContent().add(suggestionListView);
-
-        // Add a listener to the suggestionListView to handle selection
         suggestionListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-
-            // Set the selected suggestion in the workedMusclesTextField
-            TextField workedMusclesTextField = new TextField();
-            workedMusclesTextField.setText(newValue);
-            if (musclesUsed == null && newValue != null && !muscles.contains(newValue)){
+            if (newValue != null && !muscles.contains(newValue)) {
                 muscles.add(newValue);
                 musclesUsed += newValue + '\n';
             }
-            else if(newValue != null && !muscles.contains(newValue)){
-                muscles.add(newValue);
-                musclesUsed += newValue + '\n';}
             exerciseMusclesSelected.setText(musclesUsed);
-            // Close the suggestionPopup
             suggestionPopup.hide();
-        })
-        ;
-
-        // Add a listener to the workedMusclesTextField to show the suggestionPopup
+        });
         exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
+    }
 
+    private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
+        exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
+            autoCompleteVariable = newValue;
+            filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
+        });
+    }
+
+    /**
+     *
+     * @param filter
+     * @param suggestionListView
+     */
+    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) {
+        List<String> filteredSuggestions = getSuggestions().stream()
+                .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
+                .collect(Collectors.toList());
+        suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
     }
 
     @NotNull
