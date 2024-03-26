@@ -77,6 +77,9 @@ public class DisplayController {
         setupMusclesSuggestions();
     }
 
+    /**
+     * Set up the muscles suggestions
+     */
     private void setupMusclesSuggestions() {
         List<String> suggestions = getSuggestions();
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
@@ -95,6 +98,10 @@ public class DisplayController {
         exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
     }
 
+    /**
+     * Set up the listener of worked muscles text field
+     * @param suggestionListView List of default muscles
+     */
     private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
         exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             autoCompleteVariable = newValue;
@@ -103,9 +110,9 @@ public class DisplayController {
     }
 
     /**
-     *
-     * @param filter
-     * @param suggestionListView
+     * Filter the list of suggestions muscles
+     * @param filter The letter in the text field of muscle
+     * @param suggestionListView List of the default muscles
      */
     private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) {
         List<String> filteredSuggestions = getSuggestions().stream()
@@ -114,6 +121,10 @@ public class DisplayController {
         suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
     }
 
+    /**
+     * create the exercise databased and add the default muscles in
+     * @return List of default muscles suggestions
+     */
     @NotNull
     private static List<String> getSuggestions() {
         ExerciseDatabase database = new ExerciseDatabase();
@@ -169,7 +180,12 @@ public class DisplayController {
         this.resetProgramFields();
     }
 
-    private boolean isFieldEmpty(TextField field) {
+    /**
+     * Check if the field is empty
+     * @param field The field who check
+     * @return True if empty
+     */
+    private boolean isFieldEmpty(TextInputControl field) {
         if (field.getText().isEmpty()) {
             field.setStyle("-fx-border-color: red;");
             return true;
@@ -179,16 +195,11 @@ public class DisplayController {
         }
     }
 
-    private boolean isAreaEmpty(TextArea area){
-        if (area.getText().isEmpty()) {
-            area.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            area.setStyle("-fx-border-color: lightgreen;");
-            return false;
-        }
-    }
-
+    /**
+     * Check if the combobox is empty
+     * @param box The combobox who check
+     * @return True if empty
+     */
     private boolean isComboEmpty(ComboBox<String> box){
         if (box.getValue() == null || box.getValue().isEmpty()) {
             box.setStyle("-fx-border-color: red;");
@@ -228,7 +239,7 @@ public class DisplayController {
     protected boolean isAnyExerciseFieldEmpty() {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
-        isAnyFieldEmpty |= isAreaEmpty(exerciseDescriptionTextArea);
+        isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
         isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
         return isAnyFieldEmpty || isExerciseMusclesEmpty();
     }
@@ -292,7 +303,7 @@ public class DisplayController {
     protected boolean isAnyProgramFieldEmpty() {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(programNameTextField);
-        isAnyFieldEmpty |= isAreaEmpty(programDescriptionTextArea);
+        isAnyFieldEmpty |= isFieldEmpty(programDescriptionTextArea);
         isAnyFieldEmpty |= isProgramListLabelEmpty();
         isAnyFieldEmpty |= isComboEmpty(programDifficultyComboBox);
         return isAnyFieldEmpty;
