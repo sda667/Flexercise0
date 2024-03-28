@@ -1,6 +1,9 @@
 package model;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.lang.reflect.Field;
 
 import java.sql.Connection;
@@ -188,6 +191,25 @@ public class ProgramDatabaseTest {
         }
         String description = db.getDescription("NonExistentProgram");
         assertNull(description);
+    }
+    @Test
+    public void testMain() {
+        // Capture the standard output
+        ByteArrayOutputStream outputStreamCaptor = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStreamCaptor));
+
+        // Call the main method
+        ProgramDatabase.main(null);
+
+        // Get the output
+        String output = outputStreamCaptor.toString().trim();
+
+        // Check the output
+        assertTrue(output.contains("New program added with success !"));
+        assertTrue(output.contains("Program updated with success !"));
+        assertTrue(output.contains("All Exercises: [Exercise 1, Pause1, Exercise2, Pause2]"));
+        assertTrue(output.contains("Description: Update Program"));
+        assertTrue(output.contains("Program deleted with success !"));
     }
 }
 
