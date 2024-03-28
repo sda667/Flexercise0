@@ -25,28 +25,6 @@ public class ProgramDatabaseTest {
         assertEquals("Program for a test", actualDescription);
     }
 
-    @Test
-    public void testDeleteProgram(){
-        ProgramDatabase db = new ProgramDatabase();
-        db.connect();
-        db.createProgramTable();
-        db.deleteProgram("TestProgram");
-        String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
-        String actualDescription = getDescriptionFromQuery(sql);
-        assertNull(actualDescription);
-    }
-
-    @Test
-    public void testGetProgramDescription(){
-        ProgramDatabase db = new ProgramDatabase();
-        db.connect();
-        db.createProgramTable();
-        String[] exercises = {"Exercice1"};
-        db.addNewProgram("TestProgram", exercises, "Test Description", 0);
-        String description = db.getDescription("TestProgram");
-        db.deleteProgram("TestProgram");
-        assertEquals("Test Description", description);
-    }
 
     @Test
     public void testGetProgramExercises(){
@@ -60,6 +38,7 @@ public class ProgramDatabaseTest {
         assertEquals(Arrays.toString(exercises), exercises_get);
     }
 
+
     private String getDescriptionFromQuery(String sql) {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
@@ -71,6 +50,8 @@ public class ProgramDatabaseTest {
             return null;
         }
     }
+
+
     @Test
     public void testConnectFailure() {
         ProgramDatabase db = new ProgramDatabase();
@@ -125,12 +106,8 @@ public class ProgramDatabaseTest {
         db.connect();
         String[] exercises = {"Exercise 1"};
         String name = "ExistingProgram";
-        // Assurez-vous que le programme existe
         db.addNewProgram(name, exercises, "Original Description", 1);
-        // Mise à jour du programme
         db.updateProgram(name, new String[]{"Exercise 2"}, "Updated Description", 2);
-
-        // Vérifiez que la mise à jour a réussi
         assertEquals("Updated Description", db.getDescription(name));
     }
 
@@ -153,6 +130,64 @@ public class ProgramDatabaseTest {
             e.printStackTrace();
         }
         assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1));
+    }
+    @Test
+    public void testDeleteExistingProgram() {
+        ProgramDatabase db = new ProgramDatabase();
+        db.connect();
+        String[] exercises = {"Exercise 1"};
+        String name = "ProgramToDelete";
+        db.addNewProgram(name, exercises, "Program Description", 1);
+        db.deleteProgram(name);
+        assertNull(db.getDescription(name));
+    }
+
+    @Test
+    public void testDeleteNonExistingProgram() {
+        ProgramDatabase db = new ProgramDatabase();
+        db.connect();
+        String name = "NonExistingProgramToDelete";
+        db.deleteProgram(name);
+        assertNull(db.getDescription(name));
+    }
+
+    @Test
+    public void testDeleteProgramSQLException() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true);
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        assertDoesNotThrow(() -> db.deleteProgram("NonExistentProgram"));
+    }
+    @Test
+    public void testGetExercisesSQLException() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true);
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        String[] exercises = db.getExercises("NonExistentProgram");
+        assertNull(exercises);
+    }
+    @Test
+    public void testGetDescriptionSQLException() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true);
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        String description = db.getDescription("NonExistentProgram");
+        assertNull(description);
     }
 }
 
