@@ -20,7 +20,7 @@ public class ProgramDatabaseTest {
         String[] exercises = {"Exercice1"};
         db.addNewProgram("TestProgram", exercises, "Program for a test", 0);
         String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
-        String actualDescription = getDescriptionFromQuery(db, sql);
+        String actualDescription = getDescriptionFromQuery(sql);
         db.deleteProgram("TestProgram");
         assertEquals("Program for a test", actualDescription);
     }
@@ -34,7 +34,7 @@ public class ProgramDatabaseTest {
         db.addNewProgram("TestProgram", exercises, "Program for a test", 0);
         db.updateProgram("TestProgram", exercises, "Updated Test", 1);
         String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
-        String actualDescription = getDescriptionFromQuery(db, sql);
+        String actualDescription = getDescriptionFromQuery(sql);
         db.deleteProgram("TestProgram");
         assertEquals("Updated Test", actualDescription);
     }
@@ -46,7 +46,7 @@ public class ProgramDatabaseTest {
         db.createProgramTable();
         db.deleteProgram("TestProgram");
         String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
-        String actualDescription = getDescriptionFromQuery(db, sql);
+        String actualDescription = getDescriptionFromQuery(sql);
         assertNull(actualDescription);
     }
 
@@ -74,7 +74,7 @@ public class ProgramDatabaseTest {
         assertEquals(Arrays.toString(exercises), exercises_get);
     }
 
-    private String getDescriptionFromQuery(ProgramDatabase app, String sql) {
+    private String getDescriptionFromQuery(String sql) {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
              ResultSet resultSet = stmt.executeQuery(sql)) {
@@ -98,4 +98,18 @@ public class ProgramDatabaseTest {
 
         assertDoesNotThrow(db::connect);
     }
+    @Test
+    public void testCreateProgramTableFailure() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true); // Permet l'accès à 'url'
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+
+        assertDoesNotThrow(db::createProgramTable);
+    }
 }
+
