@@ -111,5 +111,26 @@ public class ProgramDatabaseTest {
 
         assertDoesNotThrow(db::createProgramTable);
     }
+    @Test
+    public void testAddNewProgramDuplicateName() {
+        ProgramDatabase db = new ProgramDatabase();
+        db.connect();
+        String[] exercises = {"Exercise 1", "Exercise 2"};
+        db.addNewProgram("UniqueName", exercises, "Description", 1);
+        assertDoesNotThrow(() -> db.addNewProgram("UniqueName", exercises, "Description", 1));
+    }
+
+    @Test
+    public void testAddNewProgramSQLException() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true);
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        assertDoesNotThrow(() -> db.addNewProgram("Test", new String[]{"Exercise"}, "Description", 1));
+    }
 }
 
