@@ -1,6 +1,7 @@
 package model;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.lang.reflect.Field;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -83,5 +84,18 @@ public class ProgramDatabaseTest {
             System.out.println("An error occurred during the process: " + e.getMessage());
             return null;
         }
+    }
+    @Test
+    public void testConnectFailure() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true); // Permet l'accès à la propriété 'url'
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+
+        assertDoesNotThrow(db::connect);
     }
 }
