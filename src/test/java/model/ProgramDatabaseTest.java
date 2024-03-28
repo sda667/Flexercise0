@@ -26,20 +26,6 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testUpdateProgram() {
-        ProgramDatabase db = new ProgramDatabase();
-        db.connect();
-        db.createProgramTable();
-        String[] exercises = {"Exercice1"};
-        db.addNewProgram("TestProgram", exercises, "Program for a test", 0);
-        db.updateProgram("TestProgram", exercises, "Updated Test", 1);
-        String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
-        String actualDescription = getDescriptionFromQuery(sql);
-        db.deleteProgram("TestProgram");
-        assertEquals("Updated Test", actualDescription);
-    }
-
-    @Test
     public void testDeleteProgram(){
         ProgramDatabase db = new ProgramDatabase();
         db.connect();
@@ -112,12 +98,13 @@ public class ProgramDatabaseTest {
         assertDoesNotThrow(db::createProgramTable);
     }
     @Test
-    public void testAddNewProgramDuplicateName() {
+    public void testAddNewProgramWithDuplicateName() {
         ProgramDatabase db = new ProgramDatabase();
         db.connect();
-        String[] exercises = {"Exercise 1", "Exercise 2"};
-        db.addNewProgram("UniqueName", exercises, "Description", 1);
-        assertDoesNotThrow(() -> db.addNewProgram("UniqueName", exercises, "Description", 1));
+        String[] exercises = {"Exercise 1"};
+        String name = "DuplicateNameProgram";
+        db.addNewProgram(name, exercises, "First Insert", 1);
+        db.addNewProgram(name, exercises, "Second Insert", 1);
     }
 
     @Test
@@ -131,6 +118,41 @@ public class ProgramDatabaseTest {
             e.printStackTrace();
         }
         assertDoesNotThrow(() -> db.addNewProgram("Test", new String[]{"Exercise"}, "Description", 1));
+    }
+    @Test
+    public void testUpdateExistingProgram() {
+        ProgramDatabase db = new ProgramDatabase();
+        db.connect();
+        String[] exercises = {"Exercise 1"};
+        String name = "ExistingProgram";
+        // Assurez-vous que le programme existe
+        db.addNewProgram(name, exercises, "Original Description", 1);
+        // Mise à jour du programme
+        db.updateProgram(name, new String[]{"Exercise 2"}, "Updated Description", 2);
+
+        // Vérifiez que la mise à jour a réussi
+        assertEquals("Updated Description", db.getDescription(name));
+    }
+
+    @Test
+    public void testUpdateNonExistingProgram() {
+        ProgramDatabase db = new ProgramDatabase();
+        db.connect();
+        String name = "NonExistingProgram";
+        db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1);
+        assertNull(db.getDescription(name));
+    }
+    @Test
+    public void testUpdateProgramSQLException() {
+        ProgramDatabase db = new ProgramDatabase();
+        try {
+            Field urlField = ProgramDatabase.class.getDeclaredField("url");
+            urlField.setAccessible(true);
+            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1));
     }
 }
 
