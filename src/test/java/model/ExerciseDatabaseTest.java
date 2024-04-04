@@ -11,7 +11,7 @@ import java.util.Arrays;
 
 public class ExerciseDatabaseTest {
 
-    String url = "jdbc:sqlite:src/main/resources/exercises.db";
+    String url = "jdbc:sqlite:src/main/resources/database.db";
 
     @Test
     public void testAddNewExercise() {

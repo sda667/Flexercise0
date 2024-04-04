@@ -76,11 +76,11 @@ public class ProgramDatabase {
 
     public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty) {
         /**
-         * Update an existing exercise in the table based on its name
+         * Update an existing program in the table based on its name
          *
          * @param name The name of the program to modify
-         * @param exercises A (new) list of exercises and pauses in order to change (or unchanged)
-         * @param newDescription The (new) description on the program
+         * @param exercises A (new) list of exercises and pauses in order to change
+         * @param newDescription The (new) description of the program
          * @param newDifficulty The (new) difficulty level
          */
         String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=? WHERE name=?";

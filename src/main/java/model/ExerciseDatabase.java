@@ -6,11 +6,12 @@ import java.sql.Statement;
 import java.sql.PreparedStatement;
 import java.util.Arrays;
 
+
 public class ExerciseDatabase {
     /**
      Class creating the exercises database and interacting with it
      **/
-    String url = "jdbc:sqlite:src/main/resources/exercises.db";
+    String url = "jdbc:sqlite:src/main/resources/database.db";
 
     public void connect() {
         /*
@@ -25,8 +26,8 @@ public class ExerciseDatabase {
 
 
     public void createExerciseTable() {
-        /*
-        @Create the exercise table if not already existing
+        /**
+        Create the exercise table if not already existing
         */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Exercises (
@@ -45,9 +46,14 @@ public class ExerciseDatabase {
 
 
     public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
-        /*
-        Add a new exercise to the table
-        */
+        /**
+         * Add a new program to the database with the given parameters
+         *
+         * @param name The name of the program
+         * @param muscles A list of the muscles used for this exercise
+         * @param description The description on the program
+         * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
+         */
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
@@ -70,9 +76,14 @@ public class ExerciseDatabase {
 
 
     public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty) {
-        /*
-        Update an existing exercise in the table based on its name
-        */
+        /**
+         * Update an existing exercise in the table based on its name
+         *
+         * @param name The name of the program to modify
+         * @param newMuscles A (new) list of the muscles used
+         * @param newDescription The (new) description of the exercise
+         * @param newDifficulty The (new) difficulty level
+         */
         String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
@@ -95,8 +106,10 @@ public class ExerciseDatabase {
 
 
     public void deleteExercise(String name) {
-        /*
-        Delete the exercise from the table
+        /**
+         * Delete the exercise from the table
+         *
+         * @param name The name of the exercise to delete
          */
         String sql = "DELETE FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -115,8 +128,11 @@ public class ExerciseDatabase {
 
 
     public String[] getExerciseMuscles(String name) {
-        /*
-        Get the muscles used while a given exercise
+        /**
+         * Get the muscles used in the exercise
+         *
+         * @param name The name of the target exercise
+         * @return An array of strings representing the muscles
          */
         String sql = "SELECT muscles FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -131,8 +147,11 @@ public class ExerciseDatabase {
 
 
     public String getExerciseDescription(String name) {
-        /*
-        Get a specific exercise description
+        /**
+         * Get the description of the exercise
+         *
+         * @param name The name of the target exercise
+         * @return A string containing the description
          */
         String sql = "SELECT description FROM Exercises WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -147,8 +166,10 @@ public class ExerciseDatabase {
 
 
     public String[] getAllExercises() {
-        /*
-        Return all the exercises present in the table
+        /**
+         * Get all the exercises present in the table
+         *
+         * @return An array of strings representing every exercise
          */
         String sql = "SELECT name FROM Exercises";
         try (Connection conn = DriverManager.getConnection(url);
@@ -162,8 +183,10 @@ public class ExerciseDatabase {
 
 
     public String[] getAllMuscles() {
-        /*
-        Return all the muscles stocked in the table
+        /**
+         * Get all the muscles present in the table
+         *
+         * @return An array of strings representing every muscle
          */
         String sql = "SELECT muscles FROM Exercises";
         try (Connection conn = DriverManager.getConnection(url);
