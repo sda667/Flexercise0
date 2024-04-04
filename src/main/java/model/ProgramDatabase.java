@@ -10,8 +10,8 @@ import java.util.Arrays;
 public class ProgramDatabase {
     /**
      Class creating the programs database and interacting with it
-     **/
-    String url = "jdbc:sqlite:src/main/resources/programs.db";
+     */
+    String url = "jdbc:sqlite:src/main/resources/database.db";
 
     public void connect() {
         /*
@@ -26,7 +26,7 @@ public class ProgramDatabase {
 
 
     public void createProgramTable() {
-        /*
+        /**
         Create the program table if not already existing
         */
         String sql = """
@@ -46,9 +46,14 @@ public class ProgramDatabase {
 
 
     public void addNewProgram(String name, String[] exercises, String description, int difficulty) {
-        /*
-        Add a new program to the table
-        */
+        /**
+         * Add a new program to the database with the given parameters
+         *
+         * @param name The name of the program
+         * @param exercises A list of exercises and pauses in order
+         * @param description The description on the program
+         * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
+         */
         String sql = "INSERT INTO Programs(name, exercises, description, difficulty) VALUES(?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
@@ -70,9 +75,14 @@ public class ProgramDatabase {
 
 
     public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty) {
-        /*
-        Update an existing exercise in the table based on its name
-        */
+        /**
+         * Update an existing program in the table based on its name
+         *
+         * @param name The name of the program to modify
+         * @param exercises A (new) list of exercises and pauses in order to change
+         * @param newDescription The (new) description of the program
+         * @param newDifficulty The (new) difficulty level
+         */
         String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (Connection conn = DriverManager.getConnection(url);
@@ -95,8 +105,10 @@ public class ProgramDatabase {
 
 
     public void deleteProgram(String name) {
-        /*
-        Delete the program from the table
+        /**
+         * Delete the program from the table
+         *
+         * @param name The name of the program to delete
          */
         String sql = "DELETE FROM Programs WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -115,8 +127,11 @@ public class ProgramDatabase {
 
 
     public String getDescription(String name) {
-        /*
-        Return the description of the program with the given name
+        /**
+         * Return the description of the program with the given name
+         *
+         * @param name The name of the target program
+         * @return A string containing the description of the program
          */
         String sql = "SELECT description FROM Programs WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);
@@ -131,8 +146,11 @@ public class ProgramDatabase {
 
 
     public String[] getExercises(String name) {
-        /*
-        Return the exercises of the program with the given name
+        /**
+         * Return the exercises of the program with the given name
+         *
+         * @param name The name of the target program
+         * @return An array of strings representing the exercises and the pauses
          */
         String sql = "SELECT exercises FROM Programs WHERE name = ?";
         try (Connection conn = DriverManager.getConnection(url);

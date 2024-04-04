@@ -14,7 +14,7 @@ import java.sql.ResultSet;
 import java.util.Arrays;
 
 public class ProgramDatabaseTest {
-    String url = "jdbc:sqlite:src/main/resources/programs.db";
+    String url = "jdbc:sqlite:src/main/resources/database.db";
     @Test
     public void testAddNewProgram() {
         ProgramDatabase db = new ProgramDatabase();
