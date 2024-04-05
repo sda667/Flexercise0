@@ -1,8 +1,6 @@
 package model;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.PreparedStatement;
 import java.util.Arrays;
 
@@ -11,38 +9,8 @@ public class ExerciseDatabase {
     /**
      Class creating the exercises database and interacting with it
      **/
-    String url = "jdbc:sqlite:src/main/resources/database.db";
 
-    public void connect() {
-        /*
-        Connect to the database or creating it if not already done
-         */
-        try {
-            DriverManager.getConnection(url);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-
-    public void createExerciseTable() {
-        /**
-        Create the exercise table if not already existing
-        */
-        String sql = """
-                CREATE TABLE IF NOT EXISTS Exercises (
-                 name text PRIMARY KEY,
-                 muscles text[] NOT NULL,
-                 description text NOT NULL,
-                 difficulty text NOT NULL
-                );"""; //Fields for the table values
-        try (Connection conn = DriverManager.getConnection(url);
-             Statement stmt = conn.createStatement()) {
-            stmt.execute(sql);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
     public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
@@ -56,8 +24,7 @@ public class ExerciseDatabase {
          */
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
             String musclesStr = util.arrayToString(muscles);
             pstmt.setString(2, musclesStr);
@@ -86,8 +53,7 @@ public class ExerciseDatabase {
          */
         String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             String newMusclesStr = util.arrayToString(newMuscles);
             pstmt.setString(1, newMusclesStr);
             pstmt.setString(2, newDescription);
@@ -112,8 +78,7 @@ public class ExerciseDatabase {
          * @param name The name of the exercise to delete
          */
         String sql = "DELETE FROM Exercises WHERE name = ?";
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
             int deleted = pstmt.executeUpdate();
             if (deleted > 0) {
@@ -135,8 +100,7 @@ public class ExerciseDatabase {
          * @return An array of strings representing the muscles
          */
         String sql = "SELECT muscles FROM Exercises WHERE name = ?";
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
             return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
@@ -154,8 +118,7 @@ public class ExerciseDatabase {
          * @return A string containing the description
          */
         String sql = "SELECT description FROM Exercises WHERE name = ?";
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
             return pstmt.executeQuery().getString(1);
         } catch (SQLException e) {
@@ -172,8 +135,7 @@ public class ExerciseDatabase {
          * @return An array of strings representing every exercise
          */
         String sql = "SELECT name FROM Exercises";
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
@@ -189,8 +151,7 @@ public class ExerciseDatabase {
          * @return An array of strings representing every muscle
          */
         String sql = "SELECT muscles FROM Exercises";
-        try (Connection conn = DriverManager.getConnection(url);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
@@ -201,9 +162,6 @@ public class ExerciseDatabase {
 
     public static void main (String[] args) {
         ExerciseDatabase app = new ExerciseDatabase();
-        // Always use these statements
-        app.connect();
-        app.createExerciseTable();
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]

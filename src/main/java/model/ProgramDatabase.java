@@ -9,7 +9,6 @@ public class ProgramDatabase {
     /**
      Class creating the programs database and interacting with it
      */
-    String url = "jdbc:sqlite:src/main/resources/database.db";
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
@@ -130,8 +129,6 @@ public class ProgramDatabase {
 
     public static void main (String[] args) {
         ProgramDatabase db = new ProgramDatabase();
-        // Always use these statements
-        //db.createProgramTable();
         String[] exercises = {"Exercise 1", "Pause1", "Exercise2", "Pause2"};
 
         // [(Un)comment these method calls for tests]

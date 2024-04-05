@@ -20,7 +20,9 @@ public class DatabaseManager {
         }
 
         createProgramTable();
+        createExerciseTable();
     }
+
 
     public static DatabaseManager getInstance() {
         if (instance == null) {
@@ -29,11 +31,35 @@ public class DatabaseManager {
         return instance;
     }
 
+
     public Connection getConnection() {
         return connection;
     }
 
+
+    public void createExerciseTable() {
+        /**
+         Create the exercise table at the first connection if not existing from a previous use
+         */
+        String sql = """
+                CREATE TABLE IF NOT EXISTS Exercises (
+                 name text PRIMARY KEY,
+                 muscles text[] NOT NULL,
+                 description text NOT NULL,
+                 difficulty text NOT NULL
+                );"""; //Fields for the table values
+        try (Statement stmt = connection.createStatement()) {
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+
     public void createProgramTable() {
+        /**
+         Create the program table at the first connection if not existing from a previous use
+         */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Programs (
                  name text PRIMARY KEY,

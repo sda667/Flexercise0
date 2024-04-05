@@ -130,8 +130,6 @@ public class DisplayController {
         ExerciseDatabase database = new ExerciseDatabase();
 
         // Add a listener to the textProperty of workedMusclesTextField
-        database.connect();
-        database.createExerciseTable();
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
