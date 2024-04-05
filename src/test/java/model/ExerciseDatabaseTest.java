@@ -16,8 +16,6 @@ public class ExerciseDatabaseTest {
     @Test
     public void testAddNewExercise() {
         ExerciseDatabase app = new ExerciseDatabase();
-        app.connect();
-        app.createExerciseTable();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
@@ -29,8 +27,6 @@ public class ExerciseDatabaseTest {
     @Test
     public void testUpdateExercise() {
         ExerciseDatabase app = new ExerciseDatabase();
-        app.connect();
-        app.createExerciseTable();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
         app.updateExercise("TestExercise", muscles, "Updated Test", "Test");
@@ -43,8 +39,6 @@ public class ExerciseDatabaseTest {
     @Test
     public void testDeleteExercise(){
         ExerciseDatabase app = new ExerciseDatabase();
-        app.connect();
-        app.createExerciseTable();
         app.deleteExercise("TestExercise");
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
@@ -54,8 +48,6 @@ public class ExerciseDatabaseTest {
     @Test
     public void testGetExerciseDescription(){
         ExerciseDatabase app = new ExerciseDatabase();
-        app.connect();
-        app.createExerciseTable();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
         String description = app.getExerciseDescription("TestExercise");
@@ -66,8 +58,6 @@ public class ExerciseDatabaseTest {
     @Test
     public void testGetExerciseMuscles() {
         ExerciseDatabase app = new ExerciseDatabase();
-        app.connect();
-        app.createExerciseTable();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
         String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
