@@ -17,9 +17,9 @@ public class ExerciseDatabase {
         /**
          * Add a new program to the database with the given parameters
          *
-         * @param name The name of the program
+         * @param name The name of the exercise
          * @param muscles A list of the muscles used for this exercise
-         * @param description The description on the program
+         * @param description The description on the exercise
          * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
          */
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
@@ -33,10 +33,26 @@ public class ExerciseDatabase {
             int created = pstmt.executeUpdate();
             if (created > 0) {
                 System.out.println("New exercise added with success !");
+                addExerciseToStatistics(name);
             } else {
                 System.out.println("An exercise with the same name already exists.");
             }
         } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
+    public void addExerciseToStatistics(String name){
+        /**
+         * @param name The name of the exercise to add
+         */
+        String sql = "INSERT INTO Statistics(exercise, repetitions, time) VALUES(?,?,?)";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)){
+            pstmt.setString(1, name);
+            pstmt.setInt(2, 0);
+            pstmt.setInt(3, 0);
+            pstmt.executeUpdate();
+        } catch (SQLException e){
             System.out.println("An error occurred during the process: " + e.getMessage());
         }
     }
@@ -46,7 +62,7 @@ public class ExerciseDatabase {
         /**
          * Update an existing exercise in the table based on its name
          *
-         * @param name The name of the program to modify
+         * @param name The name of the exercise to modify
          * @param newMuscles A (new) list of the muscles used
          * @param newDescription The (new) description of the exercise
          * @param newDifficulty The (new) difficulty level
