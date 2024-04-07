@@ -21,6 +21,7 @@ public class DatabaseManager {
 
         createProgramTable();
         createExerciseTable();
+        createStatisticsTable();
     }
 
 
@@ -74,5 +75,22 @@ public class DatabaseManager {
         }
     }
 
-}
 
+    public void createStatisticsTable() {
+        /**
+         Create the statistics table at the first connection if not existing from a previous use
+         */
+        String sql = """
+                CREATE TABLE IF NOT EXISTS Statistics (
+                 exercise text PRIMARY KEY,
+                 repetitions INTEGER NOT NULL,
+                 time INTEGER NOT NULL
+                );"""; //Fields for the table values
+        try (Statement stmt = connection.createStatement()) {
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+}

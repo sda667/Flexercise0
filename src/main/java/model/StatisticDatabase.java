@@ -1,0 +1,86 @@
+package model;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.PreparedStatement;
+
+
+public class StatisticDatabase {
+    /**
+     Class creating the statistics database and interacting with it
+     */
+
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
+
+
+    public void updateStatistics(String exerciseName, int rep,  int timeNumber) {
+        /**
+         * Update an existing program in the table based on its name
+         *
+         * @param name The name of the program to modify
+         * @param exercises A (new) list of exercises and pauses in order to change
+         * @param newDescription The (new) description of the program
+         * @param newDifficulty The (new) difficulty level
+         */
+        String sql = "UPDATE Statistics SET repetitions=?, time=? WHERE exercise=?";
+        int actualReps = getTotalRepetitions(exerciseName);
+        int actualTime = getTotalTime(exerciseName);
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1, actualReps + rep);
+            pstmt.setInt(2, actualTime + timeNumber);
+            pstmt.setString(3, exerciseName);
+            int updated = pstmt.executeUpdate();
+            if (updated > 0) {
+                System.out.println("Statistics updated with success !");
+            } else {
+                System.out.println("No statistics found for this exercise.");
+            }
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
+
+    public int getTotalRepetitions(String name) {
+        /**
+         * Get the actual number of repetitions done for an exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the total number of repetitions for the target exercise
+         */
+        String sql = "SELECT repetitions FROM Statistics WHERE exercise = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getInt(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return 0;
+        }
+    }
+
+
+    public int getTotalTime(String name) {
+        /**
+         * Get the actual time passed on the exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the total time passed on this exercise
+         */
+        String sql = "SELECT time FROM Statistics WHERE exercise = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getInt(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return 0;
+        }
+    }
+
+
+    public static void main (String[] args) {
+        StatisticDatabase stats = new StatisticDatabase();
+
+        // [(Un)comment these method calls for tests]
+        stats.updateStatistics("Test", 10, 20);
+
+    }
+}
