@@ -1,9 +1,11 @@
 package model;
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.util.Arrays;
-
+import java.util.List;
+import java.util.ArrayList;
 
 public class ExerciseDatabase {
     /**
@@ -151,12 +153,17 @@ public class ExerciseDatabase {
          * @return An array of strings representing every exercise
          */
         String sql = "SELECT name FROM Exercises";
+        List<String> exerciseList = new ArrayList<>();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            return pstmt.executeQuery().getString(1).split(",");
+            ResultSet resultSet = pstmt.executeQuery();
+            while (resultSet.next()) {
+                exerciseList.add(resultSet.getString("name"));
+            }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             return null;
         }
+        return exerciseList.toArray(new String[0]);
     }
 
 
@@ -167,13 +174,20 @@ public class ExerciseDatabase {
          * @return An array of strings representing every muscle
          */
         String sql = "SELECT muscles FROM Exercises";
+        List<String> muscleList = new ArrayList<>();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            return pstmt.executeQuery().getString(1).split(",");
+            ResultSet resultSet = pstmt.executeQuery();
+            while (resultSet.next()) {
+                String[] muscles = resultSet.getString("muscles").split(",");
+                muscleList.addAll(Arrays.asList(muscles));
+            }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             return null;
         }
+        return muscleList.toArray(new String[0]);
     }
+
 
 
     public static void main (String[] args) {
