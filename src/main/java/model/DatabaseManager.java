@@ -47,7 +47,12 @@ public class DatabaseManager {
                  name text PRIMARY KEY,
                  muscles text[] NOT NULL,
                  description text NOT NULL,
-                 difficulty text NOT NULL
+                 difficulty text NOT NULL,
+                 timer BOOLEAN NOT NULL,
+                 time INTEGER NOT NULL,
+                 sets INTEGER NOT NULL,
+                 reps INTEGER NOT NULL
+              
                 );"""; //Fields for the table values
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);
@@ -66,7 +71,8 @@ public class DatabaseManager {
                  name text PRIMARY KEY,
                  exercises text[] NOT NULL,
                  description text NOT NULL,
-                 difficulty INTEGER NOT NULL
+                 difficulty INTEGER NOT NULL,
+                 pause INTEGER NOT NULL
                 );"""; //Fields for the table values
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);

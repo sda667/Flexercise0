@@ -13,7 +13,7 @@ public class ProgramDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
-    public void addNewProgram(String name, String[] exercises, String description, int difficulty) {
+    public void addNewProgram(String name, String[] exercises, String description, int difficulty, int pause) {
         /**
          * Add a new program to the database with the given parameters
          *
@@ -22,13 +22,14 @@ public class ProgramDatabase {
          * @param description The description on the program
          * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
          */
-        String sql = "INSERT INTO Programs(name, exercises, description, difficulty) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO Programs(name, exercises, description, difficulty,pause) VALUES(?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
             pstmt.setString(2, util.arrayToString(exercises));
             pstmt.setString(3, description);
             pstmt.setInt(4, difficulty);
+            pstmt.setInt(5,pause);
             int created = pstmt.executeUpdate();
             if (created > 0) {
                 System.out.println("New program added with success !");
@@ -41,7 +42,7 @@ public class ProgramDatabase {
     }
 
 
-    public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty) {
+    public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty, int newPause) {
         /**
          * Update an existing program in the table based on its name
          *
@@ -50,14 +51,15 @@ public class ProgramDatabase {
          * @param newDescription The (new) description of the program
          * @param newDifficulty The (new) difficulty level
          */
-        String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=? WHERE name=?";
+        String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=?, pause=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             String newMusclesStr = util.arrayToString(exercises);
             pstmt.setString(1, newMusclesStr);
             pstmt.setString(2, newDescription);
             pstmt.setInt(3, newDifficulty);
-            pstmt.setString(4, name);
+            pstmt.setInt(4,newPause);
+            pstmt.setString(5, name);
             int updated = pstmt.executeUpdate();
             if (updated > 0) {
                 System.out.println("Program updated with success !");
@@ -132,8 +134,8 @@ public class ProgramDatabase {
         String[] exercises = {"Exercise 1", "Pause1", "Exercise2", "Pause2"};
 
         // [(Un)comment these method calls for tests]
-        db.addNewProgram("Test", exercises, "Test Program", 1);
-        db.updateProgram("Test", exercises, "Update Program", 0);
+        db.addNewProgram("Test", exercises, "Test Program", 1,10);
+        db.updateProgram("Test", exercises, "Update Program", 0,10);
         System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
         System.out.println("Description: " + db.getDescription("Test"));
         db.deleteProgram("Test");

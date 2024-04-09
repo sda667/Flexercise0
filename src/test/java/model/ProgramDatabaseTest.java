@@ -16,7 +16,7 @@ public class ProgramDatabaseTest {
     public void testAddNewProgram() {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercice1"};
-        db.addNewProgram("TestProgram", exercises, "Program for a test", 0);
+        db.addNewProgram("TestProgram", exercises, "Program for a test", 0,10);
         String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
         String actualDescription = getDescriptionFromQuery(sql);
         db.deleteProgram("TestProgram");
@@ -28,7 +28,7 @@ public class ProgramDatabaseTest {
     public void testGetProgramExercises(){
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Push ups", "Pause", "Curls", "Stop" };
-        db.addNewProgram("TestProgram", exercises, "Test Description", 0);
+        db.addNewProgram("TestProgram", exercises, "Test Description", 0,10);
         String exercises_get = Arrays.toString(db.getExercises("TestProgram"));
         db.deleteProgram("TestProgram");
         assertEquals(Arrays.toString(exercises), exercises_get);
@@ -53,8 +53,8 @@ public class ProgramDatabaseTest {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "DuplicateNameProgram";
-        db.addNewProgram(name, exercises, "First Insert", 1);
-        db.addNewProgram(name, exercises, "Second Insert", 1);
+        db.addNewProgram(name, exercises, "First Insert", 1,10);
+        db.addNewProgram(name, exercises, "Second Insert", 1,10);
         db.deleteProgram("DuplicateNameProgram");
     }
 
@@ -68,7 +68,7 @@ public class ProgramDatabaseTest {
         } catch (NoSuchFieldException | IllegalAccessException e) {
             e.printStackTrace();
         }
-        assertDoesNotThrow(() -> db.addNewProgram("Test", new String[]{"Exercise"}, "Description", 1));
+        assertDoesNotThrow(() -> db.addNewProgram("Test", new String[]{"Exercise"}, "Description", 1,10));
         db.deleteProgram("Test");
     }
     @Test
@@ -76,8 +76,8 @@ public class ProgramDatabaseTest {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ExistingProgram";
-        db.addNewProgram(name, exercises, "Original Description", 1);
-        db.updateProgram(name, new String[]{"Exercise 2"}, "Updated Description", 2);
+        db.addNewProgram(name, exercises, "Original Description", 1,10);
+        db.updateProgram(name, new String[]{"Exercise 2"}, "Updated Description", 2,10);
         assertEquals("Updated Description", db.getDescription(name));
         db.deleteProgram("ExistingProgram");
     }
@@ -86,7 +86,7 @@ public class ProgramDatabaseTest {
     public void testUpdateNonExistingProgram() {
         ProgramDatabase db = new ProgramDatabase();
         String name = "NonExistingProgram";
-        db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1);
+        db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1,10);
         assertNull(db.getDescription(name));
     }
     @Test
@@ -99,14 +99,14 @@ public class ProgramDatabaseTest {
         } catch (NoSuchFieldException | IllegalAccessException e) {
             e.printStackTrace();
         }
-        assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1));
+        assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1,10));
     }
     @Test
     public void testDeleteExistingProgram() {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ProgramToDelete";
-        db.addNewProgram(name, exercises, "Program Description", 1);
+        db.addNewProgram(name, exercises, "Program Description", 1,10);
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
     }
