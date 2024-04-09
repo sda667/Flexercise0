@@ -8,19 +8,19 @@ public class Exercise {
     private String description;
     private String difficulty;
     private final List<String> muscles;
-    private boolean chrono;
+    private boolean timer;
     private int time;
     private int sets;
     private int reps;
 
 
 
-    public Exercise(String name, String description, String difficulty, List<String> muscles, boolean chrono, int time, int sets, int reps){
+    public Exercise(String name, String description, String difficulty, List<String> muscles, boolean timer, int time, int sets, int reps){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
         this.muscles = muscles != null ? muscles : new ArrayList<>();
-        this.chrono = chrono;
+        this.timer = timer;
         this.time = time;
         this.sets = sets;
         this.reps = reps;
@@ -66,8 +66,8 @@ public class Exercise {
     public void removeMuscle(String muscle) {
         this.muscles.remove(muscle);
     }
-    public void setChrono(boolean chrono) {
-        this.chrono = chrono;
+    public void setTimer(boolean timer) {
+        this.timer = timer;
     }
 
     public int getReps() {
@@ -94,7 +94,7 @@ public class Exercise {
         this.time = time;
     }
 
-    public boolean isChrono() {
-        return chrono;
+    public boolean hasTimer() {
+        return timer;
     }
 }

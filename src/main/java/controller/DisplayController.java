@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 
 
 public class DisplayController {
+    public TextField pauseTextField;
     public TextField setsTextField;
     public TextField timeTextField;
     public TextField repsTextField;
@@ -78,7 +79,6 @@ public class DisplayController {
      */
     @FXML
     public void initialize() {
-
         setupMusclesSuggestions();
         timerCheck();
     }
@@ -352,6 +352,7 @@ public class DisplayController {
     protected boolean isAnyProgramFieldEmpty() {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(programNameTextField);
+        isAnyFieldEmpty |= isFieldEmpty(pauseTextField);
         isAnyFieldEmpty |= isFieldEmpty(programDescriptionTextArea);
         isAnyFieldEmpty |= isProgramListLabelEmpty();
         isAnyFieldEmpty |= isComboEmpty(programDifficultyComboBox);
@@ -366,9 +367,9 @@ public class DisplayController {
      * @param programDifficulty Program difficulty
      */
     @FXML
-    private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty) {
+    private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty, int pause) {
         if (!isAnyFieldEmpty) {
-            Program currentProgram = new Program(programName, programDescription, programDifficulty);
+            Program currentProgram = new Program(programName, programDescription, programDifficulty, pause );
             currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
             this.programs.add(currentProgram);
             this.addProgramToGrid(currentProgram);
@@ -390,11 +391,11 @@ public class DisplayController {
         String programName = programNameTextField.getText();
         String programDescription = programDescriptionTextArea.getText();
         boolean isAnyFieldEmpty;
-        int programDifficulty = 0;
-
+        int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
+        int pause = Integer.parseInt(pauseTextField.getText());
 
         isAnyFieldEmpty = isAnyProgramFieldEmpty();
-        addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty);
+        addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty,pause);
     }
 
     /**
@@ -513,7 +514,11 @@ public class DisplayController {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + selectedExercise.getMuscles() + "\n" +
-                "Difficulty : " + selectedExercise.getDifficulty())
+                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
+                "Timer : " + selectedExercise.hasTimer()+ "\n" +
+                "Time : " + selectedExercise.getTime()+ "\n" +
+                "Sets : " + selectedExercise.getSets()+ "\n" +
+                "Reps : " + selectedExercise.getReps())
         ;
         exerciseModifyButton.setVisible(true);
         lastExerciseSelected = selectedExercise;
@@ -527,7 +532,8 @@ public class DisplayController {
         programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseList()) + "\n" +
-                "Difficulty : " + selectedProgram.getDifficulty());
+                "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
+                "Pause time : " + selectedProgram.getPause());
     }
 
 

@@ -11,13 +11,15 @@ public class Program {
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
 
     private String[] exerciseList; //Only the names of the exercises
+    private int pause;
     private final Map<Exercise, Pair<Integer, Integer>> exerciseDetails; // Mapping each exercise to its rest and repetitions.
 
-    public Program(String title, String description, int difficulty) {
+    public Program(String title, String description, int difficulty, int pause) {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
         this.exerciseDetails = new HashMap<>();
+        this.pause = pause;
     }
 
     // Setters and getters for title, description and difficulty.
@@ -64,6 +66,14 @@ public class Program {
 
     public String[] getExerciseList(){
         return this.exerciseList;
+    }
+
+    public int getPause() {
+        return pause;
+    }
+
+    public void setPause(int pause) {
+        this.pause = pause;
     }
 }
 

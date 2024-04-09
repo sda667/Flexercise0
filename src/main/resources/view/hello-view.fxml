@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.collections.FXCollections?>
+<?import java.lang.*?>
+<?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import java.lang.String?>
-<BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
+
+<BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DisplayController">
     <top>
         <MenuBar>
             <Menu text="Exercises">
@@ -24,7 +25,7 @@
 
                 <Label text="Worked muscles" />
                 <TextField fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
-            <Label text="Muscles worked" fx:id="exerciseMusclesSelected" />
+            <Label fx:id="exerciseMusclesSelected" text="Muscles worked" />
 
                 <Label text="Description" />
                 <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
@@ -59,8 +60,10 @@
 
                 <Label text="Description" />
                 <TextArea fx:id="programDescriptionTextArea" prefHeight="100" promptText="Description" />
+                <Label text="Pause Time" />
+                <TextField fx:id="pauseTextField" promptText="Pause time"/>
 
-                <Label text="List of exercises"/>
+                <Label text="List of exercises" />
                 <HBox>
                     <ComboBox fx:id="programExerciseListComboBox">
                         <items>
@@ -69,11 +72,11 @@
                             </FXCollections>
                         </items>
                     </ComboBox>
-                    <Button text="+" onAction="#updateSelectedExercisesList"/>
+                    <Button onAction="#updateSelectedExercisesList" text="+" />
                 </HBox>
-                <Label fx:id="programExerciseListLabel"/>
+                <Label fx:id="programExerciseListLabel" />
 
-                <Label/>
+                <Label />
 
                 <Label text="Difficulty" />
                 <ComboBox fx:id="programDifficultyComboBox">
@@ -89,12 +92,13 @@
                 </ComboBox>
 
                 <HBox alignment="CENTER" spacing="10">
-                    <Button text="Save" onAction="#saveProgram" />
-                    <Button text="Close" onAction="#hideNewProgramPane" />
+                    <Button onAction="#saveProgram" text="Save" />
+                    <Button onAction="#hideNewProgramPane" text="Close" />
                 </HBox>
 
 
             </VBox>
+
 
         </StackPane>
     </left>
@@ -103,11 +107,11 @@
         <VBox alignment="TOP_RIGHT" prefHeight="371.0" prefWidth="0.0" spacing="10" style="-fx-background-color: #f4f4f4; -fx-padding: 10;" xmlns:fx="http://javafx.com/fxml">
 
             <!-- Exercise menu button -->
-            <Button style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Exercises" onAction="#showExerciseMenu"/>
+            <Button onAction="#showExerciseMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Exercises" />
 
 
             <!-- Program menu button -->
-            <Button style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" onAction="#showProgramMenu"/>
+            <Button onAction="#showProgramMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" />
 
 
         </VBox>
@@ -116,21 +120,21 @@
     <center>
         <StackPane>
             <VBox fx:id="exerciseMenu" alignment="TOP_CENTER">
-                <Label text="Exercises" style="-fx-font-size: 50px"/>
-                <GridPane fx:id="exerciseGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10"/>
+                <Label style="-fx-font-size: 50px" text="Exercises" />
+                <GridPane fx:id="exerciseGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
                 <Region VBox.vgrow="ALWAYS" />
                 <HBox>
-                    <Label fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER"/>
+                    <Label fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" />
                     <Region HBox.hgrow="ALWAYS" />
-                    <Button fx:id="exerciseModifyButton" text="Modify exercise" prefWidth="100" prefHeight="25" visible="false" alignment="CENTER_RIGHT" onAction="#modifyExercise"/>
+                    <Button fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" prefHeight="25" prefWidth="100" text="Modify exercise" visible="false" />
                 </HBox>
 
             </VBox>
 
-            <VBox fx:id="programMenu" visible="false" alignment="TOP_CENTER">
-                <Label text="Programs" style="-fx-font-size: 50px"/>
-                <GridPane fx:id="programGrid" xmlns:fx="http://javafx.com/fxml" alignment="center" hgap="10" vgap="10"/>
-                <Label fx:id="programDetailsLabel"/>
+            <VBox fx:id="programMenu" alignment="TOP_CENTER" visible="false">
+                <Label style="-fx-font-size: 50px" text="Programs" />
+                <GridPane fx:id="programGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
+                <Label fx:id="programDetailsLabel" />
             </VBox>
         </StackPane>
 
