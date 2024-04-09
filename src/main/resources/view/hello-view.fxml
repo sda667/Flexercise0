@@ -30,9 +30,15 @@
                 <Label text="Description" />
                 <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
 
-                <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" text="Timer" />
+                <HBox spacing="5">
+                    <Label text="Timer" />
+                    <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" />
+                </HBox>
+
                 <TextField fx:id="timeTextField" disable="true" promptText="Time" />
+                <Label text="Sets" />
                 <TextField fx:id="setsTextField" promptText="Sets" />
+                <Label text="Reps" />
                 <TextField fx:id="repsTextField" promptText="Reps" />
 
 
@@ -61,7 +67,7 @@
                 <Label text="Description" />
                 <TextArea fx:id="programDescriptionTextArea" prefHeight="100" promptText="Description" />
                 <Label text="Pause Time" />
-                <TextField fx:id="pauseTextField" promptText="Pause time"/>
+                <TextField fx:id="pauseTextField" promptText="Pause time" />
 
                 <Label text="List of exercises" />
                 <HBox>
@@ -135,6 +141,8 @@
                 <Label style="-fx-font-size: 50px" text="Programs" />
                 <GridPane fx:id="programGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
                 <Label fx:id="programDetailsLabel" />
+
+                <Button fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" prefHeight="25" prefWidth="110" text="Modify program" textAlignment="CENTER" />
             </VBox>
         </StackPane>
 
