@@ -29,6 +29,12 @@
                 <Label text="Description" />
                 <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
 
+                <CheckBox mnemonicParsing="false" text="Timer" />
+                <TextField fx:id="timeTextField" promptText="Time" />
+                <TextField fx:id="setsTextField" promptText="Sets" />
+                <TextField fx:id="repsTextField" promptText="Reps" />
+
+
                 <Label text="Difficulty" />
                 <ComboBox fx:id="exerciseDifficultyComboBox">
                     <items>

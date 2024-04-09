@@ -19,6 +19,9 @@ import java.util.stream.Collectors;
 
 
 public class DisplayController {
+    public TextField setsTextField;
+    public TextField timeTextField;
+    public TextField repsTextField;
     @FXML
     private GridPane programGrid;
     @FXML
