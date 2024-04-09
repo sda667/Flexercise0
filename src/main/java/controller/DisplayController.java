@@ -251,9 +251,9 @@ public class DisplayController {
      * @param muscles Muscles worked by exercise
      */
     @FXML
-    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) {
+    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) { //Change
         if (!isAnyFieldEmpty) {
-            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles);
+            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles); // to change
             this.exercises.add(currentExercise);
             this.updateExerciseListComboBox(currentExercise);
             this.updateExerciseGrid();
@@ -274,7 +274,7 @@ public class DisplayController {
         boolean isAnyFieldEmpty;
 
         isAnyFieldEmpty = isAnyExerciseFieldEmpty();
-        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles);
+        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles); //Todo : change
 
     }
 
