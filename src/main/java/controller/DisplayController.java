@@ -2,6 +2,7 @@ package controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -24,6 +25,8 @@ public class DisplayController {
     public TextField timeTextField;
     public TextField repsTextField;
     public CheckBox timerCheckbox;
+    public Button exerciseModifyButton;
+    public Button programModifyButton;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -60,10 +63,10 @@ public class DisplayController {
     private Label programExerciseListLabel;
     @FXML
     private ComboBox<String> programDifficultyComboBox;
-    @FXML
-    private Button exerciseModifyButton;
+
 
     private Exercise lastExerciseSelected;
+    private Program lastProgramSelected;
     private final List<Exercise> exercises = new ArrayList<>();
     private final List<Program> programs = new ArrayList<>();
     private String autoCompleteVariable = "";
@@ -480,6 +483,14 @@ public class DisplayController {
             addExerciseToGrid(exercise);
         }
     }
+    private void updateProgramGrid(){
+        programCurrentColumnIndex = 0;
+        programCurrentRowIndex = 0;
+        programGrid.getChildren().clear();
+        for (Program program : programs){
+            addProgramToGrid(program);
+        }
+    }
 
 
     /**
@@ -534,6 +545,8 @@ public class DisplayController {
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseList()) + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
+        programModifyButton.setVisible(true);
+        lastProgramSelected = selectedProgram;
     }
 
 
@@ -543,6 +556,7 @@ public class DisplayController {
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
+        programModifyButton.setVisible(false);
         this.resetDetailsLabels();
     }
 
@@ -584,6 +598,18 @@ public class DisplayController {
         exercises.remove(lastExerciseSelected);
         resetDetailsLabels();
         updateExerciseGrid();
+        //TODO remove from database
+    }
+
+    public void modifyProgram() {
+        showNewProgramPane();
+        programNameTextField.setText(lastProgramSelected.getName());
+        programDescriptionTextArea.setText(lastProgramSelected.getDescription());
+        pauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
+        programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
+        programs.remove(lastProgramSelected);
+        resetDetailsLabels();
+        updateProgramGrid();
         //TODO remove from database
     }
 }
