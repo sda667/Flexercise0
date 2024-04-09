@@ -159,7 +159,7 @@ public class DisplayController {
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        //database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
+        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy",true,10,0,0);
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
         return Arrays.asList(database.getAllMuscles());
