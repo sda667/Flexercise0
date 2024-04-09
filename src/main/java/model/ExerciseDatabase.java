@@ -15,7 +15,7 @@ public class ExerciseDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
-    public void addNewExercise(String name, String[] muscles, String description, String difficulty) {
+    public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) {
         /**
          * Add a new program to the database with the given parameters
          *
@@ -24,7 +24,7 @@ public class ExerciseDatabase {
          * @param description The description on the exercise
          * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
          */
-        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
@@ -32,6 +32,11 @@ public class ExerciseDatabase {
             pstmt.setString(2, musclesStr);
             pstmt.setString(3, description);
             pstmt.setString(4, difficulty);
+            pstmt.setString(5, String.valueOf(timer));
+            pstmt.setString(6, String.valueOf(time));
+            pstmt.setString(7, String.valueOf(sets));
+            pstmt.setString(8, String.valueOf(reps));
+
             int created = pstmt.executeUpdate();
             if (created > 0) {
                 System.out.println("New exercise added with success !");
@@ -48,7 +53,7 @@ public class ExerciseDatabase {
         /**
          * @param name The name of the exercise to add
          */
-        String sql = "INSERT INTO Statistics(exercise, repetitions, time) VALUES(?,?,?)";
+        String sql = "INSERT INTO Statistics(exercise, reps, time) VALUES(?,?,?)";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)){
             pstmt.setString(1, name);
             pstmt.setInt(2, 0);
@@ -60,7 +65,7 @@ public class ExerciseDatabase {
     }
 
 
-    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty) {
+    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) {
         /**
          * Update an existing exercise in the table based on its name
          *
@@ -69,14 +74,18 @@ public class ExerciseDatabase {
          * @param newDescription The (new) description of the exercise
          * @param newDifficulty The (new) difficulty level
          */
-        String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=? WHERE name=?";
+        String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             String newMusclesStr = util.arrayToString(newMuscles);
             pstmt.setString(1, newMusclesStr);
             pstmt.setString(2, newDescription);
             pstmt.setString(3, newDifficulty);
-            pstmt.setString(4, name);
+            pstmt.setString(4, String.valueOf(newTimer));
+            pstmt.setString(5, String.valueOf(newTime));
+            pstmt.setString(6, String.valueOf(newSets));
+            pstmt.setString(7, String.valueOf(newReps));
+            pstmt.setString(8, name);
             int updated = pstmt.executeUpdate();
             if (updated > 0) {
                 System.out.println("Exercise updated with success !");
@@ -195,8 +204,8 @@ public class ExerciseDatabase {
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha");
-        app.updateExercise("Test", muscles, "Update Exercise", "Beta");
+        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,10,2);
+        //app.updateExercise("Test", muscles, "Update Exercise", "Beta");
         System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));

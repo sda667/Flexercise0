@@ -1,4 +1,5 @@
 package model;
+import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,7 +20,7 @@ public class ExerciseDatabaseTest {
     public void testAddNewExercise() {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
         app.deleteExercise("TestExercise");
@@ -30,8 +31,8 @@ public class ExerciseDatabaseTest {
     public void testUpdateExercise() {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
-        app.updateExercise("TestExercise", muscles, "Updated Test", "Test");
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test", true,10,0,0);
+        app.updateExercise("TestExercise", muscles, "Updated Test", "Test",true,10,0,0);
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
         app.deleteExercise("TestExercise");
@@ -51,7 +52,7 @@ public class ExerciseDatabaseTest {
     public void testGetExerciseDescription(){
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
         String description = app.getExerciseDescription("TestExercise");
         app.deleteExercise("TestExercise");
         assertEquals("Exercise for a test", description);
@@ -61,12 +62,13 @@ public class ExerciseDatabaseTest {
     public void testGetExerciseMuscles() {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test");
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
         String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
         app.deleteExercise("TestExercise");
         assertEquals(Arrays.toString(muscles), muscle_get);
     }
 
+    @Nullable
     private String getDescriptionFromQuery(ExerciseDatabase app, String sql) {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
@@ -86,9 +88,9 @@ public class ExerciseDatabaseTest {
     public void testGetAllExercises() {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise1", muscles, "Exercise 1 for test", "Test");
-        app.addNewExercise("TestExercise2", muscles, "Exercise 2 for test", "Test");
-        app.addNewExercise("TestExercise3", muscles, "Exercise 3 for test", "Test");
+        app.addNewExercise("TestExercise1", muscles, "Exercise 1 for test", "Test",true,10,0,0);
+        app.addNewExercise("TestExercise2", muscles, "Exercise 2 for test", "Test",true,10,0,0);
+        app.addNewExercise("TestExercise3", muscles, "Exercise 3 for test", "Test",true,10,0,0);
 
         String[] expectedExercises = {"TestExercise1","TestExercise2","TestExercise3"};
         String[] actualExercises = app.getAllExercises();
@@ -110,9 +112,9 @@ public class ExerciseDatabaseTest {
         String[] muscles1 = {"biceps"};
         String[] muscles2 = {"quadriceps"};
         String[] muscles3 = {"triceps"};
-        app.addNewExercise("TestExercise1", muscles1, "Exercise 1 for test", "Test");
-        app.addNewExercise("TestExercise2", muscles2, "Exercise 2 for test", "Test");
-        app.addNewExercise("TestExercise3", muscles3, "Exercise 3 for test", "Test");
+        app.addNewExercise("TestExercise1", muscles1, "Exercise 1 for test", "Test",true,10,0,0);
+        app.addNewExercise("TestExercise2", muscles2, "Exercise 2 for test", "Test",true,10,0,0);
+        app.addNewExercise("TestExercise3", muscles3, "Exercise 3 for test", "Test",true,10,0,0);
 
         String[] expectedMuscles = {"biceps", "triceps", "quadriceps"};
         String[] actualMuscles = app.getAllMuscles();

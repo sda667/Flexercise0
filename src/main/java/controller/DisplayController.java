@@ -22,6 +22,7 @@ public class DisplayController {
     public TextField setsTextField;
     public TextField timeTextField;
     public TextField repsTextField;
+    public CheckBox timerCheckbox;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -77,7 +78,9 @@ public class DisplayController {
      */
     @FXML
     public void initialize() {
+
         setupMusclesSuggestions();
+        timerCheck();
     }
 
     /**
@@ -111,6 +114,25 @@ public class DisplayController {
             filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
         });
     }
+    private void timerCheck(){
+        timerCheckbox.selectedProperty().addListener((observable,oldValue,newValue )->{
+            if (newValue) {
+                setsTextField.setDisable(true);
+                repsTextField.setDisable(true);
+                if (timeTextField.isDisable()){
+                    timeTextField.setDisable(false);
+                }
+            }
+            else {
+                timeTextField.setDisable(true);
+                if (setsTextField.isDisable() || repsTextField.isDisable()){
+                    setsTextField.setDisable(false);
+                    repsTextField.setDisable(false);
+                }
+            }
+            });
+
+    }
 
     /**
      * Filter the list of suggestions muscles
@@ -137,7 +159,7 @@ public class DisplayController {
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
+        //database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy");
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
         return Arrays.asList(database.getAllMuscles());
@@ -151,6 +173,7 @@ public class DisplayController {
         newProgramPane.setVisible(false);
         this.resetExerciseFields();
         newExercisePane.setVisible(true);
+        timeTextField.setDisable(true);
     }
 
     /**
@@ -242,7 +265,15 @@ public class DisplayController {
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
         isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
         isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
-        return isAnyFieldEmpty || isExerciseMusclesEmpty();
+        if (timerCheckbox.isSelected()){
+            isAnyFieldEmpty|= isFieldEmpty(timeTextField);
+        }
+        else {
+            isAnyFieldEmpty|= isFieldEmpty(setsTextField);
+            isAnyFieldEmpty|= isFieldEmpty(repsTextField);
+        }
+
+        return isAnyFieldEmpty;
     }
 
     /**
@@ -254,9 +285,9 @@ public class DisplayController {
      * @param muscles Muscles worked by exercise
      */
     @FXML
-    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles) { //Change
+    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles, boolean timer, int time, int sets, int reps) {
         if (!isAnyFieldEmpty) {
-            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles); // to change
+            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles,timer,time,sets,reps);
             this.exercises.add(currentExercise);
             this.updateExerciseListComboBox(currentExercise);
             this.updateExerciseGrid();
@@ -274,10 +305,27 @@ public class DisplayController {
         String exerciseName = exerciseNameTextField.getText();
         String description = exerciseDescriptionTextArea.getText();
         String difficulty = exerciseDifficultyComboBox.getValue();
+        boolean hasTimer = timerCheckbox.isSelected();
+        int sets = 0;
+        int reps = 0;
+        int time = 0;
+        if (hasTimer){
+            time = Integer.parseInt(timeTextField.getText());
+
+        }
+        else{
+            sets = Integer.parseInt(setsTextField.getText());
+            reps = Integer.parseInt(repsTextField.getText());
+
+        }
+
+
+
+
         boolean isAnyFieldEmpty;
 
         isAnyFieldEmpty = isAnyExerciseFieldEmpty();
-        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles); //Todo : change
+        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles,hasTimer,time, sets,reps);
 
     }
 
@@ -364,6 +412,14 @@ public class DisplayController {
         exerciseDescriptionTextArea.setStyle("");
         exerciseNameTextField.setStyle("");
         exerciseWorkedMusclesTextField.setStyle("");
+        setsTextField.setText("");
+        repsTextField.setText("");
+        timerCheckbox.setSelected(false);
+        timeTextField.setText("");
+        setsTextField.setDisable(false);
+        repsTextField.setDisable(false);
+        timeTextField.setDisable(false);
+
     }
 
     /**
@@ -457,7 +513,8 @@ public class DisplayController {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + selectedExercise.getMuscles() + "\n" +
-                "Difficulty : " + selectedExercise.getDifficulty());
+                "Difficulty : " + selectedExercise.getDifficulty())
+        ;
         exerciseModifyButton.setVisible(true);
         lastExerciseSelected = selectedExercise;
     }
