@@ -30,9 +30,15 @@
                 <Label text="Description" />
                 <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
 
-                <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" text="Timer" />
+                <HBox spacing="5">
+                    <Label text="Timer" />
+                    <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" />
+                </HBox>
+
                 <TextField fx:id="timeTextField" disable="true" promptText="Time" />
+                <Label text="Sets" />
                 <TextField fx:id="setsTextField" promptText="Sets" />
+                <Label text="Reps" />
                 <TextField fx:id="repsTextField" promptText="Reps" />
 
 

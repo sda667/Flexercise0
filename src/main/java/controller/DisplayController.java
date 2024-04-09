@@ -595,6 +595,9 @@ public class DisplayController {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
+        timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
+        setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
+        repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         resetDetailsLabels();
         updateExerciseGrid();
