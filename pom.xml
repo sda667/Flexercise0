@@ -160,7 +160,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>com.controller.DisplayApplication</mainClass>
+                            <mainClass>com.controller.MainController</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

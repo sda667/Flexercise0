@@ -2,7 +2,6 @@ package view;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -77,6 +76,17 @@ public class DisplayController {
     private int programCurrentColumnIndex = 0;
     private int programCurrentRowIndex = 0;
 
+    private DisplayListener listener;
+
+    public void setListener(DisplayListener listener) {
+        this.listener = listener;
+    }
+
+    public interface DisplayListener {
+        void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps);
+
+        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel);
+    }
     /**
      * Connects to database and performs all initializing functions
      */
@@ -243,22 +253,6 @@ public class DisplayController {
     }
 
     /**
-     * Checks if muscle worked field for new exercise is empty and changes border color to green or red accordingly
-     * @return true if muscle worked field for new exercise is empty, else false
-     */
-    @FXML
-    protected boolean isExerciseMusclesEmpty() {
-        return false;
-        // if (exerciseMusclesSelected.getText().isEmpty()) {
-        //    exerciseWorkedMusclesTextField.setStyle("-fx-border-color: red;");
-        //    return true;
-        //} else {
-        //    exerciseWorkedMusclesTextField.setStyle("-fx-border-color: lightgreen;");
-        //}
-        //return false;
-    }
-
-    /**
      * Checks if all fields for new exercise creation are filled
      * @return true if any field is empty, false otherwise
      */
@@ -281,15 +275,11 @@ public class DisplayController {
 
     /**
      * Add a new exercise according to parameter checks
-     * @param isAnyFieldEmpty Check that all fields are filled
-     * @param exerciseName Name of exercise
-     * @param description Description of exercise
-     * @param difficulty Difficulty of exercise
-     * @param muscles Muscles worked by exercise
+     *
+     * @param currentExercise
      */
     @FXML
-    protected void addExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean timer, int time, int sets, int reps) {
-        Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles,timer,time,sets,reps);
+    public void addExercise(Exercise currentExercise) {
         this.exercises.add(currentExercise);
         this.updateExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
@@ -320,9 +310,7 @@ public class DisplayController {
                 reps = Integer.parseInt(repsTextField.getText());
 
             }
-
-            addExercise(exerciseName, description, difficulty, muscles,hasTimer,time, sets,reps);
-
+            listener.saveExercise(exerciseName, description, difficulty, muscles,hasTimer,time, sets,reps);
         }
     }
 
@@ -356,24 +344,12 @@ public class DisplayController {
         return isAnyFieldEmpty;
     }
 
-    /**
-     * Add a new program according to parameter checks
-     * @param isAnyFieldEmpty Check that all fields are filled
-     * @param programName Program name
-     * @param programDescription Program description
-     * @param programDifficulty Program difficulty
-     */
     @FXML
-    private void addProgram(boolean isAnyFieldEmpty, String programName, String programDescription, int programDifficulty, int pause) {
-        if (!isAnyFieldEmpty) {
-            Program currentProgram = new Program(programName, programDescription, programDifficulty, pause );
-            currentProgram.setExerciseList(programExerciseListLabel.getText().split("\n"));
+    public void addProgram(Program currentProgram) {
             this.programs.add(currentProgram);
             this.addProgramToGrid(currentProgram);
             //TODO update database
             resetProgramFields();
-
-        }
     }
 
 
@@ -385,14 +361,13 @@ public class DisplayController {
         /*
         Check if any field is empty and if not, add the program to the list
          */
-        String programName = programNameTextField.getText();
-        String programDescription = programDescriptionTextArea.getText();
-        boolean isAnyFieldEmpty;
-        int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
-        int pause = Integer.parseInt(pauseTextField.getText());
-
-        isAnyFieldEmpty = isAnyProgramFieldEmpty();
-        addProgram(isAnyFieldEmpty, programName, programDescription, programDifficulty,pause);
+        if (!isAnyProgramFieldEmpty()) {
+            String programName = programNameTextField.getText();
+            String programDescription = programDescriptionTextArea.getText();
+            int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
+            int pause = Integer.parseInt(pauseTextField.getText());
+            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
+        }
     }
 
     /**
