@@ -1,4 +1,4 @@
-package controller;
+package view;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -288,15 +288,13 @@ public class DisplayController {
      * @param muscles Muscles worked by exercise
      */
     @FXML
-    protected void addExercise(boolean isAnyFieldEmpty, String exerciseName, String description, String difficulty, List<String> muscles, boolean timer, int time, int sets, int reps) {
-        if (!isAnyFieldEmpty) {
-            Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles,timer,time,sets,reps);
-            this.exercises.add(currentExercise);
-            this.updateExerciseListComboBox(currentExercise);
-            this.updateExerciseGrid();
-            //TODO update database
-            resetExerciseFields();
-        }
+    protected void addExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean timer, int time, int sets, int reps) {
+        Exercise currentExercise = new Exercise(exerciseName, description, difficulty, muscles,timer,time,sets,reps);
+        this.exercises.add(currentExercise);
+        this.updateExerciseListComboBox(currentExercise);
+        this.updateExerciseGrid();
+        //TODO update database
+        resetExerciseFields();
     }
 
 
@@ -305,31 +303,27 @@ public class DisplayController {
      */
     @FXML
     protected void saveExercise() {
-        String exerciseName = exerciseNameTextField.getText();
-        String description = exerciseDescriptionTextArea.getText();
-        String difficulty = exerciseDifficultyComboBox.getValue();
-        boolean hasTimer = timerCheckbox.isSelected();
-        int sets = 0;
-        int reps = 0;
-        int time = 0;
-        if (hasTimer){
-            time = Integer.parseInt(timeTextField.getText());
+        if (!isAnyExerciseFieldEmpty()) {
+            String exerciseName = exerciseNameTextField.getText();
+            String description = exerciseDescriptionTextArea.getText();
+            String difficulty = exerciseDifficultyComboBox.getValue();
+            boolean hasTimer = timerCheckbox.isSelected();
+            int sets = 0;
+            int reps = 0;
+            int time = 0;
+            if (hasTimer){
+                time = Integer.parseInt(timeTextField.getText());
+
+            }
+            else{
+                sets = Integer.parseInt(setsTextField.getText());
+                reps = Integer.parseInt(repsTextField.getText());
+
+            }
+
+            addExercise(exerciseName, description, difficulty, muscles,hasTimer,time, sets,reps);
 
         }
-        else{
-            sets = Integer.parseInt(setsTextField.getText());
-            reps = Integer.parseInt(repsTextField.getText());
-
-        }
-
-
-
-
-        boolean isAnyFieldEmpty;
-
-        isAnyFieldEmpty = isAnyExerciseFieldEmpty();
-        addExercise(isAnyFieldEmpty, exerciseName, description, difficulty, muscles,hasTimer,time, sets,reps);
-
     }
 
     /**
