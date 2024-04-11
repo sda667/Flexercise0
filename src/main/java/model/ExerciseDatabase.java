@@ -154,6 +154,23 @@ public class ExerciseDatabase {
         }
     }
 
+    public int getTime(String name) {
+        /**
+         * Get the given time for a timed exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the given time
+         */
+        String sql = "SELECT time FROM Exercises WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getInt(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return 0;
+        }
+    }
+
 
     public String[] getAllExercises() {
         /**
@@ -204,7 +221,8 @@ public class ExerciseDatabase {
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,10,2);
+        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",true,30,0,0);
+        System.out.println("Time: " + app.getTime("Test"));
         //app.updateExercise("Test", muscles, "Update Exercise", "Beta");
         System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
