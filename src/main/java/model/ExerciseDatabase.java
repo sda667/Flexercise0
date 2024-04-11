@@ -188,6 +188,23 @@ public class ExerciseDatabase {
         }
     }
 
+    public int getRepetitions(String name) {
+        /**
+         * Get the number of repetitions for an exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the number of repetitions to do
+         */
+        String sql = "SELECT reps FROM Exercises WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getInt(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            return 0;
+        }
+    }
+
 
     public String[] getAllExercises() {
         /**
@@ -241,6 +258,7 @@ public class ExerciseDatabase {
         app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
         System.out.println("Time: " + app.getTime("Test"));
         System.out.println("Sets: " + app.getSets("Test"));
+        System.out.println("Reps: " + app.getRepetitions("Test"));
         //app.updateExercise("Test", muscles, "Update Exercise", "Beta");
         System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
