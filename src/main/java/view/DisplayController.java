@@ -127,6 +127,12 @@ public class DisplayController {
             filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
         });
     }
+
+    /**
+     * Listens for changes in the timer checkbox. If the timer checkbox is selected, it disables the sets and
+     * reps text fields and enables the time text field. If the timer checkbox is deselected, it
+     * disables the time text field and enables the sets and reps text fields.
+     */
     private void timerCheck(){
         timerCheckbox.selectedProperty().addListener((observable,oldValue,newValue )->{
             if (newValue) {
@@ -274,9 +280,9 @@ public class DisplayController {
     }
 
     /**
-     * Add a new exercise according to parameter checks
-     *
-     * @param currentExercise
+     * Adds a new exercise to the list of exercises, updates the exercise list combo box,
+     * updates the exercise grid, and resets the exercise fields.
+     * @param currentExercise The exercise to be added.
      */
     @FXML
     public void addExercise(Exercise currentExercise) {
@@ -344,6 +350,11 @@ public class DisplayController {
         return isAnyFieldEmpty;
     }
 
+    /**
+     * Adds a new program to the list of programs and updates the UI grid accordingly
+     * and also resets the program fields of the menu after adding the program.
+     * @param currentProgram The program to be added.
+     */
     @FXML
     public void addProgram(Program currentProgram) {
             this.programs.add(currentProgram);
@@ -452,6 +463,10 @@ public class DisplayController {
             addExerciseToGrid(exercise);
         }
     }
+
+    /**
+     * Reload program grid with all existing exercises
+     */
     private void updateProgramGrid(){
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
@@ -573,6 +588,10 @@ public class DisplayController {
         //TODO remove from database
     }
 
+    /**
+     * Modify an already existing program by deleting it and creating a new one
+     * with prefilled fields from the previous one
+     */
     public void modifyProgram() {
         showNewProgramPane();
         programNameTextField.setText(lastProgramSelected.getName());
