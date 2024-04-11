@@ -26,6 +26,9 @@ public class DisplayController {
     public CheckBox timerCheckbox;
     public Button exerciseModifyButton;
     public Button programModifyButton;
+    public VBox sessionMenu;
+    public Label sessionDetailsLabel;
+    public Button programStartButton;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -537,6 +540,12 @@ public class DisplayController {
     /**
      * Change view to program menu
      */
+    public void showProgramSession() {
+        exerciseMenu.setVisible(false);
+        programMenu.setVisible(false);
+        sessionMenu.setVisible(true);
+        this.resetDetailsLabels();
+    }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
