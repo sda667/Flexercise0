@@ -29,6 +29,7 @@ public class DisplayController {
     public VBox sessionMenu;
     public Label sessionDetailsLabel;
     public Button programStartButton;
+    public MenuBar menuBar;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -538,6 +539,7 @@ public class DisplayController {
     }
 
 
+
     /**
      * Change view to program menu
      */
@@ -545,11 +547,14 @@ public class DisplayController {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
-        //this.resetDetailsLabels();
+        newExercisePane.setVisible(false);
+        newProgramPane.setVisible(false);
+        this.resetDetailsLabels();
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
+        sessionMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
         this.resetDetailsLabels();
@@ -561,6 +566,7 @@ public class DisplayController {
     public void showExerciseMenu() {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
+        sessionMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
         this.resetDetailsLabels();
     }
