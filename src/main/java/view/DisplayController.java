@@ -533,6 +533,7 @@ public class DisplayController {
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
         programModifyButton.setVisible(true);
+        programStartButton.setVisible(true);
         lastProgramSelected = selectedProgram;
     }
 
@@ -544,12 +545,13 @@ public class DisplayController {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
+        //this.resetDetailsLabels();
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
         this.resetDetailsLabels();
     }
 
