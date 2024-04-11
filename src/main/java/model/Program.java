@@ -5,7 +5,10 @@ import javafx.scene.control.ListView;
 import java.util.HashMap;
 import java.util.Map;
 
+
+
 public class Program {
+
     private String title;
     private String description;
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
