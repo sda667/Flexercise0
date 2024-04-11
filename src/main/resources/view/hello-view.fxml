@@ -7,7 +7,7 @@
 
 <BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.DisplayController">
     <top>
-        <MenuBar>
+        <MenuBar fx:id="menuBar">
             <Menu text="Exercises">
                 <MenuItem onAction="#showNewExercisePane" text="Create" />
             </Menu>
@@ -25,7 +25,7 @@
 
                 <Label text="Worked muscles" />
                 <TextField fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
-            <Label fx:id="exerciseMusclesSelected" text="Muscles worked" />
+                <Label fx:id="exerciseMusclesSelected" text="Muscles worked" />
 
                 <Label text="Description" />
                 <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
@@ -118,7 +118,7 @@
 
             <!-- Program menu button -->
             <Button onAction="#showProgramMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" />
-
+            <Button onAction="#showProgramSession" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
 
         </VBox>
     </right>
@@ -143,6 +143,14 @@
                 <Label fx:id="programDetailsLabel" />
 
                 <Button fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" prefHeight="25" prefWidth="110" text="Modify program" textAlignment="CENTER" />
+                <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#showProgramSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
+
+
+            </VBox>
+
+            <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false">
+                <Label fx:id="sessionDetailsLabel" />
+
             </VBox>
         </StackPane>
 
