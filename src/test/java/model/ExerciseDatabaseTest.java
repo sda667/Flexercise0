@@ -32,11 +32,11 @@ public class ExerciseDatabaseTest {
     public void testUpdateExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test", true,10,0,0);
-        app.updateExercise("TestExercise", muscles, "Updated Test", "Test",true,10,0,0);
-        String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
+        app.addNewExercise("TestExerciseU", muscles, "Exercise for a test", "Test", true,10,0,0);
+        app.updateExercise("TestExerciseU", muscles, "Updated Test", "Test",true,10,0,0);
+        String sql = "SELECT description FROM Exercises WHERE name = 'TestExerciseU'";
         String actualDescription = getDescriptionFromQuery(app, sql);
-        app.deleteExercise("TestExercise");
+        app.deleteExercise("TestExerciseU");
         assertEquals("Updated Test", actualDescription);
     }
 

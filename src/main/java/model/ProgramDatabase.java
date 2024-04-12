@@ -1,8 +1,9 @@
 package model;
+import controller.DatabaseException;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
-import java.util.Arrays;
 
 
 public class ProgramDatabase {
@@ -13,7 +14,7 @@ public class ProgramDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
-    public void addNewProgram(String name, String[] exercises, String description, int difficulty, int pause) {
+    public void addNewProgram(String name, String[] exercises, String description, int difficulty, int pause) throws DatabaseException {
         /**
          * Add a new program to the database with the given parameters
          *
@@ -33,16 +34,15 @@ public class ProgramDatabase {
             int created = pstmt.executeUpdate();
             if (created > 0) {
                 System.out.println("New program added with success !");
-            } else {
-                System.out.println("A program with the same name already exists.");
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("A program with the same name already exists. Please use a different name for each of your programs", e);
         }
     }
 
 
-    public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty, int newPause) {
+    public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty, int newPause) throws DatabaseException {
         /**
          * Update an existing program in the table based on its name
          *
@@ -63,16 +63,15 @@ public class ProgramDatabase {
             int updated = pstmt.executeUpdate();
             if (updated > 0) {
                 System.out.println("Program updated with success !");
-            } else {
-                System.out.println("No program found with the specified name.");
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("There is no program with the specified name. Please check and use the correct program name", e);
         }
     }
 
 
-    public void deleteProgram(String name) {
+    public void deleteProgram(String name) throws DatabaseException {
         /**
          * Delete the program from the table
          *
@@ -84,11 +83,10 @@ public class ProgramDatabase {
             int deleted = pstmt.executeUpdate();
             if (deleted > 0) {
                 System.out.println("Program deleted with success !");
-            } else {
-                System.out.println("No program found with the specified name.");
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("An error occured while trying to delete the program. Please check that the specified name is an existing program", e);
         }
     }
 
@@ -106,7 +104,7 @@ public class ProgramDatabase {
     }
 
 
-    public String getDescription(String name) {
+    public String getDescription(String name) throws DatabaseException {
         /**
          * Return the description of the program with the given name
          *
@@ -119,12 +117,12 @@ public class ProgramDatabase {
             return pstmt.executeQuery().getString("description");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
     }
 
 
-    public String[] getExercises(String name) {
+    public String[] getExercises(String name) throws DatabaseException {
         /**
          * Return the exercises of the program with the given name
          *
@@ -137,13 +135,13 @@ public class ProgramDatabase {
             return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println(e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
     }
 
 
 
-    public static void main (String[] args) {
+    public static void main (String[] args) throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1", "Pause1", "Exercise2", "Pause2"};
 //

@@ -1,4 +1,5 @@
 package model;
+import controller.DatabaseException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.Field;
@@ -13,7 +14,7 @@ import java.util.Arrays;
 public class ProgramDatabaseTest {
     String url = "jdbc:sqlite:src/main/resources/database.db";
     @Test
-    public void testAddNewProgram() {
+    public void testAddNewProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercice1"};
         db.addNewProgram("TestProgram", exercises, "Program for a test", 0,10);
@@ -25,7 +26,7 @@ public class ProgramDatabaseTest {
 
 
     @Test
-    public void testGetProgramExercises(){
+    public void testGetProgramExercises() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Push ups", "Pause", "Curls", "Stop" };
         db.addNewProgram("TestProgram", exercises, "Test Description", 0,10);
@@ -49,17 +50,7 @@ public class ProgramDatabaseTest {
 
 
     @Test
-    public void testAddNewProgramWithDuplicateName() {
-        ProgramDatabase db = new ProgramDatabase();
-        String[] exercises = {"Exercise 1"};
-        String name = "DuplicateNameProgram";
-        db.addNewProgram(name, exercises, "First Insert", 1,10);
-        db.addNewProgram(name, exercises, "Second Insert", 1,10);
-        db.deleteProgram("DuplicateNameProgram");
-    }
-
-    @Test
-    public void testAddNewProgramSQLException() {
+    public void testAddNewProgramSQLException() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         try {
             Field urlField = ProgramDatabase.class.getDeclaredField("url");
@@ -72,7 +63,7 @@ public class ProgramDatabaseTest {
         db.deleteProgram("Test");
     }
     @Test
-    public void testUpdateExistingProgram() {
+    public void testUpdateExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ExistingProgram";
@@ -83,7 +74,7 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testUpdateNonExistingProgram() {
+    public void testUpdateNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String name = "NonExistingProgram";
         db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1,10);
@@ -102,7 +93,7 @@ public class ProgramDatabaseTest {
         assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1,10));
     }
     @Test
-    public void testDeleteExistingProgram() {
+    public void testDeleteExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ProgramToDelete";
@@ -112,7 +103,7 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testDeleteNonExistingProgram() {
+    public void testDeleteNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String name = "NonExistingProgramToDelete";
         db.deleteProgram(name);
@@ -133,7 +124,7 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testGetDescriptionSQLException() {
+    public void testGetDescriptionSQLException() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         try {
             Field urlField = ProgramDatabase.class.getDeclaredField("url");

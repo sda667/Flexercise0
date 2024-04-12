@@ -73,7 +73,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            throw new DatabaseException("An exercise with the same name already exists.", e);
+            throw new DatabaseException("An exercise with the same name already exists. Please use a different name for each of your exercises", e);
         }
     }
 
