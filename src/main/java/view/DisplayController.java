@@ -100,6 +100,7 @@ public class DisplayController {
         setupMusclesSuggestions();
         timerCheck();
         initializeComboBox();
+        initiliazeExercisesFromDatabaseToGrid();
     }
 
     /**
@@ -448,6 +449,7 @@ public class DisplayController {
      * @param newExercise Exercise being added
      */
     private void addExerciseToGrid(Exercise newExercise){
+
         Button newExerciseButton = new Button(newExercise.getName());
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
@@ -466,6 +468,35 @@ public class DisplayController {
             exerciseCurrentRowIndex++;
         }
     }
+    private void initiliazeExercisesFromDatabaseToGrid() {
+        try {
+            ExerciseDatabase db = new ExerciseDatabase();
+            String[] nameEx = db.getAllExercises();
+            for(String ex: nameEx){
+                Button newExerciseButton = new Button(ex);
+                newExerciseButton.setPrefWidth(100);
+                newExerciseButton.setPrefHeight(100);
+
+                //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
+
+                // Add the new button to the GridPane at the current column and row indices
+                GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
+                GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
+                exerciseGrid.getChildren().add(newExerciseButton);
+
+                // Update the column and row indices for the next button
+                exerciseCurrentColumnIndex++;
+                if (exerciseCurrentColumnIndex >= 5) {
+                    exerciseCurrentColumnIndex = 0;
+                    exerciseCurrentRowIndex++;
+                }
+            }
+        } catch (DatabaseException e) {
+            // Gérer l'exception
+            e.printStackTrace();
+        }
+    }
+
 
     /**
      * Reload exercise grid with all existing exercises
@@ -475,6 +506,7 @@ public class DisplayController {
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         for (Exercise exercise : exercises){
+            initiliazeExercisesFromDatabaseToGrid();
             addExerciseToGrid(exercise);
         }
     }
@@ -651,6 +683,4 @@ public class DisplayController {
         updateProgramGrid();
         //TODO remove from database
     }
-
-
 }

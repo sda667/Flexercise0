@@ -77,6 +77,8 @@ public class ExerciseDatabase {
         }
     }
 
+
+
     public void addExerciseToStatistics(String name) throws DatabaseException {
         /**
          * @param name The name of the exercise to add
