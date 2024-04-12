@@ -16,7 +16,7 @@ public class DatabaseException extends Exception{
 
     public DatabaseException(Throwable cause){
         super(cause);
-        alertBox.showErrorAlert("An unexpected error occured");
+        alertBox.showErrorAlert(cause.getMessage());
     }
 
     public DatabaseException(String message, Throwable cause){

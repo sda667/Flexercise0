@@ -73,11 +73,11 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            throw new DatabaseException("An exercise with the same name already exists.");
+            throw new DatabaseException("An exercise with the same name already exists.", e);
         }
     }
 
-    public void addExerciseToStatistics(String name){
+    public void addExerciseToStatistics(String name) throws DatabaseException {
         /**
          * @param name The name of the exercise to add
          */
@@ -90,11 +90,12 @@ public class ExerciseDatabase {
             pstmt.executeUpdate();
         } catch (SQLException e){
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
         }
     }
 
 
-    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) {
+    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) throws DatabaseException {
         /**
          * Update an existing exercise in the table based on its name
          *
@@ -118,16 +119,15 @@ public class ExerciseDatabase {
             int updated = pstmt.executeUpdate();
             if (updated > 0) {
                 System.out.println("Exercise updated with success !");
-            } else {
-                System.out.println("No exercise found with the specified name.");
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("There is no exercise with the specified name. Please check and use the correct exercise name", e);
         }
     }
 
 
-    public void deleteExercise(String name) {
+    public void deleteExercise(String name) throws DatabaseException {
         /**
          * Delete the exercise from the table
          *
@@ -144,6 +144,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("An error occured while trying to delete the exercise. Please check that the specified name is an existing exercise", e);
         }
     }
 
@@ -160,7 +161,7 @@ public class ExerciseDatabase {
         }
     }
 
-    public String[] getExerciseMuscles(String name) {
+    public String[] getExerciseMuscles(String name) throws DatabaseException {
         /**
          * Get the muscles used in the exercise
          *
@@ -173,12 +174,12 @@ public class ExerciseDatabase {
             return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
     }
 
 
-    public String getExerciseDescription(String name) {
+    public String getExerciseDescription(String name) throws DatabaseException {
         /**
          * Get the description of the exercise
          *
@@ -191,11 +192,11 @@ public class ExerciseDatabase {
             return pstmt.executeQuery().getString(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
     }
 
-    public int getTime(String name) {
+    public int getTime(String name) throws DatabaseException {
         /**
          * Get the given time for a timed exercise
          *
@@ -208,11 +209,11 @@ public class ExerciseDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
-    public int getSets(String name) {
+    public int getSets(String name) throws DatabaseException {
         /**
          * Get the number of sets for an exercise
          *
@@ -225,11 +226,11 @@ public class ExerciseDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
-    public int getRepetitions(String name) {
+    public int getRepetitions(String name) throws DatabaseException {
         /**
          * Get the number of repetitions for an exercise
          *
@@ -242,12 +243,12 @@ public class ExerciseDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
 
-    public String[] getAllExercises() {
+    public String[] getAllExercises() throws DatabaseException {
         /**
          * Get all the exercises present in the table
          *
@@ -262,13 +263,13 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
         return exerciseList.toArray(new String[0]);
     }
 
 
-    public String[] getAllMuscles() {
+    public String[] getAllMuscles() throws DatabaseException {
         /**
          * Get all the muscles present in the table
          *
@@ -284,7 +285,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return null;
+            throw new DatabaseException(e);
         }
         return muscleList.toArray(new String[0]);
     }

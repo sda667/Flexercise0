@@ -41,7 +41,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testDeleteExercise(){
+    public void testDeleteExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         app.deleteExercise("TestExercise");
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
