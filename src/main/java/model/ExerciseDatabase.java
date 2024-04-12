@@ -30,6 +30,7 @@ public class ExerciseDatabase {
     }
 
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
+
         /**
          * Add the first exercise to the database to get a muscle list suggestion
          *
@@ -147,7 +148,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            throw new DatabaseException("An error occured while trying to delete the exercise. Please check that the specified name is an existing exercise", e);
+            throw new DatabaseException("An error occurred while trying to delete the exercise. Please check that the specified name is an existing exercise", e);
         }
     }
 
@@ -166,7 +167,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            throw new DatabaseException("An error occured while trying to delete the exercise statistics. Please check that the specified name is/was an existing exercise", e);
+            throw new DatabaseException("An error occurred while trying to delete the exercise statistics. Please check that the specified name is/was an existing exercise", e);
         }
     }
 
@@ -234,6 +235,22 @@ public class ExerciseDatabase {
             throw new DatabaseException(e);
         }
     }
+    public boolean getTimer(String name) throws DatabaseException {
+        /**
+         * Get if it is a timer for a timed exercise
+         *
+         * @param name The name of the target exercise
+         * @return A boolean representing the timer
+         */
+        String sql = "SELECT timer FROM Exercises WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getBoolean(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
+        }
+    }
 
     public int getSets(String name) throws DatabaseException {
         /**
@@ -268,7 +285,22 @@ public class ExerciseDatabase {
             throw new DatabaseException(e);
         }
     }
-
+    public String getDifficulty(String name) throws DatabaseException {
+        /**
+         * Get the number of repetitions for an exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the number of repetitions to do
+         */
+        String sql = "SELECT difficulty FROM Exercises WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            return pstmt.executeQuery().getString(1);
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
+        }
+    }
 
     public String[] getAllExercises() throws DatabaseException {
         /**
@@ -321,6 +353,7 @@ public class ExerciseDatabase {
         // [(Un)comment these method calls for tests]
         app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
         System.out.println("Time: " + app.getTime("Test"));
+        System.out.println("Timer: " + app.getTimer("Test"));
         System.out.println("Sets: " + app.getSets("Test"));
         System.out.println("Reps: " + app.getRepetitions("Test"));
         //app.updateExercise("Test", muscles, "Update Exercise", "Beta");

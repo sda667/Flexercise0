@@ -395,6 +395,7 @@ public class DisplayController {
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
 
+
     }
 
     /**

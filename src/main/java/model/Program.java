@@ -1,9 +1,11 @@
 package model;
 
+import controller.DatabaseException;
 import javafx.scene.control.ListView;
 
-import java.util.HashMap;
-import java.util.Map;
+
+import java.util.Arrays;
+import java.util.List;
 
 
 
@@ -79,15 +81,25 @@ public class Program {
     public ListView<Exercise> getProgramExercises() {
         return programExercises;
     }
-    public void setProgramExercises(String [] exerciseNames){
-        Map<String, Exercise> map = new HashMap<>();
-        for (Exercise exercise : programExercises.getItems()) {
-            map.put(exercise.getName(), exercise);
+    public void setProgramExercises() throws DatabaseException {
+        ExerciseDatabase newDb = new ExerciseDatabase();
+        for (String exerciseOldName : this.getExerciseList()) {
+            String exerciseName = Arrays.toString(exerciseOldName.split("\n"));
+            if (!exerciseName.contains("null")){
+            Exercise newExercise = new Exercise(exerciseName, newDb.getExerciseDescription(exerciseName), newDb.getDifficulty(exerciseName), List.of(newDb.getExerciseMuscles(exerciseName)),newDb.getTimer(exerciseName),newDb.getTime(exerciseName),newDb.getSets(exerciseName),newDb.getRepetitions(exerciseName) );
+            programExercises.getItems().add(newExercise);}
+            else{
+                System.out.println("exercise name doesnt exist in the DB \n"); //do a try catch
+            }
         }
         //for (String name : exerciseNames){
             //TODO: compare exercises names with the db and take the whole exercise and save it in program to access it from
             // session (important lines: controller/MainController.java l42 view/DisplayController.java l568 l548 l378
         //}
 
-}}
+    }
+
+
+
+}
 
