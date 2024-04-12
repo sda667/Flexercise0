@@ -502,14 +502,20 @@ public class DisplayController {
     /**
      * Reload exercise grid with all existing exercises
      */
-    private void updateExerciseGrid(){
+    private void updateExerciseGrid() throws DatabaseException {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        for (Exercise exercise : exercises){
-            initiliazeExercisesFromDatabaseToGrid();
-            addExerciseToGrid(exercise);
+        ExerciseDatabase db =  new ExerciseDatabase();
+        List<Exercise> excerice = db.getExercises();
+
+        for(Exercise exercice : excerice){
+            addExerciseToGrid(exercice);
         }
+
+//        for (Exercise exercise : exercises){
+//            addExerciseToGrid(exercise);
+//        }
     }
 
     /**
@@ -655,7 +661,7 @@ public class DisplayController {
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
-    public void modifyExercise() {
+    public void modifyExercise() throws DatabaseException {
         showNewExercisePane();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());

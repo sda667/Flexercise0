@@ -184,6 +184,32 @@ public class ExerciseDatabase {
         }
     }
 
+    public List<Exercise> getExercises() throws DatabaseException {
+        List<Exercise> exercises = new ArrayList<>();
+        String sql = "SELECT name, description, difficulty, muscles, timer, time, sets, reps FROM Exercises";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                String exerciseName = rs.getString("name");
+                String description = rs.getString("description");
+                String difficulty = rs.getString("difficulty");
+                List<String> muscles = Arrays.asList(rs.getString("muscles").split(",")); // Suppose que muscles est une liste séparée par des virgules dans la base de données
+                boolean timer = rs.getBoolean("timer");
+                int time = rs.getInt("time");
+                int sets = rs.getInt("sets");
+                int reps = rs.getInt("reps");
+
+                Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, timer, time, sets, reps);
+                exercises.add(exercise);
+            }
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
+        }
+        return exercises;
+    }
+
+
     public String[] getExerciseMuscles(String name) throws DatabaseException {
         /**
          * Get the muscles used in the exercise
