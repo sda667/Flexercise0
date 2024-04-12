@@ -133,13 +133,27 @@ public class StatisticDatabase {
         return totalTime/totalSets;
     }
 
+
+    public int averageTimePerRep(String name){
+        /**
+         * Calculating the average time took for a repetition of the target exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the average time calculated
+         */
+        int totalTime = getTotalTime(name);
+        int totalReps = getTotalRepetitions(name);
+        return totalTime/totalReps;
+    }
+
     public static void main (String[] args) {
         StatisticDatabase stats = new StatisticDatabase();
 
         // [(Un)comment these method calls for tests]
         stats.updateStatistics("Test",5, 10, 20);
         System.out.println("AverageReps: " + stats.averageRepsPerSet("Test"));
-        System.out.println("AverageTime: " + stats.averageTimePerSet("Test"));
+        System.out.println("AverageTimeSet: " + stats.averageTimePerSet("Test"));
+        System.out.println("AverageTimeRep: " + stats.averageTimePerRep("Test"));
         stats.clearStatisticsTable();
 
     }
