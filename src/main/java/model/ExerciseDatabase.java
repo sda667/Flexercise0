@@ -139,12 +139,32 @@ public class ExerciseDatabase {
             int deleted = pstmt.executeUpdate();
             if (deleted > 0) {
                 System.out.println("Exercise deleted with success !");
+                deleteFromStatistic(name);
             } else {
                 System.out.println("No exercise found with the specified name.");
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("An error occured while trying to delete the exercise. Please check that the specified name is an existing exercise", e);
+        }
+    }
+
+    public void deleteFromStatistic(String name) throws DatabaseException {
+        /**
+         * Delete the exercise from the statistic table
+         *
+         * @param name The name of the exercise to delete
+         */
+        String sql = "DELETE FROM Statistics WHERE exercise = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            int deleted = pstmt.executeUpdate();
+            if (deleted > 0) {
+                System.out.println("Exercise statistics deleted with success !");
+            }
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("An error occured while trying to delete the exercise statistics. Please check that the specified name is/was an existing exercise", e);
         }
     }
 
@@ -297,7 +317,7 @@ public class ExerciseDatabase {
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        app.addFirstExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
+        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
         System.out.println("Time: " + app.getTime("Test"));
         System.out.println("Sets: " + app.getSets("Test"));
         System.out.println("Reps: " + app.getRepetitions("Test"));
@@ -306,6 +326,7 @@ public class ExerciseDatabase {
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
         app.clearExercisesTable();
+        //app.deleteExercise("Test");
         ExerciseDatabase db = new ExerciseDatabase();
 
         String[] name_list = db.getAllExercises();
