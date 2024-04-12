@@ -297,6 +297,7 @@ public class DisplayController {
         this.updateExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
         //TODO update database
+
         resetExerciseFields();
     }
 

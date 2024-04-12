@@ -264,5 +264,11 @@ public class ExerciseDatabase {
         System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
         app.deleteExercise("Test");
+        ExerciseDatabase db = new ExerciseDatabase();
+
+        String[] name_list = db.getAllExercises();
+        for (String p: name_list){
+            System.out.println(p);
+        }
     }
 }

@@ -129,15 +129,24 @@ public class ProgramDatabase {
     }
 
 
+
     public static void main (String[] args) {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1", "Pause1", "Exercise2", "Pause2"};
-
-        // [(Un)comment these method calls for tests]
+//
+//        // [(Un)comment these method calls for tests]
         db.addNewProgram("Test", exercises, "Test Program", 1,10);
-        db.updateProgram("Test", exercises, "Update Program", 0,10);
-        System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
-        System.out.println("Description: " + db.getDescription("Test"));
-        db.deleteProgram("Test");
+//        db.updateProgram("Test", exercises, "Update Program", 0,10);
+//        System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
+//        System.out.println("Description: " + db.getDescription("Test"));
+//        db.deleteProgram("Test");
+
+        String[] description = db.getExercises("Test");
+
+        for(String p:description)
+            System.out.println(p);
+
+
+
     }
 }
