@@ -41,6 +41,19 @@ public class StatisticDatabase {
         }
     }
 
+    public void clearStatisticsTable() {
+        /**
+         * Delete all exercises from the table.
+         */
+        String sql = "DELETE FROM Statistics";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            int deleted = pstmt.executeUpdate();
+            System.out.println(deleted + " exercises statistics deleted with success !");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
 
     public int getTotalSets(String name) {
         /**
@@ -100,7 +113,7 @@ public class StatisticDatabase {
       * Calculating the average repetitions done by a set of the target exercise
       *
       * @param name The name of the target exercise
-      * @return An integer representing the average calculated
+      * @return An integer representing the average repetitions calculated
       */
      int totalSets = getTotalSets(name);
      int totalReps = getTotalRepetitions(name);
@@ -108,12 +121,26 @@ public class StatisticDatabase {
     }
 
 
+    public int averageTimePerSet(String name){
+        /**
+         * Calculating the average time took for a set of the target exercise
+         *
+         * @param name The name of the target exercise
+         * @return An integer representing the average time calculated
+         */
+        int totalSets = getTotalSets(name);
+        int totalTime = getTotalTime(name);
+        return totalTime/totalSets;
+    }
+
     public static void main (String[] args) {
         StatisticDatabase stats = new StatisticDatabase();
 
         // [(Un)comment these method calls for tests]
-        stats.updateStatistics("Test",5, 27, 20);
-        System.out.println("Average: " + stats.averageRepsPerSet("Test"));
+        stats.updateStatistics("Test",5, 10, 20);
+        System.out.println("AverageReps: " + stats.averageRepsPerSet("Test"));
+        System.out.println("AverageTime: " + stats.averageTimePerSet("Test"));
+        stats.clearStatisticsTable();
 
     }
 }

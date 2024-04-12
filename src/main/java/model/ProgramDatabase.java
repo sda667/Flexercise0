@@ -92,6 +92,19 @@ public class ProgramDatabase {
         }
     }
 
+    public void clearProgramTable() {
+        /**
+         * Delete all exercises from the table.
+         */
+        String sql = "DELETE FROM Programs";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            int deleted = pstmt.executeUpdate();
+            System.out.println(deleted + " programs deleted with success !");
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+        }
+    }
+
 
     public String getDescription(String name) {
         /**
@@ -139,7 +152,7 @@ public class ProgramDatabase {
 //        db.updateProgram("Test", exercises, "Update Program", 0,10);
 //        System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
 //        System.out.println("Description: " + db.getDescription("Test"));
-        db.deleteProgram("Test");
+        db.clearProgramTable();
 
         String[] description = db.getExercises("Test");
 
