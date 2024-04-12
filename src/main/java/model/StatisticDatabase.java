@@ -95,11 +95,25 @@ public class StatisticDatabase {
     }
 
 
+    public int averageRepsPerSet(String name){
+     /**
+      * Calculating the average repetitions done by a set of the target exercise
+      *
+      * @param name The name of the target exercise
+      * @return An integer representing the average calculated
+      */
+     int totalSets = getTotalSets(name);
+     int totalReps = getTotalRepetitions(name);
+     return totalReps/totalSets;
+    }
+
+
     public static void main (String[] args) {
         StatisticDatabase stats = new StatisticDatabase();
 
         // [(Un)comment these method calls for tests]
-        stats.updateStatistics("Test",1, 10, 20);
+        stats.updateStatistics("Test",5, 27, 20);
+        System.out.println("Average: " + stats.averageRepsPerSet("Test"));
 
     }
 }
