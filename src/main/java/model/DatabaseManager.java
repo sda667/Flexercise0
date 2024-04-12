@@ -89,6 +89,7 @@ public class DatabaseManager {
         String sql = """
                 CREATE TABLE IF NOT EXISTS Statistics (
                  exercise text PRIMARY KEY,
+                 sets INTEGER NOT NULL,
                  repetitions INTEGER NOT NULL,
                  time INTEGER NOT NULL
                 );"""; //Fields for the table values
