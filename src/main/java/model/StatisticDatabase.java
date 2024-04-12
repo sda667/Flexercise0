@@ -1,4 +1,6 @@
 package model;
+import controller.DatabaseException;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
@@ -12,7 +14,7 @@ public class StatisticDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
-    public void updateStatistics(String exerciseName,int set, int rep,  int timeNumber) {
+    public void updateStatistics(String exerciseName,int set, int rep,  int timeNumber) throws DatabaseException {
         /**
          * Update an existing program in the table based on its name
          *
@@ -38,6 +40,7 @@ public class StatisticDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
         }
     }
 
@@ -55,7 +58,7 @@ public class StatisticDatabase {
     }
 
 
-    public int getTotalSets(String name) {
+    public int getTotalSets(String name) throws DatabaseException {
         /**
          * Get the actual number of sets done for an exercise
          *
@@ -68,11 +71,11 @@ public class StatisticDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
-    public int getTotalRepetitions(String name) {
+    public int getTotalRepetitions(String name) throws DatabaseException {
         /**
          * Get the actual number of repetitions done for an exercise
          *
@@ -85,12 +88,12 @@ public class StatisticDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
 
-    public int getTotalTime(String name) {
+    public int getTotalTime(String name) throws DatabaseException {
         /**
          * Get the actual time passed on the exercise
          *
@@ -103,12 +106,12 @@ public class StatisticDatabase {
             return pstmt.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
-            return 0;
+            throw new DatabaseException(e);
         }
     }
 
 
-    public int averageRepsPerSet(String name){
+    public int averageRepsPerSet(String name) throws DatabaseException {
      /**
       * Calculating the average repetitions done by a set of the target exercise
       *
@@ -121,7 +124,7 @@ public class StatisticDatabase {
     }
 
 
-    public int averageTimePerSet(String name){
+    public int averageTimePerSet(String name) throws DatabaseException {
         /**
          * Calculating the average time took for a set of the target exercise
          *
@@ -134,7 +137,7 @@ public class StatisticDatabase {
     }
 
 
-    public int averageTimePerRep(String name){
+    public int averageTimePerRep(String name) throws DatabaseException {
         /**
          * Calculating the average time took for a repetition of the target exercise
          *
@@ -146,7 +149,7 @@ public class StatisticDatabase {
         return totalTime/totalReps;
     }
 
-    public static void main (String[] args) {
+    public static void main (String[] args) throws DatabaseException {
         StatisticDatabase stats = new StatisticDatabase();
 
         // [(Un)comment these method calls for tests]

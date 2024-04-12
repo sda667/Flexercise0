@@ -1,5 +1,6 @@
 package view;
 
+import controller.DatabaseException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -90,7 +91,7 @@ public class DisplayController {
     }
 
     public interface DisplayListener {
-        void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps);
+        void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
         void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel);
     }
@@ -98,7 +99,7 @@ public class DisplayController {
      * Connects to database and performs all initializing functions
      */
     @FXML
-    public void initialize() {
+    public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
     }
@@ -106,7 +107,7 @@ public class DisplayController {
     /**
      * Set up the muscles suggestions
      */
-    private void setupMusclesSuggestions() {
+    private void setupMusclesSuggestions() throws DatabaseException {
         List<String> suggestions = getSuggestions();
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
         setupMusclesAutoCompletion(suggestionListView);
@@ -131,7 +132,11 @@ public class DisplayController {
     private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
         exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             autoCompleteVariable = newValue;
-            filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
+            try {
+                filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
+            } catch (DatabaseException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
@@ -165,7 +170,7 @@ public class DisplayController {
      * @param filter The letter in the text field of muscle
      * @param suggestionListView List of the default muscles
      */
-    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) {
+    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
                 .collect(Collectors.toList());
@@ -177,7 +182,7 @@ public class DisplayController {
      * @return List of default muscles suggestions
      */
     @NotNull
-    private static List<String> getSuggestions() {
+    private static List<String> getSuggestions() throws DatabaseException {
         ExerciseDatabase database = new ExerciseDatabase();
 
         // Add a listener to the textProperty of workedMusclesTextField
@@ -185,7 +190,7 @@ public class DisplayController {
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        database.addNewExercise("FirstTest", muscles_list, "Blank Exercise", "Easy",true,10,0,0);
+        database.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy",true,10,0,0);
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
         return Arrays.asList(database.getAllMuscles());
@@ -306,7 +311,7 @@ public class DisplayController {
      * Gather inputs and save exercise
      */
     @FXML
-    protected void saveExercise() {
+    protected void saveExercise() throws DatabaseException {
         if (!isAnyExerciseFieldEmpty()) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
