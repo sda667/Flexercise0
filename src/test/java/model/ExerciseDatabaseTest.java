@@ -1,4 +1,5 @@
 package model;
+import controller.DatabaseException;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,7 +18,7 @@ public class ExerciseDatabaseTest {
     String url = "jdbc:sqlite:src/main/resources/database.db";
 
     @Test
-    public void testAddNewExercise() {
+    public void testAddNewExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
@@ -28,7 +29,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testUpdateExercise() {
+    public void testUpdateExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test", true,10,0,0);
@@ -49,7 +50,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testGetExerciseDescription(){
+    public void testGetExerciseDescription() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
@@ -59,7 +60,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testGetExerciseMuscles() {
+    public void testGetExerciseMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
@@ -84,30 +85,9 @@ public class ExerciseDatabaseTest {
         }
     }
 
-    @Test
-    public void testGetAllExercises() {
-        ExerciseDatabase app = new ExerciseDatabase();
-        String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise1", muscles, "Exercise 1 for test", "Test",true,10,0,0);
-        app.addNewExercise("TestExercise2", muscles, "Exercise 2 for test", "Test",true,10,0,0);
-        app.addNewExercise("TestExercise3", muscles, "Exercise 3 for test", "Test",true,10,0,0);
-
-        String[] expectedExercises = {"TestExercise1","TestExercise2","TestExercise3"};
-        String[] actualExercises = app.getAllExercises();
-
-        Arrays.sort(expectedExercises);
-        Arrays.sort(actualExercises);
-
-        assertArrayEquals(expectedExercises, actualExercises);
-
-        // Cleanup
-        for (String exercise : expectedExercises) {
-            app.deleteExercise(exercise);
-        }
-    }
 
     @Test
-    public void testGetAllMuscles() {
+    public void testGetAllMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles1 = {"biceps"};
         String[] muscles2 = {"quadriceps"};

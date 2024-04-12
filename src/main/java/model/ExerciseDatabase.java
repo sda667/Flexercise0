@@ -1,4 +1,6 @@
 package model;
+import controller.DatabaseException;
+
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,8 +16,43 @@ public class ExerciseDatabase {
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
+    public int prepareStatement(String name, String[] muscles, String description, String difficulty, boolean timer, int time, int sets, int reps, ArrayUtil util, PreparedStatement pstmt) throws SQLException {
+        pstmt.setString(1, name);
+        String musclesStr = util.arrayToString(muscles);
+        pstmt.setString(2, musclesStr);
+        pstmt.setString(3, description);
+        pstmt.setString(4, difficulty);
+        pstmt.setString(5, String.valueOf(timer));
+        pstmt.setString(6, String.valueOf(time));
+        pstmt.setString(7, String.valueOf(sets));
+        pstmt.setString(8, String.valueOf(reps));
+        return pstmt.executeUpdate();
+    }
 
-    public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) {
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
+        /**
+         * Add the first exercise to the database to get a muscle list suggestion
+         *
+         * @param name The name of the exercise
+         * @param muscles A list of the muscles used for this exercise
+         * @param description The description on the exercise
+         * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
+         */
+        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+        ArrayUtil util = new ArrayUtil();
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, pstmt);
+            if (created > 0) {
+                System.out.println("The exercise containing the muscle list has been added");
+                addExerciseToStatistics(name);
+            }
+        } catch (SQLException e) {
+            System.out.println("The exercise containing the muscles list already exists");
+        }
+    }
+
+
+    public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
         /**
          * Add a new program to the database with the given parameters
          *
@@ -27,17 +64,7 @@ public class ExerciseDatabase {
         String sql = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setString(1, name);
-            String musclesStr = util.arrayToString(muscles);
-            pstmt.setString(2, musclesStr);
-            pstmt.setString(3, description);
-            pstmt.setString(4, difficulty);
-            pstmt.setString(5, String.valueOf(timer));
-            pstmt.setString(6, String.valueOf(time));
-            pstmt.setString(7, String.valueOf(sets));
-            pstmt.setString(8, String.valueOf(reps));
-
-            int created = pstmt.executeUpdate();
+            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, pstmt);
             if (created > 0) {
                 System.out.println("New exercise added with success !");
                 addExerciseToStatistics(name);
@@ -46,6 +73,7 @@ public class ExerciseDatabase {
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException("An exercise with the same name already exists.");
         }
     }
 
@@ -263,12 +291,12 @@ public class ExerciseDatabase {
 
 
 
-    public static void main (String[] args) {
+    public static void main (String[] args) throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"Muscle1", "Muscle2", "Muscle3"};
 
         // [(Un)comment these method calls for tests]
-        app.addNewExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
+        app.addFirstExercise("Test", muscles, "Test Exercise", "Alpha",false,0,3,15);
         System.out.println("Time: " + app.getTime("Test"));
         System.out.println("Sets: " + app.getSets("Test"));
         System.out.println("Reps: " + app.getRepetitions("Test"));
