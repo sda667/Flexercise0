@@ -391,6 +391,13 @@ public class DisplayController {
             int pause = Integer.parseInt(pauseTextField.getText());
             listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
         }
+        //Show the program menu
+        exerciseMenu.setVisible(false);
+        programMenu.setVisible(true);
+        sessionMenu.setVisible(false);
+        programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
+
     }
 
     /**
@@ -557,12 +564,13 @@ public class DisplayController {
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
+        System.out.print("hello");
         if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
-            System.out.println(lastProgramSelected.getExerciseList().length);
+            System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
 
         }
-        for (Exercise entry:lastProgramSelected.getProgramExercises().getItems())
-           System.out.println("al");
+        for (Exercise exercise:lastProgramSelected.getProgramExercises().getItems())
+            System.out.println(exercise.getName());
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
