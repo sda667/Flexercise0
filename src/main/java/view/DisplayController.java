@@ -1,6 +1,7 @@
 package view;
 
 import controller.DatabaseException;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -13,10 +14,7 @@ import model.ExerciseDatabase;
 import model.Program;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -101,6 +99,7 @@ public class DisplayController {
     public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
+        initializeComboBox();
     }
 
     /**
@@ -296,12 +295,10 @@ public class DisplayController {
      * @param currentExercise The exercise to be added.
      */
     @FXML
-    public void addExercise(Exercise currentExercise) {
+    public void addExercise(Exercise currentExercise) throws DatabaseException {
         this.exercises.add(currentExercise);
         this.updateExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
-        //TODO update database
-
         resetExerciseFields();
     }
 
@@ -371,7 +368,6 @@ public class DisplayController {
     public void addProgram(Program currentProgram) {
             this.programs.add(currentProgram);
             this.addProgramToGrid(currentProgram);
-            //TODO update database
             resetProgramFields();
     }
 
@@ -567,10 +563,10 @@ public class DisplayController {
         System.out.print("hello");
         if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
             System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
-
         }
-        for (Exercise exercise:lastProgramSelected.getProgramExercises().getItems())
-            System.out.println(exercise.getName());
+        for (String exercise:lastProgramSelected.getExerciseList())
+            System.out.println(exercise);
+        System.out.println("test");
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
@@ -596,16 +592,29 @@ public class DisplayController {
      * Add new exercise to list of known exercises that can be selected when creating a program
      * @param newExercise Exercise to be added
      */
-    private void updateExerciseListComboBox(Exercise newExercise){
+    private void updateExerciseListComboBox(Exercise newExercise)  {
+
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
 
+        Platform.runLater(() -> {
+            programExerciseListComboBox.getItems().add(newExercise.getName());
+        });
+
+
     }
+
+    private void initializeComboBox() throws DatabaseException {
+        ExerciseDatabase db = new ExerciseDatabase();
+        String[] allExcerciceDb = db.getAllExercises();
+        programExerciseListComboBox.getItems().addAll(allExcerciceDb);
+    }
+
 
     /**
      * Visually update which exercises have been selected for a program
      */
-    public void updateSelectedExercisesList() {
+    public void updateSelectedExercisesList(){
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
     }
 
@@ -642,4 +651,6 @@ public class DisplayController {
         updateProgramGrid();
         //TODO remove from database
     }
+
+
 }
