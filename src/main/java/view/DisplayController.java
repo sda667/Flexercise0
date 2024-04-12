@@ -8,7 +8,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
-import javafx.util.Pair;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
@@ -93,7 +92,7 @@ public class DisplayController {
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
-        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel);
+        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
     }
     /**
      * Connects to database and performs all initializing functions
@@ -381,7 +380,7 @@ public class DisplayController {
      * Gather inputs and save program
      */
     @FXML
-    protected void saveProgram(){
+    protected void saveProgram() throws DatabaseException {
         /*
         Check if any field is empty and if not, add the program to the list
          */

@@ -9,10 +9,10 @@ import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
+import model.ProgramDatabase;
 import view.DisplayController;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 public class MainController extends Application implements DisplayController.DisplayListener {
@@ -41,9 +41,11 @@ public class MainController extends Application implements DisplayController.Dis
         displayController.addExercise(exercise);
     }
 
-    public void saveProgram(String name, String description, int difficulty, int pause, Label programExerciseListLabel) {
-        Program program = new Program(name, description, difficulty, pause);
+    public void saveProgram(String programName, String description, int difficulty, int pause, Label programExerciseListLabel) throws DatabaseException {
+        Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseList(programExerciseListLabel.getText().split("\n"));
+        ProgramDatabase db = new ProgramDatabase();
+        db.addNewProgram(program.getName(), program.getExerciseList(), program.getDescription(), difficulty, pause);
         displayController.addProgram(program);
     }
 }
