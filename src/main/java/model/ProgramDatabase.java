@@ -139,7 +139,7 @@ public class ProgramDatabase {
 //        db.updateProgram("Test", exercises, "Update Program", 0,10);
 //        System.out.println("All Exercises: " + Arrays.toString(db.getExercises("Test")));
 //        System.out.println("Description: " + db.getDescription("Test"));
-//        db.deleteProgram("Test");
+        db.deleteProgram("Test");
 
         String[] description = db.getExercises("Test");
 

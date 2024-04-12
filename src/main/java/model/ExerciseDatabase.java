@@ -53,11 +53,12 @@ public class ExerciseDatabase {
         /**
          * @param name The name of the exercise to add
          */
-        String sql = "INSERT INTO Statistics(exercise, reps, time) VALUES(?,?,?)";
+        String sql = "INSERT INTO Statistics(exercise, sets, repetitions, time) VALUES(?,?,?,?)";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)){
             pstmt.setString(1, name);
             pstmt.setInt(2, 0);
             pstmt.setInt(3, 0);
+            pstmt.setInt(4, 0);
             pstmt.executeUpdate();
         } catch (SQLException e){
             System.out.println("An error occurred during the process: " + e.getMessage());
