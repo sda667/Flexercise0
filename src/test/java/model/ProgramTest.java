@@ -1,5 +1,6 @@
 package model;
 
+import javafx.scene.control.ListView;
 import javafx.util.Pair;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -56,36 +57,29 @@ class ProgramTest {
 
     @Test
     public void testAddExercise() {
-        program.addExercise(exercise1, 30, 10);
-        program.addExercise(exercise2, 60, 15);
+        program.addExercise(exercise1);
+        program.addExercise(exercise2);
 
-        Map<Exercise, Pair<Integer, Integer>> exerciseDetails = program.getExerciseDetails();
+        ListView<Exercise> programExercise = program.getProgramExercises();
 
-        assertEquals(2, exerciseDetails.size());
-        assertTrue(exerciseDetails.containsKey(exercise1));
-        assertTrue(exerciseDetails.containsKey(exercise2));
+        assertEquals(2, programExercise.getItems().size());
+        assertTrue(programExercise.getItems().contains(exercise1));
+        assertTrue(programExercise.getItems().contains(exercise2));
 
-        Pair<Integer, Integer> exercise1Details = exerciseDetails.get(exercise1);
-        assertEquals(30, (int)exercise1Details.getKey());
-        assertEquals(10, (int)exercise1Details.getValue());
-
-        Pair<Integer, Integer> exercise2Details = exerciseDetails.get(exercise2);
-        assertEquals(60, (int)exercise2Details.getKey());
-        assertEquals(15, (int)exercise2Details.getValue());
     }
 
     @Test
     public void testRemoveExercise() {
-        program.addExercise(exercise1, 30, 10);
-        program.addExercise(exercise2, 60, 15);
+        program.addExercise(exercise1);
+        program.addExercise(exercise2);
 
         program.removeExercise(exercise1);
 
-        Map<Exercise, Pair<Integer, Integer>> exerciseDetails = program.getExerciseDetails();
+        ListView<Exercise> programExercise = program.getProgramExercises();
 
-        assertEquals(1, exerciseDetails.size());
-        assertFalse(exerciseDetails.containsKey(exercise1));
-        assertTrue(exerciseDetails.containsKey(exercise2));
+        assertEquals(1, programExercise.getItems().size());
+        assertFalse(programExercise.getItems().contains(exercise1));
+        assertTrue(programExercise.getItems().contains(exercise2));
     }
 
     @Test

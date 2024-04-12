@@ -7,6 +7,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
+import javafx.util.Pair;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
@@ -15,10 +16,12 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 
 public class DisplayController {
+    public ListView<String> exerciseListView;
     public TextField pauseTextField;
     public TextField setsTextField;
     public TextField timeTextField;
@@ -294,6 +297,7 @@ public class DisplayController {
         this.updateExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
         //TODO update database
+
         resetExerciseFields();
     }
 
@@ -539,7 +543,6 @@ public class DisplayController {
     }
 
 
-
     /**
      * Change view to program menu
      */
@@ -550,6 +553,12 @@ public class DisplayController {
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
+        if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
+            System.out.println(lastProgramSelected.getExerciseList().length);
+
+        }
+        for (Exercise entry:lastProgramSelected.getProgramExercises().getItems())
+           System.out.println("al");
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
@@ -578,6 +587,7 @@ public class DisplayController {
     private void updateExerciseListComboBox(Exercise newExercise){
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
+
     }
 
     /**

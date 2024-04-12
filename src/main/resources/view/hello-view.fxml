@@ -150,6 +150,7 @@
 
             <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false">
                 <Label fx:id="sessionDetailsLabel" />
+                <ListView fx:id="exerciseListView" VBox.vgrow="ALWAYS"/>
 
             </VBox>
         </StackPane>

@@ -1,24 +1,27 @@
 package model;
 
-import javafx.util.Pair;
+import javafx.scene.control.ListView;
 
 import java.util.HashMap;
 import java.util.Map;
 
+
+
 public class Program {
+
     private String title;
     private String description;
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
 
     private String[] exerciseList; //Only the names of the exercises
     private int pause;
-    private final Map<Exercise, Pair<Integer, Integer>> exerciseDetails; // Mapping each exercise to its rest and repetitions.
+    private final ListView<Exercise> programExercises;
 
     public Program(String title, String description, int difficulty, int pause) {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.exerciseDetails = new HashMap<>();
+        this.programExercises = new ListView<>();
         this.pause = pause;
     }
 
@@ -48,16 +51,13 @@ public class Program {
     }
 
     // Methods for managing exercise details.
-    public Map<Exercise, Pair<Integer, Integer>> getExerciseDetails() {
-        return exerciseDetails;
-    }
 
-    public void addExercise(Exercise exercise, int restTime, int repetitions) {
-        this.exerciseDetails.put(exercise, new Pair<>(restTime, repetitions));
+    public void addExercise(Exercise exercise) {
+        this.programExercises.getItems().add(exercise);
     }
 
     public void removeExercise(Exercise exercise) {
-        this.exerciseDetails.remove(exercise);
+        this.programExercises.getItems().remove(exercise);
     }
 
     public void setExerciseList(String[] exerciseList){
@@ -75,5 +75,19 @@ public class Program {
     public void setPause(int pause) {
         this.pause = pause;
     }
-}
+
+    public ListView<Exercise> getProgramExercises() {
+        return programExercises;
+    }
+    public void setProgramExercises(String [] exerciseNames){
+        Map<String, Exercise> map = new HashMap<>();
+        for (Exercise exercise : programExercises.getItems()) {
+            map.put(exercise.getName(), exercise);
+        }
+        //for (String name : exerciseNames){
+            //TODO: compare exercises names with the db and take the whole exercise and save it in program to access it from
+            // session (important lines: controller/MainController.java l42 view/DisplayController.java l568 l548 l378
+        //}
+
+}}
 
