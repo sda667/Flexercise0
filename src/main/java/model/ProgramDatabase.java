@@ -2,8 +2,11 @@ package model;
 import controller.DatabaseException;
 
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class ProgramDatabase {
@@ -119,6 +122,26 @@ public class ProgramDatabase {
             System.out.println(e.getMessage());
             throw new DatabaseException(e);
         }
+    }
+
+    /**
+     * Get all the programs present in the table
+     *
+     * @return An array of strings representing every program
+     */
+    public String[] getAllPrograms() throws DatabaseException {
+        String sql = "SELECT name FROM Programs";
+        List<String> programList = new ArrayList<>();
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            ResultSet resultSet = pstmt.executeQuery();
+            while (resultSet.next()) {
+                programList.add(resultSet.getString("name"));
+            }
+        } catch (SQLException e) {
+            System.out.println("An error occurred during the process: " + e.getMessage());
+            throw new DatabaseException(e);
+        }
+        return programList.toArray(new String[0]);
     }
 
 
