@@ -153,6 +153,7 @@ public class ExerciseDatabase {
         }
     }
 
+
         /**
          * Delete the exercise from the statistic table
          *
