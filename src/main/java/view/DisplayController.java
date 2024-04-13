@@ -12,6 +12,7 @@ import javafx.stage.Popup;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
+import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -80,6 +81,8 @@ public class DisplayController {
     private int exerciseCurrentRowIndex = 0;
     private int programCurrentColumnIndex = 0;
     private int programCurrentRowIndex = 0;
+    private ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private ProgramDatabase programDatabase = new ProgramDatabase();
 
     private DisplayListener listener;
 
@@ -181,18 +184,17 @@ public class DisplayController {
      * @return List of default muscles suggestions
      */
     @NotNull
-    private static List<String> getSuggestions() throws DatabaseException {
-        ExerciseDatabase database = new ExerciseDatabase();
+    private  List<String> getSuggestions() throws DatabaseException {
 
         // Add a listener to the textProperty of workedMusclesTextField
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        database.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy",true,10,0,0);
+        exerciseDatabase.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy",true,10,0,0);
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
-        return Arrays.asList(database.getAllMuscles());
+        return Arrays.asList(exerciseDatabase.getAllMuscles());
     }
 
     /**
@@ -471,25 +473,26 @@ public class DisplayController {
     }
     private void initiliazeExercisesFromDatabaseToGrid() {
         try {
-            ExerciseDatabase db = new ExerciseDatabase();
-            String[] nameEx = db.getAllExercises();
-            for(String ex: nameEx){
-                Button newExerciseButton = new Button(ex);
-                newExerciseButton.setPrefWidth(100);
-                newExerciseButton.setPrefHeight(100);
+            String[] nameEx = exerciseDatabase.getAllExercises();
+            for(String ex: nameEx) {
+                if (!Objects.equals(ex, "FirstTest")) {
+                    Button newExerciseButton = new Button(ex);
+                    newExerciseButton.setPrefWidth(100);
+                    newExerciseButton.setPrefHeight(100);
 
-                //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
+                    //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
 
-                // Add the new button to the GridPane at the current column and row indices
-                GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
-                GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
-                exerciseGrid.getChildren().add(newExerciseButton);
+                    // Add the new button to the GridPane at the current column and row indices
+                    GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
+                    GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
+                    exerciseGrid.getChildren().add(newExerciseButton);
 
-                // Update the column and row indices for the next button
-                exerciseCurrentColumnIndex++;
-                if (exerciseCurrentColumnIndex >= 5) {
-                    exerciseCurrentColumnIndex = 0;
-                    exerciseCurrentRowIndex++;
+                    // Update the column and row indices for the next button
+                    exerciseCurrentColumnIndex++;
+                    if (exerciseCurrentColumnIndex >= 5) {
+                        exerciseCurrentColumnIndex = 0;
+                        exerciseCurrentRowIndex++;
+                    }
                 }
             }
         } catch (DatabaseException e) {
@@ -506,8 +509,7 @@ public class DisplayController {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        ExerciseDatabase db =  new ExerciseDatabase();
-        List<Exercise> excerice = db.getExercises();
+        List<Exercise> excerice = exerciseDatabase.getExercises();
 
         for(Exercise exercice : excerice){
             addExerciseToGrid(exercice);
@@ -644,8 +646,7 @@ public class DisplayController {
     }
 
     private void initializeComboBox() throws DatabaseException {
-        ExerciseDatabase db = new ExerciseDatabase();
-        String[] allExcerciceDb = db.getAllExercises();
+        String[] allExcerciceDb = exerciseDatabase.getAllExercises();
         programExerciseListComboBox.getItems().addAll(allExcerciceDb);
     }
 
