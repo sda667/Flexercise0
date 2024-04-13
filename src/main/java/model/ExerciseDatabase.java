@@ -8,6 +8,7 @@ import java.sql.PreparedStatement;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class ExerciseDatabase {
     /**
@@ -339,7 +340,9 @@ public class ExerciseDatabase {
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             ResultSet resultSet = pstmt.executeQuery();
             while (resultSet.next()) {
-                exerciseList.add(resultSet.getString("name"));
+                if (!Objects.equals(resultSet.getString("name"), "FirstTest")) {
+                    exerciseList.add(resultSet.getString("name"));
+                }
             }
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());

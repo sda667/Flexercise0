@@ -681,12 +681,6 @@ public class DisplayController {
 
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
-
-        Platform.runLater(() -> {
-            programExerciseListComboBox.getItems().add(newExercise.getName());
-        });
-
-
     }
 
     private void initializeComboBox() throws DatabaseException {
