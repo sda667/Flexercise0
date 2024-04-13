@@ -452,23 +452,24 @@ public class DisplayController {
      * @param newExercise Exercise being added
      */
     private void addExerciseToGrid(Exercise newExercise){
+        if (!Objects.equals(newExercise.getName(), "FirstTest")) {
+            Button newExerciseButton = new Button(newExercise.getName());
+            newExerciseButton.setPrefWidth(100);
+            newExerciseButton.setPrefHeight(100);
 
-        Button newExerciseButton = new Button(newExercise.getName());
-        newExerciseButton.setPrefWidth(100);
-        newExerciseButton.setPrefHeight(100);
+            newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
 
-        newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
+            // Add the new button to the GridPane at the current column and row indices
+            GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
+            GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
+            exerciseGrid.getChildren().add(newExerciseButton);
 
-        // Add the new button to the GridPane at the current column and row indices
-        GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
-        GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
-        exerciseGrid.getChildren().add(newExerciseButton);
-
-        // Update the column and row indices for the next button
-        exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= 5) {
-            exerciseCurrentColumnIndex = 0;
-            exerciseCurrentRowIndex++;
+            // Update the column and row indices for the next button
+            exerciseCurrentColumnIndex++;
+            if (exerciseCurrentColumnIndex >= 5) {
+                exerciseCurrentColumnIndex = 0;
+                exerciseCurrentRowIndex++;
+            }
         }
     }
     private void initiliazeExercisesFromDatabaseToGrid() {
@@ -671,24 +672,24 @@ public class DisplayController {
         setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
+        exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
         resetDetailsLabels();
         updateExerciseGrid();
-        //TODO remove from database
     }
 
     /**
      * Modify an already existing program by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
-    public void modifyProgram() {
+    public void modifyProgram() throws DatabaseException {
         showNewProgramPane();
         programNameTextField.setText(lastProgramSelected.getName());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         pauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
         programs.remove(lastProgramSelected);
+        programDatabase.deleteProgram(lastProgramSelected.getName());
         resetDetailsLabels();
         updateProgramGrid();
-        //TODO remove from database
     }
 }
