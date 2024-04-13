@@ -4,9 +4,9 @@ import controller.DatabaseException;
 import javafx.scene.control.ListView;
 
 
+import java.sql.*;
 import java.util.Arrays;
 import java.util.Collections;
-
 
 
 
@@ -74,27 +74,41 @@ public class Program {
     public int getPause() {
         return pause;
     }
-
+    String url = "jdbc:sqlite:src/main/resources/database.db";
 
     public ListView<Exercise> getProgramExercises() {
         return programExercises;
     }
     public void setProgramExercises() throws DatabaseException {
-        ExerciseDatabase newDb = new ExerciseDatabase();
-        for (String exerciseOldName : this.getExerciseList()) {
-            String exerciseName = Arrays.toString(exerciseOldName.split("\n"));
-            if (!exerciseName.contains("null")){
-            Exercise newExercise = new Exercise(exerciseName, newDb.getExerciseDescription(exerciseName), newDb.getDifficulty(exerciseName), Collections.singletonList(newDb.getExerciseMuscles(exerciseName)),newDb.getTimer(exerciseName),newDb.getTime(exerciseName),newDb.getSets(exerciseName),newDb.getRepetitions(exerciseName) );
-            // TODO: Can't access the exercise database and now the sets reps time and timer are all O
-                //TODO: All we need to do is connect them to access the exercises data to display them in session
-            programExercises.getItems().add(newExercise);
-                System.out.println(newExercise.getName()); //do a try catch
-                System.out.println(newExercise.getTime()); //do a try catch
+        try{
+            Connection connection = DriverManager.getConnection(url);
+            String query = "SELECT * FROM exercises WHERE name = ?";
+            PreparedStatement statement = connection.prepareStatement(query);
+
+
+            for (String exerciseOldName : this.getExerciseList()) {
+                String exerciseName1 = Arrays.toString(exerciseOldName.split("\n"));
+                String exerciseName = exerciseName1.replaceAll("\\[", "").replaceAll("]","");
+                System.out.println("ex name :"+ exerciseName); //do a try catch
+
+                if (!exerciseName.contains("null")){
+                    statement.setString(1, exerciseName);
+                    ResultSet exerciseResult = statement.executeQuery();
+                    Exercise newExercise = new Exercise(exerciseName, exerciseResult.getString("description"), exerciseResult.getString("difficulty"), Collections.singletonList(exerciseResult.getString("muscles")),exerciseResult.getBoolean("timer"),exerciseResult.getInt("time"),exerciseResult.getInt("sets"),exerciseResult.getInt("reps")) ;
+                    programExercises.getItems().add(newExercise);
+
+                    System.out.println(newExercise.getTime()); //do a try catch
+                    System.out.println(newExercise.getReps());
+                }
+                else{
+                    System.out.println("exercise name doesnt exist in the DB \n"); //do a try catch
+                }
             }
-            else{
-                System.out.println("exercise name doesnt exist in the DB \n"); //do a try catch
-            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
+
+
 
 
     }
