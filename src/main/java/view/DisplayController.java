@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
+import javafx.util.Callback;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
@@ -659,11 +660,26 @@ public class DisplayController{
         for (String exercise:lastProgramSelected.getExerciseList())
             System.out.println(exercise);
 
-        ProgramDatabase db = new ProgramDatabase();
-        String[] ExcerciceProgramSelected = db.getExercises(lastProgramSelected.getName());
+        ObservableList<Exercise> ExcerciceProgramSelected = lastProgramSelected.getProgramExercises().getItems();
         sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
         exerciseListView.getItems().clear();
-        exerciseListView.getItems().addAll(ExcerciceProgramSelected);
+        //exerciseListView.getItems().addAll(String.valueOf(ExcerciceProgramSelected));
+        for (Exercise exercise : ExcerciceProgramSelected) {
+            // Formattez l'exercice comme vous le souhaitez
+            String exerciseInfo = String.format("Name: %s, Reps: %d, Time: %d, Sets: %d",
+                    exercise.getName(), exercise.getReps(), exercise.getTime(), exercise.getSets());
+            // Ajoutez chaque exercice à votre ListView
+            exerciseListView.getItems().add(exerciseInfo);
+        }
+
+        System.out.println("lastProgramSelcted : "+lastProgramSelected.getName());
+        System.out.println("Liste excercice : ");
+        for (Exercise ex: lastProgramSelected.getProgramExercises().getItems()){
+            System.out.println("ex name : " + ex.getName());
+            System.out.println("Timer : " + ex.getTime());
+            System.out.println("Sets : " + ex.getSets());
+            System.out.println("Resps : " + ex.getReps());
+        }
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
