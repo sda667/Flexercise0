@@ -32,6 +32,9 @@ public class DisplayController {
     public Label sessionDetailsLabel;
     public Button programStartButton;
     public MenuBar menuBar;
+    public VBox statisticsMenu;
+    public GridPane statisticGrid;
+    public Label statisticDetailsLabel;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -403,6 +406,7 @@ public class DisplayController {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionMenu.setVisible(false);
+        statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
 
@@ -642,6 +646,7 @@ public class DisplayController {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
+        statisticsMenu.setVisible(false);
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
@@ -657,6 +662,7 @@ public class DisplayController {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionMenu.setVisible(false);
+        statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
         this.resetDetailsLabels();
@@ -669,6 +675,19 @@ public class DisplayController {
         programMenu.setVisible(false);
         exerciseMenu.setVisible(true);
         sessionMenu.setVisible(false);
+        statisticsMenu.setVisible(false);
+        exerciseModifyButton.setVisible(false);
+        this.resetDetailsLabels();
+    }
+
+    /**
+     * Change view to exercise menu
+     */
+    public void showStatisticsMenu() {
+        programMenu.setVisible(false);
+        exerciseMenu.setVisible(false);
+        sessionMenu.setVisible(false);
+        statisticsMenu.setVisible(true);
         exerciseModifyButton.setVisible(false);
         this.resetDetailsLabels();
     }
