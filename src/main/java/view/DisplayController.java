@@ -1,7 +1,7 @@
 package view;
 
 import controller.DatabaseException;
-import javafx.application.Platform;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -9,7 +9,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
-import javafx.util.Callback;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
@@ -490,6 +489,9 @@ public class DisplayController{
         }
     }
 
+    /**
+     * Initializes the exercises from the database and display in the GridPane for each exercise.
+     */
     private void initialiseExercisesFromDatabaseToGrid() {
         try {
             String[] nameEx = exerciseDatabase.getAllExercises();
@@ -498,8 +500,6 @@ public class DisplayController{
                     Button newExerciseButton = new Button(ex);
                     newExerciseButton.setPrefWidth(100);
                     newExerciseButton.setPrefHeight(100);
-
-                    //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
 
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
