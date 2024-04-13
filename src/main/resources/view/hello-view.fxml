@@ -151,9 +151,8 @@
             </VBox>
 
             <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false">
-                <Label fx:id="sessionDetailsLabel" />
+                <Label fx:id="sessionDetailsLabel"/>
                 <ListView fx:id="exerciseListView" VBox.vgrow="ALWAYS"/>
-
             </VBox>
 
             <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false">

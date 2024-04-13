@@ -19,8 +19,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 
-public class DisplayController {
-    public ListView<String> exerciseListView;
+public class DisplayController{
     public TextField pauseTextField;
     public TextField setsTextField;
     public TextField timeTextField;
@@ -29,7 +28,6 @@ public class DisplayController {
     public Button exerciseModifyButton;
     public Button programModifyButton;
     public VBox sessionMenu;
-    public Label sessionDetailsLabel;
     public Button programStartButton;
     public MenuBar menuBar;
     public VBox statisticsMenu;
@@ -71,6 +69,10 @@ public class DisplayController {
     private Label programExerciseListLabel;
     @FXML
     private ComboBox<String> programDifficultyComboBox;
+    @FXML
+    private ListView<String> exerciseListView;
+    @FXML
+    private Label sessionDetailsLabel;
 
 
     private Exercise lastExerciseSelected;
@@ -642,7 +644,7 @@ public class DisplayController {
     /**
      * Change view to program menu
      */
-    public void showProgramSession() {
+    public void showProgramSession() throws DatabaseException {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -650,13 +652,18 @@ public class DisplayController {
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
-        System.out.print("hello");
+
         if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
             System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
         }
         for (String exercise:lastProgramSelected.getExerciseList())
             System.out.println(exercise);
-        System.out.println("test");
+
+        ProgramDatabase db = new ProgramDatabase();
+        String[] ExcerciceProgramSelected = db.getExercises(lastProgramSelected.getName());
+        sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
+        exerciseListView.getItems().clear();
+        exerciseListView.getItems().addAll(ExcerciceProgramSelected);
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
