@@ -9,10 +9,10 @@ import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
+import model.ProgramDatabase;
 import view.DisplayController;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 public class MainController extends Application implements DisplayController.DisplayListener {
@@ -37,13 +37,16 @@ public class MainController extends Application implements DisplayController.Dis
     public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
         ExerciseDatabase db = new ExerciseDatabase();
-        db.addNewExercise(exercise.getName(), new String[]{exercise.getDescription()},exercise.getDifficulty(),exercise.getMuscles().toString(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
+        db.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
         displayController.addExercise(exercise);
     }
 
-    public void saveProgram(String name, String description, int difficulty, int pause, Label programExerciseListLabel) {
-        Program program = new Program(name, description, difficulty, pause);
+    public void saveProgram(String programName, String description, int difficulty, int pause, Label programExerciseListLabel) throws DatabaseException {
+        Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseList(programExerciseListLabel.getText().split("\n"));
+        program.setProgramExercises();
+        ProgramDatabase db = new ProgramDatabase();
+        db.addNewProgram(program.getName(), program.getExerciseList(), program.getDescription(), difficulty, pause);
         displayController.addProgram(program);
     }
 }

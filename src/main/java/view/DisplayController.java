@@ -1,6 +1,7 @@
 package view;
 
 import controller.DatabaseException;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -8,16 +9,12 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
-import javafx.util.Pair;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -93,7 +90,7 @@ public class DisplayController {
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
-        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel);
+        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
     }
     /**
      * Connects to database and performs all initializing functions
@@ -102,6 +99,8 @@ public class DisplayController {
     public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
+        initializeComboBox();
+        initiliazeExercisesFromDatabaseToGrid();
     }
 
     /**
@@ -297,12 +296,10 @@ public class DisplayController {
      * @param currentExercise The exercise to be added.
      */
     @FXML
-    public void addExercise(Exercise currentExercise) {
+    public void addExercise(Exercise currentExercise) throws DatabaseException {
         this.exercises.add(currentExercise);
         this.updateExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
-        //TODO update database
-
         resetExerciseFields();
     }
 
@@ -372,7 +369,6 @@ public class DisplayController {
     public void addProgram(Program currentProgram) {
             this.programs.add(currentProgram);
             this.addProgramToGrid(currentProgram);
-            //TODO update database
             resetProgramFields();
     }
 
@@ -381,7 +377,7 @@ public class DisplayController {
      * Gather inputs and save program
      */
     @FXML
-    protected void saveProgram(){
+    protected void saveProgram() throws DatabaseException {
         /*
         Check if any field is empty and if not, add the program to the list
          */
@@ -392,6 +388,14 @@ public class DisplayController {
             int pause = Integer.parseInt(pauseTextField.getText());
             listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
         }
+        //Show the program menu
+        exerciseMenu.setVisible(false);
+        programMenu.setVisible(true);
+        sessionMenu.setVisible(false);
+        programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
+
+
     }
 
     /**
@@ -446,6 +450,7 @@ public class DisplayController {
      * @param newExercise Exercise being added
      */
     private void addExerciseToGrid(Exercise newExercise){
+
         Button newExerciseButton = new Button(newExercise.getName());
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
@@ -464,17 +469,53 @@ public class DisplayController {
             exerciseCurrentRowIndex++;
         }
     }
+    private void initiliazeExercisesFromDatabaseToGrid() {
+        try {
+            ExerciseDatabase db = new ExerciseDatabase();
+            String[] nameEx = db.getAllExercises();
+            for(String ex: nameEx){
+                Button newExerciseButton = new Button(ex);
+                newExerciseButton.setPrefWidth(100);
+                newExerciseButton.setPrefHeight(100);
+
+                //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
+
+                // Add the new button to the GridPane at the current column and row indices
+                GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
+                GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
+                exerciseGrid.getChildren().add(newExerciseButton);
+
+                // Update the column and row indices for the next button
+                exerciseCurrentColumnIndex++;
+                if (exerciseCurrentColumnIndex >= 5) {
+                    exerciseCurrentColumnIndex = 0;
+                    exerciseCurrentRowIndex++;
+                }
+            }
+        } catch (DatabaseException e) {
+            // Gérer l'exception
+            e.printStackTrace();
+        }
+    }
+
 
     /**
      * Reload exercise grid with all existing exercises
      */
-    private void updateExerciseGrid(){
+    private void updateExerciseGrid() throws DatabaseException {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        for (Exercise exercise : exercises){
-            addExerciseToGrid(exercise);
+        ExerciseDatabase db =  new ExerciseDatabase();
+        List<Exercise> excerice = db.getExercises();
+
+        for(Exercise exercice : excerice){
+            addExerciseToGrid(exercice);
         }
+
+//        for (Exercise exercise : exercises){
+//            addExerciseToGrid(exercise);
+//        }
     }
 
     /**
@@ -558,12 +599,13 @@ public class DisplayController {
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
+        System.out.print("hello");
         if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
-            System.out.println(lastProgramSelected.getExerciseList().length);
-
+            System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
         }
-        for (Exercise entry:lastProgramSelected.getProgramExercises().getItems())
-           System.out.println("al");
+        for (String exercise:lastProgramSelected.getExerciseList())
+            System.out.println(exercise);
+        System.out.println("test");
     }
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
@@ -589,16 +631,29 @@ public class DisplayController {
      * Add new exercise to list of known exercises that can be selected when creating a program
      * @param newExercise Exercise to be added
      */
-    private void updateExerciseListComboBox(Exercise newExercise){
+    private void updateExerciseListComboBox(Exercise newExercise)  {
+
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
 
+        Platform.runLater(() -> {
+            programExerciseListComboBox.getItems().add(newExercise.getName());
+        });
+
+
     }
+
+    private void initializeComboBox() throws DatabaseException {
+        ExerciseDatabase db = new ExerciseDatabase();
+        String[] allExcerciceDb = db.getAllExercises();
+        programExerciseListComboBox.getItems().addAll(allExcerciceDb);
+    }
+
 
     /**
      * Visually update which exercises have been selected for a program
      */
-    public void updateSelectedExercisesList() {
+    public void updateSelectedExercisesList(){
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
     }
 
@@ -606,7 +661,7 @@ public class DisplayController {
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
-    public void modifyExercise() {
+    public void modifyExercise() throws DatabaseException {
         showNewExercisePane();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
