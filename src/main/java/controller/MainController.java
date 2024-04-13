@@ -13,7 +13,6 @@ import model.ProgramDatabase;
 import view.DisplayController;
 
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.List;
 
 public class MainController extends Application implements DisplayController.DisplayListener {
@@ -46,7 +45,6 @@ public class MainController extends Application implements DisplayController.Dis
         Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseList(programExerciseListLabel.getText().split("\n"));
         program.setProgramExercises();
-
         ProgramDatabase db = new ProgramDatabase();
         db.addNewProgram(program.getName(), program.getExerciseList(), program.getDescription(), difficulty, pause);
         displayController.addProgram(program);
