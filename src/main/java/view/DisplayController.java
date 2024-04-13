@@ -501,6 +501,17 @@ public class DisplayController{
                     newExerciseButton.setPrefWidth(100);
                     newExerciseButton.setPrefHeight(100);
 
+                    // Set the action for the button to show exercise details
+                    newExerciseButton.setOnAction(e -> {
+
+                        Exercise selectedExercise = null;
+                        try {
+                            selectedExercise = exerciseDatabase.getExerciseByName(ex);
+                        } catch (DatabaseException exc) {
+                            throw new RuntimeException(exc);
+                        }
+                        showExerciseDetails(selectedExercise);
+                    });
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
