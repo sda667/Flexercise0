@@ -124,7 +124,7 @@
 
             <!-- Program menu button -->
             <Button onAction="#showProgramMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" />
-            <Button onAction="#showProgramSession" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
+            <Button onAction="#showSessionMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
 
             <Button onAction="#showStatisticsMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Statistics" />
 
@@ -151,7 +151,7 @@
                 <Label fx:id="programDetailsLabel" />
 
                 <Button fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" prefHeight="25" prefWidth="110" text="Modify program" textAlignment="CENTER" />
-                <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#showProgramSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
+                <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#generateSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
 
 
             </VBox>

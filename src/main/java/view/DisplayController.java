@@ -633,9 +633,9 @@ public class DisplayController{
 
 
     /**
-     * Change view to program menu
+     * Change view to session menu
      */
-    public void showProgramSession() throws DatabaseException {
+    public void showSessionMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -644,7 +644,12 @@ public class DisplayController{
         newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         this.resetDetailsLabels();
+    }
 
+    /**
+     * Generates a session from a selected program and changes to the session menu
+     */
+    public void generateSession() throws DatabaseException {
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
@@ -661,8 +666,8 @@ public class DisplayController{
         }
         sessionDetailsLabel.setText(exerciseListInfo.toString());
         sessionDetailsScrollPane.setVisible(true);
+        showSessionMenu();
     }
-
 
 
     /**
