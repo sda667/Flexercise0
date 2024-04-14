@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 
 
 public class DisplayController{
-    public TextField pauseTextField;
+    public TextField programPauseTextField;
     public TextField exerciseSetsTextField;
     public TextField exerciseTimerTextField;
     public TextField exerciseRepsTextField;
@@ -369,7 +369,7 @@ public class DisplayController{
     protected boolean isAnyProgramFieldEmpty() {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(programNameTextField);
-        isAnyFieldEmpty |= isFieldEmpty(pauseTextField);
+        isAnyFieldEmpty |= isFieldEmpty(programPauseTextField);
         isAnyFieldEmpty |= isFieldEmpty(programDescriptionTextArea);
         isAnyFieldEmpty |= isProgramListLabelEmpty();
         isAnyFieldEmpty |= isComboEmpty(programDifficultyComboBox);
@@ -402,7 +402,7 @@ public class DisplayController{
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
-            int pause = Integer.parseInt(pauseTextField.getText());
+            int pause = Integer.parseInt(programPauseTextField.getText());
             listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
         }
         //Show the program menu
@@ -457,6 +457,9 @@ public class DisplayController{
         programNameTextField.setStyle("");
         programExerciseListComboBox.setStyle("");
         programExerciseListLabel.setText("");
+        programPauseTextField.setStyle("");
+        programPauseTextField.setText("");
+        programExerciseListComboBox.setValue("");
     }
 
     /**
@@ -807,7 +810,7 @@ public class DisplayController{
         showNewProgramPane();
         programNameTextField.setText(lastProgramSelected.getName());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
-        pauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
+        programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
         programs.remove(lastProgramSelected);
         programDatabase.deleteProgram(lastProgramSelected.getName());

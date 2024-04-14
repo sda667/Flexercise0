@@ -67,7 +67,7 @@
                 <Label text="Description" />
                 <TextArea fx:id="programDescriptionTextArea" prefHeight="100" promptText="Description" />
                 <Label text="Pause Time" />
-                <TextField fx:id="pauseTextField" promptText="Pause time" />
+                <TextField fx:id="programPauseTextField" promptText="Pause time" />
 
                 <Label text="List of exercises" />
                 <HBox>
