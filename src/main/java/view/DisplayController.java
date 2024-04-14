@@ -3,7 +3,6 @@ package view;
 import controller.DatabaseException;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -305,12 +304,10 @@ public class DisplayController{
     /**
      * Adds a new exercise to the list of exercises, updates the exercise list combo box,
      * updates the exercise grid, and resets the exercise fields.
-     *
-     * @param currentExercise The exercise to be added.
      */
     @FXML
-    public void addExercise(Exercise currentExercise) throws DatabaseException {
-        this.addExerciseListComboBox(currentExercise);
+    public void addExercise() throws DatabaseException {
+        this.initializeComboBox();
         this.updateExerciseGrid();
         resetExerciseFields();
     }
@@ -466,32 +463,6 @@ public class DisplayController{
         exerciseDetailsLabel.setText("");
     }
 
-    /**
-     * Add an exercise to the grid in the exercise menu
-     *
-     * @param newExercise Exercise being added
-     */
-    private void addExerciseToGrid(Exercise newExercise) {
-        if (!Objects.equals(newExercise.getName(), "FirstTest")) {
-            Button newExerciseButton = new Button(newExercise.getName());
-            newExerciseButton.setPrefWidth(100);
-            newExerciseButton.setPrefHeight(100);
-
-            newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise));
-
-            // Add the new button to the GridPane at the current column and row indices
-            GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
-            GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
-            exerciseGrid.getChildren().add(newExerciseButton);
-
-            // Update the column and row indices for the next button
-            exerciseCurrentColumnIndex++;
-            if (exerciseCurrentColumnIndex >= 5) {
-                exerciseCurrentColumnIndex = 0;
-                exerciseCurrentRowIndex++;
-            }
-        }
-    }
 
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
@@ -508,7 +479,7 @@ public class DisplayController{
                     // Set the action for the button to show exercise details
                     newExerciseButton.setOnAction(e -> {
 
-                        Exercise selectedExercise = null;
+                        Exercise selectedExercise;
                         try {
                             selectedExercise = exerciseDatabase.getExerciseByName(ex);
                         } catch (DatabaseException exc) {
@@ -595,7 +566,7 @@ public class DisplayController{
                     newProgramButton.setPrefHeight(200);
                     // Set the action for the button to show exercise details
                     newProgramButton.setOnAction(e -> {
-                    Program selectedProgram = null;
+                    Program selectedProgram;
                     try {
                         selectedProgram = programDatabase.getProgramByName(program);
                     } catch (DatabaseException exc) {
@@ -737,29 +708,11 @@ public class DisplayController{
         this.resetDetailsLabels();
     }
 
-    /**
-     * Add new exercise to list of known exercises that can be selected when creating a program
-     * @param newExercise Exercise to be added
-     */
-    private void addExerciseListComboBox(Exercise newExercise)  {
-
-        ObservableList<String> items = programExerciseListComboBox.getItems();
-        items.add(newExercise.getName());
-    }
-
-    /**
-     * Delete exercise from list of known exercises that can be selected when creating a program
-     * @param oldExercise Exercise to be deleted
-     */
-    private void deleteExerciseListComboBox(Exercise oldExercise)  {
-
-        ObservableList<String> items = programExerciseListComboBox.getItems();
-        items.remove(oldExercise.getName());
-    }
 
     private void initializeComboBox() throws DatabaseException {
-        String[] allExcerciceDb = exerciseDatabase.getExerciseNames();
-        programExerciseListComboBox.getItems().addAll(allExcerciceDb);
+        programExerciseListComboBox.getItems().clear();
+        String[] exerciseListDB = exerciseDatabase.getExerciseNames();
+        programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
 
@@ -784,7 +737,7 @@ public class DisplayController{
         exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
-        this.deleteExerciseListComboBox(lastExerciseSelected);
+        this.initializeComboBox();
         exerciseModifyButton.setVisible(false);
         resetDetailsLabels();
         updateExerciseGrid();

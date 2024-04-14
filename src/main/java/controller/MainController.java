@@ -39,7 +39,7 @@ public class MainController extends Application implements DisplayController.Dis
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
         ExerciseDatabase db = new ExerciseDatabase();
         db.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
-        displayController.addExercise(exercise);
+        displayController.addExercise();
     }
 
     public void saveProgram(String programName, String description, int difficulty, int pause, Label programExerciseListLabel) throws DatabaseException {
