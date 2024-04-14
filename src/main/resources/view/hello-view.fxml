@@ -37,9 +37,9 @@
 
                 <TextField fx:id="timeTextField" disable="true" promptText="Time" />
                 <Label text="Sets" />
-                <TextField fx:id="setsTextField" promptText="Sets" />
+                <TextField fx:id="exerciseSetsTextField" promptText="Sets" />
                 <Label text="Reps" />
-                <TextField fx:id="repsTextField" promptText="Reps" />
+                <TextField fx:id="exerciseRepsTextField" promptText="Reps" />
 
 
                 <Label text="Difficulty" />
