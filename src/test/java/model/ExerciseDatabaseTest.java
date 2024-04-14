@@ -63,7 +63,7 @@ public class ExerciseDatabaseTest {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
-        String muscle_get = Arrays.toString(new String[]{app.getExerciseMuscles("TestExercise")});
+        String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
         app.deleteExercise("TestExercise");
         assertEquals(Arrays.toString(muscles), muscle_get);
     }
