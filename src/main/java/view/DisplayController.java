@@ -21,9 +21,9 @@ import java.util.stream.Collectors;
 
 public class DisplayController{
     public TextField pauseTextField;
-    public TextField setsTextField;
+    public TextField exerciseSetsTextField;
     public TextField timeTextField;
-    public TextField repsTextField;
+    public TextField exerciseRepsTextField;
     public CheckBox timerCheckbox;
     public Button exerciseModifyButton;
     public Button programModifyButton;
@@ -158,16 +158,16 @@ public class DisplayController{
     private void timerCheck() {
         timerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {
-                setsTextField.setDisable(true);
-                repsTextField.setDisable(true);
+                exerciseSetsTextField.setDisable(true);
+                exerciseRepsTextField.setDisable(true);
                 if (timeTextField.isDisable()) {
                     timeTextField.setDisable(false);
                 }
             } else {
                 timeTextField.setDisable(true);
-                if (setsTextField.isDisable() || repsTextField.isDisable()) {
-                    setsTextField.setDisable(false);
-                    repsTextField.setDisable(false);
+                if (exerciseSetsTextField.isDisable() || exerciseRepsTextField.isDisable()) {
+                    exerciseSetsTextField.setDisable(false);
+                    exerciseRepsTextField.setDisable(false);
                 }
             }
         });
@@ -296,8 +296,9 @@ public class DisplayController{
         if (timerCheckbox.isSelected()) {
             isAnyFieldEmpty |= isFieldEmpty(timeTextField);
         } else {
-            isAnyFieldEmpty |= isFieldEmpty(setsTextField);
-            isAnyFieldEmpty |= isFieldEmpty(repsTextField);
+            System.out.println("asdasd");
+            isAnyFieldEmpty |= isFieldEmpty(exerciseSetsTextField);
+            isAnyFieldEmpty |= isFieldEmpty(exerciseRepsTextField);
         }
 
         return isAnyFieldEmpty;
@@ -335,8 +336,8 @@ public class DisplayController{
                 time = Integer.parseInt(timeTextField.getText());
 
             } else {
-                sets = Integer.parseInt(setsTextField.getText());
-                reps = Integer.parseInt(repsTextField.getText());
+                sets = Integer.parseInt(exerciseSetsTextField.getText());
+                reps = Integer.parseInt(exerciseRepsTextField.getText());
 
             }
             listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
@@ -430,12 +431,14 @@ public class DisplayController{
         exerciseDescriptionTextArea.setStyle("");
         exerciseNameTextField.setStyle("");
         exerciseWorkedMusclesTextField.setStyle("");
-        setsTextField.setText("");
-        repsTextField.setText("");
+        exerciseSetsTextField.setText("");
+        exerciseSetsTextField.setStyle("");
+        exerciseRepsTextField.setText("");
+        exerciseRepsTextField.setStyle("");
         timerCheckbox.setSelected(false);
         timeTextField.setText("");
-        setsTextField.setDisable(false);
-        repsTextField.setDisable(false);
+        exerciseSetsTextField.setDisable(false);
+        exerciseRepsTextField.setDisable(false);
         timeTextField.setDisable(false);
 
     }
@@ -767,8 +770,8 @@ public class DisplayController{
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
         timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
-        setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
-        repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
+        exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
+        exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
         resetDetailsLabels();
