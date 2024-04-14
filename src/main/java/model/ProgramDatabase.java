@@ -186,6 +186,13 @@ public class ProgramDatabase {
     }
 
     public Program getProgramByName(String programName) throws DatabaseException {
+        /**
+         * Retrieves a program from the database based on its name.
+         *
+         * @param programName The name of the program to retrieve.
+         * @return The Program object representing the program with the specified name.
+         * @throws DatabaseException If an error occurs while accessing the database.
+         */
         String sql = "SELECT * FROM Programs WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, programName);

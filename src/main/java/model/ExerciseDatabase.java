@@ -401,6 +401,13 @@ public class ExerciseDatabase {
     }
 
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
+        /**
+         * Retrieves an exercise from the database based on its name.
+         *
+         * @param exerciseName The name of the exercise to retrieve.
+         * @return The Exercise object representing the exercise with the specified name.
+         * @throws DatabaseException If an error occurs while accessing the database.
+         */
         String sql = "SELECT * FROM Exercises WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, exerciseName);

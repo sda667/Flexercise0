@@ -492,7 +492,7 @@ public class DisplayController{
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
-    private void initialiseExercisesFromDatabaseToGrid() {
+    private void initialiseExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
             String[] nameEx = exerciseDatabase.getAllExercises();
             for (String ex : nameEx) {
@@ -526,8 +526,8 @@ public class DisplayController{
                 }
             }
         } catch (DatabaseException e) {
-            // Gérer l'exception
-            e.printStackTrace();
+            System.out.println("An error occurred when retrieving the exercises in the DB: " + e.getMessage());
+            throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
 
@@ -539,15 +539,11 @@ public class DisplayController{
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        List<Exercise> excerice = exerciseDatabase.getExercises();
+        List<Exercise> exercises = exerciseDatabase.getExercises();
 
-        for (Exercise exercice : excerice) {
-            addExerciseToGrid(exercice);
+        for (Exercise exercise : exercises) {
+            addExerciseToGrid(exercise);
         }
-
-//        for (Exercise exercise : exercises){
-//            addExerciseToGrid(exercise);
-//        }
     }
 
     /**
@@ -588,18 +584,19 @@ public class DisplayController{
         }
     }
 
-    private void initialiseProgramFromDatabase() {
+
+    /**
+     * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
+     */
+    private void initialiseProgramFromDatabase() throws DatabaseException {
         try {
             String[] nameProgram = programDatabase.getAllPrograms();
             for (String program : nameProgram) {
-
                     Button newProgramButton = new Button(program);
                     newProgramButton.setPrefWidth(200);
                     newProgramButton.setPrefHeight(200);
-
                     // Set the action for the button to show exercise details
                     newProgramButton.setOnAction(e -> {
-
                     Program selectedProgram = null;
                     try {
                         selectedProgram = programDatabase.getProgramByName(program);
@@ -619,11 +616,10 @@ public class DisplayController{
                         programCurrentColumnIndex = 0;
                         programCurrentRowIndex++;
                     }
-
             }
         } catch (DatabaseException e) {
-            // gérer exception
-            e.printStackTrace();
+            System.out.println("An error occurred when retrieving the programs in the DB: " + e.getMessage());
+            throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
         }
     }
 
@@ -680,20 +676,20 @@ public class DisplayController{
         for (String exercise:lastProgramSelected.getExerciseList())
             System.out.println(exercise);
 
-        ObservableList<Exercise> ExcerciceProgramSelected = lastProgramSelected.getProgramExercises().getItems();
+        ObservableList<Exercise> ExerciseProgramSelected = lastProgramSelected.getProgramExercises().getItems();
         sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
         exerciseListView.getItems().clear();
-        //exerciseListView.getItems().addAll(String.valueOf(ExcerciceProgramSelected));
-        for (Exercise exercise : ExcerciceProgramSelected) {
-            // Formattez l'exercice comme vous le souhaitez
-            String exerciseInfo = String.format("Name: %s, Reps: %d, Time: %d, Sets: %d",
+        //exerciseListView.getItems().addAll(String.valueOf(ExerciseProgramSelected));
+        for (Exercise exercise : ExerciseProgramSelected) {
+            // Exercise formatting
+            String exerciseInfo = String.format("Name: %s, Time: %d, Reps: %d, , Sets: %d",
                     exercise.getName(), exercise.getReps(), exercise.getTime(), exercise.getSets());
-            // Ajoutez chaque exercice à votre ListView
+            // Adding each exercise to ListView
             exerciseListView.getItems().add(exerciseInfo);
         }
 
-        System.out.println("lastProgramSelcted : "+lastProgramSelected.getName());
-        System.out.println("Liste excercice : ");
+        System.out.println("lastProgramSelected : "+lastProgramSelected.getName());
+        System.out.println("Liste exercise : ");
         for (Exercise ex: lastProgramSelected.getProgramExercises().getItems()){
             System.out.println("ex name : " + ex.getName());
             System.out.println("Timer : " + ex.getTime());
@@ -701,6 +697,9 @@ public class DisplayController{
             System.out.println("Resps : " + ex.getReps());
         }
     }
+    /**
+     * Change view to program menu
+     */
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
