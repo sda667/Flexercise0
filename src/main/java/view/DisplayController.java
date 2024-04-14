@@ -667,8 +667,8 @@ public class DisplayController{
     /**
      * Change view to program menu
      */
-    /**
     public void showProgramSession() throws DatabaseException {
+        /*
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -703,8 +703,9 @@ public class DisplayController{
             System.out.println("Sets : " + ex.getSets());
             System.out.println("Resps : " + ex.getReps());
         }
+
+         */
     }
-     */
 
 
     /**
