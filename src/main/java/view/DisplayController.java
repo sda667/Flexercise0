@@ -77,8 +77,6 @@ public class DisplayController{
 
     private Exercise lastExerciseSelected;
     private Program lastProgramSelected;
-    private final List<Exercise> exercises = new ArrayList<>();
-    private final List<Program> programs = new ArrayList<>();
     private String autoCompleteVariable = "";
     private String musclesUsed;
     private List<String> muscles = new ArrayList<>();
@@ -312,7 +310,6 @@ public class DisplayController{
      */
     @FXML
     public void addExercise(Exercise currentExercise) throws DatabaseException {
-        this.exercises.add(currentExercise);
         this.addExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
         resetExerciseFields();
@@ -384,7 +381,6 @@ public class DisplayController{
      */
     @FXML
     public void addProgram(Program currentProgram) {
-        this.programs.add(currentProgram);
         this.addProgramToGrid(currentProgram);
         resetProgramFields();
     }
@@ -787,7 +783,6 @@ public class DisplayController{
         exerciseTimerTextField.setText(String.valueOf(lastExerciseSelected.getTime()));
         exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
-        exercises.remove(lastExerciseSelected);
         exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
         this.deleteExerciseListComboBox(lastExerciseSelected);
         exerciseModifyButton.setVisible(false);
@@ -805,7 +800,6 @@ public class DisplayController{
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
-        programs.remove(lastProgramSelected);
         programDatabase.deleteProgram(lastProgramSelected.getName());
         programStartButton.setVisible(false);
         programModifyButton.setVisible(false);
