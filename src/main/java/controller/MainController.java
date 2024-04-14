@@ -35,6 +35,7 @@ public class MainController extends Application implements DisplayController.Dis
     }
 
     public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
+        System.out.println(hasTimer);
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
         ExerciseDatabase db = new ExerciseDatabase();
         db.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());

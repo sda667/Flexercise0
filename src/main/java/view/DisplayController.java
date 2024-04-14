@@ -22,9 +22,9 @@ import java.util.stream.Collectors;
 public class DisplayController{
     public TextField pauseTextField;
     public TextField exerciseSetsTextField;
-    public TextField timeTextField;
+    public TextField exerciseTimerTextField;
     public TextField exerciseRepsTextField;
-    public CheckBox timerCheckbox;
+    public CheckBox exerciseTimerCheckbox;
     public Button exerciseModifyButton;
     public Button programModifyButton;
     public VBox sessionMenu;
@@ -156,15 +156,15 @@ public class DisplayController{
      * disables the time text field and enables the sets and reps text fields.
      */
     private void timerCheck() {
-        timerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+        exerciseTimerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue) {
                 exerciseSetsTextField.setDisable(true);
                 exerciseRepsTextField.setDisable(true);
-                if (timeTextField.isDisable()) {
-                    timeTextField.setDisable(false);
+                if (exerciseTimerTextField.isDisable()) {
+                    exerciseTimerTextField.setDisable(false);
                 }
             } else {
-                timeTextField.setDisable(true);
+                exerciseTimerTextField.setDisable(true);
                 if (exerciseSetsTextField.isDisable() || exerciseRepsTextField.isDisable()) {
                     exerciseSetsTextField.setDisable(false);
                     exerciseRepsTextField.setDisable(false);
@@ -214,7 +214,7 @@ public class DisplayController{
         newProgramPane.setVisible(false);
         this.resetExerciseFields();
         newExercisePane.setVisible(true);
-        timeTextField.setDisable(true);
+        exerciseTimerTextField.setDisable(true);
     }
 
     /**
@@ -293,8 +293,8 @@ public class DisplayController{
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
         isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
         isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
-        if (timerCheckbox.isSelected()) {
-            isAnyFieldEmpty |= isFieldEmpty(timeTextField);
+        if (exerciseTimerCheckbox.isSelected()) {
+            isAnyFieldEmpty |= isFieldEmpty(exerciseTimerTextField);
         } else {
             System.out.println("asdasd");
             isAnyFieldEmpty |= isFieldEmpty(exerciseSetsTextField);
@@ -313,7 +313,7 @@ public class DisplayController{
     @FXML
     public void addExercise(Exercise currentExercise) throws DatabaseException {
         this.exercises.add(currentExercise);
-        this.updateExerciseListComboBox(currentExercise);
+        this.addExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
         resetExerciseFields();
     }
@@ -328,12 +328,12 @@ public class DisplayController{
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
-            boolean hasTimer = timerCheckbox.isSelected();
+            boolean hasTimer = exerciseTimerCheckbox.isSelected();
             int sets = 0;
             int reps = 0;
             int time = 0;
             if (hasTimer) {
-                time = Integer.parseInt(timeTextField.getText());
+                time = Integer.parseInt(exerciseTimerTextField.getText());
 
             } else {
                 sets = Integer.parseInt(exerciseSetsTextField.getText());
@@ -435,11 +435,13 @@ public class DisplayController{
         exerciseSetsTextField.setStyle("");
         exerciseRepsTextField.setText("");
         exerciseRepsTextField.setStyle("");
-        timerCheckbox.setSelected(false);
-        timeTextField.setText("");
+        exerciseTimerCheckbox.setSelected(false);
+        exerciseTimerTextField.setText("");
+        exerciseTimerTextField.setStyle("");
         exerciseSetsTextField.setDisable(false);
         exerciseRepsTextField.setDisable(false);
-        timeTextField.setDisable(false);
+        exerciseTimerTextField.setDisable(false);
+
 
     }
 
@@ -497,7 +499,7 @@ public class DisplayController{
      */
     private void initialiseExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
-            String[] nameEx = exerciseDatabase.getAllExercises();
+            String[] nameEx = exerciseDatabase.getExerciseNames();
             for (String ex : nameEx) {
                 if (!Objects.equals(ex, "FirstTest")) {
                     Button newExerciseButton = new Button(ex);
@@ -546,6 +548,7 @@ public class DisplayController{
 
         for (Exercise exercise : exercises) {
             addExerciseToGrid(exercise);
+            System.out.println(exercise.hasTimer());
         }
     }
 
@@ -741,14 +744,24 @@ public class DisplayController{
      * Add new exercise to list of known exercises that can be selected when creating a program
      * @param newExercise Exercise to be added
      */
-    private void updateExerciseListComboBox(Exercise newExercise)  {
+    private void addExerciseListComboBox(Exercise newExercise)  {
 
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
     }
 
+    /**
+     * Delete exercise from list of known exercises that can be selected when creating a program
+     * @param oldExercise Exercise to be deleted
+     */
+    private void deleteExerciseListComboBox(Exercise oldExercise)  {
+
+        ObservableList<String> items = programExerciseListComboBox.getItems();
+        items.remove(oldExercise.getName());
+    }
+
     private void initializeComboBox() throws DatabaseException {
-        String[] allExcerciceDb = exerciseDatabase.getAllExercises();
+        String[] allExcerciceDb = exerciseDatabase.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(allExcerciceDb);
     }
 
@@ -769,11 +782,14 @@ public class DisplayController{
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
-        timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
+        exerciseTimerCheckbox.setSelected(lastExerciseSelected.hasTimer());
+        exerciseTimerTextField.setText(String.valueOf(lastExerciseSelected.getTime()));
         exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
+        this.deleteExerciseListComboBox(lastExerciseSelected);
+        exerciseModifyButton.setVisible(false);
         resetDetailsLabels();
         updateExerciseGrid();
     }
@@ -790,6 +806,8 @@ public class DisplayController{
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
         programs.remove(lastProgramSelected);
         programDatabase.deleteProgram(lastProgramSelected.getName());
+        programStartButton.setVisible(false);
+        programModifyButton.setVisible(false);
         resetDetailsLabels();
         updateProgramGrid();
     }

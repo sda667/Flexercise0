@@ -32,10 +32,10 @@
 
                 <HBox spacing="5">
                     <Label text="Timer" />
-                    <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" />
+                    <CheckBox fx:id="exerciseTimerCheckbox" mnemonicParsing="false" />
                 </HBox>
 
-                <TextField fx:id="timeTextField" disable="true" promptText="Time" />
+                <TextField fx:id="exerciseTimerTextField" disable="true" promptText="Time" />
                 <Label text="Sets" />
                 <TextField fx:id="exerciseSetsTextField" promptText="Sets" />
                 <Label text="Reps" />
