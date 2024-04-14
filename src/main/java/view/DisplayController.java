@@ -680,6 +680,7 @@ public class DisplayController{
         statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
+        sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
 
@@ -692,6 +693,7 @@ public class DisplayController{
         sessionMenu.setVisible(false);
         statisticsMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
+        sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
 
