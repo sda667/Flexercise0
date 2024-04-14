@@ -313,7 +313,7 @@ public class DisplayController{
     @FXML
     public void addExercise(Exercise currentExercise) throws DatabaseException {
         this.exercises.add(currentExercise);
-        this.updateExerciseListComboBox(currentExercise);
+        this.addExerciseListComboBox(currentExercise);
         this.updateExerciseGrid();
         resetExerciseFields();
     }
@@ -744,10 +744,20 @@ public class DisplayController{
      * Add new exercise to list of known exercises that can be selected when creating a program
      * @param newExercise Exercise to be added
      */
-    private void updateExerciseListComboBox(Exercise newExercise)  {
+    private void addExerciseListComboBox(Exercise newExercise)  {
 
         ObservableList<String> items = programExerciseListComboBox.getItems();
         items.add(newExercise.getName());
+    }
+
+    /**
+     * Delete exercise from list of known exercises that can be selected when creating a program
+     * @param oldExercise Exercise to be deleted
+     */
+    private void deleteExerciseListComboBox(Exercise oldExercise)  {
+
+        ObservableList<String> items = programExerciseListComboBox.getItems();
+        items.remove(oldExercise.getName());
     }
 
     private void initializeComboBox() throws DatabaseException {
@@ -773,10 +783,12 @@ public class DisplayController{
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
         exerciseTimerCheckbox.setSelected(lastExerciseSelected.hasTimer());
+        exerciseTimerTextField.setText(String.valueOf(lastExerciseSelected.getTime()));
         exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
+        this.deleteExerciseListComboBox(lastExerciseSelected);
         exerciseModifyButton.setVisible(false);
         resetDetailsLabels();
         updateExerciseGrid();
