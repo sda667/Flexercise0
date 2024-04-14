@@ -103,10 +103,9 @@ public class ExerciseDatabaseTest {
 
         assertArrayEquals(expectedMuscles, actualMuscles);
 
-        // Cleanup
-        for (String exercise : expectedMuscles) {
-            app.deleteExercise(exercise);
-        }
+        app.deleteExercise("TestExercise1");
+        app.deleteExercise("TestExercise2");
+        app.deleteExercise("TestExercise3");
     }
 
     @Test
