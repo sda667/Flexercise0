@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
@@ -32,6 +33,14 @@ public class DisplayController{
     public VBox statisticsMenu;
     public GridPane statisticGrid;
     public Label statisticDetailsLabel;
+    public Label sessionDetailsLabel;
+    public ScrollPane sessionDetailsScrollPane;
+    public Button startSessionButton;
+    public StackPane sessionCurrentExerciseDetails;
+    public Button sessionNextButton;
+    public Button sessionEndButton;
+    public Label sessionTimerExerciseDetailsLabel;
+    public Label sessionRepsExerciseDetailsLabel;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -68,10 +77,6 @@ public class DisplayController{
     private Label programExerciseListLabel;
     @FXML
     private ComboBox<String> programDifficultyComboBox;
-    @FXML
-    private ListView<String> exerciseListView;
-    @FXML
-    private Label sessionDetailsLabel;
 
 
     private Exercise lastExerciseSelected;
@@ -293,7 +298,6 @@ public class DisplayController{
         if (exerciseTimerCheckbox.isSelected()) {
             isAnyFieldEmpty |= isFieldEmpty(exerciseTimerTextField);
         } else {
-            System.out.println("asdasd");
             isAnyFieldEmpty |= isFieldEmpty(exerciseSetsTextField);
             isAnyFieldEmpty |= isFieldEmpty(exerciseRepsTextField);
         }
@@ -638,35 +642,25 @@ public class DisplayController{
         statisticsMenu.setVisible(false);
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
+        sessionMenu.setVisible(true);
         this.resetDetailsLabels();
 
-        sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
-        exerciseListView.getItems().clear();
-
+        StringBuilder exerciseListInfo = new StringBuilder();
+        exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
 
-            String exerciseInfo = "";
             if (exercise.getTime() == 0) {
-                exerciseInfo = String.format("Name: %s, Time: /, Reps: %d, Sets: %d",
-                        exercise.getName(), exercise.getReps(), exercise.getSets());
+                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
+                        exercise.getName(), exercise.getReps(), exercise.getSets()));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseInfo = String.format("Name: %s, Time: %d, Reps: /, Sets: /",
-                        exercise.getName(),exercise.getTime());
+                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
+                        exercise.getName(), exercise.getTime()));
             }
-            // Adding each exercise to ListView
-            exerciseListView.getItems().add(exerciseInfo);
 
         }
-
-        System.out.println("lastProgramSelected : "+lastProgramSelected.getName());
-        System.out.println("Liste exercise : ");
-        for (Exercise ex: lastProgramSelected.getProgramExercises()){
-            System.out.println("ex name : " + ex.getName());
-            System.out.println("Timer : " + ex.getTime());
-            System.out.println("Sets : " + ex.getSets());
-            System.out.println("Resps : " + ex.getReps());
-        }
+        sessionDetailsLabel.setText(exerciseListInfo.toString());
+        sessionDetailsScrollPane.setVisible(true);
     }
 
 

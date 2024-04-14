@@ -5,6 +5,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
 <BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.DisplayController">
     <top>
         <MenuBar fx:id="menuBar">
@@ -71,7 +73,7 @@
 
                 <Label text="List of exercises" />
                 <HBox>
-                    <ComboBox fx:id="programExerciseListComboBox">
+                    <ComboBox fx:id="programExerciseListComboBox" maxWidth="150">
                         <items>
                             <FXCollections fx:factory="observableArrayList">
                                 <String fx:value="Pause" />
@@ -104,6 +106,10 @@
 
 
             </VBox>
+
+            <ScrollPane fx:id="sessionDetailsScrollPane" visible="false">
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>
+            </ScrollPane>
 
 
         </StackPane>
@@ -150,12 +156,40 @@
 
             </VBox>
 
-            <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false">
-                <Label fx:id="sessionDetailsLabel"/>
-                <ListView fx:id="exerciseListView" VBox.vgrow="ALWAYS"/>
+            <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
 
+                <Region VBox.vgrow="ALWAYS" />
 
+                <StackPane fx:id="sessionCurrentExerciseDetails">
+                    <Label fx:id="sessionTimerExerciseDetailsLabel" />
+                    <Label fx:id="sessionRepsExerciseDetailsLabel" />
+                </StackPane>
+
+                <Region VBox.vgrow="ALWAYS" />
+                <HBox>
+                    <Button fx:id="sessionNextButton" text="Next" prefHeight="50" prefWidth="200">
+                        <font>
+                            <Font size="16"/>
+                        </font>
+                    </Button>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="sessionEndButton" text="End" prefHeight="50" prefWidth="200">
+                        <font>
+                            <Font size="16"/>
+                        </font>
+                    </Button>
+                </HBox>
             </VBox>
+
+
 
             <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false">
                 <Label style="-fx-font-size: 50px" text="Statistics" />
