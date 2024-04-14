@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -18,15 +17,15 @@ public class ProgramDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
+    /**
+     * Add a new program to the database with the given parameters
+     *
+     * @param name The name of the program
+     * @param exercises A list of exercises and pauses in order
+     * @param description The description on the program
+     * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
+     */
     public void addNewProgram(String name, String[] exercises, String description, int difficulty, int pause) throws DatabaseException {
-        /**
-         * Add a new program to the database with the given parameters
-         *
-         * @param name The name of the program
-         * @param exercises A list of exercises and pauses in order
-         * @param description The description on the program
-         * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
-         */
         String sql = "INSERT INTO Programs(name, exercises, description, difficulty,pause) VALUES(?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -45,16 +44,15 @@ public class ProgramDatabase {
         }
     }
 
-
+    /**
+     * Update an existing program in the table based on its name
+     *
+     * @param name The name of the program to modify
+     * @param exercises A (new) list of exercises and pauses in order to change
+     * @param newDescription The (new) description of the program
+     * @param newDifficulty The (new) difficulty level
+     */
     public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty, int newPause) throws DatabaseException {
-        /**
-         * Update an existing program in the table based on its name
-         *
-         * @param name The name of the program to modify
-         * @param exercises A (new) list of exercises and pauses in order to change
-         * @param newDescription The (new) description of the program
-         * @param newDifficulty The (new) difficulty level
-         */
         String sql = "UPDATE Programs SET exercises=?, description=?, difficulty=?, pause=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -75,12 +73,12 @@ public class ProgramDatabase {
     }
 
 
+    /**
+     * Delete the program from the table
+     *
+     * @param name The name of the program to delete
+     */
     public void deleteProgram(String name) throws DatabaseException {
-        /**
-         * Delete the program from the table
-         *
-         * @param name The name of the program to delete
-         */
         String sql = "DELETE FROM Programs WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
@@ -94,10 +92,11 @@ public class ProgramDatabase {
         }
     }
 
+
+    /**
+     * Delete all exercises from the table.
+     */
     public void clearProgramTable() {
-        /**
-         * Delete all exercises from the table.
-         */
         String sql = "DELETE FROM Programs";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             int deleted = pstmt.executeUpdate();
@@ -108,13 +107,13 @@ public class ProgramDatabase {
     }
 
 
+    /**
+     * Return the description of the program with the given name
+     *
+     * @param name The name of the target program
+     * @return A string containing the description of the program
+     */
     public String getDescription(String name) throws DatabaseException {
-        /**
-         * Return the description of the program with the given name
-         *
-         * @param name The name of the target program
-         * @return A string containing the description of the program
-         */
         String sql = "SELECT description FROM Programs WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
@@ -146,13 +145,13 @@ public class ProgramDatabase {
     }
 
 
+    /**
+     * Return the exercises of the program with the given name
+     *
+     * @param name The name of the target program
+     * @return An array of strings representing the exercises and the pauses
+     */
     public String[] getExercises(String name) throws DatabaseException {
-        /**
-         * Return the exercises of the program with the given name
-         *
-         * @param name The name of the target program
-         * @return An array of strings representing the exercises and the pauses
-         */
         String sql = "SELECT exercises FROM Programs WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
@@ -185,14 +184,15 @@ public class ProgramDatabase {
 
     }
 
+
+    /**
+     * Retrieves a program from the database based on its name.
+     *
+     * @param programName The name of the program to retrieve.
+     * @return The Program object representing the program with the specified name.
+     * @throws DatabaseException If an error occurs while accessing the database.
+     */
     public Program getProgramByName(String programName) throws DatabaseException {
-        /**
-         * Retrieves a program from the database based on its name.
-         *
-         * @param programName The name of the program to retrieve.
-         * @return The Program object representing the program with the specified name.
-         * @throws DatabaseException If an error occurs while accessing the database.
-         */
         String sql = "SELECT * FROM Programs WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, programName);
@@ -208,7 +208,7 @@ public class ProgramDatabase {
                     String[] exerciseList = exerciseArray.clone();
 
                     Program program = new Program(name, description, difficulty, pause);
-                    program.setExerciseList(exerciseList);
+                    program.setExerciseListNames(exerciseList);
                     return program;
                 }
             }

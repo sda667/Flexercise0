@@ -1,10 +1,10 @@
 package model;
 
 import controller.DatabaseException;
-import javafx.scene.control.ListView;
 
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -16,15 +16,15 @@ public class Program {
     private String description;
     private int difficulty; // Between 1 star(easy) and 5 stars(hard).
 
-    private String[] exerciseList; //Only the names of the exercises
+    private String[] exerciseListNames; //Only the names of the exercises
     private final int pause;
-    private final ListView<Exercise> programExercises;
+    private final ArrayList<Exercise> programExercises;
 
     public Program(String title, String description, int difficulty, int pause) {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.programExercises = new ListView<>();
+        this.programExercises = new ArrayList<>();
         this.pause = pause;
     }
 
@@ -56,37 +56,38 @@ public class Program {
     // Methods for managing exercise details.
 
     public void addExercise(Exercise exercise) {
-        this.programExercises.getItems().add(exercise);
+        this.programExercises.add(exercise);
     }
 
     public void removeExercise(Exercise exercise) {
-        this.programExercises.getItems().remove(exercise);
+        this.programExercises.remove(exercise);
     }
 
-    public void setExerciseList(String[] exerciseList){
-        this.exerciseList = exerciseList;
+    public void setExerciseListNames(String[] exerciseListNames){
+        this.exerciseListNames = exerciseListNames;
     }
 
-    public String[] getExerciseList(){
-        return this.exerciseList;
+    public String[] getExerciseListNames(){
+        return this.exerciseListNames;
     }
 
     public int getPause() {
         return pause;
     }
-    String url = "jdbc:sqlite:src/main/resources/database.db";
 
-    public ListView<Exercise> getProgramExercises() {
+    public ArrayList<Exercise> getProgramExercises() {
         return programExercises;
     }
+
     public void setProgramExercises() throws DatabaseException {
+        String url = "jdbc:sqlite:src/main/resources/database.db";
         try{
             Connection connection = DriverManager.getConnection(url);
             String query = "SELECT * FROM exercises WHERE name = ?";
             PreparedStatement statement = connection.prepareStatement(query);
 
 
-            for (String exerciseOldName : this.getExerciseList()) {
+            for (String exerciseOldName : this.getExerciseListNames()) {
                 String exerciseName1 = Arrays.toString(exerciseOldName.split("\n"));
                 String exerciseName = exerciseName1.replaceAll("\\[", "").replaceAll("]","");
                 System.out.println("ex name :"+ exerciseName); //do a try catch
@@ -95,7 +96,7 @@ public class Program {
                     statement.setString(1, exerciseName);
                     ResultSet exerciseResult = statement.executeQuery();
                     Exercise newExercise = new Exercise(exerciseName, exerciseResult.getString("description"), exerciseResult.getString("difficulty"), Collections.singletonList(exerciseResult.getString("muscles")),exerciseResult.getBoolean("timer"),exerciseResult.getInt("time"),exerciseResult.getInt("sets"),exerciseResult.getInt("reps")) ;
-                    programExercises.getItems().add(newExercise);
+                    this.addExercise(newExercise);
 
                     System.out.println(newExercise.getTime()); //do a try catch
                     System.out.println(newExercise.getReps());
@@ -107,13 +108,6 @@ public class Program {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
-
-
-
     }
-
-
-
 }
 

@@ -44,10 +44,10 @@ public class MainController extends Application implements DisplayController.Dis
 
     public void saveProgram(String programName, String description, int difficulty, int pause, Label programExerciseListLabel) throws DatabaseException {
         Program program = new Program(programName, description, difficulty, pause);
-        program.setExerciseList(programExerciseListLabel.getText().split("\n"));
+        program.setExerciseListNames(programExerciseListLabel.getText().split("\n"));
 
         ProgramDatabase db = new ProgramDatabase();
-        db.addNewProgram(program.getName(), program.getExerciseList(), program.getDescription(), difficulty, pause);
+        db.addNewProgram(program.getName(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
 
         program.setProgramExercises();
         displayController.addProgram(program);
