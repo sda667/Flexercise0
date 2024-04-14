@@ -399,4 +399,37 @@ public class ExerciseDatabase {
             System.out.println(p);
         }
     }
+
+    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
+        /**
+         * Retrieves an exercise from the database based on its name.
+         *
+         * @param exerciseName The name of the exercise to retrieve.
+         * @return The Exercise object representing the exercise with the specified name.
+         * @throws DatabaseException If an error occurs while accessing the database.
+         */
+        String sql = "SELECT * FROM Exercises WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, exerciseName);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    String name = rs.getString("name");
+                    String description = rs.getString("description");
+                    String difficulty = rs.getString("difficulty");
+                    boolean hasTimer = rs.getBoolean("timer");
+                    int time = rs.getInt("time");
+                    int sets = rs.getInt("sets");
+                    int reps = rs.getInt("reps");
+                    String musclesStr = rs.getString("muscles");
+                    List<String> muscles = Arrays.asList(musclesStr.split(","));
+
+                    return new Exercise(name, description, difficulty, muscles, hasTimer, time, sets, reps);
+                }
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error getting exercise by name: " + e.getMessage());
+        }
+        return null; // If no exercise found with the given name
+    }
+
 }

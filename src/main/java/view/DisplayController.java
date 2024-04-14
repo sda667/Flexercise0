@@ -1,7 +1,7 @@
 package view;
 
 import controller.DatabaseException;
-import javafx.application.Platform;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -19,8 +19,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 
-public class DisplayController {
-    public ListView<String> exerciseListView;
+public class DisplayController{
     public TextField pauseTextField;
     public TextField setsTextField;
     public TextField timeTextField;
@@ -29,7 +28,6 @@ public class DisplayController {
     public Button exerciseModifyButton;
     public Button programModifyButton;
     public VBox sessionMenu;
-    public Label sessionDetailsLabel;
     public Button programStartButton;
     public MenuBar menuBar;
     public VBox statisticsMenu;
@@ -71,6 +69,10 @@ public class DisplayController {
     private Label programExerciseListLabel;
     @FXML
     private ComboBox<String> programDifficultyComboBox;
+    @FXML
+    private ListView<String> exerciseListView;
+    @FXML
+    private Label sessionDetailsLabel;
 
 
     private Exercise lastExerciseSelected;
@@ -487,7 +489,10 @@ public class DisplayController {
         }
     }
 
-    private void initialiseExercisesFromDatabaseToGrid() {
+    /**
+     * Initializes the exercises from the database and display in the GridPane for each exercise.
+     */
+    private void initialiseExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
             String[] nameEx = exerciseDatabase.getAllExercises();
             for (String ex : nameEx) {
@@ -496,8 +501,17 @@ public class DisplayController {
                     newExerciseButton.setPrefWidth(100);
                     newExerciseButton.setPrefHeight(100);
 
-                    //newExerciseButton.setOnAction(e -> showExerciseDetails(ex));
+                    // Set the action for the button to show exercise details
+                    newExerciseButton.setOnAction(e -> {
 
+                        Exercise selectedExercise = null;
+                        try {
+                            selectedExercise = exerciseDatabase.getExerciseByName(ex);
+                        } catch (DatabaseException exc) {
+                            throw new RuntimeException(exc);
+                        }
+                        showExerciseDetails(selectedExercise);
+                    });
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
@@ -512,8 +526,8 @@ public class DisplayController {
                 }
             }
         } catch (DatabaseException e) {
-            // Gérer l'exception
-            e.printStackTrace();
+            System.out.println("An error occurred when retrieving the exercises in the DB: " + e.getMessage());
+            throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
 
@@ -525,15 +539,11 @@ public class DisplayController {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        List<Exercise> excerice = exerciseDatabase.getExercises();
+        List<Exercise> exercises = exerciseDatabase.getExercises();
 
-        for (Exercise exercice : excerice) {
-            addExerciseToGrid(exercice);
+        for (Exercise exercise : exercises) {
+            addExerciseToGrid(exercise);
         }
-
-//        for (Exercise exercise : exercises){
-//            addExerciseToGrid(exercise);
-//        }
     }
 
     /**
@@ -574,17 +584,27 @@ public class DisplayController {
         }
     }
 
-    private void initialiseProgramFromDatabase() {
+
+    /**
+     * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
+     */
+    private void initialiseProgramFromDatabase() throws DatabaseException {
         try {
             String[] nameProgram = programDatabase.getAllPrograms();
             for (String program : nameProgram) {
-
                     Button newProgramButton = new Button(program);
                     newProgramButton.setPrefWidth(200);
                     newProgramButton.setPrefHeight(200);
-
-                    //newProgramButton.setOnAction(e -> showProgramDetails(program));
-
+                    // Set the action for the button to show exercise details
+                    newProgramButton.setOnAction(e -> {
+                    Program selectedProgram = null;
+                    try {
+                        selectedProgram = programDatabase.getProgramByName(program);
+                    } catch (DatabaseException exc) {
+                        throw new RuntimeException(exc);
+                    }
+                    showProgramDetails(selectedProgram);
+                });
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
                     GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
@@ -596,11 +616,10 @@ public class DisplayController {
                         programCurrentColumnIndex = 0;
                         programCurrentRowIndex++;
                     }
-
             }
         } catch (DatabaseException e) {
-            // gérer exception
-            e.printStackTrace();
+            System.out.println("An error occurred when retrieving the programs in the DB: " + e.getMessage());
+            throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
         }
     }
 
@@ -642,7 +661,7 @@ public class DisplayController {
     /**
      * Change view to program menu
      */
-    public void showProgramSession() {
+    public void showProgramSession() throws DatabaseException {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -650,14 +669,37 @@ public class DisplayController {
         newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
-        System.out.print("hello");
+
         if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
             System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
         }
         for (String exercise:lastProgramSelected.getExerciseList())
             System.out.println(exercise);
-        System.out.println("test");
+
+        ObservableList<Exercise> ExerciseProgramSelected = lastProgramSelected.getProgramExercises().getItems();
+        sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
+        exerciseListView.getItems().clear();
+        //exerciseListView.getItems().addAll(String.valueOf(ExerciseProgramSelected));
+        for (Exercise exercise : ExerciseProgramSelected) {
+            // Exercise formatting
+            String exerciseInfo = String.format("Name: %s, Time: %d, Reps: %d, , Sets: %d",
+                    exercise.getName(), exercise.getReps(), exercise.getTime(), exercise.getSets());
+            // Adding each exercise to ListView
+            exerciseListView.getItems().add(exerciseInfo);
+        }
+
+        System.out.println("lastProgramSelected : "+lastProgramSelected.getName());
+        System.out.println("Liste exercise : ");
+        for (Exercise ex: lastProgramSelected.getProgramExercises().getItems()){
+            System.out.println("ex name : " + ex.getName());
+            System.out.println("Timer : " + ex.getTime());
+            System.out.println("Sets : " + ex.getSets());
+            System.out.println("Resps : " + ex.getReps());
+        }
     }
+    /**
+     * Change view to program menu
+     */
     public void showProgramMenu() {
         exerciseMenu.setVisible(false);
         programMenu.setVisible(true);

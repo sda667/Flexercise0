@@ -47,6 +47,7 @@ public class MainController extends Application implements DisplayController.Dis
 
         ProgramDatabase db = new ProgramDatabase();
         db.addNewProgram(program.getName(), program.getExerciseList(), program.getDescription(), difficulty, pause);
+
         program.setProgramExercises();
         displayController.addProgram(program);
     }

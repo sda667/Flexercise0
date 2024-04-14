@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -183,4 +184,39 @@ public class ProgramDatabase {
 
 
     }
+
+    public Program getProgramByName(String programName) throws DatabaseException {
+        /**
+         * Retrieves a program from the database based on its name.
+         *
+         * @param programName The name of the program to retrieve.
+         * @return The Program object representing the program with the specified name.
+         * @throws DatabaseException If an error occurs while accessing the database.
+         */
+        String sql = "SELECT * FROM Programs WHERE name = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, programName);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    String name = rs.getString("name");
+                    String description = rs.getString("description");
+                    int difficulty = rs.getInt("difficulty");
+                    int pause = rs.getInt("pause");
+                    String exercisesStr = rs.getString("exercises");
+                    String[] exerciseArray = exercisesStr.split(","); // Split the string into an array
+                    // Convert array to String[]
+                    String[] exerciseList = exerciseArray.clone();
+
+                    Program program = new Program(name, description, difficulty, pause);
+                    program.setExerciseList(exerciseList);
+                    return program;
+                }
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error getting program by name: " + e.getMessage());
+        }
+        return null; // If no program found with the given name
+    }
+
+
 }
