@@ -110,7 +110,7 @@ public class DisplayController{
         timerCheck();
         initializeComboBox();
         initialiseExercisesFromDatabaseToGrid();
-        initialiseProgramFromDatabase();
+        initialiseProgramsFromDatabase();
     }
 
     /**
@@ -547,24 +547,17 @@ public class DisplayController{
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        List<Exercise> exercises = exerciseDatabase.getExercises();
-
-        for (Exercise exercise : exercises) {
-            addExerciseToGrid(exercise);
-            System.out.println(exercise.hasTimer());
-        }
+        initialiseExercisesFromDatabaseToGrid();
     }
 
     /**
      * Reload program grid with all existing exercises
      */
-    private void updateProgramGrid() {
+    private void updateProgramGrid() throws DatabaseException {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
         programGrid.getChildren().clear();
-        for (Program program : programs) {
-            addProgramToGrid(program);
-        }
+        initialiseProgramsFromDatabase();
     }
 
 
@@ -597,7 +590,7 @@ public class DisplayController{
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    private void initialiseProgramFromDatabase() throws DatabaseException {
+    private void initialiseProgramsFromDatabase() throws DatabaseException {
         try {
             String[] nameProgram = programDatabase.getAllPrograms();
             for (String program : nameProgram) {
