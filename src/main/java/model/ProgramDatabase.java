@@ -125,11 +125,11 @@ public class ProgramDatabase {
     }
 
     /**
-     * Get all the programs present in the table
+     * Get all the names of programs present in the table
      *
-     * @return An array of strings representing every program
+     * @return An array of strings representing every program name
      */
-    public String[] getAllPrograms() throws DatabaseException {
+    public String[] getAllProgramNames() throws DatabaseException {
         String sql = "SELECT name FROM Programs";
         List<String> programList = new ArrayList<>();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {

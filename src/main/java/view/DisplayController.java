@@ -559,16 +559,17 @@ public class DisplayController{
      */
     private void initialiseProgramsFromDatabase() throws DatabaseException {
         try {
-            String[] nameProgram = programDatabase.getAllPrograms();
-            for (String program : nameProgram) {
-                    Button newProgramButton = new Button(program);
+            String[] allProgramNames = programDatabase.getAllProgramNames();
+
+            for (String programName : allProgramNames) {
+                    Button newProgramButton = new Button(programName);
                     newProgramButton.setPrefWidth(200);
                     newProgramButton.setPrefHeight(200);
                     // Set the action for the button to show exercise details
                     newProgramButton.setOnAction(e -> {
                     Program selectedProgram;
                     try {
-                        selectedProgram = programDatabase.getProgramByName(program);
+                        selectedProgram = programDatabase.getProgramByName(programName);
                     } catch (DatabaseException exc) {
                         throw new RuntimeException(exc);
                     }
@@ -631,7 +632,6 @@ public class DisplayController{
      * Change view to program menu
      */
     public void showProgramSession() throws DatabaseException {
-        /*
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -640,22 +640,23 @@ public class DisplayController{
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
 
-        if (lastProgramSelected.getProgramExercises().isEmpty()){
-            System.out.println(Arrays.toString(lastProgramSelected.getExerciseListNames()));
-        }
-        for (String exercise:lastProgramSelected.getExerciseListNames())
-            System.out.println(exercise);
-
-        ObservableList<Exercise> ExerciseProgramSelected = lastProgramSelected.getProgramExercises().getItems();
         sessionDetailsLabel.setText("Program " + lastProgramSelected.getName()+ " details :");
         exerciseListView.getItems().clear();
-        //exerciseListView.getItems().addAll(String.valueOf(ExerciseProgramSelected));
-        for (Exercise exercise : ExerciseProgramSelected) {
-            // Exercise formatting
-            String exerciseInfo = String.format("Name: %s, Time: %d, Reps: %d, , Sets: %d",
-                    exercise.getName(), exercise.getReps(), exercise.getTime(), exercise.getSets());
+
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
+
+            String exerciseInfo = "";
+            if (exercise.getTime() == 0) {
+                exerciseInfo = String.format("Name: %s, Time: /, Reps: %d, Sets: %d",
+                        exercise.getName(), exercise.getReps(), exercise.getSets());
+            } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
+                exerciseInfo = String.format("Name: %s, Time: %d, Reps: /, Sets: /",
+                        exercise.getName(),exercise.getTime());
+            }
             // Adding each exercise to ListView
             exerciseListView.getItems().add(exerciseInfo);
+
         }
 
         System.out.println("lastProgramSelected : "+lastProgramSelected.getName());
@@ -666,9 +667,8 @@ public class DisplayController{
             System.out.println("Sets : " + ex.getSets());
             System.out.println("Resps : " + ex.getReps());
         }
-
-         */
     }
+
 
 
     /**
