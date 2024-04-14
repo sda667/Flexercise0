@@ -38,17 +38,17 @@ public class DatabaseManager {
     }
 
 
+    /**
+     Create the exercise table at the first connection if not existing from a previous use
+     */
     public void createExerciseTable() {
-        /**
-         Create the exercise table at the first connection if not existing from a previous use
-         */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Exercises (
                  name text PRIMARY KEY,
                  muscles text[] NOT NULL,
                  description text NOT NULL,
                  difficulty text NOT NULL,
-                 timer BOOLEAN NOT NULL,
+                 timer text NOT NULL,
                  time INTEGER NOT NULL,
                  sets INTEGER NOT NULL,
                  reps INTEGER NOT NULL
@@ -62,10 +62,10 @@ public class DatabaseManager {
     }
 
 
+    /**
+     Create the program table at the first connection if not existing from a previous use
+     */
     public void createProgramTable() {
-        /**
-         Create the program table at the first connection if not existing from a previous use
-         */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Programs (
                  name text PRIMARY KEY,
@@ -81,10 +81,10 @@ public class DatabaseManager {
         }
     }
 
+    /**
+     * Create the exercise_program table to establish many-to-many relationship between Exercises and Programs
+     */
     public void createExerciseProgramTable() {
-        /**
-         * Create the exercise_program table to establish many-to-many relationship between Exercises and Programs
-         */
         String sql = """
             CREATE TABLE IF NOT EXISTS Exercise_Program (
              exercise_name text,
@@ -101,10 +101,10 @@ public class DatabaseManager {
     }
 
 
+    /**
+     Create the statistics table at the first connection if not existing from a previous use
+     */
     public void createStatisticsTable() {
-        /**
-         Create the statistics table at the first connection if not existing from a previous use
-         */
         String sql = """
                 CREATE TABLE IF NOT EXISTS Statistics (
                  exercise text PRIMARY KEY,

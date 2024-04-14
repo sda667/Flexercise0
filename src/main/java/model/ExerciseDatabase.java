@@ -335,7 +335,7 @@ public class ExerciseDatabase {
          *
          * @return An array of strings representing every exercise
          */
-    public String[] getAllExercises() throws DatabaseException {
+    public String[] getExerciseNames() throws DatabaseException {
         String sql = "SELECT name FROM Exercises";
         List<String> exerciseList = new ArrayList<>();
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
@@ -387,27 +387,28 @@ public class ExerciseDatabase {
         System.out.println("Sets: " + app.getSets("Test"));
         System.out.println("Reps: " + app.getRepetitions("Test"));
         //app.updateExercise("Test", muscles, "Update Exercise", "Beta");
-        System.out.println("All Exercises: " + Arrays.toString(app.getAllExercises()));
+        System.out.println("All Exercises: " + Arrays.toString(app.getExerciseNames()));
         System.out.println("Get Muscle: " + Arrays.toString(new String[]{app.getExerciseMuscles("Test")}));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
         app.clearExercisesTable();
         //app.deleteExercise("Test");
         ExerciseDatabase db = new ExerciseDatabase();
 
-        String[] name_list = db.getAllExercises();
+        String[] name_list = db.getExerciseNames();
         for (String p: name_list){
             System.out.println(p);
         }
     }
 
+    /**
+     * Retrieves an exercise from the database based on its name.
+     *
+     * @param exerciseName The name of the exercise to retrieve.
+     * @return The Exercise object representing the exercise with the specified name.
+     * @throws DatabaseException If an error occurs while accessing the database.
+     */
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        /**
-         * Retrieves an exercise from the database based on its name.
-         *
-         * @param exerciseName The name of the exercise to retrieve.
-         * @return The Exercise object representing the exercise with the specified name.
-         * @throws DatabaseException If an error occurs while accessing the database.
-         */
+
         String sql = "SELECT * FROM Exercises WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, exerciseName);
@@ -416,7 +417,7 @@ public class ExerciseDatabase {
                     String name = rs.getString("name");
                     String description = rs.getString("description");
                     String difficulty = rs.getString("difficulty");
-                    boolean hasTimer = rs.getBoolean("timer");
+                    boolean hasTimer = Boolean.parseBoolean(rs.getString("timer"));
                     int time = rs.getInt("time");
                     int sets = rs.getInt("sets");
                     int reps = rs.getInt("reps");
