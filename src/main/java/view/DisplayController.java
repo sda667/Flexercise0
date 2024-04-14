@@ -655,7 +655,7 @@ public class DisplayController{
     private void showProgramDetails(Program selectedProgram) {
         programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
-                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseList()) + "\n" +
+                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
         programModifyButton.setVisible(true);
@@ -668,6 +668,7 @@ public class DisplayController{
      * Change view to program menu
      */
     public void showProgramSession() throws DatabaseException {
+        /*
         exerciseMenu.setVisible(false);
         programMenu.setVisible(false);
         sessionMenu.setVisible(true);
@@ -676,10 +677,10 @@ public class DisplayController{
         newProgramPane.setVisible(false);
         this.resetDetailsLabels();
 
-        if (lastProgramSelected.getProgramExercises().getItems().isEmpty()){
-            System.out.println(Arrays.toString(lastProgramSelected.getExerciseList()));
+        if (lastProgramSelected.getProgramExercises().isEmpty()){
+            System.out.println(Arrays.toString(lastProgramSelected.getExerciseListNames()));
         }
-        for (String exercise:lastProgramSelected.getExerciseList())
+        for (String exercise:lastProgramSelected.getExerciseListNames())
             System.out.println(exercise);
 
         ObservableList<Exercise> ExerciseProgramSelected = lastProgramSelected.getProgramExercises().getItems();
@@ -696,13 +697,17 @@ public class DisplayController{
 
         System.out.println("lastProgramSelected : "+lastProgramSelected.getName());
         System.out.println("Liste exercise : ");
-        for (Exercise ex: lastProgramSelected.getProgramExercises().getItems()){
+        for (Exercise ex: lastProgramSelected.getProgramExercises()){
             System.out.println("ex name : " + ex.getName());
             System.out.println("Timer : " + ex.getTime());
             System.out.println("Sets : " + ex.getSets());
             System.out.println("Resps : " + ex.getReps());
         }
+
+         */
     }
+
+
     /**
      * Change view to program menu
      */

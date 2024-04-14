@@ -218,11 +218,11 @@ public class ExerciseDatabase {
          * @param name The name of the target exercise
          * @return An array of strings representing the muscles
          */
-    public String getExerciseMuscles(String name) throws DatabaseException {
+    public String[] getExerciseMuscles(String name) throws DatabaseException {
         String sql = "SELECT muscles FROM Exercises WHERE name = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, name);
-            return pstmt.executeQuery().getString(1);
+            return pstmt.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
@@ -388,7 +388,7 @@ public class ExerciseDatabase {
         System.out.println("Reps: " + app.getRepetitions("Test"));
         //app.updateExercise("Test", muscles, "Update Exercise", "Beta");
         System.out.println("All Exercises: " + Arrays.toString(app.getExerciseNames()));
-        System.out.println("Get Muscle: " + Arrays.toString(new String[]{app.getExerciseMuscles("Test")}));
+        System.out.println("Get Muscle: " + Arrays.toString(app.getExerciseMuscles("Test")));
         System.out.println("All Muscles: " + Arrays.toString(app.getAllMuscles()));
         app.clearExercisesTable();
         //app.deleteExercise("Test");
