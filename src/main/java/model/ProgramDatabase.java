@@ -16,6 +16,9 @@ public class ProgramDatabase {
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
+    public ProgramDatabase() throws DatabaseException {
+    }
+
 
     /**
      * Add a new program to the database with the given parameters

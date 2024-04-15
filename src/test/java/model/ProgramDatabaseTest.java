@@ -113,7 +113,7 @@ public class ProgramDatabaseTest {
      * Tests updating a program with invalid database path to simulate SQLException handling.
      */
     @Test
-    public void testUpdateProgramSQLException() {
+    public void testUpdateProgramSQLException() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         try {
             Field urlField = ProgramDatabase.class.getDeclaredField("url");
@@ -154,7 +154,7 @@ public class ProgramDatabaseTest {
      * Tests deleting a program with invalid database path to simulate SQLException handling.
      */
     @Test
-    public void testDeleteProgramSQLException() {
+    public void testDeleteProgramSQLException() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         try {
             Field urlField = ProgramDatabase.class.getDeclaredField("url");

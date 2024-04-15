@@ -17,6 +17,9 @@ public class ExerciseDatabase {
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
+    public ExerciseDatabase() throws DatabaseException {
+    }
+
     public int prepareStatement(String name, String[] muscles, String description, String difficulty, boolean timer, int time, int sets, int reps, ArrayUtil util, PreparedStatement pstmt) throws SQLException {
         pstmt.setString(1, name);
         String musclesStr = util.arrayToString(muscles);

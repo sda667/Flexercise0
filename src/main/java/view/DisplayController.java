@@ -113,6 +113,9 @@ public class DisplayController {
 
     private DisplayListener listener;
 
+    public DisplayController() throws DatabaseException {
+    }
+
     public void setListener(DisplayListener listener) {
         this.listener = listener;
     }

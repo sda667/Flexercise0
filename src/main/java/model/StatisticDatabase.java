@@ -13,6 +13,9 @@ public class StatisticDatabase {
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
+    public StatisticDatabase() throws DatabaseException {
+    }
+
 
     /**
      * Update an existing program in the table based on its name
