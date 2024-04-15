@@ -12,11 +12,10 @@ mvn package     # to generate the . jar
 mvn javafx:run  # to launch the frontend application
 
 ### IntelliJ
-Il faut rajouter une configuration de lancement comme suit :
+You must add a launch configuration as follows :
 
 Run → Edit Configurations… → + → Maven
 
-Et mettre la commande suivante dans le champ Command line :
 
 ## external libraries
 
