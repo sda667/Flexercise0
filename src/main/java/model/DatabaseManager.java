@@ -43,6 +43,10 @@ public class DatabaseManager {
     }
 
 
+    /**
+     * Getter for the private connection
+     * @return The connection object
+     */
     public Connection getConnection() {
         return connection;
     }
@@ -84,25 +88,6 @@ public class DatabaseManager {
                  difficulty INTEGER NOT NULL,
                  pause INTEGER NOT NULL
                 );"""; //Fields for the table values
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-    /**
-     * Create the exercise_program table to establish many-to-many relationship between Exercises and Programs
-     */
-    public void createExerciseProgramTable() {
-        String sql = """
-            CREATE TABLE IF NOT EXISTS Exercise_Program (
-             exercise_name text,
-             program_name text,
-             FOREIGN KEY (exercise_name) REFERENCES Exercises(name),
-             FOREIGN KEY (program_name) REFERENCES Programs(name),
-             PRIMARY KEY (exercise_name, program_name)
-            );""";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);
         } catch (SQLException e) {
