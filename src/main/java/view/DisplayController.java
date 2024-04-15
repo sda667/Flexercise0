@@ -238,7 +238,7 @@ public class DisplayController {
      */
     @FXML
     protected void showNewExercisePane() {
-        this.exerciseViewController = exerciseViewController;
+        exerciseViewController.showNewExercisePane();
     }
 
     /**

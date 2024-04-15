@@ -281,7 +281,6 @@ public class ExerciseViewController extends DisplayVariables {
      * Adds a new exercise to the list of exercises, updates the exercise list combo box,
      * updates the exercise grid, and resets the exercise fields.
      *
-     * @param currentExercise The exercise to be added.
      */
     @FXML
     public void addExercise() throws DatabaseException {
