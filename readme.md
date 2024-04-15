@@ -24,17 +24,22 @@ Join the FleXercise community today and elevate your fitness experience.
 
 
 ## Compilation and launch
+
+## Release
+
+Download demo.jar file from the latest release.
+Launch .jar with command :
+```bash
+    java -jar demo.jar
+```
+
 ### CLI
 
 The compilation and management of dependencies is managed by `maven'. Thus, execute:
 delete the file database.db before running
 
 
-```bash
-mvn test        # test the program
-mvn package     # to generate the . jar
-mvn javafx:run  # to launch the frontend application
-```
+
 ### IntelliJ
 You must add a launch configuration as follows:
 
@@ -44,6 +49,11 @@ And put the following command in the `Command Line Field` like :
 
 ```bash
 javafx:run
+```
+
+```bash
+mvn test        # test the program
+mvn package     # to generate the . jar
 ```
 and in the maven interface (delete database.db file before running):
 
