@@ -50,6 +50,7 @@ public class Exercise {
         this.name = name;
     }
 
+
     /**
      * Getter for name variable
      * @return name of exercise
@@ -58,6 +59,7 @@ public class Exercise {
         return name;
     }
 
+
     /**
      * Setter for description variable
      * @param description description of exercise
@@ -65,6 +67,7 @@ public class Exercise {
     public void setDescription(String description) {
         this.description = description;
     }
+
 
     /**
      * Getter for description variable
@@ -82,6 +85,7 @@ public class Exercise {
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
     }
+
 
     /**
      * Getter for difficulty variable
@@ -127,6 +131,7 @@ public class Exercise {
         this.hasTimer = hasTimer;
     }
 
+
     /**
      * Getter for reps variable
      * @return repetitions needed to perform the exercise
@@ -134,6 +139,7 @@ public class Exercise {
     public int getReps() {
         return reps;
     }
+
 
     /**
      * Setter for reps variable
