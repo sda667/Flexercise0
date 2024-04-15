@@ -145,8 +145,8 @@ public class Program {
 
 
     /**
-     * //TODO explanation for function here
-     * @throws DatabaseException
+     * Gets exercises data from the database using the exercise list to save the program exercises as an Exercise instead of
+     * a name. methode made to get all the information of an exercise to display it in session (sets, reps, description and time)
      */
     public void setProgramExercises() throws DatabaseException {
         String url = "jdbc:sqlite:src/main/resources/database.db";
