@@ -804,6 +804,8 @@ public class DisplayController {
             System.out.println("lalala" + currentExercise.getName());
             currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
+            sets.setVisible(false);
+            reps.setVisible(false);
             if(currentExercise.hasTimer()) {
                 int exerciseDuration = currentExercise.getTime();
                 timeSeconds = exerciseDuration;
