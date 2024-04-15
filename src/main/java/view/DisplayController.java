@@ -97,6 +97,8 @@ public class DisplayController {
     private Label programExerciseListLabel;
     @FXML
     private ComboBox<String> programDifficultyComboBox;
+    @FXML
+    protected ExerciseViewController exerciseViewController; //Controleur de la vue des exercices
 
 
     private Exercise lastExerciseSelected;
@@ -123,6 +125,10 @@ public class DisplayController {
 
         void saveProgram(String programName, String programDescription, int programDifficulty, int pause, String[] programExerciseListLabel) throws DatabaseException;
     }
+    public void setExerciseViewController(ExerciseViewController exerciseViewController) {
+        this.exerciseViewController = exerciseViewController;
+    }
+
 
 
     /**
@@ -130,10 +136,7 @@ public class DisplayController {
      */
     @FXML
     public void initialize() throws DatabaseException {
-        setupMusclesSuggestions();
-        timerCheck();
         initializeComboBox();
-        initializeExercisesFromDatabaseToGrid();
         initializeProgramsFromDatabase();
     }
 
@@ -235,10 +238,7 @@ public class DisplayController {
      */
     @FXML
     protected void showNewExercisePane() {
-        newProgramPane.setVisible(false);
-        this.resetExerciseFields();
-        newExercisePane.setVisible(true);
-        exerciseTimerTextField.setDisable(true);
+        this.exerciseViewController = exerciseViewController;
     }
 
     /**
@@ -335,7 +335,7 @@ public class DisplayController {
     public void addExercise() throws DatabaseException {
         this.initializeComboBox();
         this.updateExerciseGrid();
-        resetExerciseFields();
+        exerciseViewController.resetExerciseFields();
     }
 
 

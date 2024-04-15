@@ -17,7 +17,7 @@ public class DatabaseManager {
      * Class constructor used to initialize the connection at launch and create the database tables at first launch
      */
     private DatabaseManager() {
-        String url = "jdbc:sqlite:src/main/resources/database.db";
+        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/database.db";
         try {
             connection = DriverManager.getConnection(url);
         } catch (SQLException e) {

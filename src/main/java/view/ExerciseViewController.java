@@ -284,9 +284,8 @@ public class ExerciseViewController extends DisplayVariables {
      * @param currentExercise The exercise to be added.
      */
     @FXML
-    public void addExercise(Exercise currentExercise) throws DatabaseException {
-        this.exercises.add(currentExercise);
-        this.updateExerciseListComboBox(currentExercise);
+    public void addExercise() throws DatabaseException {
+        this.initializeComboBox();
         this.updateExerciseGrid();
         resetExerciseFields();
     }

@@ -4,12 +4,15 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
 import model.ProgramDatabase;
 import view.DisplayController;
+import view.ExerciseViewController;
 
 import java.io.IOException;
 import java.util.List;
@@ -19,6 +22,7 @@ import java.util.List;
  */
 public class MainController extends Application implements DisplayController.DisplayListener {
     private DisplayController displayController;
+    private ExerciseViewController exerciseViewController;
 
     /**
      * Loads application from FXML
@@ -28,10 +32,19 @@ public class MainController extends Application implements DisplayController.Dis
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
-        Parent root = fxmlLoader.load();
+        FXMLLoader exerciseLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
+        BorderPane root = fxmlLoader.load();
+        Parent exerciseRoot = exerciseLoader.load();
+        root.setLeft(exerciseRoot);
         displayController = fxmlLoader.getController();
         displayController.setListener(this);
-        Scene scene = new Scene(root, 1000, 600);
+        displayController.setExerciseViewController(exerciseLoader.getController());
+        exerciseViewController = exerciseLoader.getController();
+        exerciseViewController.setListener(this);
+
+        StackPane rootPane = new StackPane();
+        rootPane.getChildren().addAll(root);
+        Scene scene = new Scene(rootPane, 1000, 800);
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
@@ -62,7 +75,7 @@ public class MainController extends Application implements DisplayController.Dis
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
         ExerciseDatabase db = new ExerciseDatabase();
         db.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
-        displayController.addExercise();
+        exerciseViewController.addExercise();
     }
 
     /**
