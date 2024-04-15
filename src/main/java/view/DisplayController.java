@@ -16,12 +16,13 @@ import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
-public class DisplayController{
+public class DisplayController {
     public TextField programPauseTextField;
     public TextField exerciseSetsTextField;
     public TextField exerciseTimerTextField;
@@ -47,6 +48,8 @@ public class DisplayController{
     public Label pretimer;
     @FXML
     public Label currentExerciseNameDescription;
+    @FXML
+    public Label timerPause;
     @FXML
     private Timeline timeline;
     @FXML
@@ -105,6 +108,7 @@ public class DisplayController{
     private int exerciseCurrentRowIndex = 0;
     private int programCurrentColumnIndex = 0;
     private int programCurrentRowIndex = 0;
+    private int pauseDuration = 10;
     private ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     private ProgramDatabase programDatabase = new ProgramDatabase();
 
@@ -120,7 +124,6 @@ public class DisplayController{
 
         void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
     }
-
 
 
     /**
@@ -586,11 +589,11 @@ public class DisplayController{
             String[] allProgramNames = programDatabase.getAllProgramNames();
 
             for (String programName : allProgramNames) {
-                    Button newProgramButton = new Button(programName);
-                    newProgramButton.setPrefWidth(200);
-                    newProgramButton.setPrefHeight(200);
-                    // Set the action for the button to show exercise details
-                    newProgramButton.setOnAction(e -> {
+                Button newProgramButton = new Button(programName);
+                newProgramButton.setPrefWidth(200);
+                newProgramButton.setPrefHeight(200);
+                // Set the action for the button to show exercise details
+                newProgramButton.setOnAction(e -> {
                     Program selectedProgram;
                     try {
                         selectedProgram = programDatabase.getProgramByName(programName);
@@ -599,17 +602,17 @@ public class DisplayController{
                     }
                     showProgramDetails(selectedProgram);
                 });
-                    // Add the new button to the GridPane at the current column and row indices
-                    GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
-                    GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-                    programGrid.getChildren().add(newProgramButton);
+                // Add the new button to the GridPane at the current column and row indices
+                GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
+                GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
+                programGrid.getChildren().add(newProgramButton);
 
-                    // Update the column and row indices for the next button
-                    programCurrentColumnIndex++;
-                    if (programCurrentColumnIndex >= 3) {
-                        programCurrentColumnIndex = 0;
-                        programCurrentRowIndex++;
-                    }
+                // Update the column and row indices for the next button
+                programCurrentColumnIndex++;
+                if (programCurrentColumnIndex >= 3) {
+                    programCurrentColumnIndex = 0;
+                    programCurrentRowIndex++;
+                }
             }
         } catch (DatabaseException e) {
             System.out.println("An error occurred when retrieving the programs in the DB: " + e.getMessage());
@@ -618,18 +621,19 @@ public class DisplayController{
     }
 
 
-        /**
+    /**
      * Show details of an exercise on the app
+     *
      * @param selectedExercise Exercise with the details to be shown
      */
     private void showExerciseDetails(Exercise selectedExercise) {
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + selectedExercise.getMuscles() + "\n" +
-                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Timer : " + selectedExercise.hasTimer()+ "\n" +
-                "Time : " + selectedExercise.getTime()+ "\n" +
-                "Sets : " + selectedExercise.getSets()+ "\n" +
+                "Difficulty : " + selectedExercise.getDifficulty() + "\n" +
+                "Timer : " + selectedExercise.hasTimer() + "\n" +
+                "Time : " + selectedExercise.getTime() + "\n" +
+                "Sets : " + selectedExercise.getSets() + "\n" +
                 "Reps : " + selectedExercise.getReps())
         ;
         exerciseModifyButton.setVisible(true);
@@ -638,6 +642,7 @@ public class DisplayController{
 
     /**
      * Show details of a program on the app
+     *
      * @param selectedProgram Program with the details to be shown
      */
     private void showProgramDetails(Program selectedProgram) {
@@ -740,7 +745,7 @@ public class DisplayController{
     /**
      * Visually update which exercises have been selected for a program
      */
-    public void updateSelectedExercisesList(){
+    public void updateSelectedExercisesList() {
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
     }
 
@@ -780,48 +785,39 @@ public class DisplayController{
         resetDetailsLabels();
         updateProgramGrid();
     }
+
     public void handleStart() throws DatabaseException {
         if (timeline != null) {
             timeline.stop();
         }
-
-        // Arrêter et cacher le pré-timer
         stopAndHidePretimer();
-
-        // Afficher le timer de l'exercice
         timerLabel.setVisible(true);
-        //containerSets.setVisible(false);
-        //containerReps.setVisible(false);
         List<Exercise> exerciseList = new ArrayList<>();
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
             exerciseList.add(exercise);
         }
-
         if (lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < lastProgramSelected.getExerciseListNames().length) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             System.out.println("lalala" + currentExercise.getName());
-
             currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             int exerciseDuration = currentExercise.getTime();
-            timeSeconds = exerciseDuration; // Initialiser le temps restant au temps total de l'exercice
-
+            timeSeconds = exerciseDuration;
             timeline = new Timeline();
             timeline.setCycleCount(Timeline.INDEFINITE);
             timeline.getKeyFrames().add(
                     new KeyFrame(Duration.seconds(1), e -> {
-                        timeSeconds--; // Décrémenter le temps restant
+                        timeSeconds--;
                         updateTimer();
-
-                        if (timeSeconds <= 0) { // Si le temps restant est écoulé
-                            System.out.println("program size :" + exerciseList.size());
-                            try {
-                                handleExerciseEnd(exerciseList);
-                            } catch (DatabaseException ex) {
-                                throw new RuntimeException(ex);
-                            }
+                        if (timeSeconds <= 0) {
+                                try {
+                                    handleExerciseEnd(exerciseList);
+                                } catch (DatabaseException ex) {
+                                    throw new RuntimeException(ex);
+                                }
                         }
+
                     })
             );
             timeline.playFromStart();
@@ -831,19 +827,24 @@ public class DisplayController{
     }
 
     public void stopAndHidePretimer() {
-        // Arrêter le pré-timer s'il est en cours
         pretimer.setVisible(false);
     }
 
+    public void stopAndHideTimer(){
+        timerLabel.setVisible(false);
+    }
+
+    public void stopAndHidePause() {
+        timerPause.setVisible(false);
+    }
 
     public void handlePreTimer(){
-        pretimer.setText("Pre-timer : 10");
+        pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
-        timerLabel.setVisible(false);
-
+        stopAndHideTimer();
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-9]", ""));
+                    int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-5]", ""));
                     remainingTime--;
                     pretimer.setText("Pre-timer : " + remainingTime);
                     if (remainingTime == 0) {
@@ -857,8 +858,33 @@ public class DisplayController{
                     }
                 })
         );
-        preTimer.setCycleCount(10); // 10 secondes de pré-timer
+        preTimer.setCycleCount(5);
         preTimer.play();
+    }
+
+    public void handlePause(){
+        timerPause.setText("Pause : 10");
+        timerPause.setVisible(true);
+        stopAndHideTimer();
+        currentExerciseNameLabel.setVisible(false);
+        currentExerciseNameDescription.setVisible(false);
+        Timeline pauseTimeLine = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    int remainingTime = Integer.parseInt(timerPause.getText().replaceAll("[^0-9]", ""));
+                    remainingTime--;
+                    timerPause.setText("Pause : " + remainingTime);
+                    if (remainingTime == 0) {
+                        timerPause.setVisible(false);
+                        timerLabel.setVisible(true);
+                        try {
+                            handleStart();
+                        } catch (DatabaseException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                })
+        );
+        pauseTimeLine.play();
     }
     public void handleStop() {
         if (timeline != null) {
@@ -872,16 +898,13 @@ public class DisplayController{
 
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
         if (currentExerciseIndex <  exerciseList.size()) {
-            // Passer à l'exercice suivant
-
             currentExerciseIndex++;
-            handleStart(); // Recommencer avec le prochain exercice
+            handlePause();
+            stopAndHidePause();
+            handleStart();
         } else {
-            // Tous les exercices sont terminés
             timeline.stop();
             System.out.println("Session terminée.");
-
-            // Vous pouvez également vouloir réinitialiser currentExerciseIndex ici
         }
     }
 
@@ -893,5 +916,4 @@ public class DisplayController{
             e.printStackTrace(); // Gérer l'exception correctement dans votre application
         }
     }
-
 }
