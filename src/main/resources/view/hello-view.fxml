@@ -5,6 +5,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
 <BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.DisplayController">
     <top>
         <MenuBar fx:id="menuBar">
@@ -71,7 +73,7 @@
 
                 <Label text="List of exercises" />
                 <HBox>
-                    <ComboBox fx:id="programExerciseListComboBox">
+                    <ComboBox fx:id="programExerciseListComboBox" maxWidth="150">
                         <items>
                             <FXCollections fx:factory="observableArrayList">
                                 <String fx:value="Pause" />
@@ -105,6 +107,10 @@
 
             </VBox>
 
+            <ScrollPane fx:id="sessionDetailsScrollPane" visible="false">
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>
+            </ScrollPane>
+
 
         </StackPane>
     </left>
@@ -118,7 +124,7 @@
 
             <!-- Program menu button -->
             <Button onAction="#showProgramMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" />
-            <Button onAction="#showProgramSession" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
+            <Button onAction="#showSessionMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
 
             <Button onAction="#showStatisticsMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Statistics" />
 
@@ -145,24 +151,49 @@
                 <Label fx:id="programDetailsLabel" />
 
                 <Button fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" prefHeight="25" prefWidth="110" text="Modify program" textAlignment="CENTER" />
-                <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#showProgramSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
+                <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#generateSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
 
 
             </VBox>
 
-            <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false">
-                <Label fx:id="sessionDetailsLabel"/>
-                <ListView fx:id="exerciseListView" VBox.vgrow="ALWAYS"/>
+            <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePreTimer">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
+                <Label fx:id="pretimer" />
+                <Label fx:id="timerLabel"/>
+                <Label fx:id="currentExerciseNameLabel"/>
+                <Label fx:id="currentExerciseNameDescription" />
+                <Label fx:id="sets"/>
+                <Label fx:id="reps"/>
+                <Label fx:id="timerPause" />
+
+                <Region VBox.vgrow="ALWAYS" />
 
 
+                <Region VBox.vgrow="ALWAYS" />
+                <HBox>
+                    <Button fx:id="sessionNextButton" text="Next" onAction="#handleExerciseNext" prefHeight="50" prefWidth="200"/>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="sessionEndButton" text="End" prefHeight="50" prefWidth="200" onAction="#handleStop">
+                        <font>
+                            <Font size="16"/>
+                        </font>
+                    </Button>
+                </HBox>
             </VBox>
+
+
 
             <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false">
                 <Label style="-fx-font-size: 50px" text="Statistics" />
                 <GridPane fx:id="statisticGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
                 <Label fx:id="statisticDetailsLabel" />
-
-
             </VBox>
 
         </StackPane>

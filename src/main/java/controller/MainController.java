@@ -31,7 +31,7 @@ public class MainController extends Application implements DisplayController.Dis
         Parent root = fxmlLoader.load();
         displayController = fxmlLoader.getController();
         displayController.setListener(this);
-        Scene scene = new Scene(root, 1000, 800);
+        Scene scene = new Scene(root, 1000, 600);
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
