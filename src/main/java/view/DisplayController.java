@@ -7,7 +7,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
@@ -785,10 +784,12 @@ public class DisplayController{
         if (timeline != null) {
             timeline.stop();
         }
-        handlePretimer();
 
-        // Afficher le timer
-        //timerLabel.setVisible(true);
+        // Arrêter et cacher le pré-timer
+        stopAndHidePretimer();
+
+        // Afficher le timer de l'exercice
+        timerLabel.setVisible(true);
         //containerSets.setVisible(false);
         //containerReps.setVisible(false);
         List<Exercise> exerciseList = new ArrayList<>();
@@ -829,16 +830,22 @@ public class DisplayController{
         }
     }
 
+    public void stopAndHidePretimer() {
+        // Arrêter le pré-timer s'il est en cours
+        pretimer.setVisible(false);
+    }
 
-    public void handlePretimer(){
-        pretimer.setText("Pré-timer : 10");
+
+    public void handlePreTimer(){
+        pretimer.setText("Pre-timer : 10");
         pretimer.setVisible(true);
-        // Créer le pré-timer
+        timerLabel.setVisible(false);
+
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
                     int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-9]", ""));
                     remainingTime--;
-                    pretimer.setText("Pré-timer : " + remainingTime);
+                    pretimer.setText("Pre-timer : " + remainingTime);
                     if (remainingTime == 0) {
                         pretimer.setVisible(false);
                         timerLabel.setVisible(true);
@@ -859,9 +866,8 @@ public class DisplayController{
         }
     }
     private void updateTimer() {
-        int minutes = (timeSeconds % 3600) / 60;
         int seconds = timeSeconds % 60;
-        timerLabel.setText(String.format("%02d:%02d", minutes, seconds));
+        timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {

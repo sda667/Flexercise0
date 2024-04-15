@@ -160,13 +160,13 @@
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
-                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePretimer">
+                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePreTimer">
                     <font>
                         <Font size="16"/>
                     </font>
                 </Button>
-                <Label fx:id="pretimer" text="pretimer"/>
-                <Label fx:id="timerLabel" text="00:00"/>
+                <Label fx:id="pretimer" text="Pre-timer : 00"/>
+                <Label fx:id="timerLabel" text="Timer : 00"/>
                 <Label fx:id="currentExerciseNameLabel"/>
                 <Label fx:id="currentExerciseNameDescription" />
 
