@@ -3,7 +3,6 @@ package view;
 import controller.DatabaseException;
 
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -16,7 +15,6 @@ import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -110,9 +108,8 @@ public class DisplayController {
     private int exerciseCurrentRowIndex = 0;
     private int programCurrentColumnIndex = 0;
     private int programCurrentRowIndex = 0;
-    private int pauseDuration = 10;
-    private ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private ProgramDatabase programDatabase = new ProgramDatabase();
+    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private final ProgramDatabase programDatabase = new ProgramDatabase();
 
     private DisplayListener listener;
 
@@ -530,7 +527,6 @@ public class DisplayController {
                 }
             }
         } catch (DatabaseException e) {
-            System.out.println("An error occurred when retrieving the exercises in the DB: " + e.getMessage());
             throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
@@ -617,7 +613,6 @@ public class DisplayController {
                 }
             }
         } catch (DatabaseException e) {
-            System.out.println("An error occurred when retrieving the programs in the DB: " + e.getMessage());
             throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
         }
     }
@@ -788,6 +783,11 @@ public class DisplayController {
         updateProgramGrid();
     }
 
+    /**
+     * Handles the start of the exercises routine. It initializes the list of exercises
+     * for the program selected, start the timer and show details for the ongoing exercise.
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
     public void handleStart() throws DatabaseException {
         if (timeline != null) {
             timeline.stop();
@@ -801,14 +801,12 @@ public class DisplayController {
         }
         if (lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < lastProgramSelected.getExerciseListNames().length) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
-            System.out.println("lalala" + currentExercise.getName());
-            currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+            currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             sets.setVisible(false);
             reps.setVisible(false);
             if(currentExercise.hasTimer()) {
-                int exerciseDuration = currentExercise.getTime();
-                timeSeconds = exerciseDuration;
+                timeSeconds = currentExercise.getTime();
                 timeline = new Timeline();
                 timeline.setCycleCount(Timeline.INDEFINITE);
                 timeline.getKeyFrames().add(
@@ -835,10 +833,7 @@ public class DisplayController {
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
-        } else {
-            System.out.println("Aucun exercice à exécuter ou tous les exercices sont terminés.");
         }
-
     }
 
     public void stopAndHidePretimer() {
@@ -877,6 +872,11 @@ public class DisplayController {
         preTimer.play();
     }
 
+    /**
+     * Handles the pre-timer countdown before starting the exercise routine.Once the pre-timer
+     * reaches zero, it hides the pre-timer, makes the main timer visible,
+     * and starts the exercise routine by calling handleStart().
+     */
     public void handlePause(){
         timerPause.setText("Pause : 10");
         timerPause.setVisible(true);
@@ -901,6 +901,10 @@ public class DisplayController {
         );
         pauseTimeLine.play();
     }
+
+    /**
+     * Stops the timeline if it is currently running.
+     */
     public void handleStop() {
         if (timeline != null) {
             timeline.stop();
@@ -911,6 +915,14 @@ public class DisplayController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
+    /**
+     * Handles the end of the current exercise in the exercise routine.
+     * If there are more exercises remaining, it increments the current exercise
+     * index, pauses the routine, hides the pause display, and starts the next exercise.
+     * If there are no more exercises remaining, it stops the timeline.
+     * @param exerciseList the list of exercises in the exercise routine
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
         if (currentExerciseIndex <  exerciseList.size()) {
             currentExerciseIndex++;
@@ -919,11 +931,14 @@ public class DisplayController {
             handleStart();
         } else {
             timeline.stop();
-            System.out.println("Session terminée.");
         }
     }
 
-    public void handleExerciseNext(ActionEvent actionEvent1) {
+    /**
+     * Handles the action event for moving to the next exercise in the routine.
+     * Increments the current exercise index and starts the next exercise.
+     */
+    public void handleExerciseNext() {
         try {
             currentExerciseIndex++;
             handleStart();
