@@ -26,12 +26,13 @@ And put the following command in the `Command Line Field` like :
 javafx:run
 ```
 and in the maven interface (delete database.db file before running):
-Lifecycle :
 
-`test` → `package`
+`Build` → `Build Artifacts` → `demo:jar` → `Build`
 
-Run configurations : 
-`demo [javafax:run]`
+to run the jar file right click and run in the :
+
+`out` → `artifacts` → `demo_jar` → `demo.jar`
+
 
 ## external libraries
 
