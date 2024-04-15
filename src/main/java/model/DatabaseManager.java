@@ -36,6 +36,7 @@ public class DatabaseManager {
 
     /**
      * Create a DatabaseManager instance or return the correct one if already existing
+     *
      * @return The database instance
      */
     public static DatabaseManager getInstance() throws DatabaseException {
@@ -48,6 +49,7 @@ public class DatabaseManager {
 
     /**
      * Getter for the private connection
+     *
      * @return The connection object
      */
     public Connection getConnection() {
