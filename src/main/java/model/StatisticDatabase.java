@@ -24,7 +24,7 @@ public class StatisticDatabase {
      * @param set number of sets in exercise being updated
      * @param rep number of repetitions in exercise being updated
      * @param timeNumber time to perform exercise
-     * @throws DatabaseException exception in case of incorrect database access
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void updateStatistics(String exerciseName, int set, int rep, int timeNumber) throws DatabaseException {
         String sql = "UPDATE Statistics SET sets=?, repetitions=?, time=? WHERE exercise=?";
@@ -36,14 +36,8 @@ public class StatisticDatabase {
             preparedStatement.setInt(2, actualReps + rep);
             preparedStatement.setInt(3, actualTime + timeNumber);
             preparedStatement.setString(4, exerciseName);
-            int updated = preparedStatement.executeUpdate();
-            if (updated > 0) {
-                System.out.println("Statistics updated with success !");
-            } else {
-                System.out.println("No statistics found for this exercise.");
-            }
+            preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -53,6 +47,7 @@ public class StatisticDatabase {
      * Get the actual number of sets done for an exercise
      * @param name The name of the target exercise
      * @return An integer representing the total number of sets for the target exercise
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public int getTotalSets(String name) throws DatabaseException {
         String sql = "SELECT sets FROM Statistics WHERE exercise = ?";
@@ -60,7 +55,6 @@ public class StatisticDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -70,6 +64,7 @@ public class StatisticDatabase {
      * Get the actual number of repetitions done for an exercise
      * @param name The name of the target exercise
      * @return An integer representing the total number of repetitions for the target exercise
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public int getTotalRepetitions(String name) throws DatabaseException {
         String sql = "SELECT repetitions FROM Statistics WHERE exercise = ?";
@@ -77,7 +72,6 @@ public class StatisticDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -87,6 +81,7 @@ public class StatisticDatabase {
      * Get the actual time passed on the exercise
      * @param name The name of the target exercise
      * @return An integer representing the total time passed on this exercise
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public int getTotalTime(String name) throws DatabaseException {
         String sql = "SELECT time FROM Statistics WHERE exercise = ?";
@@ -94,7 +89,6 @@ public class StatisticDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
