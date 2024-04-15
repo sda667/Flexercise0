@@ -24,6 +24,12 @@ Join the FleXercise community today and elevate your fitness experience.
 
 
 ## Compilation and launch
+
+## Release
+
+Download demo.jet file from the latest release.
+Launch .jar with command "java -jar demo.jar"
+
 ### CLI
 
 The compilation and management of dependencies is managed by `maven'. Thus, execute:
