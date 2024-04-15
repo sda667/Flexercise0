@@ -20,6 +20,9 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
+/**
+ * Class used to manage the display of the application
+ */
 public class DisplayController {
     public TextField programPauseTextField;
     public TextField exerciseSetsTextField;
@@ -113,14 +116,25 @@ public class DisplayController {
 
     private DisplayListener listener;
 
+    /**
+     * Constructor for the DisplayController class
+     * @throws DatabaseException if there is an issue with the database
+     */
     public DisplayController() throws DatabaseException {
     }
 
+    /**
+     * Set the listener for the DisplayController
+     * @param listener The listener to set
+     */
     public void setListener(DisplayListener listener) {
         this.listener = listener;
     }
 
 
+    /**
+     * Interface for the DisplayController
+     */
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
@@ -763,6 +777,10 @@ public class DisplayController {
     }
 
 
+    /**
+     * Initialize the combo box with the list of exercises from the database
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
     private void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = exerciseDatabase.getExerciseNames();
@@ -869,18 +887,30 @@ public class DisplayController {
         }
     }
 
+    /**
+     * Stops and hides the pre-timer display.
+     */
     public void stopAndHidePretimer() {
         pretimer.setVisible(false);
     }
 
+    /**
+     *  Stops and hides the timer display.
+     */
     public void stopAndHideTimer(){
         timerLabel.setVisible(false);
     }
 
+    /**
+     *  Stops and hides the pause display.
+     */
     public void stopAndHidePause() {
         timerPause.setVisible(false);
     }
 
+    /**
+     * Handles the pre-timer countdown before starting the exercise routine.
+     */
     public void handlePreTimer(){
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
@@ -943,6 +973,10 @@ public class DisplayController {
             timeline.stop();
         }
     }
+
+    /**
+     * Updates the timer display with the current time remaining.
+     */
     private void updateTimer() {
         int seconds = timeSeconds % 60;
         timerLabel.setText(String.format("Timer : %02d", seconds));
