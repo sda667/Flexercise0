@@ -9,10 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/**
+ * Class used to manage the programs database
+ */
 public class ProgramDatabase {
-    /**
-     Class creating the programs database and interacting with it
-     */
 
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
