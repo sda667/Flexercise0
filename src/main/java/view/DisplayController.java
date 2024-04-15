@@ -3,7 +3,6 @@ package view;
 import controller.DatabaseException;
 
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -16,7 +15,6 @@ import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -110,9 +108,8 @@ public class DisplayController {
     private int exerciseCurrentRowIndex = 0;
     private int programCurrentColumnIndex = 0;
     private int programCurrentRowIndex = 0;
-    private int pauseDuration = 10;
-    private ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private ProgramDatabase programDatabase = new ProgramDatabase();
+    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private final ProgramDatabase programDatabase = new ProgramDatabase();
 
     private DisplayListener listener;
 
@@ -136,8 +133,8 @@ public class DisplayController {
         setupMusclesSuggestions();
         timerCheck();
         initializeComboBox();
-        initialiseExercisesFromDatabaseToGrid();
-        initialiseProgramsFromDatabase();
+        initializeExercisesFromDatabaseToGrid();
+        initializeProgramsFromDatabase();
     }
 
     /**
@@ -496,26 +493,12 @@ public class DisplayController {
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
-    private void initialiseExercisesFromDatabaseToGrid() throws DatabaseException {
+    private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
-            String[] nameEx = exerciseDatabase.getExerciseNames();
-            for (String ex : nameEx) {
-                if (!Objects.equals(ex, "FirstTest")) {
-                    Button newExerciseButton = new Button(ex);
-                    newExerciseButton.setPrefWidth(100);
-                    newExerciseButton.setPrefHeight(100);
-
-                    // Set the action for the button to show exercise details
-                    newExerciseButton.setOnAction(e -> {
-
-                        Exercise selectedExercise;
-                        try {
-                            selectedExercise = exerciseDatabase.getExerciseByName(ex);
-                        } catch (DatabaseException exc) {
-                            throw new RuntimeException(exc);
-                        }
-                        showExerciseDetails(selectedExercise);
-                    });
+            String[] ExerciseNames = exerciseDatabase.getExerciseNames();
+            for (String exercise : ExerciseNames) {
+                if (!Objects.equals(exercise, "FirstTest")) {
+                    Button newExerciseButton = createNewExerciseButton(exercise);
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
@@ -530,9 +513,36 @@ public class DisplayController {
                 }
             }
         } catch (DatabaseException e) {
-            System.out.println("An error occurred when retrieving the exercises in the DB: " + e.getMessage());
             throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
+    }
+
+    /**
+     * Creates a new Button with the specified exercise name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the exercise when clicked.
+     * @param exercise the name of the exercise associated with the button
+     * @return the newly created Button
+     * @throws RuntimeException if there is an issue accessing the exercise database
+     */
+    @NotNull
+    private Button createNewExerciseButton(String exercise) {
+        Button newExerciseButton = new Button(exercise);
+        newExerciseButton.setPrefWidth(100);
+        newExerciseButton.setPrefHeight(100);
+
+        // Set the action for the button to show exercise details
+        newExerciseButton.setOnAction(e -> {
+
+            Exercise selectedExercise;
+            try {
+                selectedExercise = exerciseDatabase.getExerciseByName(exercise);
+            } catch (DatabaseException exc) {
+                throw new RuntimeException(exc);
+            }
+            showExerciseDetails(selectedExercise);
+        });
+        return newExerciseButton;
     }
 
 
@@ -543,7 +553,7 @@ public class DisplayController {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        initialiseExercisesFromDatabaseToGrid();
+        initializeExercisesFromDatabaseToGrid();
     }
 
     /**
@@ -553,7 +563,7 @@ public class DisplayController {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
         programGrid.getChildren().clear();
-        initialiseProgramsFromDatabase();
+        initializeProgramsFromDatabase();
     }
 
 
@@ -586,24 +596,12 @@ public class DisplayController {
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    private void initialiseProgramsFromDatabase() throws DatabaseException {
+    private void initializeProgramsFromDatabase() throws DatabaseException {
         try {
             String[] allProgramNames = programDatabase.getAllProgramNames();
 
             for (String programName : allProgramNames) {
-                Button newProgramButton = new Button(programName);
-                newProgramButton.setPrefWidth(200);
-                newProgramButton.setPrefHeight(200);
-                // Set the action for the button to show exercise details
-                newProgramButton.setOnAction(e -> {
-                    Program selectedProgram;
-                    try {
-                        selectedProgram = programDatabase.getProgramByName(programName);
-                    } catch (DatabaseException exc) {
-                        throw new RuntimeException(exc);
-                    }
-                    showProgramDetails(selectedProgram);
-                });
+                Button newProgramButton = createNewButton(programName);
                 // Add the new button to the GridPane at the current column and row indices
                 GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
                 GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
@@ -617,9 +615,34 @@ public class DisplayController {
                 }
             }
         } catch (DatabaseException e) {
-            System.out.println("An error occurred when retrieving the programs in the DB: " + e.getMessage());
             throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
         }
+    }
+
+    /**
+     * Creates a new Button with the specified program name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the program when clicked.
+     * @param programName the name of the program associated with the button
+     * @return the newly created Button
+     * @throws RuntimeException if there is an issue accessing the program database
+     */
+    @NotNull
+    private Button createNewButton(String programName) {
+        Button newProgramButton = new Button(programName);
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+        // Set the action for the button to show exercise details
+        newProgramButton.setOnAction(e -> {
+            Program selectedProgram;
+            try {
+                selectedProgram = programDatabase.getProgramByName(programName);
+            } catch (DatabaseException exc) {
+                throw new RuntimeException(exc);
+            }
+            showProgramDetails(selectedProgram);
+        });
+        return newProgramButton;
     }
 
 
@@ -788,6 +811,11 @@ public class DisplayController {
         updateProgramGrid();
     }
 
+    /**
+     * Handles the start of the exercises routine. It initializes the list of exercises
+     * for the program selected, start the timer and show details for the ongoing exercise.
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
     public void handleStart() throws DatabaseException {
         if (timeline != null) {
             timeline.stop();
@@ -801,14 +829,12 @@ public class DisplayController {
         }
         if (lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < lastProgramSelected.getExerciseListNames().length) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
-            System.out.println("lalala" + currentExercise.getName());
-            currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+            currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             sets.setVisible(false);
             reps.setVisible(false);
             if(currentExercise.hasTimer()) {
-                int exerciseDuration = currentExercise.getTime();
-                timeSeconds = exerciseDuration;
+                timeSeconds = currentExercise.getTime();
                 timeline = new Timeline();
                 timeline.setCycleCount(Timeline.INDEFINITE);
                 timeline.getKeyFrames().add(
@@ -835,10 +861,7 @@ public class DisplayController {
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
-        } else {
-            System.out.println("Aucun exercice à exécuter ou tous les exercices sont terminés.");
         }
-
     }
 
     public void stopAndHidePretimer() {
@@ -877,6 +900,11 @@ public class DisplayController {
         preTimer.play();
     }
 
+    /**
+     * Handles the pre-timer countdown before starting the exercise routine.Once the pre-timer
+     * reaches zero, it hides the pre-timer, makes the main timer visible,
+     * and starts the exercise routine by calling handleStart().
+     */
     public void handlePause(){
         timerPause.setText("Pause : 10");
         timerPause.setVisible(true);
@@ -901,6 +929,10 @@ public class DisplayController {
         );
         pauseTimeLine.play();
     }
+
+    /**
+     * Stops the timeline if it is currently running.
+     */
     public void handleStop() {
         if (timeline != null) {
             timeline.stop();
@@ -911,6 +943,14 @@ public class DisplayController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
+    /**
+     * Handles the end of the current exercise in the exercise routine.
+     * If there are more exercises remaining, it increments the current exercise
+     * index, pauses the routine, hides the pause display, and starts the next exercise.
+     * If there are no more exercises remaining, it stops the timeline.
+     * @param exerciseList the list of exercises in the exercise routine
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
         if (currentExerciseIndex <  exerciseList.size()) {
             currentExerciseIndex++;
@@ -919,11 +959,14 @@ public class DisplayController {
             handleStart();
         } else {
             timeline.stop();
-            System.out.println("Session terminée.");
         }
     }
 
-    public void handleExerciseNext(ActionEvent actionEvent1) {
+    /**
+     * Handles the action event for moving to the next exercise in the routine.
+     * Increments the current exercise index and starts the next exercise.
+     */
+    public void handleExerciseNext() {
         try {
             currentExerciseIndex++;
             handleStart();
