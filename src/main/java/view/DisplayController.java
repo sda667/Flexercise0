@@ -95,7 +95,7 @@ public class DisplayController{
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
-        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
+        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, String[] programExerciseListLabel) throws DatabaseException;
     }
 
     /**
@@ -396,7 +396,7 @@ public class DisplayController{
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
             int pause = Integer.parseInt(programPauseTextField.getText());
-            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
+            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
         }
         //Show the program menu
         exerciseMenu.setVisible(false);
@@ -534,7 +534,7 @@ public class DisplayController{
      * @param newProgram Program being added
      */
     private void addProgramToGrid(Program newProgram) {
-        Button newProgramButton = new Button(newProgram.getName());
+        Button newProgramButton = new Button(newProgram.getTitle());
         newProgramButton.setPrefWidth(200);
         newProgramButton.setPrefHeight(200);
 
@@ -616,7 +616,7 @@ public class DisplayController{
      * @param selectedProgram Program with the details to be shown
      */
     private void showProgramDetails(Program selectedProgram) {
-        programDetailsLabel.setText("Name : " + selectedProgram.getName() + "\n" +
+        programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
@@ -749,11 +749,11 @@ public class DisplayController{
      */
     public void modifyProgram() throws DatabaseException {
         showNewProgramPane();
-        programNameTextField.setText(lastProgramSelected.getName());
+        programNameTextField.setText(lastProgramSelected.getTitle());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
-        programDatabase.deleteProgram(lastProgramSelected.getName());
+        programDatabase.deleteProgram(lastProgramSelected.getTitle());
         programStartButton.setVisible(false);
         programModifyButton.setVisible(false);
         resetDetailsLabels();
