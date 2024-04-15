@@ -156,16 +156,12 @@ public class Program {
             for (String exerciseOldName : this.getExerciseListNames()) {
                 String exerciseName1 = Arrays.toString(exerciseOldName.split("\n"));
                 String exerciseName = exerciseName1.replaceAll("\\[", "").replaceAll("]","");
-                System.out.println("ex name :"+ exerciseName); //do a try catch
 
                 if (!exerciseName.contains("null")){
                     statement.setString(1, exerciseName);
                     ResultSet exerciseResult = statement.executeQuery();
                     Exercise newExercise = new Exercise(exerciseName, exerciseResult.getString("description"), exerciseResult.getString("difficulty"), Collections.singletonList(exerciseResult.getString("muscles")),exerciseResult.getBoolean("timer"),exerciseResult.getInt("time"),exerciseResult.getInt("sets"),exerciseResult.getInt("reps")) ;
                     this.addExercise(newExercise);
-
-                    System.out.println(newExercise.getTime()); //do a try catch
-                    System.out.println(newExercise.getReps());
                 }
                 else{
                     System.out.println("exercise name doesnt exist in the DB \n"); //do a try catch
