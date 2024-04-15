@@ -133,8 +133,8 @@ public class DisplayController {
         setupMusclesSuggestions();
         timerCheck();
         initializeComboBox();
-        initialiseExercisesFromDatabaseToGrid();
-        initialiseProgramsFromDatabase();
+        initializeExercisesFromDatabaseToGrid();
+        initializeProgramsFromDatabase();
     }
 
     /**
@@ -493,26 +493,12 @@ public class DisplayController {
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
-    private void initialiseExercisesFromDatabaseToGrid() throws DatabaseException {
+    private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
-            String[] nameEx = exerciseDatabase.getExerciseNames();
-            for (String ex : nameEx) {
-                if (!Objects.equals(ex, "FirstTest")) {
-                    Button newExerciseButton = new Button(ex);
-                    newExerciseButton.setPrefWidth(100);
-                    newExerciseButton.setPrefHeight(100);
-
-                    // Set the action for the button to show exercise details
-                    newExerciseButton.setOnAction(e -> {
-
-                        Exercise selectedExercise;
-                        try {
-                            selectedExercise = exerciseDatabase.getExerciseByName(ex);
-                        } catch (DatabaseException exc) {
-                            throw new RuntimeException(exc);
-                        }
-                        showExerciseDetails(selectedExercise);
-                    });
+            String[] ExerciseNames = exerciseDatabase.getExerciseNames();
+            for (String exercise : ExerciseNames) {
+                if (!Objects.equals(exercise, "FirstTest")) {
+                    Button newExerciseButton = createNewExerciseButton(exercise);
                     // Add the new button to the GridPane at the current column and row indices
                     GridPane.setColumnIndex(newExerciseButton, this.exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, this.exerciseCurrentRowIndex);
@@ -531,6 +517,34 @@ public class DisplayController {
         }
     }
 
+    /**
+     * Creates a new Button with the specified exercise name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the exercise when clicked.
+     * @param exercise the name of the exercise associated with the button
+     * @return the newly created Button
+     * @throws RuntimeException if there is an issue accessing the exercise database
+     */
+    @NotNull
+    private Button createNewExerciseButton(String exercise) {
+        Button newExerciseButton = new Button(exercise);
+        newExerciseButton.setPrefWidth(100);
+        newExerciseButton.setPrefHeight(100);
+
+        // Set the action for the button to show exercise details
+        newExerciseButton.setOnAction(e -> {
+
+            Exercise selectedExercise;
+            try {
+                selectedExercise = exerciseDatabase.getExerciseByName(exercise);
+            } catch (DatabaseException exc) {
+                throw new RuntimeException(exc);
+            }
+            showExerciseDetails(selectedExercise);
+        });
+        return newExerciseButton;
+    }
+
 
     /**
      * Reload exercise grid with all existing exercises
@@ -539,7 +553,7 @@ public class DisplayController {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
-        initialiseExercisesFromDatabaseToGrid();
+        initializeExercisesFromDatabaseToGrid();
     }
 
     /**
@@ -549,7 +563,7 @@ public class DisplayController {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
         programGrid.getChildren().clear();
-        initialiseProgramsFromDatabase();
+        initializeProgramsFromDatabase();
     }
 
 
@@ -582,24 +596,12 @@ public class DisplayController {
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    private void initialiseProgramsFromDatabase() throws DatabaseException {
+    private void initializeProgramsFromDatabase() throws DatabaseException {
         try {
             String[] allProgramNames = programDatabase.getAllProgramNames();
 
             for (String programName : allProgramNames) {
-                Button newProgramButton = new Button(programName);
-                newProgramButton.setPrefWidth(200);
-                newProgramButton.setPrefHeight(200);
-                // Set the action for the button to show exercise details
-                newProgramButton.setOnAction(e -> {
-                    Program selectedProgram;
-                    try {
-                        selectedProgram = programDatabase.getProgramByName(programName);
-                    } catch (DatabaseException exc) {
-                        throw new RuntimeException(exc);
-                    }
-                    showProgramDetails(selectedProgram);
-                });
+                Button newProgramButton = createNewButton(programName);
                 // Add the new button to the GridPane at the current column and row indices
                 GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
                 GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
@@ -615,6 +617,32 @@ public class DisplayController {
         } catch (DatabaseException e) {
             throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
         }
+    }
+
+    /**
+     * Creates a new Button with the specified program name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the program when clicked.
+     * @param programName the name of the program associated with the button
+     * @return the newly created Button
+     * @throws RuntimeException if there is an issue accessing the program database
+     */
+    @NotNull
+    private Button createNewButton(String programName) {
+        Button newProgramButton = new Button(programName);
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+        // Set the action for the button to show exercise details
+        newProgramButton.setOnAction(e -> {
+            Program selectedProgram;
+            try {
+                selectedProgram = programDatabase.getProgramByName(programName);
+            } catch (DatabaseException exc) {
+                throw new RuntimeException(exc);
+            }
+            showProgramDetails(selectedProgram);
+        });
+        return newProgramButton;
     }
 
 
