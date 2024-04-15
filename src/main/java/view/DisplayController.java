@@ -95,7 +95,7 @@ public class DisplayController{
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
-        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
+        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, String[] programExerciseListLabel) throws DatabaseException;
     }
 
     /**
@@ -396,7 +396,7 @@ public class DisplayController{
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
             int pause = Integer.parseInt(programPauseTextField.getText());
-            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel);
+            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
         }
         //Show the program menu
         exerciseMenu.setVisible(false);
