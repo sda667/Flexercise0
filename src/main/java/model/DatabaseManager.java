@@ -33,7 +33,6 @@ public class DatabaseManager {
 
     /**
      * Create a DatabaseManager instance or return the correct one if already existing
-     *
      * @return The database instance
      */
     public static DatabaseManager getInstance() {
@@ -50,7 +49,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the exercise table at the first connection if not existing from a previous use
+     * Create the exercise table at the first connection if not existing from a previous use
      */
     public void createExerciseTable() {
         String sql = """
@@ -74,7 +73,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the program table at the first connection if not existing from a previous use
+     * Create the program table at the first connection if not existing from a previous use
      */
     public void createProgramTable() {
         String sql = """
@@ -113,7 +112,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the statistics table at the first connection if not existing from a previous use
+     * Create the statistics table at the first connection if not existing from a previous use
      */
     public void createStatisticsTable() {
         String sql = """
