@@ -169,6 +169,8 @@
                 <Label fx:id="timerLabel"/>
                 <Label fx:id="currentExerciseNameLabel"/>
                 <Label fx:id="currentExerciseNameDescription" />
+                <Label fx:id="sets"/>
+                <Label fx:id="reps"/>
                 <Label fx:id="timerPause" />
 
                 <Region VBox.vgrow="ALWAYS" />

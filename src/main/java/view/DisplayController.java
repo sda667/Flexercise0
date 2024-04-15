@@ -50,6 +50,8 @@ public class DisplayController {
     public Label currentExerciseNameDescription;
     @FXML
     public Label timerPause;
+    public Label sets;
+    public Label reps;
     @FXML
     private Timeline timeline;
     @FXML
@@ -802,28 +804,37 @@ public class DisplayController {
             System.out.println("lalala" + currentExercise.getName());
             currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
-            int exerciseDuration = currentExercise.getTime();
-            timeSeconds = exerciseDuration;
-            timeline = new Timeline();
-            timeline.setCycleCount(Timeline.INDEFINITE);
-            timeline.getKeyFrames().add(
-                    new KeyFrame(Duration.seconds(1), e -> {
-                        timeSeconds--;
-                        updateTimer();
-                        if (timeSeconds <= 0) {
+            if(currentExercise.hasTimer()) {
+                int exerciseDuration = currentExercise.getTime();
+                timeSeconds = exerciseDuration;
+                timeline = new Timeline();
+                timeline.setCycleCount(Timeline.INDEFINITE);
+                timeline.getKeyFrames().add(
+                        new KeyFrame(Duration.seconds(1), e -> {
+                            timeSeconds--;
+                            updateTimer();
+                            if (timeSeconds <= 0) {
                                 try {
                                     handleExerciseEnd(exerciseList);
                                 } catch (DatabaseException ex) {
                                     throw new RuntimeException(ex);
                                 }
-                        }
+                            }
 
-                    })
-            );
-            timeline.playFromStart();
+                        })
+                );
+                timeline.playFromStart();
+            }else{
+                timerLabel.setVisible(false);
+                sets.setVisible(true);
+                reps.setVisible(true);
+                sets.setText("sets : " +  currentExercise.getSets());
+                reps.setText("reps : "+currentExercise.getReps());
+            }
         } else {
             System.out.println("Aucun exercice à exécuter ou tous les exercices sont terminés.");
         }
+
     }
 
     public void stopAndHidePretimer() {
