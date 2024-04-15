@@ -9,17 +9,26 @@ import java.util.Arrays;
 import java.util.Collections;
 
 
-
+/**
+ * Class used to represent a program and all information related to it.
+ * A program has a title, a description, a difficulty, a list of muscles used and
+ * either a timer or a combination of set and reps
+ */
 public class Program {
-
     private String title;
     private String description;
-    private int difficulty; // Between 1 star(easy) and 5 stars(hard).
-
+    private int difficulty;
     private String[] exerciseListNames; //Only the names of the exercises
     private final int pause;
     private final ArrayList<Exercise> programExercises;
 
+    /**
+     * Program constructor
+     * @param title title of program
+     * @param description description of program
+     * @param difficulty difficulty of program
+     * @param pause pause in between exercises of program
+     */
     public Program(String title, String description, int difficulty, int pause) {
         this.title = title;
         this.description = description;
@@ -28,57 +37,117 @@ public class Program {
         this.pause = pause;
     }
 
-    // Setters and getters for title, description and difficulty.
-    public String getName() {
+
+    /**
+     * Getter for title variable
+     * @return title of program
+     */
+    public String getTitle() {
         return title;
     }
 
-    public void setName(String title) {
+
+    /**
+     * Setter for title variable
+     * @param title title of program
+     */
+    public void setTitle(String title) {
         this.title = title;
     }
 
+
+    /**
+     * Getter for description variable
+     * @return description of program
+     */
     public String getDescription() {
         return description;
     }
 
+
+    /**
+     * Setter for description variable
+     * @param description description of program
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+
+    /**
+     * Getter for difficulty variable
+     * @return difficulty of program
+     */
     public int getDifficulty() {
         return difficulty;
     }
 
+    /**
+     * Setter for difficulty variable
+     * @param difficulty difficulty of program
+     */
     public void setDifficulty(int difficulty) {
         this.difficulty = difficulty;
     }
 
-    // Methods for managing exercise details.
 
+    /**
+     * Add an exercise to the list of exercises in the program
+     * @param exercise exercise to be added
+     */
     public void addExercise(Exercise exercise) {
         this.programExercises.add(exercise);
     }
 
+
+    /**
+     * Remove an exercise from the list of exercises in the program
+     * @param exercise exercise to be removed
+     */
     public void removeExercise(Exercise exercise) {
         this.programExercises.remove(exercise);
     }
 
+
+    /**
+     * Setter for exerciseListNames variable
+     * @param exerciseListNames string array of names of exercises in the program
+     */
     public void setExerciseListNames(String[] exerciseListNames){
         this.exerciseListNames = exerciseListNames;
     }
 
+
+    /**
+     * Getter for exerciseListNames variable
+     * @return string array of names of exercises in the program
+     */
     public String[] getExerciseListNames(){
         return this.exerciseListNames;
     }
 
+
+    /**
+     * Getter for pause variable
+     * @return pause time between exercises in the program
+     */
     public int getPause() {
         return pause;
     }
 
+    /**
+     * Getter for programExercises variable
+     * @return ArrayList with all the Exercises in the program
+     */
     public ArrayList<Exercise> getProgramExercises() {
         return programExercises;
     }
 
+
+    /**
+     * //TODO explanation for function here
+     * @throws DatabaseException
+     */
     public void setProgramExercises() throws DatabaseException {
         String url = "jdbc:sqlite:src/main/resources/database.db";
         try{

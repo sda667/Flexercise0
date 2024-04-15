@@ -3,6 +3,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Class used to represent an exercise and all information related to it.
+ * An exercise has a name, a description, a difficulty, a list of muscles used and
+ * either a timer or a combination of set and reps
+ */
 public class Exercise {
     private String name;
     private String description;
@@ -15,7 +20,7 @@ public class Exercise {
 
 
     /**
-     * Class to represent an exercise
+     * Exercise constructor
      * @param name name of exercise
      * @param description description of exercise
      * @param difficulty difficulty of exercise

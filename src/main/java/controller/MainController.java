@@ -79,7 +79,7 @@ public class MainController extends Application implements DisplayController.Dis
         program.setExerciseListNames(programExerciseList);
 
         ProgramDatabase db = new ProgramDatabase();
-        db.addNewProgram(program.getName(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+        db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
 
         program.setProgramExercises();
         displayController.addProgram(program);

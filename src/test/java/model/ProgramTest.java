@@ -23,8 +23,8 @@ class ProgramTest {
 
     @Test
     void testSetTitle() {
-        program.setName("New Title");
-        assertEquals("New Title", program.getName());
+        program.setTitle("New Title");
+        assertEquals("New Title", program.getTitle());
     }
 
     @Test
@@ -41,7 +41,7 @@ class ProgramTest {
 
     @Test
     void testGetTitle() {
-        assertEquals("Test Program", program.getName());
+        assertEquals("Test Program", program.getTitle());
     }
 
     @Test
