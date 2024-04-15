@@ -160,24 +160,22 @@
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
-                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handleStart">
+                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePretimer">
                     <font>
                         <Font size="16"/>
                     </font>
                 </Button>
-                <Label fx:id="timerLabel" text="00:00:00"/>
-                <Label fx:id="currentExerciseNameLabel" text="Nom de l'exercice ici"/>
+                <Label fx:id="pretimer" text="pretimer"/>
+                <Label fx:id="timerLabel" text="00:00"/>
+                <Label fx:id="currentExerciseNameLabel"/>
+                <Label fx:id="currentExerciseNameDescription" />
 
                 <Region VBox.vgrow="ALWAYS" />
 
-                <StackPane fx:id="sessionCurrentExerciseDetails">
-                    <Label fx:id="sessionTimerExerciseDetailsLabel" />
-                    <Label fx:id="sessionRepsExerciseDetailsLabel" />
-                </StackPane>
 
                 <Region VBox.vgrow="ALWAYS" />
                 <HBox>
-                    <Button fx:id="sessionNextButton" text="Next" prefHeight="50" prefWidth="200"/>
+                    <Button fx:id="sessionNextButton" text="Next" onAction="#handleExerciseNext" prefHeight="50" prefWidth="200"/>
                     <Region HBox.hgrow="ALWAYS" />
                     <Button fx:id="sessionEndButton" text="End" prefHeight="50" prefWidth="200">
                         <font>
@@ -193,8 +191,6 @@
                 <Label style="-fx-font-size: 50px" text="Statistics" />
                 <GridPane fx:id="statisticGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
                 <Label fx:id="statisticDetailsLabel" />
-
-
             </VBox>
 
         </StackPane>

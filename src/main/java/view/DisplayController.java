@@ -3,6 +3,7 @@ package view;
 import controller.DatabaseException;
 
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -38,11 +39,15 @@ public class DisplayController{
     public Label sessionDetailsLabel;
     public ScrollPane sessionDetailsScrollPane;
     public Button startSessionButton;
-    public StackPane sessionCurrentExerciseDetails;
+
     public Button sessionNextButton;
     public Button sessionEndButton;
-    public Label sessionTimerExerciseDetailsLabel;
-    public Label sessionRepsExerciseDetailsLabel;
+
+
+    @FXML
+    public Label pretimer;
+    @FXML
+    public Label currentExerciseNameDescription;
     @FXML
     private Timeline timeline;
     @FXML
@@ -109,6 +114,7 @@ public class DisplayController{
     public void setListener(DisplayListener listener) {
         this.listener = listener;
     }
+
 
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
@@ -776,53 +782,110 @@ public class DisplayController{
         updateProgramGrid();
     }
     public void handleStart() throws DatabaseException {
-        System.out.println("checkcheck");
         if (timeline != null) {
             timeline.stop();
         }
-        timerLabel.setVisible(true);
+        handlePretimer();
+
+        // Afficher le timer
+        //timerLabel.setVisible(true);
         //containerSets.setVisible(false);
         //containerReps.setVisible(false);
-        // Vérifiez que nous avons des exercices à exécuter
-
         List<Exercise> exerciseList = new ArrayList<>();
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
             exerciseList.add(exercise);
         }
+
         if (lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < lastProgramSelected.getExerciseListNames().length) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
-            System.out.println("lalala"+currentExercise.getName());
-            currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName()); // Mettez à jour le label avec le nom de l'exercice
-            // Définissez la durée de l'exercice actuel
+            System.out.println("lalala" + currentExercise.getName());
+
+            currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+            currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             int exerciseDuration = currentExercise.getTime();
-            timeSeconds = 0; // Réinitialisation du temps pour le nouvel exercice
+            timeSeconds = exerciseDuration; // Initialiser le temps restant au temps total de l'exercice
+
             timeline = new Timeline();
             timeline.setCycleCount(Timeline.INDEFINITE);
             timeline.getKeyFrames().add(
                     new KeyFrame(Duration.seconds(1), e -> {
-                        timeSeconds++;
+                        timeSeconds--; // Décrémenter le temps restant
                         updateTimer();
-                        if (timeSeconds >= exerciseDuration) {
-                            //handleExerciseEnd();
+
+                        if (timeSeconds <= 0) { // Si le temps restant est écoulé
+                            System.out.println("program size :" + exerciseList.size());
+                            try {
+                                handleExerciseEnd(exerciseList);
+                            } catch (DatabaseException ex) {
+                                throw new RuntimeException(ex);
+                            }
                         }
-                    }));
+                    })
+            );
             timeline.playFromStart();
         } else {
-            // S'il n'y a pas d'exercices, ou nous avons terminé tous les exercices
             System.out.println("Aucun exercice à exécuter ou tous les exercices sont terminés.");
         }
+    }
+
+
+    public void handlePretimer(){
+        pretimer.setText("Pré-timer : 10");
+        pretimer.setVisible(true);
+        // Créer le pré-timer
+        Timeline preTimer = new Timeline(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-9]", ""));
+                    remainingTime--;
+                    pretimer.setText("Pré-timer : " + remainingTime);
+                    if (remainingTime == 0) {
+                        pretimer.setVisible(false);
+                        timerLabel.setVisible(true);
+                        try {
+                            handleStart();
+                        } catch (DatabaseException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                })
+        );
+        preTimer.setCycleCount(10); // 10 secondes de pré-timer
+        preTimer.play();
     }
     public void handleStop() {
         if (timeline != null) {
             timeline.stop();
-            // Si nécessaire, effectuez d'autres opérations de nettoyage après l'arrêt du minuteur.
         }
     }
     private void updateTimer() {
-        int hours = timeSeconds / 3600;
         int minutes = (timeSeconds % 3600) / 60;
         int seconds = timeSeconds % 60;
-        timerLabel.setText(String.format("%02d:%02d:%02d", hours, minutes, seconds));
+        timerLabel.setText(String.format("%02d:%02d", minutes, seconds));
     }
+
+    private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
+        if (currentExerciseIndex <  exerciseList.size()) {
+            // Passer à l'exercice suivant
+
+            currentExerciseIndex++;
+            handleStart(); // Recommencer avec le prochain exercice
+        } else {
+            // Tous les exercices sont terminés
+            timeline.stop();
+            System.out.println("Session terminée.");
+
+            // Vous pouvez également vouloir réinitialiser currentExerciseIndex ici
+        }
+    }
+
+    public void handleExerciseNext(ActionEvent actionEvent1) {
+        try {
+            currentExerciseIndex++;
+            handleStart();
+        } catch (DatabaseException e) {
+            e.printStackTrace(); // Gérer l'exception correctement dans votre application
+        }
+    }
+
 }
