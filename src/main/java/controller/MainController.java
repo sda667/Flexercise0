@@ -4,7 +4,6 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDatabase;
@@ -15,9 +14,17 @@ import view.DisplayController;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Controller class as part of MVC architecture. This class launches the application.
+ */
 public class MainController extends Application implements DisplayController.DisplayListener {
     private DisplayController displayController;
 
+    /**
+     * Loads application from FXML
+     * @param stage container in which to display application
+     * @throws IOException
+     */
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
@@ -30,10 +37,26 @@ public class MainController extends Application implements DisplayController.Dis
         stage.show();
     }
 
+    /**
+     * main function to launch JavaFX application
+     * @param args arguments from terminal
+     */
     public static void main(String[] args) {
         launch();
     }
 
+    /**
+     * Function to save an exercise in database
+     * @param exerciseName name of exercise
+     * @param description description of exercise
+     * @param difficulty difficulty of exercise
+     * @param muscles muscles used by exercise
+     * @param hasTimer whether the exercise is a timed exercise
+     * @param time timer needed to perform exercise if it is timed
+     * @param sets sets needed to perform exercise if it isn't timed
+     * @param reps repetitions needed to perform exercise if it isn't timed
+     * @throws DatabaseException exception in case of incorrect database access
+     */
     public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
         System.out.println(hasTimer);
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
@@ -42,9 +65,18 @@ public class MainController extends Application implements DisplayController.Dis
         displayController.addExercise();
     }
 
-    public void saveProgram(String programName, String description, int difficulty, int pause, Label programExerciseListLabel) throws DatabaseException {
+    /**
+     * Function to save a program in database
+     * @param programName name of program
+     * @param description description of program
+     * @param difficulty difficulty of program
+     * @param pause pause time in between exercises in the program
+     * @param programExerciseList list of exercises in the program
+     * @throws DatabaseException exception in case of incorrect database access
+     */
+    public void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
         Program program = new Program(programName, description, difficulty, pause);
-        program.setExerciseListNames(programExerciseListLabel.getText().split("\n"));
+        program.setExerciseListNames(programExerciseList);
 
         ProgramDatabase db = new ProgramDatabase();
         db.addNewProgram(program.getName(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
