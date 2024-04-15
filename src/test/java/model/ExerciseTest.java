@@ -56,4 +56,41 @@ public class ExerciseTest {
         assertTrue(exercise.getMuscles().contains("Triceps"), "Muscles should contain 'Triceps'.");
         assertFalse(exercise.getMuscles().contains("Biceps"), "Muscles should not contain 'Biceps' after removal.");
     }
+
+    @Test
+    public void testSetTimer() {
+        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 0, 0);
+
+        // Check initial state
+        assertTrue(exercise.hasTimer(), "Exercise should initially have a timer.");
+
+        // Set timer to false
+        exercise.setTimer(false);
+        assertFalse(exercise.hasTimer(), "Exercise timer should be set to false.");
+
+        // Set timer back to true
+        exercise.setTimer(true);
+        assertTrue(exercise.hasTimer(), "Exercise timer should be set to true again.");
+    }
+
+    @Test
+    public void testGetterSetterReps(){
+        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
+        exercise.setReps(10);
+        assertEquals(10, exercise.getReps(), "There should be 10 repetitions after setting");
+    }
+
+    @Test
+    public void testGetterSetterSets(){
+        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
+        exercise.setSets(2);
+        assertEquals(2, exercise.getSets(), "There should be 2 sets after setting");
+    }
+
+    @Test
+    public void testGetterSetterTime(){
+        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
+        exercise.setTime(20);
+        assertEquals(20, exercise.getTime(), "There should be 20 seconds of time after setting");
+    }
 }
