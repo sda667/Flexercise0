@@ -12,7 +12,7 @@ import java.sql.Statement;
  */
 public class DatabaseManager {
     private static DatabaseManager instance;
-    private Connection connection;
+    private final Connection connection;
 
 
     /**

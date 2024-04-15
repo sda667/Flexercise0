@@ -62,9 +62,9 @@ public class ExerciseDatabase {
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
 
-        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
             if (created > 0) {
                 System.out.println("The exercise containing the muscle list has been added");
@@ -89,9 +89,9 @@ public class ExerciseDatabase {
      * @param reps The number of repetitions for each set
      */
     public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
-        String sql = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
             if (created > 0) {
                 System.out.println("New exercise added with success !");
@@ -111,8 +111,8 @@ public class ExerciseDatabase {
      * @param name The name of the exercise to add
      */
     public void addExerciseToStatistics(String name) throws DatabaseException {
-        String sql = "INSERT INTO Statistics(exercise, sets, repetitions, time) VALUES(?,?,?,?)";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+        String sqlQuery = "INSERT INTO Statistics(exercise, sets, repetitions, time) VALUES(?,?,?,?)";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)){
             preparedStatement.setString(1, name);
             preparedStatement.setInt(2, 0);
             preparedStatement.setInt(3, 0);
@@ -132,15 +132,15 @@ public class ExerciseDatabase {
      * @param newMuscles A (new) list of the muscles used
      * @param newDescription The (new) description of the exercise
      * @param newDifficulty The (new) difficulty level
-     * @param newTimer A boolean saying if the exercise is timed or no
-     * @param newTime The time for the exercise
-     * @param newSets The number of sets for the exercise
-     * @param newReps The number of repetitions for each set
+     * @param newTimer A (new) boolean saying if the exercise is timed or no
+     * @param newTime The (new) time for the exercise
+     * @param newSets The (new) number of sets for the exercise
+     * @param newReps The (new) number of repetitions for each set
      */
     public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) throws DatabaseException {
-        String sql = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=? WHERE name=?";
+        String sqlQuery = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             String newMusclesStr = util.arrayToString(newMuscles);
             preparedStatement.setString(1, newMusclesStr);
             preparedStatement.setString(2, newDescription);
@@ -167,8 +167,8 @@ public class ExerciseDatabase {
      * @param name The name of the exercise to delete
      */
     public void deleteExercise(String name) throws DatabaseException {
-        String sql = "DELETE FROM Exercises WHERE name = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "DELETE FROM Exercises WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
             int deleted = preparedStatement.executeUpdate();
             if (deleted > 0) {
@@ -190,8 +190,8 @@ public class ExerciseDatabase {
      * @param name The name of the exercise to delete
      */
     public void deleteFromStatistic(String name) throws DatabaseException {
-        String sql = "DELETE FROM Statistics WHERE exercise = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "DELETE FROM Statistics WHERE exercise = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
             int deleted = preparedStatement.executeUpdate();
             if (deleted > 0) {
@@ -211,8 +211,8 @@ public class ExerciseDatabase {
      */
     public List<Exercise> getExercises() throws DatabaseException {
         List<Exercise> exercises = new ArrayList<>();
-        String sql = "SELECT name, description, difficulty, muscles, timer, time, sets, reps FROM Exercises";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "SELECT name, description, difficulty, muscles, timer, time, sets, reps FROM Exercises";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
                 String exerciseName = rs.getString("name");
@@ -242,8 +242,8 @@ public class ExerciseDatabase {
      * @return An array of strings representing the muscles
      */
     public String[] getExerciseMuscles(String name) throws DatabaseException {
-        String sql = "SELECT muscles FROM Exercises WHERE name = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "SELECT muscles FROM Exercises WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
@@ -260,8 +260,8 @@ public class ExerciseDatabase {
      * @return A string containing the description
      */
     public String getExerciseDescription(String name) throws DatabaseException {
-        String sql = "SELECT description FROM Exercises WHERE name = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "SELECT description FROM Exercises WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString(1);
         } catch (SQLException e) {
@@ -277,9 +277,9 @@ public class ExerciseDatabase {
      * @return An array of strings representing every exercise
      */
     public String[] getExerciseNames() throws DatabaseException {
-        String sql = "SELECT name FROM Exercises";
+        String sqlQuery = "SELECT name FROM Exercises";
         List<String> exerciseList = new ArrayList<>();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
                 if (!Objects.equals(resultSet.getString("name"), "FirstTest")) {
@@ -300,9 +300,9 @@ public class ExerciseDatabase {
      * @return An array of strings representing every muscle
      */
     public String[] getAllMuscles() throws DatabaseException {
-        String sql = "SELECT muscles FROM Exercises";
+        String sqlQuery = "SELECT muscles FROM Exercises";
         List<String> muscleList = new ArrayList<>();
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
                 String[] muscles = resultSet.getString("muscles").split(",");
@@ -324,8 +324,8 @@ public class ExerciseDatabase {
      * @throws DatabaseException If an error occurs while accessing the database.
      */
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        String sql = "SELECT * FROM Exercises WHERE name = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+        String sqlQuery = "SELECT * FROM Exercises WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, exerciseName);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {

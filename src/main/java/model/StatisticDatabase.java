@@ -19,6 +19,7 @@ public class StatisticDatabase {
 
     /**
      * Update an existing program in the table based on its name
+     *
      * @param exerciseName name of exercise being updated
      * @param set number of sets in exercise being updated
      * @param rep number of repetitions in exercise being updated
@@ -30,12 +31,12 @@ public class StatisticDatabase {
         int actualSets = getTotalSets(exerciseName);
         int actualReps = getTotalRepetitions(exerciseName);
         int actualTime = getTotalTime(exerciseName);
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setInt(1, actualSets + set);
-            pstmt.setInt(2, actualReps + rep);
-            pstmt.setInt(3, actualTime + timeNumber);
-            pstmt.setString(4, exerciseName);
-            int updated = pstmt.executeUpdate();
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, actualSets + set);
+            preparedStatement.setInt(2, actualReps + rep);
+            preparedStatement.setInt(3, actualTime + timeNumber);
+            preparedStatement.setString(4, exerciseName);
+            int updated = preparedStatement.executeUpdate();
             if (updated > 0) {
                 System.out.println("Statistics updated with success !");
             } else {
@@ -47,19 +48,6 @@ public class StatisticDatabase {
         }
     }
 
-    /**
-     * Delete all exercises from the table.
-     */
-    public void clearStatisticsTable() {
-        String sql = "DELETE FROM Statistics";
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            int deleted = pstmt.executeUpdate();
-            System.out.println(deleted + " exercises statistics deleted with success !");
-        } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
-        }
-    }
-
 
     /**
      * Get the actual number of sets done for an exercise
@@ -68,9 +56,9 @@ public class StatisticDatabase {
      */
     public int getTotalSets(String name) throws DatabaseException {
         String sql = "SELECT sets FROM Statistics WHERE exercise = ?";
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setString(1, name);
-            return pstmt.executeQuery().getInt(1);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, name);
+            return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
@@ -85,9 +73,9 @@ public class StatisticDatabase {
      */
     public int getTotalRepetitions(String name) throws DatabaseException {
         String sql = "SELECT repetitions FROM Statistics WHERE exercise = ?";
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setString(1, name);
-            return pstmt.executeQuery().getInt(1);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, name);
+            return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
@@ -102,65 +90,12 @@ public class StatisticDatabase {
      */
     public int getTotalTime(String name) throws DatabaseException {
         String sql = "SELECT time FROM Statistics WHERE exercise = ?";
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-            pstmt.setString(1, name);
-            return pstmt.executeQuery().getInt(1);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, name);
+            return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
             System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
-    }
-
-
-    /**
-     * Calculating the average repetitions done by a set of the target exercise
-     * @param name The name of the target exercise
-     * @return An integer representing the average repetitions calculated
-     */
-    public int averageRepsPerSet(String name) throws DatabaseException {
-     int totalSets = getTotalSets(name);
-     int totalReps = getTotalRepetitions(name);
-     return totalReps/totalSets;
-    }
-
-
-    /**
-     * Calculating the average time took for a set of the target exercise
-     * @param name The name of the target exercise
-     * @return An integer representing the average time calculated
-     */
-    public int averageTimePerSet(String name) throws DatabaseException {
-        int totalSets = getTotalSets(name);
-        int totalTime = getTotalTime(name);
-        return totalTime/totalSets;
-    }
-
-
-    /**
-     * Calculating the average time took for a repetition of the target exercise
-     * @param name The name of the target exercise
-     * @return An integer representing the average time calculated
-     */
-    public int averageTimePerRep(String name) throws DatabaseException {
-        int totalTime = getTotalTime(name);
-        int totalReps = getTotalRepetitions(name);
-        return totalTime/totalReps;
-    }
-
-    /**
-     * main function for StatisticsDatabase
-     * @param args terminal arguments
-     * @throws DatabaseException exception in case of incorrect database access
-     */
-    public static void main (String[] args) throws DatabaseException {
-        StatisticDatabase stats = new StatisticDatabase();
-
-        // [(Un)comment these method calls for tests]
-        stats.updateStatistics("Test",5, 10, 20);
-        System.out.println("AverageReps: " + stats.averageRepsPerSet("Test"));
-        System.out.println("AverageTimeSet: " + stats.averageTimePerSet("Test"));
-        System.out.println("AverageTimeRep: " + stats.averageTimePerRep("Test"));
-        stats.clearStatisticsTable();
-
     }
 }
