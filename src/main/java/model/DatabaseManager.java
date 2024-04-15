@@ -17,14 +17,13 @@ public class DatabaseManager {
 
     /**
      * Class constructor used to initialize the connection at launch and create the database tables at first launch
-     *
-     * @throws DatabaseException exception in case of incorrect database access
      */
     private DatabaseManager() throws DatabaseException {
         String url = "jdbc:sqlite:src/main/resources/database.db";
         try {
             connection = DriverManager.getConnection(url);
         } catch (SQLException e) {
+            System.out.println("DatabaseManager constructor error: " + e.getMessage());
             throw new DatabaseException("DatabaseManager constructor error", e);
         }
 
@@ -39,7 +38,6 @@ public class DatabaseManager {
      * Create a DatabaseManager instance or return the correct one if already existing
      *
      * @return The database instance
-     * @throws DatabaseException exception in case of incorrect database access
      */
     public static DatabaseManager getInstance() throws DatabaseException {
         if (instance == null) {
@@ -61,8 +59,6 @@ public class DatabaseManager {
 
     /**
      * Create the exercise table at the first connection if not existing from a previous use
-     *
-     * @throws DatabaseException exception in case of incorrect database access
      */
     public void createExerciseTable() throws DatabaseException {
         String sqlQuery = """
@@ -80,6 +76,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
+            System.out.println("An error occured during the creation of the exercise table" + e.getMessage());
             throw new DatabaseException("An error occured during the creation of the exercise table", e);
         }
     }
@@ -87,8 +84,6 @@ public class DatabaseManager {
 
     /**
      * Create the program table at the first connection if not existing from a previous use
-     *
-     * @throws DatabaseException exception in case of incorrect database access
      */
     public void createProgramTable() throws DatabaseException {
         String sqlQuery = """
@@ -102,6 +97,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
+            System.out.println("An error occured during the creation of the program table" + e.getMessage());
             throw new DatabaseException("An error occured during the creation of the program table", e);
         }
     }
@@ -109,8 +105,6 @@ public class DatabaseManager {
 
     /**
      * Create the statistics table at the first connection if not existing from a previous use
-     *
-     * @throws DatabaseException exception in case of incorrect database access
      */
     public void createStatisticsTable() throws DatabaseException {
         String sqlQuery = """
@@ -123,6 +117,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
+            System.out.println("An error occured during the creation of the statistics table" + e.getMessage());
             throw new DatabaseException("An error occured during the creation of the statistics table", e);
         }
     }
