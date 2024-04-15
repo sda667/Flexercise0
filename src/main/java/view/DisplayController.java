@@ -828,6 +828,8 @@ public class DisplayController {
                 timerLabel.setVisible(false);
                 sets.setVisible(true);
                 reps.setVisible(true);
+                currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+                currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
