@@ -2,124 +2,20 @@ package view;
 
 import controller.DatabaseException;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
 import model.Exercise;
-import model.ExerciseDatabase;
 import model.Program;
-import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
-import java.util.stream.Collectors;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
 
-public class DisplayController {
-    public TextField programPauseTextField;
-    public TextField exerciseSetsTextField;
-    public TextField exerciseTimerTextField;
-    public TextField exerciseRepsTextField;
-    public CheckBox exerciseTimerCheckbox;
-    public Button exerciseModifyButton;
-    public Button programModifyButton;
-    public VBox sessionMenu;
-    public Button programStartButton;
-    public MenuBar menuBar;
-    public VBox statisticsMenu;
-    public GridPane statisticGrid;
-    public Label statisticDetailsLabel;
-    public Label sessionDetailsLabel;
-    public ScrollPane sessionDetailsScrollPane;
-    public Button startSessionButton;
-
-    public Button sessionNextButton;
-    public Button sessionEndButton;
-
-
-    @FXML
-    public Label pretimer;
-    @FXML
-    public Label currentExerciseNameDescription;
-    @FXML
-    public Label timerPause;
-    public Label sets;
-    public Label reps;
-    @FXML
-    private Timeline timeline;
-    @FXML
-    private Integer timeSeconds = 0; // Temps en secondes
-    @FXML
-    private int currentExerciseIndex = 0; // Ajoutez cette ligne pour garder la trace de l'exercice actuel
-
-    @FXML
-    private Label currentExerciseNameLabel; // Assurez-vous que l'ID correspond à fx:id dans le fichier FXML
-    @FXML
-    private Label timerLabel;
-    @FXML
-    private GridPane programGrid;
-    @FXML
-    private Label exerciseMusclesSelected;
-    @FXML
-    private GridPane exerciseGrid;
-    @FXML
-    private VBox exerciseMenu;
-    @FXML
-    private VBox programMenu;
-    @FXML
-    private Label exerciseDetailsLabel;
-    @FXML
-    private Label programDetailsLabel;
-    @FXML
-    private VBox newExercisePane;
-    @FXML
-    private VBox newProgramPane;
-    @FXML
-    private TextField exerciseNameTextField;
-    @FXML
-    private TextField exerciseWorkedMusclesTextField;
-    @FXML
-    private TextArea exerciseDescriptionTextArea;
-    @FXML
-    private ComboBox<String> exerciseDifficultyComboBox;
-    @FXML
-    private TextField programNameTextField;
-    @FXML
-    private TextArea programDescriptionTextArea;
-    @FXML
-    private ComboBox<String> programExerciseListComboBox;
-    @FXML
-    private Label programExerciseListLabel;
-    @FXML
-    private ComboBox<String> programDifficultyComboBox;
-    @FXML
-    protected ExerciseViewController exerciseViewController; //Controleur de la vue des exercices
-
-
-    private Exercise lastExerciseSelected;
-    private Program lastProgramSelected;
-    private String autoCompleteVariable = "";
-    private String musclesUsed;
-    private List<String> muscles = new ArrayList<>();
-    private int exerciseCurrentColumnIndex = 0;
-    private int exerciseCurrentRowIndex = 0;
-    private int programCurrentColumnIndex = 0;
-    private int programCurrentRowIndex = 0;
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private final ProgramDatabase programDatabase = new ProgramDatabase();
-
-    private DisplayListener listener;
-
-    public void setListener(DisplayListener listener) {
-        this.listener = listener;
-    }
-
-
+public class DisplayController extends DisplayBase {
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
@@ -128,9 +24,6 @@ public class DisplayController {
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
-
-
-
     /**
      * Connects to database and performs all initializing functions
      */
@@ -141,113 +34,11 @@ public class DisplayController {
     }
 
     /**
-     * Set up the muscles suggestions
-     */
-    private void setupMusclesSuggestions() throws DatabaseException {
-        List<String> suggestions = getSuggestions();
-        ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
-        setupMusclesAutoCompletion(suggestionListView);
-        Popup suggestionPopup = new Popup();
-        suggestionPopup.setAutoHide(true);
-        suggestionPopup.getContent().add(suggestionListView);
-        suggestionListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null && !muscles.contains(newValue)) {
-                muscles.add(newValue);
-                musclesUsed += newValue + '\n';
-            }
-            exerciseMusclesSelected.setText(musclesUsed);
-            suggestionPopup.hide();
-        });
-        exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
-    }
-
-    /**
-     * Set up the listener of worked muscles text field
-     *
-     * @param suggestionListView List of default muscles
-     */
-    private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
-        exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
-            autoCompleteVariable = newValue;
-            try {
-                filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
-            } catch (DatabaseException e) {
-                throw new RuntimeException(e);
-            }
-        });
-    }
-
-    /**
-     * Listens for changes in the timer checkbox. If the timer checkbox is selected, it disables the sets and
-     * reps text fields and enables the time text field. If the timer checkbox is deselected, it
-     * disables the time text field and enables the sets and reps text fields.
-     */
-    private void timerCheck() {
-        exerciseTimerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                exerciseSetsTextField.setDisable(true);
-                exerciseRepsTextField.setDisable(true);
-                if (exerciseTimerTextField.isDisable()) {
-                    exerciseTimerTextField.setDisable(false);
-                }
-            } else {
-                exerciseTimerTextField.setDisable(true);
-                if (exerciseSetsTextField.isDisable() || exerciseRepsTextField.isDisable()) {
-                    exerciseSetsTextField.setDisable(false);
-                    exerciseRepsTextField.setDisable(false);
-                }
-            }
-        });
-
-    }
-
-    /**
-     * Filter the list of suggestions muscles
-     *
-     * @param filter             The letter in the text field of muscle
-     * @param suggestionListView List of the default muscles
-     */
-    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
-        List<String> filteredSuggestions = getSuggestions().stream()
-                .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
-                .collect(Collectors.toList());
-        suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
-    }
-
-    /**
-     * create the exercise databased and add the default muscles in
-     *
-     * @return List of default muscles suggestions
-     */
-    @NotNull
-    private List<String> getSuggestions() throws DatabaseException {
-
-        // Add a listener to the textProperty of workedMusclesTextField
-        String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
-                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
-                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
-                "Tibialis anterior"};
-        exerciseDatabase.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
-
-        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
-        return Arrays.asList(exerciseDatabase.getAllMuscles());
-    }
-
-    /**
      * Opens side pane on the left of the window to add new exercises
      */
     @FXML
     protected void showNewExercisePane() {
         exerciseViewController.showNewExercisePane();
-    }
-
-    /**
-     * Closes side pane on the left of the window to add new exercises
-     */
-    @FXML
-    protected void hideNewExercisePane() {
-        newExercisePane.setVisible(false);
-        this.resetExerciseFields();
     }
 
     /**
@@ -328,43 +119,6 @@ public class DisplayController {
     }
 
     /**
-     * Adds a new exercise to the list of exercises, updates the exercise list combo box,
-     * updates the exercise grid, and resets the exercise fields.
-     */
-    @FXML
-    public void addExercise() throws DatabaseException {
-        this.initializeComboBox();
-        this.updateExerciseGrid();
-        exerciseViewController.resetExerciseFields();
-    }
-
-
-    /**
-     * Gather inputs and save exercise
-     */
-    @FXML
-    protected void saveExercise() throws DatabaseException {
-        if (!isAnyExerciseFieldEmpty()) {
-            String exerciseName = exerciseNameTextField.getText();
-            String description = exerciseDescriptionTextArea.getText();
-            String difficulty = exerciseDifficultyComboBox.getValue();
-            boolean hasTimer = exerciseTimerCheckbox.isSelected();
-            int sets = 0;
-            int reps = 0;
-            int time = 0;
-            if (hasTimer) {
-                time = Integer.parseInt(exerciseTimerTextField.getText());
-
-            } else {
-                sets = Integer.parseInt(exerciseSetsTextField.getText());
-                reps = Integer.parseInt(exerciseRepsTextField.getText());
-
-            }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
-        }
-    }
-
-    /**
      * Checks if exercise list for new program is empty and changes border color to green or red accordingly
      *
      * @return true if exercise list for new program is empty, else false
@@ -408,7 +162,6 @@ public class DisplayController {
         resetProgramFields();
     }
 
-
     /**
      * Gather inputs and save program
      */
@@ -431,35 +184,6 @@ public class DisplayController {
         statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
-
-
-    }
-
-    /**
-     * Reset all previous inputs for a clean interface in the exercise menu
-     */
-    private void resetExerciseFields() {
-        exerciseNameTextField.setText("");
-        exerciseWorkedMusclesTextField.clear();
-        muscles = new ArrayList<>();
-        exerciseDescriptionTextArea.setText("");
-        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
-        exerciseMusclesSelected.setText("");
-        musclesUsed = "";
-        exerciseDifficultyComboBox.setStyle("");
-        exerciseDescriptionTextArea.setStyle("");
-        exerciseNameTextField.setStyle("");
-        exerciseWorkedMusclesTextField.setStyle("");
-        exerciseSetsTextField.setText("");
-        exerciseSetsTextField.setStyle("");
-        exerciseRepsTextField.setText("");
-        exerciseRepsTextField.setStyle("");
-        exerciseTimerCheckbox.setSelected(false);
-        exerciseTimerTextField.setText("");
-        exerciseTimerTextField.setStyle("");
-        exerciseSetsTextField.setDisable(false);
-        exerciseRepsTextField.setDisable(false);
-        exerciseTimerTextField.setDisable(false);
 
 
     }
@@ -488,7 +212,6 @@ public class DisplayController {
         programDetailsLabel.setText("");
         exerciseDetailsLabel.setText("");
     }
-
 
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
@@ -772,26 +495,6 @@ public class DisplayController {
      */
     public void updateSelectedExercisesList() {
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
-    }
-
-    /**
-     * Modify an already existing exercise by deleting it and creating a new one
-     * with prefilled fields from the previous one
-     */
-    public void modifyExercise() throws DatabaseException {
-        showNewExercisePane();
-        exerciseNameTextField.setText(lastExerciseSelected.getName());
-        exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
-        exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
-        exerciseTimerCheckbox.setSelected(lastExerciseSelected.hasTimer());
-        exerciseTimerTextField.setText(String.valueOf(lastExerciseSelected.getTime()));
-        exerciseSetsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
-        exerciseRepsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
-        exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
-        this.initializeComboBox();
-        exerciseModifyButton.setVisible(false);
-        resetDetailsLabels();
-        updateExerciseGrid();
     }
 
     /**

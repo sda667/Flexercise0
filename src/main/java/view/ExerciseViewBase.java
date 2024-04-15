@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class DisplayVariables {
+public class ExerciseViewBase {
     public ListView<String> exerciseListView;
     public TextField pauseTextField;
     public TextField setsTextField;

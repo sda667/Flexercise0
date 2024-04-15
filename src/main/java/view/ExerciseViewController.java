@@ -1,7 +1,6 @@
 package view;
 import controller.DatabaseException;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -9,14 +8,13 @@ import javafx.stage.Popup;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.Console;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public class ExerciseViewController extends DisplayVariables {
+public class ExerciseViewController extends ExerciseViewBase {
     @FXML
     public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
@@ -287,15 +285,6 @@ public class ExerciseViewController extends DisplayVariables {
         this.initializeComboBox();
         this.updateExerciseGrid();
         resetExerciseFields();
-    }
-    /**
-     * Add new exercise to list of known exercises that can be selected when creating a program
-     * @param newExercise Exercise to be added
-     */
-    private void updateExerciseListComboBox(Exercise newExercise)  {
-
-        ObservableList<String> items = programExerciseListComboBox.getItems();
-        items.add(newExercise.getName());
     }
     /**
      * Visually update which exercises have been selected for a program
