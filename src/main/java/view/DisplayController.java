@@ -854,6 +854,8 @@ public class DisplayController {
                 timeline.playFromStart();
             }else{
                 timerLabel.setVisible(false);
+                currentExerciseNameLabel.setVisible(true);
+                currentExerciseNameDescription.setVisible(true);
                 sets.setVisible(true);
                 reps.setVisible(true);
                 currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
