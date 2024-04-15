@@ -1,8 +1,5 @@
 package model;
 
-import controller.DatabaseException;
-
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -148,7 +145,7 @@ public class Program {
      * Gets exercises data from the database using the exercise list to save the program exercises as an Exercise instead of
      * a name. methode made to get all the information of an exercise to display it in session (sets, reps, description and time)
      */
-    public void setProgramExercises() throws DatabaseException {
+    public void setProgramExercises() {
         String url = "jdbc:sqlite:src/main/resources/database.db";
         try{
             Connection connection = DriverManager.getConnection(url);
