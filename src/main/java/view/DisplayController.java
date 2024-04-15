@@ -46,7 +46,7 @@ public class DisplayController extends DisplayBase {
      */
     @FXML
     protected void showNewProgramPane() {
-        newExercisePane.setVisible(false);
+        exerciseViewController.hideNewExercisePane();
         this.resetProgramFields();
         newProgramPane.setVisible(true);
     }
@@ -210,7 +210,7 @@ public class DisplayController extends DisplayBase {
      */
     private void resetDetailsLabels() {
         programDetailsLabel.setText("");
-        exerciseDetailsLabel.setText("");
+        exerciseViewController.exerciseDetailsLabel.setText("");
     }
 
     /**
@@ -447,7 +447,7 @@ public class DisplayController extends DisplayBase {
      * Change view to program menu
      */
     public void showProgramMenu() {
-        exerciseMenu.setVisible(false);
+        exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionMenu.setVisible(false);
         statisticsMenu.setVisible(false);
@@ -462,10 +462,10 @@ public class DisplayController extends DisplayBase {
      */
     public void showExerciseMenu() {
         programMenu.setVisible(false);
-        exerciseMenu.setVisible(true);
+        exerciseViewController.exerciseMenu.setVisible(true);
         sessionMenu.setVisible(false);
         statisticsMenu.setVisible(false);
-        exerciseModifyButton.setVisible(false);
+        exerciseViewController.exerciseModifyButton.setVisible(false);
         sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
