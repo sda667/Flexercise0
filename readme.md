@@ -2,7 +2,7 @@
 
 FleXercise revolutionizes your fitness routine by allowing you to create personalized exercise programs tailored to your goals.  
 With intuitive customization options and guided workouts, achieving your fitness objectives has never been easier.    
-Track your progress with detailed statistics and visual representations, empowering you to stay motivated and focused on your journey. 
+Track your progress with detailed statistics and visual representations, empowering you to stay motivated and focused on your journey.   
 Join the FleXercise community today and elevate your fitness experience.
 ## Features
 ### Create an Exercise
