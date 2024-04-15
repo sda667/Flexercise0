@@ -17,7 +17,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 public class DisplayController{
     public TextField programPauseTextField;
@@ -41,6 +43,17 @@ public class DisplayController{
     public Button sessionEndButton;
     public Label sessionTimerExerciseDetailsLabel;
     public Label sessionRepsExerciseDetailsLabel;
+    @FXML
+    private Timeline timeline;
+    @FXML
+    private Integer timeSeconds = 0; // Temps en secondes
+    @FXML
+    private int currentExerciseIndex = 0; // Ajoutez cette ligne pour garder la trace de l'exercice actuel
+
+    @FXML
+    private Label currentExerciseNameLabel; // Assurez-vous que l'ID correspond à fx:id dans le fichier FXML
+    @FXML
+    private Label timerLabel;
     @FXML
     private GridPane programGrid;
     @FXML
@@ -102,6 +115,8 @@ public class DisplayController{
 
         void saveProgram(String programName, String programDescription, int programDifficulty, int pause, Label programExerciseListLabel) throws DatabaseException;
     }
+
+
 
     /**
      * Connects to database and performs all initializing functions
@@ -759,5 +774,55 @@ public class DisplayController{
         programModifyButton.setVisible(false);
         resetDetailsLabels();
         updateProgramGrid();
+    }
+    public void handleStart() throws DatabaseException {
+        System.out.println("checkcheck");
+        if (timeline != null) {
+            timeline.stop();
+        }
+        timerLabel.setVisible(true);
+        //containerSets.setVisible(false);
+        //containerReps.setVisible(false);
+        // Vérifiez que nous avons des exercices à exécuter
+
+        List<Exercise> exerciseList = new ArrayList<>();
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
+            exerciseList.add(exercise);
+        }
+        if (lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < lastProgramSelected.getExerciseListNames().length) {
+            Exercise currentExercise = exerciseList.get(currentExerciseIndex);
+            System.out.println("lalala"+currentExercise.getName());
+            currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName()); // Mettez à jour le label avec le nom de l'exercice
+            // Définissez la durée de l'exercice actuel
+            int exerciseDuration = currentExercise.getTime();
+            timeSeconds = 0; // Réinitialisation du temps pour le nouvel exercice
+            timeline = new Timeline();
+            timeline.setCycleCount(Timeline.INDEFINITE);
+            timeline.getKeyFrames().add(
+                    new KeyFrame(Duration.seconds(1), e -> {
+                        timeSeconds++;
+                        updateTimer();
+                        if (timeSeconds >= exerciseDuration) {
+                            //handleExerciseEnd();
+                        }
+                    }));
+            timeline.playFromStart();
+        } else {
+            // S'il n'y a pas d'exercices, ou nous avons terminé tous les exercices
+            System.out.println("Aucun exercice à exécuter ou tous les exercices sont terminés.");
+        }
+    }
+    public void handleStop() {
+        if (timeline != null) {
+            timeline.stop();
+            // Si nécessaire, effectuez d'autres opérations de nettoyage après l'arrêt du minuteur.
+        }
+    }
+    private void updateTimer() {
+        int hours = timeSeconds / 3600;
+        int minutes = (timeSeconds % 3600) / 60;
+        int seconds = timeSeconds % 60;
+        timerLabel.setText(String.format("%02d:%02d:%02d", hours, minutes, seconds));
     }
 }

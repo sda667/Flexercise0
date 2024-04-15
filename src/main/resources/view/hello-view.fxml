@@ -160,11 +160,13 @@
                 <padding>
                     <Insets top="10" right="10" bottom="10" left="10"/>
                 </padding>
-                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200">
+                <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handleStart">
                     <font>
                         <Font size="16"/>
                     </font>
                 </Button>
+                <Label fx:id="timerLabel" text="00:00:00"/>
+                <Label fx:id="currentExerciseNameLabel" text="Nom de l'exercice ici"/>
 
                 <Region VBox.vgrow="ALWAYS" />
 
@@ -175,11 +177,7 @@
 
                 <Region VBox.vgrow="ALWAYS" />
                 <HBox>
-                    <Button fx:id="sessionNextButton" text="Next" prefHeight="50" prefWidth="200">
-                        <font>
-                            <Font size="16"/>
-                        </font>
-                    </Button>
+                    <Button fx:id="sessionNextButton" text="Next" prefHeight="50" prefWidth="200"/>
                     <Region HBox.hgrow="ALWAYS" />
                     <Button fx:id="sessionEndButton" text="End" prefHeight="50" prefWidth="200">
                         <font>
