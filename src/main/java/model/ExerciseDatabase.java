@@ -34,6 +34,7 @@ public class ExerciseDatabase {
      * @param util An instance of arrayUtil to convert the list in a string
      * @param preparedStatement The previously prepared statement
      * @return The result of the sql query execution
+     * @throws SQLException exception in case of a sql error
      */
     public int prepareStatement(String name, String[] muscles, String description, String difficulty, boolean timer, int time, int sets, int reps, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
         preparedStatement.setString(1, name);
@@ -59,6 +60,7 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
 
@@ -67,7 +69,6 @@ public class ExerciseDatabase {
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
             if (created > 0) {
-                System.out.println("The exercise containing the muscle list has been added");
                 addExerciseToStatistics(name);
             }
         } catch (SQLException e) {
@@ -87,6 +88,7 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
         String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
@@ -94,13 +96,9 @@ public class ExerciseDatabase {
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
             if (created > 0) {
-                System.out.println("New exercise added with success !");
                 addExerciseToStatistics(name);
-            } else {
-                System.out.println("An exercise with the same name already exists.");
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("An exercise with the same name already exists. Please use a different name for each of your exercises", e);
         }
     }
@@ -108,7 +106,10 @@ public class ExerciseDatabase {
 
 
     /**
+     * Add the exercise name to the statistics table with blanks values
+     *
      * @param name The name of the exercise to add
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void addExerciseToStatistics(String name) throws DatabaseException {
         String sqlQuery = "INSERT INTO Statistics(exercise, sets, repetitions, time) VALUES(?,?,?,?)";
@@ -119,7 +120,6 @@ public class ExerciseDatabase {
             preparedStatement.setInt(4, 0);
             preparedStatement.executeUpdate();
         } catch (SQLException e){
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -136,6 +136,7 @@ public class ExerciseDatabase {
      * @param newTime The (new) time for the exercise
      * @param newSets The (new) number of sets for the exercise
      * @param newReps The (new) number of repetitions for each set
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) throws DatabaseException {
         String sqlQuery = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=? WHERE name=?";
@@ -150,12 +151,7 @@ public class ExerciseDatabase {
             preparedStatement.setString(6, String.valueOf(newSets));
             preparedStatement.setString(7, String.valueOf(newReps));
             preparedStatement.setString(8, name);
-            int updated = preparedStatement.executeUpdate();
-            if (updated > 0) {
-                System.out.println("Exercise updated with success !");
-            }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("There is no exercise with the specified name. Please check and use the correct exercise name", e);
         }
     }
@@ -165,6 +161,7 @@ public class ExerciseDatabase {
      * Delete the exercise from the table
      *
      * @param name The name of the exercise to delete
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void deleteExercise(String name) throws DatabaseException {
         String sqlQuery = "DELETE FROM Exercises WHERE name = ?";
@@ -172,13 +169,9 @@ public class ExerciseDatabase {
             preparedStatement.setString(1, name);
             int deleted = preparedStatement.executeUpdate();
             if (deleted > 0) {
-                System.out.println("Exercise deleted with success !");
                 deleteFromStatistic(name);
-            } else {
-                System.out.println("No exercise found with the specified name.");
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("An error occurred while trying to delete the exercise. Please check that the specified name is an existing exercise", e);
         }
     }
@@ -188,17 +181,13 @@ public class ExerciseDatabase {
      * Delete the exercise from the statistic table
      *
      * @param name The name of the exercise to delete
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void deleteFromStatistic(String name) throws DatabaseException {
         String sqlQuery = "DELETE FROM Statistics WHERE exercise = ?";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
-            int deleted = preparedStatement.executeUpdate();
-            if (deleted > 0) {
-                System.out.println("Exercise statistics deleted with success !");
-            }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("An error occurred while trying to delete the exercise statistics. Please check that the specified name is/was an existing exercise", e);
         }
     }
@@ -208,6 +197,7 @@ public class ExerciseDatabase {
      * Get a list of the exercises in the database
      *
      * @return An array list of exercises
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public List<Exercise> getExercises() throws DatabaseException {
         List<Exercise> exercises = new ArrayList<>();
@@ -228,7 +218,6 @@ public class ExerciseDatabase {
                 exercises.add(exercise);
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
         return exercises;
@@ -240,6 +229,7 @@ public class ExerciseDatabase {
      *
      * @param name The name of the target exercise
      * @return An array of strings representing the muscles
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String[] getExerciseMuscles(String name) throws DatabaseException {
         String sqlQuery = "SELECT muscles FROM Exercises WHERE name = ?";
@@ -247,7 +237,6 @@ public class ExerciseDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -258,6 +247,7 @@ public class ExerciseDatabase {
      *
      * @param name The name of the target exercise
      * @return A string containing the description
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String getExerciseDescription(String name) throws DatabaseException {
         String sqlQuery = "SELECT description FROM Exercises WHERE name = ?";
@@ -265,7 +255,6 @@ public class ExerciseDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString(1);
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -275,6 +264,7 @@ public class ExerciseDatabase {
      * Get all the exercises present in the table
      *
      * @return An array of strings representing every exercise
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String[] getExerciseNames() throws DatabaseException {
         String sqlQuery = "SELECT name FROM Exercises";
@@ -287,7 +277,6 @@ public class ExerciseDatabase {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
         return exerciseList.toArray(new String[0]);
@@ -298,6 +287,7 @@ public class ExerciseDatabase {
      * Get all the muscles present in the table
      *
      * @return An array of strings representing every muscle
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String[] getAllMuscles() throws DatabaseException {
         String sqlQuery = "SELECT muscles FROM Exercises";
@@ -309,7 +299,6 @@ public class ExerciseDatabase {
                 muscleList.addAll(Arrays.asList(muscles));
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
         return muscleList.toArray(new String[0]);

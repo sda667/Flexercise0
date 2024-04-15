@@ -28,6 +28,7 @@ public class ProgramDatabase {
      * @param description The description on the program
      * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
      * @param pause The duration of the pause
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void addNewProgram(String name, String[] exercises, String description, int difficulty, int pause) throws DatabaseException {
         String sqlQuery = "INSERT INTO Programs(name, exercises, description, difficulty,pause) VALUES(?,?,?,?,?)";
@@ -38,12 +39,7 @@ public class ProgramDatabase {
             preparedStatement.setString(3, description);
             preparedStatement.setInt(4, difficulty);
             preparedStatement.setInt(5,pause);
-            int created = preparedStatement.executeUpdate();
-            if (created > 0) {
-                System.out.println("New program added with success !");
-            }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("A program with the same name already exists. Please use a different name for each of your programs", e);
         }
     }
@@ -56,6 +52,7 @@ public class ProgramDatabase {
      * @param newDescription The (new) description of the program
      * @param newDifficulty The (new) difficulty level
      * @param newPause The (new) duration of the pause
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void updateProgram(String name, String[] exercises, String newDescription, int newDifficulty, int newPause) throws DatabaseException {
         String sqlQuery = "UPDATE Programs SET exercises=?, description=?, difficulty=?, pause=? WHERE name=?";
@@ -67,12 +64,7 @@ public class ProgramDatabase {
             preparedStatement.setInt(3, newDifficulty);
             preparedStatement.setInt(4,newPause);
             preparedStatement.setString(5, name);
-            int updated = preparedStatement.executeUpdate();
-            if (updated > 0) {
-                System.out.println("Program updated with success !");
-            }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("There is no program with the specified name. Please check and use the correct program name", e);
         }
     }
@@ -82,17 +74,13 @@ public class ProgramDatabase {
      * Delete the program from the table
      *
      * @param name The name of the program to delete
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public void deleteProgram(String name) throws DatabaseException {
         String sqlQuery = "DELETE FROM Programs WHERE name = ?";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, name);
-            int deleted = preparedStatement.executeUpdate();
-            if (deleted > 0) {
-                System.out.println("Program deleted with success !");
-            }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException("An error occured while trying to delete the program. Please check that the specified name is an existing program", e);
         }
     }
@@ -103,6 +91,7 @@ public class ProgramDatabase {
      *
      * @param name The name of the target program
      * @return A string containing the description of the program
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String getDescription(String name) throws DatabaseException {
         String sqlQuery = "SELECT description FROM Programs WHERE name = ?";
@@ -110,7 +99,6 @@ public class ProgramDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString("description");
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -119,6 +107,7 @@ public class ProgramDatabase {
      * Get all the names of programs present in the table
      *
      * @return An array of strings representing every program name
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String[] getAllProgramNames() throws DatabaseException {
         String sqlQuery = "SELECT name FROM Programs";
@@ -129,7 +118,6 @@ public class ProgramDatabase {
                 programList.add(resultSet.getString("name"));
             }
         } catch (SQLException e) {
-            System.out.println("An error occurred during the process: " + e.getMessage());
             throw new DatabaseException(e);
         }
         return programList.toArray(new String[0]);
@@ -141,6 +129,7 @@ public class ProgramDatabase {
      *
      * @param name The name of the target program
      * @return An array of strings representing the exercises and the pauses
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public String[] getExercises(String name) throws DatabaseException {
         String sqlQuery = "SELECT exercises FROM Programs WHERE name = ?";
@@ -148,7 +137,6 @@ public class ProgramDatabase {
             preparedStatement.setString(1, name);
             return preparedStatement.executeQuery().getString(1).split(",");
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
             throw new DatabaseException(e);
         }
     }
@@ -159,7 +147,7 @@ public class ProgramDatabase {
      *
      * @param programName The name of the program to retrieve.
      * @return The Program object representing the program with the specified name.
-     * @throws DatabaseException If an error occurs while accessing the database.
+     * @throws DatabaseException exception in case of incorrect database access
      */
     public Program getProgramByName(String programName) throws DatabaseException {
         String sqlQuery = "SELECT * FROM Programs WHERE name = ?";
