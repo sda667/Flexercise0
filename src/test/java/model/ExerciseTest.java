@@ -65,11 +65,11 @@ public class ExerciseTest {
         assertTrue(exercise.hasTimer(), "Exercise should initially have a timer.");
 
         // Set timer to false
-        exercise.setTimer(false);
+        exercise.setHasTimer(false);
         assertFalse(exercise.hasTimer(), "Exercise timer should be set to false.");
 
         // Set timer back to true
-        exercise.setTimer(true);
+        exercise.setHasTimer(true);
         assertTrue(exercise.hasTimer(), "Exercise timer should be set to true again.");
     }
 

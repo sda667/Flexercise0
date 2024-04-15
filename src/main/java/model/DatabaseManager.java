@@ -5,12 +5,17 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 
-
+/**
+ * Class used to manage the database and assure the singleton pattern
+ */
 public class DatabaseManager {
     private static DatabaseManager instance;
     private Connection connection;
 
 
+    /**
+     * Class constructor used to initialize the connection at launch and create the database tables at first launch
+     */
     private DatabaseManager() {
         String url = "jdbc:sqlite:src/main/resources/database.db";
         try {
@@ -19,12 +24,17 @@ public class DatabaseManager {
             System.out.println(e.getMessage());
         }
 
+        // Database tables creation
         createProgramTable();
         createExerciseTable();
         createStatisticsTable();
     }
 
 
+    /**
+     * Create a DatabaseManager instance or return the correct one if already existing
+     * @return The database instance
+     */
     public static DatabaseManager getInstance() {
         if (instance == null) {
             instance = new DatabaseManager();
@@ -39,7 +49,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the exercise table at the first connection if not existing from a previous use
+     * Create the exercise table at the first connection if not existing from a previous use
      */
     public void createExerciseTable() {
         String sql = """
@@ -63,7 +73,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the program table at the first connection if not existing from a previous use
+     * Create the program table at the first connection if not existing from a previous use
      */
     public void createProgramTable() {
         String sql = """
@@ -102,7 +112,7 @@ public class DatabaseManager {
 
 
     /**
-     Create the statistics table at the first connection if not existing from a previous use
+     * Create the statistics table at the first connection if not existing from a previous use
      */
     public void createStatisticsTable() {
         String sql = """
