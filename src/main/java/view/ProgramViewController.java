@@ -5,6 +5,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import model.Exercise;
+import model.ExerciseDatabase;
 import model.Program;
 import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
@@ -35,15 +37,22 @@ public class ProgramViewController {
     public Button programModifyButton;
     public Button programStartButton;
     protected Program lastProgramSelected;
+    public Label sessionDetailsLabel;
+    public ScrollPane sessionDetailsScrollPane;
+    public VBox sessionMenu;
     //Listener
     protected DisplayController.DisplayListener listener;
     //Controller elements
     @FXML
     protected ExerciseViewController exerciseViewController;
     protected final ProgramDatabase programDatabase = new ProgramDatabase();
+    protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
-
+    @FXML
+    public void initialize() throws DatabaseException {
+        initializeProgramsFromDatabase();
+    }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
@@ -155,6 +164,53 @@ public class ProgramViewController {
         programGrid.getChildren().clear();
         initializeProgramsFromDatabase();
     }
+    /**
+     * Generates a session from a selected program and changes to the session menu
+     */
+    public void generateSession() throws DatabaseException {
+        StringBuilder exerciseListInfo = new StringBuilder();
+        exerciseListInfo.append("Program details\n\n\n");
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
+
+            if (exercise.getTime() == 0) {
+                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
+                        exercise.getName(), exercise.getReps(), exercise.getSets()));
+            } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
+                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
+                        exercise.getName(), exercise.getTime()));
+            }
+
+        }
+        sessionDetailsLabel.setText(exerciseListInfo.toString());
+        sessionDetailsScrollPane.setVisible(true);
+        showSessionMenu();
+    }
+    /**
+     * Change view to session menu
+     */
+    public void showSessionMenu() {
+        exerciseViewController.exerciseMenu.setVisible(false);
+        programMenu.setVisible(false);
+        sessionMenu.setVisible(true);
+        exerciseViewController.newExercisePane.setVisible(false);
+        newProgramPane.setVisible(false);
+        sessionMenu.setVisible(true);
+        this.resetDetailsLabels();
+    }
+    /**
+     * Change view to program menu
+     */
+    public void showProgramMenu() {
+        exerciseViewController.exerciseMenu.setVisible(false);
+        programMenu.setVisible(true);
+        sessionMenu.setVisible(false);
+        programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
+        sessionDetailsScrollPane.setVisible(false);
+        this.resetDetailsLabels();
+    }
+
 
     /**
      * * * * * * * * * * * * * * *

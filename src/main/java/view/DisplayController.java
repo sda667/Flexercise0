@@ -24,13 +24,15 @@ public class DisplayController extends DisplayBase {
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
+    public void setProgramViewController(ProgramViewController programViewController) {
+        this.programViewController = programViewController;
+    }
     /**
      * Connects to database and performs all initializing functions
      */
     @FXML
     public void initialize() throws DatabaseException {
-        initializeComboBox();
-        initializeProgramsFromDatabase();
+        // Initialize the exercise grid
     }
 
     /**
@@ -407,14 +409,7 @@ public class DisplayController extends DisplayBase {
      * Change view to session menu
      */
     public void showSessionMenu() {
-        exerciseMenu.setVisible(false);
-        programMenu.setVisible(false);
-        sessionMenu.setVisible(true);
-        statisticsMenu.setVisible(false);
-        newExercisePane.setVisible(false);
-        newProgramPane.setVisible(false);
-        sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
+        programViewController.showSessionMenu();
     }
 
     /**
@@ -445,39 +440,21 @@ public class DisplayController extends DisplayBase {
      * Change view to program menu
      */
     public void showProgramMenu() {
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programMenu.setVisible(true);
-        sessionMenu.setVisible(false);
-        statisticsMenu.setVisible(false);
-        programModifyButton.setVisible(false);
-        programStartButton.setVisible(false);
-        sessionDetailsScrollPane.setVisible(false);
-        this.resetDetailsLabels();
+        programViewController.showProgramMenu();
     }
 
     /**
      * Change view to exercise menu
      */
     public void showExerciseMenu() {
-        programMenu.setVisible(false);
-        exerciseViewController.exerciseMenu.setVisible(true);
-        sessionMenu.setVisible(false);
-        statisticsMenu.setVisible(false);
-        exerciseViewController.exerciseModifyButton.setVisible(false);
-        sessionDetailsScrollPane.setVisible(false);
-        this.resetDetailsLabels();
+        exerciseViewController.showExerciseMenu();
     }
 
     /**
      * Change view to exercise menu
      */
     public void showStatisticsMenu() {
-        programMenu.setVisible(false);
-        exerciseMenu.setVisible(false);
-        sessionMenu.setVisible(false);
-        statisticsMenu.setVisible(true);
-        exerciseModifyButton.setVisible(false);
-        this.resetDetailsLabels();
+        //TODO
     }
 
 

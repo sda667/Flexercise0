@@ -13,6 +13,7 @@ import model.Program;
 import model.ProgramDatabase;
 import view.DisplayController;
 import view.ExerciseViewController;
+import view.ProgramViewController;
 
 import java.io.IOException;
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.List;
 public class MainController extends Application implements DisplayController.DisplayListener {
     private DisplayController displayController;
     private ExerciseViewController exerciseViewController;
+    private ProgramViewController programViewController;
 
     /**
      * Loads application from FXML
@@ -31,16 +33,32 @@ public class MainController extends Application implements DisplayController.Dis
      */
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
-        FXMLLoader exerciseLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
-        BorderPane root = fxmlLoader.load();
-        Parent exerciseRoot = exerciseLoader.load();
+        //Load FXML file 
+        FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
+        FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
+        FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/program-view.fxml"));
+        //Loading the user interface from the FXML files
+        BorderPane root = mainFxmlLoader.load();
+        Parent exerciseRoot = exerciseFxmlLoader.load();
+        Parent programRoot = programFxmlLoader.load();
         root.setLeft(exerciseRoot);
-        displayController = fxmlLoader.getController();
+        root.setLeft(programRoot);
+        //Getting the controllers from the FXML loaders
+        displayController = mainFxmlLoader.getController();
+        exerciseViewController = exerciseFxmlLoader.getController();
+        programViewController = programFxmlLoader.getController();
+        //Setting the listeners for the controllers
         displayController.setListener(this);
-        displayController.setExerciseViewController(exerciseLoader.getController());
-        exerciseViewController = exerciseLoader.getController();
         exerciseViewController.setListener(this);
+        programViewController.setListener(this);
+        //Setting the controllers for the display controller
+        displayController.setExerciseViewController(exerciseViewController);
+        displayController.setProgramViewController(programViewController);
+        //Setting the controllers for the exercise controller
+        exerciseViewController.setProgramViewController(programViewController);
+        //Setting the controllers for the program controller
+        programViewController.setExerciseViewController(exerciseViewController);
+
 
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);

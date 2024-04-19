@@ -16,6 +16,11 @@ import java.util.stream.Collectors;
 
 public class ExerciseViewController extends ExerciseViewBase {
     @FXML
+    protected ProgramViewController programViewController;
+    public void setProgramViewController(ProgramViewController programViewController) {
+        this.programViewController = programViewController;
+    }
+    @FXML
     public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
@@ -318,6 +323,17 @@ public class ExerciseViewController extends ExerciseViewBase {
             showExerciseDetails(selectedExercise);
         });
         return newExerciseButton;
+    }
+    /**
+     * Change view to exercise menu
+     */
+    public void showExerciseMenu() {
+
+        exerciseMenu.setVisible(true);
+        programViewController.sessionMenu.setVisible(false);
+        exerciseModifyButton.setVisible(false);
+        programViewController.sessionDetailsScrollPane.setVisible(false);
+        this.resetDetailsLabels();
     }
 }
 
