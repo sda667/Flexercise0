@@ -149,7 +149,7 @@ public class Program {
      * a name. methode made to get all the information of an exercise to display it in session (sets, reps, description and time)
      */
     public void setProgramExercises() throws DatabaseException {
-        String url = "jdbc:sqlite:src/main/resources/database.db";
+        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/database.db";
         try{
             Connection connection = DriverManager.getConnection(url);
             String query = "SELECT * FROM exercises WHERE name = ?";
