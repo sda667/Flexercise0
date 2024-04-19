@@ -2,6 +2,7 @@ package view;
 
 import controller.DatabaseException;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -40,6 +41,7 @@ public class ProgramViewController {
     public Label sessionDetailsLabel;
     public ScrollPane sessionDetailsScrollPane;
     public VBox sessionMenu;
+    protected Parent programRoot;
     //Listener
     protected DisplayController.DisplayListener listener;
     //Controller elements
@@ -52,6 +54,9 @@ public class ProgramViewController {
     @FXML
     public void initialize() throws DatabaseException {
         initializeProgramsFromDatabase();
+    }
+    public void setParent(Parent programRoot) {
+        this.programRoot = programRoot;
     }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
@@ -67,6 +72,7 @@ public class ProgramViewController {
         exerciseViewController.hideNewExercisePane();
         this.resetProgramFields();
         newProgramPane.setVisible(true);
+        programRoot.toFront();
     }
     /**
      * Opens side pane on the left of the window to add new programs
@@ -209,6 +215,41 @@ public class ProgramViewController {
         programStartButton.setVisible(false);
         sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
+    }
+    /**
+     * Adds a new program to the list of programs and updates the UI grid accordingly
+     * and also resets the program fields of the menu after adding the program.
+     *
+     * @param currentProgram The program to be added.
+     */
+    @FXML
+    public void addProgram(Program currentProgram) {
+        this.addProgramToGrid(currentProgram);
+        resetProgramFields();
+    }
+    /**
+     * Add a program to the grid in the program menu
+     *
+     * @param newProgram Program being added
+     */
+    private void addProgramToGrid(Program newProgram) {
+        Button newProgramButton = new Button(newProgram.getTitle());
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+
+        newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
+
+        // Add the new button to the GridPane at the current column and row indices
+        GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
+        GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
+        programGrid.getChildren().add(newProgramButton);
+
+        // Update the column and row indices for the next button
+        programCurrentColumnIndex++;
+        if (programCurrentColumnIndex >= 3) {
+            programCurrentColumnIndex = 0;
+            programCurrentRowIndex++;
+        }
     }
 
 

@@ -2,6 +2,7 @@ package view;
 import controller.DatabaseException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Popup;
@@ -17,8 +18,12 @@ import java.util.stream.Collectors;
 public class ExerciseViewController extends ExerciseViewBase {
     @FXML
     protected ProgramViewController programViewController;
+    protected Parent exerciseRoot;
     public void setProgramViewController(ProgramViewController programViewController) {
         this.programViewController = programViewController;
+    }
+    public void setParent(Parent exerciseRoot) {
+        this.exerciseRoot = exerciseRoot;
     }
     @FXML
     public void initialize() throws DatabaseException {
@@ -261,6 +266,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         resetExerciseFields();
         newExercisePane.setVisible(true);
         timeTextField.setDisable(true);
+        exerciseRoot.toFront();
     }
 
     /**

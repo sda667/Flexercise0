@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDatabase;
@@ -41,8 +42,12 @@ public class MainController extends Application implements DisplayController.Dis
         BorderPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
         Parent programRoot = programFxmlLoader.load();
-        root.setLeft(exerciseRoot);
-        root.setLeft(programRoot);
+
+        StackPane leftPane = new StackPane();
+        leftPane.getChildren().addAll(exerciseRoot, programRoot);
+
+
+        root.setLeft(leftPane);
         //Getting the controllers from the FXML loaders
         displayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
@@ -58,7 +63,9 @@ public class MainController extends Application implements DisplayController.Dis
         exerciseViewController.setProgramViewController(programViewController);
         //Setting the controllers for the program controller
         programViewController.setExerciseViewController(exerciseViewController);
-
+        //Setting the parent in controllers
+        exerciseViewController.setParent(exerciseRoot);
+        programViewController.setParent(programRoot);
 
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);
@@ -113,6 +120,6 @@ public class MainController extends Application implements DisplayController.Dis
         db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
 
         program.setProgramExercises();
-        displayController.addProgram(program);
+        programViewController.addProgram(program);
     }
 }
