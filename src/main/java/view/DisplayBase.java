@@ -71,8 +71,6 @@ public class DisplayBase {
     @FXML
     protected VBox newExercisePane;
     @FXML
-    protected VBox newProgramPane;
-    @FXML
     protected TextField exerciseNameTextField;
     @FXML
     protected TextField exerciseWorkedMusclesTextField;
@@ -91,7 +89,11 @@ public class DisplayBase {
     @FXML
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
+    protected VBox newProgramPane;
+    @FXML
     protected ExerciseViewController exerciseViewController; //Controleur de la vue des exercices
+    @FXML
+    protected ProgramViewController programViewController; //Controleur de la vue des programmes
 
 
     protected Exercise lastExerciseSelected;

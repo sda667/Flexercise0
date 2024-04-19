@@ -46,9 +46,7 @@ public class DisplayController extends DisplayBase {
      */
     @FXML
     protected void showNewProgramPane() {
-        exerciseViewController.hideNewExercisePane();
-        this.resetProgramFields();
-        newProgramPane.setVisible(true);
+        programViewController.showNewProgramPane();
     }
 
     /**

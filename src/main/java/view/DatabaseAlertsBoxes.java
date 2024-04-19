@@ -19,3 +19,5 @@ public class DatabaseAlertsBoxes {
         alert.showAndWait();
     }
 }
+
+
