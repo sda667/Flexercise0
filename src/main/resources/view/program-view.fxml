@@ -51,6 +51,11 @@
                 <Button onAction="#hideNewProgramPane" text="Close" />
             </HBox>
         </VBox>
+        <StackPane>
+            <ScrollPane fx:id="sessionDetailsScrollPane" visible="false">
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>
+            </ScrollPane>
+        </StackPane>
     </left>
     <center>
         <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >

@@ -337,9 +337,17 @@ public class ExerciseViewController extends ExerciseViewBase {
 
         exerciseMenu.setVisible(true);
         programViewController.sessionMenu.setVisible(false);
+        programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
         programViewController.sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
+    }
+    /**
+     * Remove exercise and program details from interface
+     */
+    private void resetDetailsLabels() {
+        programViewController.programDetailsLabel.setText("");
+        exerciseDetailsLabel.setText("");
     }
 }
 

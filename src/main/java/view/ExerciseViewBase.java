@@ -97,13 +97,6 @@ public class ExerciseViewBase {
     }
 
     /**
-     * Remove exercise and program details from interface
-     */
-    protected void resetDetailsLabels() {
-        programDetailsLabel.setText("");
-        exerciseDetailsLabel.setText("");
-    }
-    /**
      * Reload exercise grid with all existing exercises
      */
     protected void updateExerciseGrid() throws DatabaseException {
