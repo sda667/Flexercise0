@@ -209,6 +209,7 @@ public class ProgramViewController {
      * Change view to program menu
      */
     public void showProgramMenu() {
+        programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionMenu.setVisible(false);

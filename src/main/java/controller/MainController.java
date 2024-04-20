@@ -44,7 +44,7 @@ public class MainController extends Application implements DisplayController.Dis
         Parent programRoot = programFxmlLoader.load();
 
         StackPane leftPane = new StackPane();
-        leftPane.getChildren().addAll(exerciseRoot, programRoot);
+        leftPane.getChildren().addAll(programRoot, exerciseRoot);
 
 
         root.setLeft(leftPane);

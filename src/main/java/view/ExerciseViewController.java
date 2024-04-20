@@ -224,7 +224,6 @@ public class ExerciseViewController extends ExerciseViewBase {
                 }
             }
         });
-
     }
 
     private void initializeComboBox() throws DatabaseException {
@@ -334,7 +333,7 @@ public class ExerciseViewController extends ExerciseViewBase {
      * Change view to exercise menu
      */
     public void showExerciseMenu() {
-
+        exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
         programViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
