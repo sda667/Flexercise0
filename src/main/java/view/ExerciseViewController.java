@@ -29,7 +29,6 @@ public class ExerciseViewController extends ExerciseViewBase {
     public void initialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
-        initializeComboBox();
         initializeExercisesFromDatabaseToGrid();
     }
 
@@ -292,7 +291,7 @@ public class ExerciseViewController extends ExerciseViewBase {
      */
     @FXML
     public void addExercise() throws DatabaseException {
-        this.initializeComboBox();
+        programViewController.initializeComboBox();
         this.updateExerciseGrid();
         resetExerciseFields();
     }

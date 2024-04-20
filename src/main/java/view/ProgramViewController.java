@@ -54,6 +54,7 @@ public class ProgramViewController {
     @FXML
     public void initialize() throws DatabaseException {
         initializeProgramsFromDatabase();
+        initializeComboBox();
     }
     public void setParent(Parent programRoot) {
         this.programRoot = programRoot;
@@ -374,6 +375,11 @@ public class ProgramViewController {
      */
     public void updateSelectedExercisesList() {
         programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+    }
+    public void initializeComboBox() throws DatabaseException {
+        programExerciseListComboBox.getItems().clear();
+        String[] exerciseListDB = exerciseDatabase.getExerciseNames();
+        programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
 }

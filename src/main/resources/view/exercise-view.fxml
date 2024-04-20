@@ -7,13 +7,6 @@
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.ExerciseViewController">
     <left>
         <HBox>
-            <ComboBox fx:id="programExerciseListComboBox">
-                <items>
-                    <FXCollections fx:factory="observableArrayList">
-                        <String fx:value="Pause" />
-                    </FXCollections>
-                </items>
-            </ComboBox>
             <Button onAction="#updateSelectedExercisesList" text="+" />
         </HBox>
         <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" style="-fx-background-color: lightblue;" visible="false">
