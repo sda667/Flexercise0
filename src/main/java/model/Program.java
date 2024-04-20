@@ -15,6 +15,7 @@ import java.util.Collections;
  * either a timer or a combination of set and reps
  */
 public class Program {
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
     private String title;
     private String description;
     private int difficulty;
@@ -149,9 +150,7 @@ public class Program {
      * a name. methode made to get all the information of an exercise to display it in session (sets, reps, description and time)
      */
     public void setProgramExercises() throws DatabaseException {
-        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/database.db";
         try{
-            Connection connection = DriverManager.getConnection(url);
             String query = "SELECT * FROM exercises WHERE name = ?";
             PreparedStatement statement = connection.prepareStatement(query);
 
