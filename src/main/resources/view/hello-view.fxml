@@ -22,11 +22,7 @@
     <left>
         <fx:include source="exercise-view.fxml" />
         <fx:include source="program-view.fxml" />
-        <StackPane>
-            <ScrollPane fx:id="sessionDetailsScrollPane" visible="false">
-                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>
-            </ScrollPane>
-        </StackPane>
+<!--        ICI />-->
     </left>
     <right>
 

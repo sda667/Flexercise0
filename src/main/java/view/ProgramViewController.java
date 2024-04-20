@@ -69,6 +69,7 @@ public class ProgramViewController {
      */
     @FXML
     protected void showNewProgramPane() {
+        resetProgramFields();
         exerciseViewController.hideNewExercisePane();
         this.resetProgramFields();
         newProgramPane.setVisible(true);
@@ -213,7 +214,7 @@ public class ProgramViewController {
         sessionMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
-        sessionDetailsScrollPane.setVisible(false);
+//        sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
     /**

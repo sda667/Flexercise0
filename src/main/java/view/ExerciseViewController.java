@@ -339,7 +339,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         programViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
-        programViewController.sessionDetailsScrollPane.setVisible(false);
+//        programViewController.sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
     /**
