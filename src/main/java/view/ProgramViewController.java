@@ -360,7 +360,7 @@ public class ProgramViewController {
      * @param box The combobox who check
      * @return True if empty
      */
-    private boolean isComboEmpty(ComboBox<String> box) {
+    public boolean isComboEmpty(ComboBox<String> box) {
         if (box.getValue() == null || box.getValue().isEmpty()) {
             box.setStyle("-fx-border-color: red;");
             return true;

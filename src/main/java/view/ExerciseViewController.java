@@ -36,23 +36,6 @@ public class ExerciseViewController extends ExerciseViewBase {
         initializeExercisesFromDatabaseToGrid();
     }
 
-    /**
-     * Check if the combo box is empty
-     */
-    private boolean isComboEmpty(ComboBox<String> box) {
-        if (box.getValue() == null || box.getValue().isEmpty()) {
-            box.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            try {
-                box.setStyle("-fx-border-color: lightgreen;");
-            } catch (NumberFormatException e) {
-                box.setStyle("-fx-border-color: red;");
-                return true;
-            }
-        }
-        return false;
-    }
     private boolean isFieldEmpty(TextInputControl field) {
         if (field.getText().isEmpty()) {
             field.setStyle("-fx-border-color: red;");
@@ -72,7 +55,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
         isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
-        isAnyFieldEmpty |= isComboEmpty(exerciseDifficultyComboBox);
+        isAnyFieldEmpty |= programViewController.isComboEmpty(exerciseDifficultyComboBox);
         if (timerCheckbox.isSelected()) {
             isAnyFieldEmpty |= isFieldEmpty(timeTextField);
         } else {
@@ -229,11 +212,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         });
     }
 
-    private void initializeComboBox() throws DatabaseException {
-        programExerciseListComboBox.getItems().clear();
-        String[] exerciseListDB = exerciseDatabase.getExerciseNames();
-        programExerciseListComboBox.getItems().addAll(exerciseListDB);
-    }
+
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */

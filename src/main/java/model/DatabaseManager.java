@@ -78,7 +78,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
-            throw new DatabaseException("An error occured during the creation of the exercise table", e);
+            throw new DatabaseException("An error occurred during the creation of the exercise table", e);
         }
     }
 
@@ -99,7 +99,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
-            throw new DatabaseException("An error occured during the creation of the program table", e);
+            throw new DatabaseException("An error occurred during the creation of the program table", e);
         }
     }
 
@@ -119,7 +119,7 @@ public class DatabaseManager {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
-            throw new DatabaseException("An error occured during the creation of the statistics table", e);
+            throw new DatabaseException("An error occurred during the creation of the statistics table", e);
         }
     }
 }

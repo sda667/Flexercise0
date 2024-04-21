@@ -208,7 +208,7 @@ public class ExerciseDatabase {
                 String exerciseName = rs.getString("name");
                 String description = rs.getString("description");
                 String difficulty = rs.getString("difficulty");
-                List<String> muscles = Arrays.asList(rs.getString("muscles").split(",")); // Suppose que muscles est une liste séparée par des virgules dans la base de données
+                List<String> muscles = Arrays.asList(rs.getString("muscles").split(","));
                 boolean timer = rs.getBoolean("timer");
                 int time = rs.getInt("time");
                 int sets = rs.getInt("sets");
