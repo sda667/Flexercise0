@@ -4,14 +4,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.animation.Timeline;
 import model.Exercise;
 import model.ExerciseDatabase;
 import model.Program;
 import model.ProgramDatabase;
-
 import java.util.*;
 
-import javafx.animation.Timeline;
 
 public class DisplayBase {
     public TextField programPauseTextField;
@@ -29,10 +28,6 @@ public class DisplayBase {
     public Label statisticDetailsLabel;
     public Label sessionDetailsLabel;
     public ScrollPane sessionDetailsScrollPane;
-    public Button startSessionButton;
-
-    public Button sessionNextButton;
-    public Button sessionEndButton;
 
 
     @FXML
@@ -46,18 +41,16 @@ public class DisplayBase {
     @FXML
     protected Timeline timeline;
     @FXML
-    protected Integer timeSeconds = 0; // Temps en secondes
+    protected Integer timeSeconds = 0;
     @FXML
-    protected int currentExerciseIndex = 0; // Ajoutez cette ligne pour garder la trace de l'exercice actuel
+    protected int currentExerciseIndex = 0;
 
     @FXML
-    protected Label currentExerciseNameLabel; // Assurez-vous que l'ID correspond à fx:id dans le fichier FXML
+    protected Label currentExerciseNameLabel;
     @FXML
     protected Label timerLabel;
     @FXML
     protected GridPane programGrid;
-    @FXML
-    protected Label exerciseMusclesSelected;
     @FXML
     protected GridPane exerciseGrid;
     @FXML
@@ -69,11 +62,7 @@ public class DisplayBase {
     @FXML
     protected Label programDetailsLabel;
     @FXML
-    protected VBox newExercisePane;
-    @FXML
     protected TextField exerciseNameTextField;
-    @FXML
-    protected TextField exerciseWorkedMusclesTextField;
     @FXML
     protected TextArea exerciseDescriptionTextArea;
     @FXML
@@ -91,15 +80,14 @@ public class DisplayBase {
     @FXML
     protected VBox newProgramPane;
     @FXML
-    protected ExerciseViewController exerciseViewController; //Controleur de la vue des exercices
+    protected ExerciseViewController exerciseViewController;
     @FXML
-    protected ProgramViewController programViewController; //Controleur de la vue des programmes
+    protected ProgramViewController programViewController;
 
 
     protected Exercise lastExerciseSelected;
     protected Program lastProgramSelected;
-    protected String autoCompleteVariable = "";
-    protected String musclesUsed;
+
     protected List<String> muscles = new ArrayList<>();
     protected int exerciseCurrentColumnIndex = 0;
     protected int exerciseCurrentRowIndex = 0;
@@ -107,8 +95,8 @@ public class DisplayBase {
     protected int programCurrentRowIndex = 0;
     protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected final ProgramDatabase programDatabase = new ProgramDatabase();
-
     protected DisplayController.DisplayListener listener;
+
 
     public void setListener(DisplayController.DisplayListener listener) {
         this.listener = listener;

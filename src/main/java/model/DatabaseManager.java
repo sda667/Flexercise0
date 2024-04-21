@@ -12,19 +12,17 @@ public class DatabaseManager {
     private static DatabaseManager instance;
     private Connection connection;
 
-
     /**
      * Class constructor used to initialize the connection at launch and create the database tables at first launch
      */
     private DatabaseManager() {
-        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/database.db";
+        String url = "jdbc:sqlite:src/main/resources/database.db";
         try {
             connection = DriverManager.getConnection(url);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
 
-        // Database tables creation
         createProgramTable();
         createExerciseTable();
         createStatisticsTable();
@@ -63,7 +61,7 @@ public class DatabaseManager {
                  sets INTEGER NOT NULL,
                  reps INTEGER NOT NULL
               
-                );"""; //Fields for the table values
+                );""";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -83,26 +81,7 @@ public class DatabaseManager {
                  description text NOT NULL,
                  difficulty INTEGER NOT NULL,
                  pause INTEGER NOT NULL
-                );"""; //Fields for the table values
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-    /**
-     * Create the exercise_program table to establish many-to-many relationship between Exercises and Programs
-     */
-    public void createExerciseProgramTable() {
-        String sql = """
-            CREATE TABLE IF NOT EXISTS Exercise_Program (
-             exercise_name text,
-             program_name text,
-             FOREIGN KEY (exercise_name) REFERENCES Exercises(name),
-             FOREIGN KEY (program_name) REFERENCES Programs(name),
-             PRIMARY KEY (exercise_name, program_name)
-            );""";
+                );""";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -121,12 +100,11 @@ public class DatabaseManager {
                  sets INTEGER NOT NULL,
                  repetitions INTEGER NOT NULL,
                  time INTEGER NOT NULL
-                );"""; //Fields for the table values
+                );""";
         try (Statement stmt = connection.createStatement()) {
             stmt.execute(sql);
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
     }
-
 }

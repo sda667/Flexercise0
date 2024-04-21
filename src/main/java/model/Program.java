@@ -1,13 +1,5 @@
 package model;
-
-import controller.DatabaseException;
-
-
-import java.sql.*;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-
 
 /**
  * Class used to represent a program and all information related to it.
@@ -15,11 +7,10 @@ import java.util.Collections;
  * either a timer or a combination of set and reps
  */
 public class Program {
-    private final Connection connection = DatabaseManager.getInstance().getConnection();
     private String title;
     private String description;
     private int difficulty;
-    private String[] exerciseListNames; //Only the names of the exercises
+    private String[] exerciseListNames;
     private final int pause;
     private final ArrayList<Exercise> programExercises;
 
@@ -136,6 +127,7 @@ public class Program {
         return pause;
     }
 
+
     /**
      * Getter for programExercises variable
      * @return ArrayList with all the Exercises in the program
@@ -143,39 +135,4 @@ public class Program {
     public ArrayList<Exercise> getProgramExercises() {
         return programExercises;
     }
-
-
-    /**
-     * Gets exercises data from the database using the exercise list to save the program exercises as an Exercise instead of
-     * a name. methode made to get all the information of an exercise to display it in session (sets, reps, description and time)
-     */
-    public void setProgramExercises() throws DatabaseException {
-        try{
-            String query = "SELECT * FROM exercises WHERE name = ?";
-            PreparedStatement statement = connection.prepareStatement(query);
-
-
-            for (String exerciseOldName : this.getExerciseListNames()) {
-                String exerciseName1 = Arrays.toString(exerciseOldName.split("\n"));
-                String exerciseName = exerciseName1.replaceAll("\\[", "").replaceAll("]","");
-                System.out.println("ex name :"+ exerciseName); //do a try catch
-
-                if (!exerciseName.contains("null")){
-                    statement.setString(1, exerciseName);
-                    ResultSet exerciseResult = statement.executeQuery();
-                    Exercise newExercise = new Exercise(exerciseName, exerciseResult.getString("description"), exerciseResult.getString("difficulty"), Collections.singletonList(exerciseResult.getString("muscles")),exerciseResult.getBoolean("timer"),exerciseResult.getInt("time"),exerciseResult.getInt("sets"),exerciseResult.getInt("reps")) ;
-                    this.addExercise(newExercise);
-
-                    System.out.println(newExercise.getTime()); //do a try catch
-                    System.out.println(newExercise.getReps());
-                }
-                else{
-                    System.out.println("exercise name doesnt exist in the DB \n"); //do a try catch
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }
-
