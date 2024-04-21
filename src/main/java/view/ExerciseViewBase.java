@@ -86,6 +86,10 @@ public class ExerciseViewBase {
     protected ProgramDatabase programDatabase = new ProgramDatabase();
 
     public DisplayController.DisplayListener listener;
+
+    public ExerciseViewBase() throws DatabaseException {
+    }
+
     public void setListener(DisplayController.DisplayListener listener) {
         this.listener = listener;
     }

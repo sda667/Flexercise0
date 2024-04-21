@@ -1,5 +1,6 @@
 package view;
 
+import controller.DatabaseException;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -96,6 +97,9 @@ public class DisplayBase {
     protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected final ProgramDatabase programDatabase = new ProgramDatabase();
     protected DisplayController.DisplayListener listener;
+
+    public DisplayBase() throws DatabaseException {
+    }
 
 
     public void setListener(DisplayController.DisplayListener listener) {

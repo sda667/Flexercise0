@@ -1,4 +1,6 @@
 package model;
+import controller.DatabaseException;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,19 +12,22 @@ import java.sql.Statement;
  */
 public class DatabaseManager {
     private static DatabaseManager instance;
-    private Connection connection;
+    private final Connection connection;
+
 
     /**
      * Class constructor used to initialize the connection at launch and create the database tables at first launch
+     * @throws DatabaseException Exception in case of incorrect database access
      */
-    private DatabaseManager() {
+    private DatabaseManager() throws DatabaseException {
         String url = "jdbc:sqlite:src/main/resources/database.db";
         try {
             connection = DriverManager.getConnection(url);
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new DatabaseException("DatabaseManager constructor error", e);
         }
 
+        // Database tables creation
         createProgramTable();
         createExerciseTable();
         createStatisticsTable();
@@ -31,9 +36,11 @@ public class DatabaseManager {
 
     /**
      * Create a DatabaseManager instance or return the correct one if already existing
+     * @throws DatabaseException Exception in case of incorrect database access
+     *
      * @return The database instance
      */
-    public static DatabaseManager getInstance() {
+    public static DatabaseManager getInstance() throws DatabaseException {
         if (instance == null) {
             instance = new DatabaseManager();
         }
@@ -41,6 +48,11 @@ public class DatabaseManager {
     }
 
 
+    /**
+     * Getter for the private connection
+     *
+     * @return The connection object
+     */
     public Connection getConnection() {
         return connection;
     }
@@ -48,9 +60,10 @@ public class DatabaseManager {
 
     /**
      * Create the exercise table at the first connection if not existing from a previous use
+     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void createExerciseTable() {
-        String sql = """
+    public void createExerciseTable() throws DatabaseException {
+        String sqlQuery = """
                 CREATE TABLE IF NOT EXISTS Exercises (
                  name text PRIMARY KEY,
                  muscles text[] NOT NULL,
@@ -61,50 +74,52 @@ public class DatabaseManager {
                  sets INTEGER NOT NULL,
                  reps INTEGER NOT NULL
               
-                );""";
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
+                );"""; //Fields for the table values
+        try (Statement statement = connection.createStatement()) {
+            statement.execute(sqlQuery);
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new DatabaseException("An error occured during the creation of the exercise table", e);
         }
     }
 
 
     /**
      * Create the program table at the first connection if not existing from a previous use
+     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void createProgramTable() {
-        String sql = """
+    public void createProgramTable() throws DatabaseException {
+        String sqlQuery = """
                 CREATE TABLE IF NOT EXISTS Programs (
                  name text PRIMARY KEY,
                  exercises text[] NOT NULL,
                  description text NOT NULL,
                  difficulty INTEGER NOT NULL,
                  pause INTEGER NOT NULL
-                );""";
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
+                );"""; //Fields for the table values
+        try (Statement statement = connection.createStatement()) {
+            statement.execute(sqlQuery);
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new DatabaseException("An error occured during the creation of the program table", e);
         }
     }
 
 
     /**
      * Create the statistics table at the first connection if not existing from a previous use
+     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void createStatisticsTable() {
-        String sql = """
+    public void createStatisticsTable() throws DatabaseException {
+        String sqlQuery = """
                 CREATE TABLE IF NOT EXISTS Statistics (
                  exercise text PRIMARY KEY,
                  sets INTEGER NOT NULL,
                  repetitions INTEGER NOT NULL,
                  time INTEGER NOT NULL
-                );""";
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
+                );"""; //Fields for the table values
+        try (Statement statement = connection.createStatement()) {
+            statement.execute(sqlQuery);
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            throw new DatabaseException("An error occured during the creation of the statistics table", e);
         }
     }
 }

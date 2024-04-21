@@ -16,6 +16,9 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 
 public class DisplayController extends DisplayBase {
+    public DisplayController() throws DatabaseException {
+    }
+
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
 
@@ -26,13 +29,6 @@ public class DisplayController extends DisplayBase {
     }
     public void setProgramViewController(ProgramViewController programViewController) {
         this.programViewController = programViewController;
-    }
-    /**
-     * Connects to database and performs all initializing functions
-     */
-    @FXML
-    public void initialize() throws DatabaseException {
-        // Initialize the exercise grid
     }
 
     /**

@@ -51,6 +51,10 @@ public class ProgramViewController {
     protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
+
+    public ProgramViewController() throws DatabaseException {
+    }
+
     @FXML
     public void initialize() throws DatabaseException {
         initializeProgramsFromDatabase();

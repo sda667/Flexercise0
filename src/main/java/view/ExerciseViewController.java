@@ -19,6 +19,10 @@ public class ExerciseViewController extends ExerciseViewBase {
     @FXML
     protected ProgramViewController programViewController;
     protected Parent exerciseRoot;
+
+    public ExerciseViewController() throws DatabaseException {
+    }
+
     public void setProgramViewController(ProgramViewController programViewController) {
         this.programViewController = programViewController;
     }

@@ -2,7 +2,6 @@ package model;
 import controller.DatabaseException;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.lang.reflect.Field;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -48,20 +47,6 @@ public class ProgramDatabaseTest {
         }
     }
 
-
-    @Test
-    public void testAddNewProgramSQLException() throws DatabaseException {
-        ProgramDatabase db = new ProgramDatabase();
-        try {
-            Field urlField = ProgramDatabase.class.getDeclaredField("url");
-            urlField.setAccessible(true);
-            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
-        assertDoesNotThrow(() -> db.addNewProgram("Test", new String[]{"Exercise"}, "Description", 1,10));
-        db.deleteProgram("Test");
-    }
     @Test
     public void testUpdateExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -81,18 +66,6 @@ public class ProgramDatabaseTest {
         assertNull(db.getDescription(name));
     }
     @Test
-    public void testUpdateProgramSQLException() {
-        ProgramDatabase db = new ProgramDatabase();
-        try {
-            Field urlField = ProgramDatabase.class.getDeclaredField("url");
-            urlField.setAccessible(true);
-            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
-        assertDoesNotThrow(() -> db.updateProgram("Test", new String[]{"Exercise1"}, "Description", 1,10));
-    }
-    @Test
     public void testDeleteExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
@@ -108,33 +81,6 @@ public class ProgramDatabaseTest {
         String name = "NonExistingProgramToDelete";
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
-    }
-
-    @Test
-    public void testDeleteProgramSQLException() {
-        ProgramDatabase db = new ProgramDatabase();
-        try {
-            Field urlField = ProgramDatabase.class.getDeclaredField("url");
-            urlField.setAccessible(true);
-            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
-        assertDoesNotThrow(() -> db.deleteProgram("NonExistentProgram"));
-    }
-
-    @Test
-    public void testGetDescriptionSQLException() throws DatabaseException {
-        ProgramDatabase db = new ProgramDatabase();
-        try {
-            Field urlField = ProgramDatabase.class.getDeclaredField("url");
-            urlField.setAccessible(true);
-            urlField.set(db, "jdbc:sqlite:path/to/an/invalid/database.db");
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
-        String description = db.getDescription("NonExistentProgram");
-        assertNull(description);
     }
 
 }
