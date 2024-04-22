@@ -8,9 +8,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import model.Exercise;
-import model.Program;
 import model.ExerciseDatabase;
-import model.ProgramDatabase;
 import view.DisplayController;
 import view.ExerciseViewController;
 import view.ProgramViewController;
@@ -23,7 +21,6 @@ import java.util.List;
  */
 public class MainController extends Application implements DisplayController.DisplayListener {
     private ExerciseViewController exerciseViewController;
-    private ProgramViewController programViewController;
 
 
     /**
@@ -52,7 +49,7 @@ public class MainController extends Application implements DisplayController.Dis
         // GETTING THE CONTROLLERS
         DisplayController displayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
-        programViewController = programFxmlLoader.getController();
+        ProgramViewController programViewController = programFxmlLoader.getController();
         // SETTING THE LISTENERS
         displayController.setListener(this);
         exerciseViewController.setListener(this);
@@ -102,23 +99,5 @@ public class MainController extends Application implements DisplayController.Dis
         ExerciseDatabase exerciseDB = new ExerciseDatabase();
         exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
         exerciseViewController.addExercise();
-    }
-
-
-    /**
-     * Function to save a program in database
-     * @param programName Name of program
-     * @param description Description of program
-     * @param difficulty Difficulty of program
-     * @param pause Pause time between 2 exercises in the program
-     * @param programExerciseList List of exercises in the program
-     * @throws DatabaseException Exception in case of incorrect database access
-     */
-    public void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
-        Program program = new Program(programName, description, difficulty, pause);
-        program.setExerciseListNames(programExerciseList);
-        ProgramDatabase db = new ProgramDatabase();
-        db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
-        programViewController.addProgram(program);
     }
 }

@@ -15,7 +15,15 @@ public class ProgramController {
 
     public ProgramController() throws DatabaseException {
     }
-
+    /**
+     * Function to save a program in database
+     * @param programName Name of program
+     * @param description Description of program
+     * @param difficulty Difficulty of program
+     * @param pause Pause time between 2 exercises in the program
+     * @param programExerciseList List of exercises in the program
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
         Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseListNames(programExerciseList);

@@ -14,8 +14,6 @@ public class DisplayController extends DisplayBase {
 
     public interface DisplayListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
-
-        void saveProgram(String programName, String programDescription, int programDifficulty, int pause, String[] programExerciseListLabel) throws DatabaseException;
     }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;

@@ -7,9 +7,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import model.Exercise;
-import model.ExerciseDatabase;
 import model.Program;
-import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
@@ -53,7 +51,7 @@ public class ProgramViewController {
     //CONSTANTS
     private static final int GRID_COLUMN_COUNT = 3;
 
-    public ProgramViewController() throws DatabaseException {
+    public ProgramViewController() {
     }
     @FXML
     public void postInitialize() throws DatabaseException {
@@ -63,12 +61,8 @@ public class ProgramViewController {
     public void setParent(Parent programRoot) {
         this.programRoot = programRoot;
     }
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) {
-        this.exerciseViewController = exerciseViewController;
-    }
-    public void setListener(ProgramController listener) {
-        this.listener = listener;
-    }
+    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+    public void setListener(ProgramController listener) { this.listener = listener; }
     /**
      * Opens side pane on the left of the window to add new programs
      */
@@ -179,6 +173,19 @@ public class ProgramViewController {
         initializeProgramsFromDatabase();
     }
     /**
+     * Change view to program menu
+     */
+    public void showProgramMenu() {
+        programRoot.toFront();
+        exerciseViewController.exerciseMenu.setVisible(false);
+        programMenu.setVisible(true);
+        sessionMenu.setVisible(false);
+        programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
+//        sessionDetailsScrollPane.setVisible(false);
+        this.resetDetailsLabels();
+    }
+    /**
      * Generates a session from a selected program and changes to the session menu
      */
     public void generateSession() throws DatabaseException {
@@ -210,19 +217,6 @@ public class ProgramViewController {
         exerciseViewController.newExercisePane.setVisible(false);
         newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
-    }
-    /**
-     * Change view to program menu
-     */
-    public void showProgramMenu() {
-        programRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programMenu.setVisible(true);
-        sessionMenu.setVisible(false);
-        programModifyButton.setVisible(false);
-        programStartButton.setVisible(false);
-//        sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
     /**
