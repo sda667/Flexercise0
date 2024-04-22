@@ -32,33 +32,36 @@ public class MainController extends Application implements DisplayController.Dis
      * @throws IOException Throws the exception
      */
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) throws IOException, DatabaseException {
+        // CREATE THE CONTROLLERS
+        ProgramController programController = new ProgramController();
+        // LOAD THE FXML FILES
         FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
         FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
         FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/program-view.fxml"));
-
+        // LOAD THE ROOTS FROM THE FXML FILES
         BorderPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
         Parent programRoot = programFxmlLoader.load();
         StackPane leftPane = new StackPane();
         leftPane.getChildren().addAll(programRoot, exerciseRoot);
         root.setLeft(leftPane);
-
+        // GETTING THE CONTROLLERS
         DisplayController displayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
         programViewController = programFxmlLoader.getController();
-
+        // SETTING THE LISTENERS
         displayController.setListener(this);
         exerciseViewController.setListener(this);
-        programViewController.setListener(this);
-
+        programViewController.setListener(programController);
+        // SETTING THE DEPENDENCIES
         displayController.setExerciseViewController(exerciseViewController);
         displayController.setProgramViewController(programViewController);
         exerciseViewController.setProgramViewController(programViewController);
         programViewController.setExerciseViewController(exerciseViewController);
         exerciseViewController.setParent(exerciseRoot);
         programViewController.setParent(programRoot);
-
+        // SETTING THE SCENE
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);
         Scene scene = new Scene(rootPane, 1050, 800);

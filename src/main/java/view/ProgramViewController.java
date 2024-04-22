@@ -13,6 +13,7 @@ import model.ProgramDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
+import controller.ProgramController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
@@ -43,7 +44,7 @@ public class ProgramViewController {
     public VBox sessionMenu;
     protected Parent programRoot;
     //LISTENER
-    protected DisplayController.DisplayListener listener;
+    protected ProgramController listener;
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
@@ -56,7 +57,6 @@ public class ProgramViewController {
 
     public ProgramViewController() throws DatabaseException {
     }
-
     @FXML
     public void initialize() throws DatabaseException {
         initializeProgramsFromDatabase();
@@ -68,7 +68,7 @@ public class ProgramViewController {
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
-    public void setListener(DisplayController.DisplayListener listener) {
+    public void setListener(ProgramController listener) {
         this.listener = listener;
     }
     /**
@@ -83,7 +83,7 @@ public class ProgramViewController {
         programRoot.toFront();
     }
     /**
-     * Opens side pane on the left of the window to add new programs
+     * Hide side pane on the left of the window to add new programs
      */
     @FXML
     protected void hideNewProgramPane() {
@@ -103,7 +103,9 @@ public class ProgramViewController {
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
             int pause = Integer.parseInt(programPauseTextField.getText());
-            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
+            Program program;
+            program = listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
+            addProgram(program);
         }
     }
     /**
