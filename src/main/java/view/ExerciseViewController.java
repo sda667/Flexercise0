@@ -1,4 +1,5 @@
 package view;
+import com.almasb.fxgl.core.View;
 import controller.DatabaseException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -14,6 +15,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import view.ViewUtils;
 
 public class ExerciseViewController extends ExerciseViewBase {
     @FXML
@@ -55,7 +58,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
         isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
-        isAnyFieldEmpty |= programViewController.isComboEmpty(exerciseDifficultyComboBox);
+        isAnyFieldEmpty |= ViewUtils.isComboEmpty(exerciseDifficultyComboBox);
         if (timerCheckbox.isSelected()) {
             isAnyFieldEmpty |= isFieldEmpty(timeTextField);
         } else {

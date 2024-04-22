@@ -20,7 +20,7 @@ public class DatabaseManager {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     private DatabaseManager() throws DatabaseException {
-        String url = "jdbc:sqlite:src/main/resources/database.db";
+        String url = "jdbc:sqlite:2024-groupe-01/src/main/resources/database.db";
         try {
             connection = DriverManager.getConnection(url);
         } catch (SQLException e) {

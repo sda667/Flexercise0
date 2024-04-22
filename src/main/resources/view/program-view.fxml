@@ -90,6 +90,9 @@
             </HBox>
         </VBox>
         <VBox fx:id="programMenu" alignment="TOP_CENTER" visible="false">
+            <padding>
+                <Insets left="200"/>
+            </padding>
             <Label style="-fx-font-size: 50px" text="Programs" />
             <GridPane fx:id="programGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
             <Label fx:id="programDetailsLabel" />

@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 
 public class ProgramViewController {
-    //JavaFX elements
+    //JavaFX ELEMENTS
     @FXML
     protected VBox newProgramPane;
     @FXML
@@ -42,15 +42,17 @@ public class ProgramViewController {
     public ScrollPane sessionDetailsScrollPane;
     public VBox sessionMenu;
     protected Parent programRoot;
-    //Listener
+    //LISTENER
     protected DisplayController.DisplayListener listener;
-    //Controller elements
+    //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
     protected final ProgramDatabase programDatabase = new ProgramDatabase();
     protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
+    //CONSTANTS
+    private static final int GRID_COLUMN_COUNT = 3;
 
     public ProgramViewController() throws DatabaseException {
     }
@@ -74,9 +76,9 @@ public class ProgramViewController {
      */
     @FXML
     protected void showNewProgramPane() {
-        resetProgramFields();
+        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
         exerciseViewController.hideNewExercisePane();
-        this.resetProgramFields();
+        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
         newProgramPane.setVisible(true);
         programRoot.toFront();
     }
@@ -86,7 +88,7 @@ public class ProgramViewController {
     @FXML
     protected void hideNewProgramPane() {
         newProgramPane.setVisible(false);
-        this.resetProgramFields();
+        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
     }
     /**
      * Gather inputs and save program
@@ -96,7 +98,7 @@ public class ProgramViewController {
         /*
         Check if any field is empty and if not, add the program to the list
          */
-        if (!isAnyProgramFieldEmpty()) {
+        if (!ProgramViewFieldsUtils.isAnyProgramFieldEmpty(programNameTextField, programPauseTextField, programDescriptionTextArea, programExerciseListLabel, programDifficultyComboBox, programExerciseListComboBox)) {
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
@@ -151,7 +153,7 @@ public class ProgramViewController {
 
                 // Update the column and row indices for the next button
                 programCurrentColumnIndex++;
-                if (programCurrentColumnIndex >= 3) {
+                if (programCurrentColumnIndex >= GRID_COLUMN_COUNT) {
                     programCurrentColumnIndex = 0;
                     programCurrentRowIndex++;
                 }
@@ -232,7 +234,7 @@ public class ProgramViewController {
     @FXML
     public void addProgram(Program currentProgram) {
         this.addProgramToGrid(currentProgram);
-        resetProgramFields();
+        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
     }
     /**
      * Add a program to the grid in the program menu
@@ -253,21 +255,11 @@ public class ProgramViewController {
 
         // Update the column and row indices for the next button
         programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= 3) {
+        if (programCurrentColumnIndex >= GRID_COLUMN_COUNT) {
             programCurrentColumnIndex = 0;
             programCurrentRowIndex++;
         }
     }
-
-
-    /**
-     * * * * * * * * * * * * * * *
-     * * * * * * * * * * * * * * *
-     * * * * * * UTILS * * * * * *
-     * * * * * * * * * * * * * * *
-     * * * * * * * * * * * * * * *
-     */
-
     /**
      * Creates a new Button with the specified program name as its label.
      * Sets the preferred width and height for the button.
@@ -292,87 +284,6 @@ public class ProgramViewController {
             showProgramDetails(selectedProgram);
         });
         return newProgramButton;
-    }
-    /**
-     * Checks if all fields for new program creation are filled
-     *
-     * @return true if any fields is empty, false otherwise
-     */
-    @FXML
-    protected boolean isAnyProgramFieldEmpty() {
-        boolean isAnyFieldEmpty = false;
-        isAnyFieldEmpty |= isFieldEmpty(programNameTextField);
-        isAnyFieldEmpty |= isFieldEmpty(programPauseTextField);
-        isAnyFieldEmpty |= isFieldEmpty(programDescriptionTextArea);
-        isAnyFieldEmpty |= isProgramListLabelEmpty();
-        isAnyFieldEmpty |= isComboEmpty(programDifficultyComboBox);
-        return isAnyFieldEmpty;
-    }
-    /**
-     * Reset all previous inputs for a clean interface in the program menu
-     */
-    private void resetProgramFields() {
-        programNameTextField.setText("");
-        programDescriptionTextArea.setText("");
-        programDifficultyComboBox.getSelectionModel().clearSelection();
-        programDifficultyComboBox.setStyle("");
-        programDescriptionTextArea.setStyle("");
-        programNameTextField.setStyle("");
-        programExerciseListComboBox.setStyle("");
-        programExerciseListLabel.setText("");
-        programPauseTextField.setStyle("");
-        programPauseTextField.setText("");
-        programExerciseListComboBox.setValue("");
-    }
-    /**
-     * Check if the field is empty
-     *
-     * @param field The field who check
-     * @return True if empty
-     */
-    private boolean isFieldEmpty(TextInputControl field) {
-        if (field.getText().isEmpty()) {
-            field.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            field.setStyle("-fx-border-color: lightgreen;");
-            return false;
-        }
-    }
-    /**
-     * Checks if exercise list for new program is empty and changes border color to green or red accordingly
-     *
-     * @return true if exercise list for new program is empty, else false
-     */
-    @FXML
-    protected boolean isProgramListLabelEmpty() {
-        if (programExerciseListLabel.getText().isEmpty()) {
-            programExerciseListComboBox.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            programExerciseListComboBox.setStyle("-fx-border-color: lightgreen;");
-        }
-        return false;
-    }
-    /**
-     * Check if the combobox is empty
-     *
-     * @param box The combobox who check
-     * @return True if empty
-     */
-    public boolean isComboEmpty(ComboBox<String> box) {
-        if (box.getValue() == null || box.getValue().isEmpty()) {
-            box.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            try {
-                box.setStyle("-fx-border-color: lightgreen;");
-            } catch (NumberFormatException e) {
-                box.setStyle("-fx-border-color: red;");
-                return true;
-            }
-        }
-        return false;
     }
     /**
      * Visually update which exercises have been selected for a program
