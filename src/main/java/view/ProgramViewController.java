@@ -48,8 +48,6 @@ public class ProgramViewController {
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
-    protected final ProgramDatabase programDatabase = new ProgramDatabase();
-    protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
     //CONSTANTS
@@ -58,7 +56,7 @@ public class ProgramViewController {
     public ProgramViewController() throws DatabaseException {
     }
     @FXML
-    public void initialize() throws DatabaseException {
+    public void postInitialize() throws DatabaseException {
         initializeProgramsFromDatabase();
         initializeComboBox();
     }
@@ -118,7 +116,7 @@ public class ProgramViewController {
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
-        programDatabase.deleteProgram(lastProgramSelected.getTitle());
+        listener.deleteProgramInDatabase(lastProgramSelected.getTitle());
         programStartButton.setVisible(false);
         programModifyButton.setVisible(false);
         resetDetailsLabels();
@@ -144,7 +142,7 @@ public class ProgramViewController {
      */
     private void initializeProgramsFromDatabase() throws DatabaseException {
         try {
-            String[] allProgramNames = programDatabase.getAllProgramNames();
+            String[] allProgramNames = listener.getAllProgramNames();
 
             for (String programName : allProgramNames) {
                 Button newProgramButton = createNewButton(programName);
@@ -187,7 +185,7 @@ public class ProgramViewController {
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
-            Exercise exercise = exerciseDatabase.getExerciseByName(exerciseName);
+            Exercise exercise = listener.getExerciseByName(exerciseName);
 
             if (exercise.getTime() == 0) {
                 exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
@@ -279,7 +277,7 @@ public class ProgramViewController {
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
             try {
-                selectedProgram = programDatabase.getProgramByName(programName);
+                selectedProgram = listener.getProgramByName(programName);
             } catch (DatabaseException exc) {
                 throw new RuntimeException(exc);
             }
@@ -295,7 +293,7 @@ public class ProgramViewController {
     }
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
-        String[] exerciseListDB = exerciseDatabase.getExerciseNames();
+        String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 

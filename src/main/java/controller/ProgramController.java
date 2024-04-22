@@ -1,10 +1,7 @@
 package controller;
 
-import model.ExerciseDatabase;
-import model.Program;
-import model.ProgramDatabase;
+import model.*;
 import view.ProgramViewController;
-import model.DatabaseManager;
 
 import view.ProgramViewController;
 
@@ -32,5 +29,14 @@ public class ProgramController {
     }
     public String[] getExerciseNames() throws DatabaseException {
         return exerciseDatabase.getExerciseNames();
+    }
+    public void deleteProgramInDatabase(String programName) throws DatabaseException {
+        programDatabase.deleteProgram(programName);
+    }
+    public Program getProgramByName(String programName) throws DatabaseException {
+        return programDatabase.getProgramByName(programName);
+    }
+    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
+        return exerciseDatabase.getExerciseByName(exerciseName);
     }
 }
