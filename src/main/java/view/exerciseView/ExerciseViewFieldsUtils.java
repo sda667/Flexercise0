@@ -1,7 +1,8 @@
-package view;
+package view.exerciseView;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import view.ViewUtils;
 
 import java.util.ArrayList;
 import java.util.List;

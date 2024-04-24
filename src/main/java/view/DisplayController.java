@@ -7,15 +7,14 @@ import java.util.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
+import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 
 public class DisplayController extends DisplayBase {
     public DisplayController() throws DatabaseException {
     }
 
-    public interface DisplayListener {
-        void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException;
-    }
+    public interface DisplayListener {}
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }

@@ -7,13 +7,10 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import model.Exercise;
-import model.ExerciseDatabase;
 import view.DisplayController;
-import view.ExerciseViewController;
+import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import java.io.IOException;
-import java.util.List;
 
 
 /**
@@ -21,8 +18,6 @@ import java.util.List;
  */
 public class MainController extends Application implements DisplayController.DisplayListener {
     private ExerciseViewController exerciseViewController;
-
-
     /**
      * Loads application from FXML and setting all controllers dependencies
      * @param stage Container in which to display application
@@ -70,33 +65,11 @@ public class MainController extends Application implements DisplayController.Dis
         stage.setScene(scene);
         stage.show();
     }
-
-
     /**
      * main function to launch JavaFX application
      * @param args arguments from terminal
      */
     public static void main(String[] args) {
         launch();
-    }
-
-
-    /**
-     * Function to save an exercise in database
-     * @param exerciseName Name of the exercise
-     * @param description Description of the exercise
-     * @param difficulty Difficulty of the exercise
-     * @param muscles Muscles used by the exercise
-     * @param hasTimer Whether the exercise is a timed exercise or not
-     * @param time Timer needed to perform exercise if it is timed
-     * @param sets Sets needed to perform exercise if it isn't timed
-     * @param reps Repetitions needed to perform exercise if it isn't timed
-     * @throws DatabaseException Exception in case of incorrect database access
-     */
-    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
-        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
-        ExerciseDatabase exerciseDB = new ExerciseDatabase();
-        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
-        exerciseViewController.addExercise();
     }
 }

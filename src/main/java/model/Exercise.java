@@ -94,7 +94,10 @@ public class Exercise {
     public String getDifficulty() {
         return difficulty;
     }
-
+    public void setMuscles(List<String> muscles) {
+        this.muscles.clear();
+        this.muscles.addAll(muscles);
+    }
 
     /**
      * Getter for muscles variable

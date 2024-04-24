@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import controller.ProgramController;
-import view.ExerciseViewController;
+import view.exerciseView.ExerciseViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS

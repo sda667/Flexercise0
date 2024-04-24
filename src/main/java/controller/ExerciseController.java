@@ -44,4 +44,7 @@ public class ExerciseController {
     public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
         exerciseDatabase.deleteExercise(exerciseName);
     }
+    public List<Exercise> getExercises() throws DatabaseException {
+        return exerciseDatabase.getExercises();
+    }
 }
