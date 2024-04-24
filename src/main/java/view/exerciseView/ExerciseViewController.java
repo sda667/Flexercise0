@@ -60,12 +60,25 @@ public class ExerciseViewController {
     protected ProgramViewController programViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
-    // SETTER METHODS TO OTHER CONTROLLERS
+
+    /**
+     * Set the program view controller
+     * @param programViewController The program view controller to set
+     */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
+
+    /*
+     * Set the listener for the controller
+     * @param listener The listener to set
+     */
     public void setListener(ExerciseController listener) {
         this.listener = listener;
     }
-    // SETTER METHOD TO FXML DISPLAY PANE
+
+    /**
+     * Set the parent of the controller ( the root element of the view)
+     * @param exerciseRoot The parent to set
+     */
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
     }
@@ -91,6 +104,7 @@ public class ExerciseViewController {
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
             boolean hasTimer = timerCheckbox.isSelected();
+
             int sets = 0;
             int reps = 0;
             int time = 0;
@@ -148,8 +162,6 @@ public class ExerciseViewController {
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
         listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
-
-        //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -208,7 +220,7 @@ public class ExerciseViewController {
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
     private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
-        ExerciseViewGrid.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, lastExerciseSelected, exerciseGrid);
+        ExerciseViewGrid.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
     /**
      * Opens side pane on the left of the window to add new exercises
@@ -237,7 +249,7 @@ public class ExerciseViewController {
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         resetDetailsLabels();
-        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, lastExerciseSelected);
+        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
     }
     /**
      * Adds a new exercise to the list of exercises, updates the exercise list combo box,
@@ -247,7 +259,7 @@ public class ExerciseViewController {
     @FXML
     public void addExercise() throws DatabaseException {
         programViewController.initializeComboBox();
-        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, lastExerciseSelected);
+        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         musclesUsed = "";
     }
