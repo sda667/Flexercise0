@@ -7,6 +7,7 @@ import java.util.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
+import view.programView.ProgramViewController;
 
 public class DisplayController extends DisplayBase {
     public DisplayController() throws DatabaseException {
@@ -37,7 +38,6 @@ public class DisplayController extends DisplayBase {
     protected void showNewProgramPane() {
         programViewController.showNewProgramPane();
     }
-
 
     /**
      * Change view to session menu

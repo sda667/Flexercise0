@@ -8,6 +8,8 @@ import javafx.scene.layout.VBox;
 import javafx.animation.Timeline;
 import model.ExerciseDatabase;
 import model.Program;
+import view.programView.ProgramViewController;
+
 import java.util.*;
 
 

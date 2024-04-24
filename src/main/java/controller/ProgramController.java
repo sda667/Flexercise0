@@ -1,20 +1,15 @@
 package controller;
 
 import model.*;
-import view.ProgramViewController;
-
-import view.ProgramViewController;
-
-import java.sql.Connection;
+import view.programView.ProgramViewController;
 
 
 public class ProgramController {
+    public ProgramController() throws DatabaseException {}
     private final ProgramDatabase programDatabase = new ProgramDatabase();
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     private ProgramViewController programViewController;
 
-    public ProgramController() throws DatabaseException {
-    }
     /**
      * Function to save a program in database
      * @param programName Name of program

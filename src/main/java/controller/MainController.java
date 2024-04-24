@@ -11,7 +11,7 @@ import model.Exercise;
 import model.ExerciseDatabase;
 import view.DisplayController;
 import view.ExerciseViewController;
-import view.ProgramViewController;
+import view.programView.ProgramViewController;
 import java.io.IOException;
 import java.util.List;
 
@@ -32,6 +32,7 @@ public class MainController extends Application implements DisplayController.Dis
     public void start(Stage stage) throws IOException, DatabaseException {
         // CREATE THE CONTROLLERS
         ProgramController programController = new ProgramController();
+        ExerciseController exerciseController = new ExerciseController();
         // LOAD THE FXML FILES
         FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
         FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
@@ -49,10 +50,11 @@ public class MainController extends Application implements DisplayController.Dis
         ProgramViewController programViewController = programFxmlLoader.getController();
         // SETTING THE LISTENERS
         displayController.setListener(this);
-        exerciseViewController.setListener(this);
+        exerciseViewController.setListener(exerciseController);
         programViewController.setListener(programController);
         // INITIALIZING THE CONTROLLERS
         programViewController.postInitialize();
+        exerciseViewController.postInitialize();
         // SETTING THE DEPENDENCIES
         displayController.setExerciseViewController(exerciseViewController);
         displayController.setProgramViewController(programViewController);

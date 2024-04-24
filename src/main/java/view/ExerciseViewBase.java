@@ -1,6 +1,7 @@
 package view;
 
 import controller.DatabaseException;
+import controller.ExerciseController;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -24,11 +25,11 @@ public class ExerciseViewBase {
     @FXML
     protected GridPane exerciseGrid;
     @FXML
-    protected VBox exerciseMenu;
+    public VBox exerciseMenu;
     @FXML
-    protected Label exerciseDetailsLabel;
+    public Label exerciseDetailsLabel;
     @FXML
-    protected VBox newExercisePane;
+    public VBox newExercisePane;
     @FXML
     protected TextField exerciseNameTextField;
     @FXML
@@ -54,12 +55,12 @@ public class ExerciseViewBase {
     protected int exerciseCurrentColumnIndex = 0;
     protected int exerciseCurrentRowIndex = 0;
     protected ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    public DisplayController.DisplayListener listener;
+    public ExerciseController listener;
 
     public ExerciseViewBase() throws DatabaseException {
     }
 
-    public void setListener(DisplayController.DisplayListener listener) {
+    public void setListener(ExerciseController listener) {
         this.listener = listener;
     }
 

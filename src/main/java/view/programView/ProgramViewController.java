@@ -1,4 +1,4 @@
-package view;
+package view.programView;
 
 import controller.DatabaseException;
 import javafx.fxml.FXML;
@@ -12,6 +12,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import controller.ProgramController;
+import view.ExerciseViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
@@ -28,11 +29,11 @@ public class ProgramViewController {
     @FXML
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
-    protected VBox programMenu;
+    public VBox programMenu;
     @FXML
     protected GridPane programGrid;
     @FXML
-    protected Label programDetailsLabel;
+    public Label programDetailsLabel;
     public TextField programPauseTextField;
     public Button programModifyButton;
     public Button programStartButton;
@@ -67,7 +68,7 @@ public class ProgramViewController {
      * Opens side pane on the left of the window to add new programs
      */
     @FXML
-    protected void showNewProgramPane() {
+    public void showNewProgramPane() {
         ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
         exerciseViewController.hideNewExercisePane();
         ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);

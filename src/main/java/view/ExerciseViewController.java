@@ -1,5 +1,5 @@
 package view;
-import com.almasb.fxgl.core.View;
+
 import controller.DatabaseException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -9,45 +9,33 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Popup;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
+import view.programView.ProgramViewController;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import view.ViewUtils;
-
 public class ExerciseViewController extends ExerciseViewBase {
+    public ExerciseViewController() throws DatabaseException {}
     @FXML
     protected ProgramViewController programViewController;
     protected Parent exerciseRoot;
 
-    public ExerciseViewController() throws DatabaseException {
-    }
+     // EMPTY CONSTRUCTOR TO ALLOW DATABASE EXCEPTION THROW
 
-    public void setProgramViewController(ProgramViewController programViewController) {
-        this.programViewController = programViewController;
-    }
+    public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
+
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
     }
     @FXML
-    public void initialize() throws DatabaseException {
+    public void postInitialize() throws DatabaseException {
         setupMusclesSuggestions();
         timerCheck();
         initializeExercisesFromDatabaseToGrid();
     }
 
-    private boolean isFieldEmpty(TextInputControl field) {
-        if (field.getText().isEmpty()) {
-            field.setStyle("-fx-border-color: red;");
-            return true;
-        } else {
-            field.setStyle("-fx-border-color: lightgreen;");
-            return false;
-        }
-    }
     /**
      * Gather inputs and save exercise
      */
@@ -63,20 +51,19 @@ public class ExerciseViewController extends ExerciseViewBase {
             int time = 0;
             if (hasTimer) {
                 time = Integer.parseInt(timeTextField.getText());
-
             } else {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
-
             }
             listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+            addExercise();
         }
     }
     /**
      * Closes side pane on the left of the window to add new exercises
      */
     @FXML
-    protected void hideNewExercisePane() {
+    public void hideNewExercisePane() {
         newExercisePane.setVisible(false);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         musclesUsed = "";
@@ -115,10 +102,10 @@ public class ExerciseViewController extends ExerciseViewBase {
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        exerciseDatabase.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
+        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
 
         //List<String> suggestions = new ArrayList<>(Arrays.asList("Biceps","Triceps","Quadriceps","Hamstrings"));
-        return Arrays.asList(exerciseDatabase.getAllMuscles());
+        return Arrays.asList(listener.getAllMuscles());
     }
     /**
      * Set up the listener of worked muscles text field
@@ -177,7 +164,7 @@ public class ExerciseViewController extends ExerciseViewBase {
      */
     private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
         try {
-            String[] ExerciseNames = exerciseDatabase.getExerciseNames();
+            String[] ExerciseNames = listener.getExerciseNames();
             for (String exercise : ExerciseNames) {
                 if (!Objects.equals(exercise, "FirstTest")) {
                     Button newExerciseButton = createNewExerciseButton(exercise);
@@ -223,7 +210,7 @@ public class ExerciseViewController extends ExerciseViewBase {
         setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
         repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
-        exerciseDatabase.deleteExercise(lastExerciseSelected.getName());
+        listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         resetDetailsLabels();
         updateExerciseGrid();
     }
@@ -264,7 +251,7 @@ public class ExerciseViewController extends ExerciseViewBase {
 
             Exercise selectedExercise;
             try {
-                selectedExercise = exerciseDatabase.getExerciseByName(exercise);
+                selectedExercise = listener.getExerciseByName(exercise);
             } catch (DatabaseException exc) {
                 throw new RuntimeException(exc);
             }
