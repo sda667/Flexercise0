@@ -24,21 +24,13 @@ public class ProgramViewFieldsUtils {
      * Reset all previous inputs for a clean interface in the program menu
      */
     public static void resetProgramFields(TextField programNameTextField, TextArea programDescriptionTextArea, ComboBox<String> programDifficultyComboBox, ComboBox<String> programExerciseListComboBox, Label programExerciseListLabel, TextField programPauseTextField) {
-        resetField(programNameTextField);
-        resetField(programDescriptionTextArea);
+        ViewUtils.resetField(programNameTextField);
+        ViewUtils.resetField(programDescriptionTextArea);
         programDifficultyComboBox.getSelectionModel().clearSelection();
         programDifficultyComboBox.setStyle("");
         programExerciseListComboBox.setStyle("");
         programExerciseListComboBox.setValue("");
         programExerciseListLabel.setText("");
-        resetField(programPauseTextField);
-    }
-    private static void resetField(TextField field) {
-        field.setText("");
-        field.setStyle("");
-    }
-    private static void resetField(TextArea area) {
-        area.setText("");
-        area.setStyle("");
+        ViewUtils.resetField(programPauseTextField);
     }
 }

@@ -72,7 +72,7 @@ public class ExerciseDatabase {
                 addExerciseToStatistics(name);
             }
         } catch (SQLException e) {
-            System.out.println("The exercise containing the muscles list already exists");
+            // If the exercise already exists, we don't want to add it again
         }
     }
 

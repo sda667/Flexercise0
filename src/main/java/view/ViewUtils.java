@@ -63,5 +63,13 @@ public class ViewUtils {
 
         return false;
     }
+    public static void resetField(TextField field) {
+        field.setText("");
+        field.setStyle("");
+    }
+    public static void resetField(TextArea area) {
+        area.setText("");
+        area.setStyle("");
+    }
 
 }

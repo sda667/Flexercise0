@@ -49,31 +49,11 @@ public class ExerciseViewController extends ExerciseViewBase {
         }
     }
     /**
-     * Checks if all fields for new exercise creation are filled
-     *
-     * @return true if any field is empty, false otherwise
-     */
-    @FXML
-    protected boolean isAnyExerciseFieldEmpty() {
-        boolean isAnyFieldEmpty = false;
-        isAnyFieldEmpty |= isFieldEmpty(exerciseNameTextField);
-        isAnyFieldEmpty |= isFieldEmpty(exerciseDescriptionTextArea);
-        isAnyFieldEmpty |= ViewUtils.isComboEmpty(exerciseDifficultyComboBox);
-        if (timerCheckbox.isSelected()) {
-            isAnyFieldEmpty |= isFieldEmpty(timeTextField);
-        } else {
-            isAnyFieldEmpty |= isFieldEmpty(setsTextField);
-            isAnyFieldEmpty |= isFieldEmpty(repsTextField);
-        }
-
-        return isAnyFieldEmpty;
-    }
-    /**
      * Gather inputs and save exercise
      */
     @FXML
     protected void saveExercise() throws DatabaseException {
-        if (!isAnyExerciseFieldEmpty()) {
+        if (!ExerciseViewFieldsUtils.isAnyExerciseFieldEmpty(exerciseNameTextField, exerciseDescriptionTextArea, exerciseDifficultyComboBox, timerCheckbox, timeTextField, setsTextField, repsTextField)) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
@@ -98,33 +78,9 @@ public class ExerciseViewController extends ExerciseViewBase {
     @FXML
     protected void hideNewExercisePane() {
         newExercisePane.setVisible(false);
-        resetExerciseFields();
-    }
-    /**
-     * Reset all previous inputs for a clean interface in the exercise menu
-     */
-    public void resetExerciseFields() {
-        exerciseNameTextField.setText("");
-        exerciseWorkedMusclesTextField.clear();
-        muscles = new ArrayList<>();
-        exerciseDescriptionTextArea.setText("");
-        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
-        exerciseMusclesSelected.setText("");
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         musclesUsed = "";
-        exerciseDifficultyComboBox.setStyle("");
-        exerciseDescriptionTextArea.setStyle("");
-        exerciseNameTextField.setStyle("");
-        exerciseWorkedMusclesTextField.setStyle("");
-        setsTextField.setText("");
-        repsTextField.setText("");
-        timerCheckbox.setSelected(false);
-        timeTextField.setText("");
-        setsTextField.setDisable(false);
-        repsTextField.setDisable(false);
-        timeTextField.setDisable(false);
-
     }
-
     /**
      * Set up the muscles suggestions
      */
@@ -247,7 +203,8 @@ public class ExerciseViewController extends ExerciseViewBase {
      */
     @FXML
     protected void showNewExercisePane() {
-        resetExerciseFields();
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        musclesUsed = "";
         newExercisePane.setVisible(true);
         timeTextField.setDisable(true);
         exerciseRoot.toFront();
@@ -279,7 +236,8 @@ public class ExerciseViewController extends ExerciseViewBase {
     public void addExercise() throws DatabaseException {
         programViewController.initializeComboBox();
         this.updateExerciseGrid();
-        resetExerciseFields();
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        musclesUsed = "";
     }
     /**
      * Visually update which exercises have been selected for a program

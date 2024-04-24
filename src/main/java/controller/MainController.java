@@ -30,10 +30,8 @@ public class MainController extends Application implements DisplayController.Dis
      */
     @Override
     public void start(Stage stage) throws IOException, DatabaseException {
-        System.out.println("ici");
         // CREATE THE CONTROLLERS
         ProgramController programController = new ProgramController();
-        System.out.println("ici");
         // LOAD THE FXML FILES
         FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
         FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
@@ -45,7 +43,6 @@ public class MainController extends Application implements DisplayController.Dis
         StackPane leftPane = new StackPane();
         leftPane.getChildren().addAll(programRoot, exerciseRoot);
         root.setLeft(leftPane);
-        System.out.println("ici");
         // GETTING THE CONTROLLERS
         DisplayController displayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
