@@ -28,14 +28,12 @@
 
         <VBox alignment="TOP_RIGHT" prefHeight="371.0" prefWidth="0.0" spacing="10" style="-fx-background-color: #eaedf4; -fx-padding: 10;" xmlns:fx="http://javafx.com/fxml">
 
-            <!-- Exercise menu button -->
-            <Button onAction="#showExerciseMenu" styleClass="menu-button" text="Exercises" />
+            <!-- Right pane buttons -->
+            <Button onAction="#showExerciseMenu" styleClass="right-menu-button" text="Exercises" />
 
-            <!-- Program menu button -->
-            <Button onAction="#showProgramMenu" styleClass="menu-button" text="Programs" />
-            <Button onAction="#showSessionMenu" styleClass="menu-button" text="Session" />
-
-            <Button onAction="#showStatisticsMenu" styleClass="menu-button" text="Statistics" />
+            <Button onAction="#showProgramMenu" styleClass="right-menu-button" text="Programs" />
+            <Button onAction="#showSessionMenu" styleClass="right-menu-button" text="Session" />
+            <Button onAction="#showStatisticsMenu" styleClass="right-menu-button" text="Statistics" />
 
         </VBox>
     </right>
