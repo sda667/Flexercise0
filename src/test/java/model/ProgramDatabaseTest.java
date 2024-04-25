@@ -1,5 +1,6 @@
 package model;
 import controller.DatabaseException;
+import model.database.ProgramDatabase;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -10,20 +11,8 @@ import java.sql.Statement;
 import java.sql.ResultSet;
 import java.util.Arrays;
 
-/**
- * Test class for ProgramDatabase.
- * Contains tests for creating, updating, deleting, and retrieving programs from a SQL database.
- */
 public class ProgramDatabaseTest {
-    /**
-     * URL to the database.
-     */
     String url = "jdbc:sqlite:src/main/resources/database.db";
-    /**
-     * Tests adding a new program to the database and verifies its description.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
     @Test
     public void testAddNewProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -34,11 +23,8 @@ public class ProgramDatabaseTest {
         db.deleteProgram("TestProgram");
         assertEquals("Program for a test", actualDescription);
     }
-    /**
-     * Tests retrieval of exercises associated with a specific program from the database.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
+
+
     @Test
     public void testGetProgramExercises() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -48,12 +34,8 @@ public class ProgramDatabaseTest {
         db.deleteProgram("TestProgram");
         assertEquals(Arrays.toString(exercises), exercises_get);
     }
-    /**
-     * Helper method to retrieve a description from the database based on SQL query.
-     *
-     * @param sql SQL query to execute.
-     * @return Description as a string or null if an error occurs.
-     */
+
+
     private String getDescriptionFromQuery(String sql) {
         try (Connection conn = DriverManager.getConnection(url);
              Statement stmt = conn.createStatement();
@@ -65,11 +47,7 @@ public class ProgramDatabaseTest {
             return null;
         }
     }
-    /**
-     * Tests updating the details of an existing program and verifying the updated information.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
+
     @Test
     public void testUpdateExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -80,11 +58,7 @@ public class ProgramDatabaseTest {
         assertEquals("Updated Description", db.getDescription(name));
         db.deleteProgram("ExistingProgram");
     }
-    /**
-     * Tests the update of a non-existing program, expecting no description to be found.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
+
     @Test
     public void testUpdateNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -92,12 +66,6 @@ public class ProgramDatabaseTest {
         db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1,10);
         assertNull(db.getDescription(name));
     }
-
-    /**
-     * Tests deleting an existing program and verifying its absence from the database.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
     @Test
     public void testDeleteExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -107,11 +75,7 @@ public class ProgramDatabaseTest {
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
     }
-    /**
-     * Tests deleting a non-existing program, expecting no description to be found.
-     *
-     * @throws DatabaseException If there is an error with the database interaction.
-     */
+
     @Test
     public void testDeleteNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -119,4 +83,5 @@ public class ProgramDatabaseTest {
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
     }
+
 }

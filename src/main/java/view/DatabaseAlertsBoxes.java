@@ -14,7 +14,7 @@ public class DatabaseAlertsBoxes {
     public  void showErrorAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
-        alert.setHeaderText("A database error occured");
+        alert.setHeaderText("A database error occurred");
         alert.setContentText(message);
         alert.showAndWait();
     }

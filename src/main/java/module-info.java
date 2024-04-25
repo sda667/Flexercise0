@@ -18,5 +18,10 @@ module infof307 {
     exports controller;
     opens controller to javafx.fxml;
     exports model;
+    exports view.programView;
+    opens view.programView to javafx.fxml;
+    exports view.exerciseView;
+    opens view.exerciseView to javafx.fxml;
+    exports model.database;
 
 }

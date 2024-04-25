@@ -1,5 +1,7 @@
-package model;
+package model.database;
 import controller.DatabaseException;
+import model.ArrayUtil;
+import model.Program;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -84,7 +86,7 @@ public class ProgramDatabase {
             preparedStatement.setString(1, name);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            throw new DatabaseException("An error occured while trying to delete the program. Please check that the specified name is an existing program", e);
+            throw new DatabaseException("An error occurred while trying to delete the program. Please check that the specified name is an existing program", e);
         }
     }
 

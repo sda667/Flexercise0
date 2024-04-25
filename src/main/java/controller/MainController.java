@@ -4,82 +4,80 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import model.Exercise;
-import model.ExerciseDatabase;
-import model.Program;
-import model.ProgramDatabase;
-import view.DisplayController;
-
+import view.MainDisplayController;
+import view.exerciseView.ExerciseViewController;
+import view.programView.ProgramViewController;
 import java.io.IOException;
-import java.util.List;
+
 
 /**
  * Controller class as part of MVC architecture. This class launches the application.
  */
-public class MainController extends Application implements DisplayController.DisplayListener {
-    private DisplayController displayController;
-
+public class MainController extends Application implements MainDisplayController.DisplayListener {
+    // CONSTANTS
+    private static final String FXML_PATH_MAIN = "/view/hello-view.fxml";
+    private static final String FXML_PATH_EXERCISE = "/view/exercise-view.fxml";
+    private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
+    private static final int WINDOW_WIDTH = 1500;
+    private static final int WINDOW_HEIGHT = 900;
+    private static final String WINDOW_TITLE = "FleXercise!";
+    private ExerciseViewController exerciseViewController;
     /**
-     * Loads application from FXML
-     * @param stage container in which to display application
+     * Loads application from FXML and setting all controllers dependencies
+     * @param stage Container in which to display application
+     * @throws IOException Throws the exception
      */
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
-        Parent root = fxmlLoader.load();
-        displayController = fxmlLoader.getController();
-        displayController.setListener(this);
-        Scene scene = new Scene(root, 1000, 600);
-        stage.setTitle("Hello!");
+    public void start(Stage stage) throws IOException, DatabaseException {
+        // CREATE THE CONTROLLERS
+        ProgramController programController = new ProgramController();
+        ExerciseController exerciseController = new ExerciseController();
+        // LOAD THE FXML FILES
+        FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MAIN));
+        FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_EXERCISE));
+        FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
+        // LOAD THE ROOTS FROM THE FXML FILES
+        BorderPane root = mainFxmlLoader.load();
+        Parent exerciseRoot = exerciseFxmlLoader.load();
+        Parent programRoot = programFxmlLoader.load();
+        StackPane leftPane = new StackPane();
+        leftPane.getChildren().addAll(programRoot, exerciseRoot);
+        root.setLeft(leftPane);
+        // GETTING THE CONTROLLERS
+        MainDisplayController mainDisplayController = mainFxmlLoader.getController();
+        exerciseViewController = exerciseFxmlLoader.getController();
+        ProgramViewController programViewController = programFxmlLoader.getController();
+        // SETTING THE LISTENERS
+        mainDisplayController.setListener(this);
+        exerciseViewController.setListener(exerciseController);
+        programViewController.setListener(programController);
+        // INITIALIZING THE CONTROLLERS
+        programViewController.postInitialize();
+        exerciseViewController.postInitialize();
+        // SETTING THE DEPENDENCIES
+        mainDisplayController.setExerciseViewController(exerciseViewController);
+        mainDisplayController.setProgramViewController(programViewController);
+        exerciseViewController.setProgramViewController(programViewController);
+        programViewController.setExerciseViewController(exerciseViewController);
+        exerciseViewController.setParent(exerciseRoot);
+        programViewController.setParent(programRoot);
+        // SETTING THE SCENE
+        StackPane rootPane = new StackPane();
+        rootPane.getChildren().addAll(root);
+        Scene scene = new Scene(rootPane, WINDOW_WIDTH, WINDOW_HEIGHT);
+        scene.getStylesheets().add(getClass().getResource("/view/styles.css").toExternalForm());
+        stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();
     }
-
     /**
      * main function to launch JavaFX application
      * @param args arguments from terminal
      */
     public static void main(String[] args) {
         launch();
-    }
-
-    /**
-     * Function to save an exercise in database
-     * @param exerciseName name of exercise
-     * @param description description of exercise
-     * @param difficulty difficulty of exercise
-     * @param muscles muscles used by exercise
-     * @param hasTimer whether the exercise is a timed exercise
-     * @param time timer needed to perform exercise if it is timed
-     * @param sets sets needed to perform exercise if it isn't timed
-     * @param reps repetitions needed to perform exercise if it isn't timed
-     * @throws DatabaseException exception in case of incorrect database access
-     */
-    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
-        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
-        ExerciseDatabase db = new ExerciseDatabase();
-        db.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
-        displayController.addExercise();
-    }
-
-    /**
-     * Function to save a program in database
-     * @param programName name of program
-     * @param description description of program
-     * @param difficulty difficulty of program
-     * @param pause pause time in between exercises in the program
-     * @param programExerciseList list of exercises in the program
-     * @throws DatabaseException exception in case of incorrect database access
-     */
-    public void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
-        Program program = new Program(programName, description, difficulty, pause);
-        program.setExerciseListNames(programExerciseList);
-
-        ProgramDatabase db = new ProgramDatabase();
-        db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
-
-        program.setProgramExercises();
-        displayController.addProgram(program);
     }
 }
