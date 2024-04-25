@@ -7,7 +7,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
-<BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController">
+<BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController" style="-fx-background-color: #eaedf4;">
     <top>
         <MenuBar fx:id="menuBar">
             <Menu text="Exercises">
