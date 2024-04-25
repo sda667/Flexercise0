@@ -5,8 +5,8 @@
     -fx-min-width: 150px;
     -fx-min-height: 100px;
     -fx-border-color: #313e5b;
-    -fx-border-width: 2px;
-    -fx-border-radius: 15px;
+    -fx-border-width: 3px;
+    -fx-border-radius: 9px;
     -fx-transition: font-size 1s;
 
 }
