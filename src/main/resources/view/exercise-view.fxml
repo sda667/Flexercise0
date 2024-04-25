@@ -10,7 +10,7 @@
         <HBox>
             <Button onAction="#updateSelectedExercisesList" text="+" />
         </HBox>
-        <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" style="-fx-background-color: #eaedf4;" visible="false">
+        <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" styleClass="side-pane" visible="false">
             <Label text="Exercise name" />
             <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
