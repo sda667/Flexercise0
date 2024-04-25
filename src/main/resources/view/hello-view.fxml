@@ -26,17 +26,16 @@
     </left>
     <right>
 
-        <VBox alignment="TOP_RIGHT" prefHeight="371.0" prefWidth="0.0" spacing="10" style="-fx-background-color: #f4f4f4; -fx-padding: 10;" xmlns:fx="http://javafx.com/fxml">
+        <VBox alignment="TOP_RIGHT" prefHeight="371.0" prefWidth="0.0" spacing="10" style="-fx-background-color: #eaedf4; -fx-padding: 10;" xmlns:fx="http://javafx.com/fxml">
 
             <!-- Exercise menu button -->
-            <Button onAction="#showExerciseMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Exercises" />
-
+            <Button onAction="#showExerciseMenu" styleClass="menu-button" text="Exercises" />
 
             <!-- Program menu button -->
-            <Button onAction="#showProgramMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Programs" />
-            <Button onAction="#showSessionMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Session" />
+            <Button onAction="#showProgramMenu" styleClass="menu-button" text="Programs" />
+            <Button onAction="#showSessionMenu" styleClass="menu-button" text="Session" />
 
-            <Button onAction="#showStatisticsMenu" style="-fx-background-color: lightblue; -fx-text-fill: black; -fx-font-size: 16px; -fx-min-width: 150px;" text="Statistics" />
+            <Button onAction="#showStatisticsMenu" styleClass="menu-button" text="Statistics" />
 
         </VBox>
     </right>

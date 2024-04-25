@@ -1,0 +1,17 @@
+.menu-button {
+    -fx-background-color: #a8b6d1;
+    -fx-text-fill: #1e2433;
+    -fx-font-size: 16px;
+    -fx-min-width: 150px;
+    -fx-border-color: #313e5b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}
+
+.menu-button:hover {
+    -fx-background-color: #87cefa;
+}
+
+.menu-button:pressed {
+    -fx-background-color: #1e90ff;
+}

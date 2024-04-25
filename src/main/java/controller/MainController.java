@@ -17,6 +17,13 @@ import java.io.IOException;
  * Controller class as part of MVC architecture. This class launches the application.
  */
 public class MainController extends Application implements MainDisplayController.DisplayListener {
+    // CONSTANTS
+    private static final String FXML_PATH_MAIN = "/view/hello-view.fxml";
+    private static final String FXML_PATH_EXERCISE = "/view/exercise-view.fxml";
+    private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
+    private static final int WINDOW_WIDTH = 1920;
+    private static final int WINDOW_HEIGHT = 1080;
+    private static final String WINDOW_TITLE = "FleXercise!";
     private ExerciseViewController exerciseViewController;
     /**
      * Loads application from FXML and setting all controllers dependencies
@@ -29,9 +36,9 @@ public class MainController extends Application implements MainDisplayController
         ProgramController programController = new ProgramController();
         ExerciseController exerciseController = new ExerciseController();
         // LOAD THE FXML FILES
-        FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/hello-view.fxml"));
-        FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/exercise-view.fxml"));
-        FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource("/view/program-view.fxml"));
+        FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MAIN));
+        FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_EXERCISE));
+        FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
         // LOAD THE ROOTS FROM THE FXML FILES
         BorderPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
@@ -60,8 +67,9 @@ public class MainController extends Application implements MainDisplayController
         // SETTING THE SCENE
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);
-        Scene scene = new Scene(rootPane, 1050, 800);
-        stage.setTitle("FleXercise!");
+        Scene scene = new Scene(rootPane, WINDOW_WIDTH, WINDOW_HEIGHT);
+        scene.getStylesheets().add(getClass().getResource("/view/styles.css").toExternalForm());
+        stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();
     }
