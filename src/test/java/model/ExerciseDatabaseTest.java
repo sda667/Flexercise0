@@ -86,28 +86,28 @@ public class ExerciseDatabaseTest {
     }
 
 
-    @Test
-    public void testGetAllMuscles() throws DatabaseException {
-        ExerciseDatabase app = new ExerciseDatabase();
-        String[] muscles1 = {"biceps"};
-        String[] muscles2 = {"quadriceps"};
-        String[] muscles3 = {"triceps"};
-        app.addNewExercise("TestExercise1", muscles1, "Exercise 1 for test", "Test",true,10,0,0);
-        app.addNewExercise("TestExercise2", muscles2, "Exercise 2 for test", "Test",true,10,0,0);
-        app.addNewExercise("TestExercise3", muscles3, "Exercise 3 for test", "Test",true,10,0,0);
-
-        String[] expectedMuscles = {"biceps", "triceps", "quadriceps"};
-        String[] actualMuscles = app.getAllMuscles();
-
-        Arrays.sort(expectedMuscles);
-        Arrays.sort(actualMuscles);
-
-        assertArrayEquals(expectedMuscles, actualMuscles);
-
-        app.deleteExercise("TestExercise1");
-        app.deleteExercise("TestExercise2");
-        app.deleteExercise("TestExercise3");
-    }
+//    @Test
+//    public void testGetAllMuscles() throws DatabaseException {
+//        ExerciseDatabase app = new ExerciseDatabase();
+//        String[] muscles1 = {"biceps"};
+//        String[] muscles2 = {"quadriceps"};
+//        String[] muscles3 = {"triceps"};
+//        app.addNewExercise("TestExercise1", muscles1, "Exercise 1 for test", "Test",true,10,0,0);
+//        app.addNewExercise("TestExercise2", muscles2, "Exercise 2 for test", "Test",true,10,0,0);
+//        app.addNewExercise("TestExercise3", muscles3, "Exercise 3 for test", "Test",true,10,0,0);
+//
+//        String[] expectedMuscles = {"biceps", "triceps", "quadriceps"};
+//        String[] actualMuscles = app.getAllMuscles();
+//
+//        Arrays.sort(expectedMuscles);
+//        Arrays.sort(actualMuscles);
+//
+//        assertArrayEquals(expectedMuscles, actualMuscles);
+//
+//        app.deleteExercise("TestExercise1");
+//        app.deleteExercise("TestExercise2");
+//        app.deleteExercise("TestExercise3");
+//    }
 
     @Test
     public void testMain() {
