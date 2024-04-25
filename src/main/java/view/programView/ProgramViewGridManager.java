@@ -1,0 +1,120 @@
+package view.programView;
+
+import controller.DatabaseException;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+
+import model.Program;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Arrays;
+
+public class ProgramViewGridManager {
+    public static ProgramViewController programViewListener;
+    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    protected int programCurrentColumnIndex = 0;
+    protected int programCurrentRowIndex = 0;
+
+    /**
+     * Creates a new Button with the specified program name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the program when clicked.
+     * @param programName the name of the program associated with the button
+     * @return the newly created Button
+     * @throws RuntimeException if there is an issue accessing the program database
+     */
+    @NotNull
+    Button createNewButton(String programName) {
+        Button newProgramButton = new Button(programName);
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+        // Set the action for the button to show exercise details
+        newProgramButton.setOnAction(e -> {
+            Program selectedProgram;
+            try {
+                selectedProgram = programViewListener.listener.getProgramByName(programName);
+            } catch (DatabaseException exc) {
+                throw new RuntimeException(exc);
+            }
+            showProgramDetails(selectedProgram);
+        });
+        return newProgramButton;
+    }
+
+    /**
+     * Add a program to the grid in the program menu
+     *
+     * @param newProgram Program being added
+     */
+    void addProgramToGrid(Program newProgram) {
+        Button newProgramButton = new Button(newProgram.getTitle());
+        newProgramButton.setPrefWidth(200);
+        newProgramButton.setPrefHeight(200);
+
+        newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
+
+        // Add the new button to the GridPane at the current column and row indices
+        GridPane.setColumnIndex(newProgramButton, programCurrentColumnIndex);
+        GridPane.setRowIndex(newProgramButton, programCurrentRowIndex);
+        programViewListener.programGrid.getChildren().add(newProgramButton);
+
+        // Update the column and row indices for the next button
+        programCurrentColumnIndex++;
+        if (programCurrentColumnIndex >= 3) {
+            programCurrentColumnIndex = 0;
+            programCurrentRowIndex++;
+        }
+    }
+
+    /**
+     * Reload program grid with all existing exercises
+     */
+    void updateProgramGrid() throws DatabaseException {
+        programCurrentColumnIndex = 0;
+        programCurrentRowIndex = 0;
+        programViewListener.programGrid.getChildren().clear();
+        initializeProgramsFromDatabase();
+    }
+
+    /**
+     * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
+     */
+    void initializeProgramsFromDatabase() throws DatabaseException {
+        try {
+            String[] allProgramNames = programViewListener.listener.getAllProgramNames();
+
+            for (String programName : allProgramNames) {
+                Button newProgramButton = createNewButton(programName);
+                // Add the new button to the GridPane at the current column and row indices
+                GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
+                GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
+                programViewListener.programGrid.getChildren().add(newProgramButton);
+
+                // Update the column and row indices for the next button
+                programCurrentColumnIndex++;
+                if (programCurrentColumnIndex >= 3) {
+                    programCurrentColumnIndex = 0;
+                    programCurrentRowIndex++;
+                }
+            }
+        } catch (DatabaseException e) {
+            throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
+        }
+    }
+
+    /**
+     * Show details of a program on the app
+     *
+     * @param selectedProgram Program with the details to be shown
+     */
+    public void showProgramDetails(Program selectedProgram) {
+        programViewListener.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
+                "Description : " + selectedProgram.getDescription() + "\n" +
+                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
+                "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
+                "Pause time : " + selectedProgram.getPause());
+        programViewListener.programModifyButton.setVisible(true);
+        programViewListener.programStartButton.setVisible(true);
+        programViewListener.lastProgramSelected = selectedProgram;
+    }
+}

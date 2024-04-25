@@ -13,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
+import view.exerciseView.ExerciseViewGridManager;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
@@ -47,16 +48,12 @@ public class ProgramViewController {
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
-    protected int programCurrentColumnIndex = 0;
-    protected int programCurrentRowIndex = 0;
-    //CONSTANTS
-    private static final int GRID_COLUMN_COUNT = 3;
-
-    public ProgramViewController() {
-    }
+    public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
+    public ProgramViewController() {}
     @FXML
     public void postInitialize() throws DatabaseException {
-        initializeProgramsFromDatabase();
+        programViewGridManager.setListener(this);
+        programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }
     public void setParent(Parent programRoot) {
@@ -115,14 +112,14 @@ public class ProgramViewController {
         programStartButton.setVisible(false);
         programModifyButton.setVisible(false);
         resetDetailsLabels();
-        updateProgramGrid();
+        programViewGridManager.updateProgramGrid();
     }
     /**
      * Show details of a program on the app
      *
      * @param selectedProgram Program with the details to be shown
      */
-    private void showProgramDetails(Program selectedProgram) {
+    public void showProgramDetails(Program selectedProgram) {
         programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
@@ -132,47 +129,15 @@ public class ProgramViewController {
         programStartButton.setVisible(true);
         lastProgramSelected = selectedProgram;
     }
-    /**
-     * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
-     */
-    private void initializeProgramsFromDatabase() throws DatabaseException {
-        try {
-            String[] allProgramNames = listener.getAllProgramNames();
 
-            for (String programName : allProgramNames) {
-                Button newProgramButton = createNewButton(programName);
-                // Add the new button to the GridPane at the current column and row indices
-                GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
-                GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-                programGrid.getChildren().add(newProgramButton);
-
-                // Update the column and row indices for the next button
-                programCurrentColumnIndex++;
-                if (programCurrentColumnIndex >= GRID_COLUMN_COUNT) {
-                    programCurrentColumnIndex = 0;
-                    programCurrentRowIndex++;
-                }
-            }
-        } catch (DatabaseException e) {
-            throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
-        }
-    }
     /**
      * Remove exercise and program details from interface
      */
-    private void resetDetailsLabels() {
+    void resetDetailsLabels() {
         programDetailsLabel.setText("");
         exerciseViewController.exerciseDetailsLabel.setText("");
     }
-    /**
-     * Reload program grid with all existing exercises
-     */
-    private void updateProgramGrid() throws DatabaseException {
-        programCurrentColumnIndex = 0;
-        programCurrentRowIndex = 0;
-        programGrid.getChildren().clear();
-        initializeProgramsFromDatabase();
-    }
+
     /**
      * Change view to program menu
      */
@@ -228,58 +193,10 @@ public class ProgramViewController {
      */
     @FXML
     public void addProgram(Program currentProgram) {
-        this.addProgramToGrid(currentProgram);
+        programViewGridManager.addProgramToGrid(currentProgram);
         ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
     }
-    /**
-     * Add a program to the grid in the program menu
-     *
-     * @param newProgram Program being added
-     */
-    private void addProgramToGrid(Program newProgram) {
-        Button newProgramButton = new Button(newProgram.getTitle());
-        newProgramButton.setPrefWidth(200);
-        newProgramButton.setPrefHeight(200);
 
-        newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
-
-        // Add the new button to the GridPane at the current column and row indices
-        GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
-        GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-        programGrid.getChildren().add(newProgramButton);
-
-        // Update the column and row indices for the next button
-        programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= GRID_COLUMN_COUNT) {
-            programCurrentColumnIndex = 0;
-            programCurrentRowIndex++;
-        }
-    }
-    /**
-     * Creates a new Button with the specified program name as its label.
-     * Sets the preferred width and height for the button.
-     * Sets the action for the button to show the details of the program when clicked.
-     * @param programName the name of the program associated with the button
-     * @return the newly created Button
-     * @throws RuntimeException if there is an issue accessing the program database
-     */
-    @NotNull
-    private Button createNewButton(String programName) {
-        Button newProgramButton = new Button(programName);
-        newProgramButton.setPrefWidth(200);
-        newProgramButton.setPrefHeight(200);
-        // Set the action for the button to show exercise details
-        newProgramButton.setOnAction(e -> {
-            Program selectedProgram;
-            try {
-                selectedProgram = listener.getProgramByName(programName);
-            } catch (DatabaseException exc) {
-                throw new RuntimeException(exc);
-            }
-            showProgramDetails(selectedProgram);
-        });
-        return newProgramButton;
-    }
     /**
      * Visually update which exercises have been selected for a program
      */

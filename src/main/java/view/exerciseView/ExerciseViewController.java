@@ -55,7 +55,7 @@ public class ExerciseViewController {
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
     public ExerciseController listener;
-    public ExerciseViewGrid exerciseViewGrid = new ExerciseViewGrid();
+    public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     @FXML
     protected ProgramViewController programViewController;
     // FXML DISPLAY PANE
@@ -88,7 +88,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void postInitialize() throws DatabaseException {
-        exerciseViewGrid.setListener(this);
+        exerciseViewGridManager.setListener(this);
         setupMusclesSuggestions();
         timerCheck();
         initializeExercisesFromDatabaseToGrid();
@@ -220,7 +220,7 @@ public class ExerciseViewController {
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
     private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
-        ExerciseViewGrid.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
+        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
     /**
      * Opens side pane on the left of the window to add new exercises
@@ -249,7 +249,7 @@ public class ExerciseViewController {
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         resetDetailsLabels();
-        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
     }
     /**
      * Adds a new exercise to the list of exercises, updates the exercise list combo box,
@@ -259,7 +259,7 @@ public class ExerciseViewController {
     @FXML
     public void addExercise() throws DatabaseException {
         programViewController.initializeComboBox();
-        exerciseViewGrid.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         musclesUsed = "";
     }
