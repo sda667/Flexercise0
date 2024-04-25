@@ -1,7 +1,7 @@
 package controller;
 
 import model.Exercise;
-import model.ExerciseDatabase;
+import model.database.ExerciseDatabase;
 
 import java.util.List;
 

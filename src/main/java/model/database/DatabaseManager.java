@@ -1,4 +1,4 @@
-package model;
+package model.database;
 import controller.DatabaseException;
 
 import java.sql.Connection;

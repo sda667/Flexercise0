@@ -114,21 +114,6 @@ public class ProgramViewController {
         resetDetailsLabels();
         programViewGridManager.updateProgramGrid();
     }
-    /**
-     * Show details of a program on the app
-     *
-     * @param selectedProgram Program with the details to be shown
-     */
-    public void showProgramDetails(Program selectedProgram) {
-        programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
-                "Description : " + selectedProgram.getDescription() + "\n" +
-                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
-                "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
-                "Pause time : " + selectedProgram.getPause());
-        programModifyButton.setVisible(true);
-        programStartButton.setVisible(true);
-        lastProgramSelected = selectedProgram;
-    }
 
     /**
      * Remove exercise and program details from interface
@@ -151,40 +136,8 @@ public class ProgramViewController {
 //        sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
-    /**
-     * Generates a session from a selected program and changes to the session menu
-     */
-    public void generateSession() throws DatabaseException {
-        StringBuilder exerciseListInfo = new StringBuilder();
-        exerciseListInfo.append("Program details\n\n\n");
-        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
-            Exercise exercise = listener.getExerciseByName(exerciseName);
 
-            if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
-                        exercise.getName(), exercise.getReps(), exercise.getSets()));
-            } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
-                        exercise.getName(), exercise.getTime()));
-            }
 
-        }
-        sessionDetailsLabel.setText(exerciseListInfo.toString());
-        sessionDetailsScrollPane.setVisible(true);
-        showSessionMenu();
-    }
-    /**
-     * Change view to session menu
-     */
-    public void showSessionMenu() {
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programMenu.setVisible(false);
-        sessionMenu.setVisible(true);
-        exerciseViewController.newExercisePane.setVisible(false);
-        newProgramPane.setVisible(false);
-        sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
-    }
     /**
      * Adds a new program to the list of programs and updates the UI grid accordingly
      * and also resets the program fields of the menu after adding the program.
@@ -209,4 +162,39 @@ public class ProgramViewController {
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
+    // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
+    /**
+     * Change view to session menu
+     */
+    public void showSessionMenu() {
+        exerciseViewController.exerciseMenu.setVisible(false);
+        programMenu.setVisible(false);
+        sessionMenu.setVisible(true);
+        exerciseViewController.newExercisePane.setVisible(false);
+        newProgramPane.setVisible(false);
+        sessionMenu.setVisible(true);
+        this.resetDetailsLabels();
+    }
+    /**
+     * Generates a session from a selected program and changes to the session menu
+     */
+    public void generateSession() throws DatabaseException {
+        StringBuilder exerciseListInfo = new StringBuilder();
+        exerciseListInfo.append("Program details\n\n\n");
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = listener.getExerciseByName(exerciseName);
+
+            if (exercise.getTime() == 0) {
+                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
+                        exercise.getName(), exercise.getReps(), exercise.getSets()));
+            } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
+                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
+                        exercise.getName(), exercise.getTime()));
+            }
+
+        }
+        sessionDetailsLabel.setText(exerciseListInfo.toString());
+        sessionDetailsScrollPane.setVisible(true);
+        showSessionMenu();
+    }
 }

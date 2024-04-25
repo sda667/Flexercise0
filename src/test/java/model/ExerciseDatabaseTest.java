@@ -1,5 +1,6 @@
 package model;
 import controller.DatabaseException;
+import model.database.ExerciseDatabase;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

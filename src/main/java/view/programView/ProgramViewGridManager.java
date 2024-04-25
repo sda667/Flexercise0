@@ -10,11 +10,14 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 
 public class ProgramViewGridManager {
-    public static ProgramViewController programViewListener;
-    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    private static ProgramViewController programViewListener;
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
-
+    // CONSTANTS
+    private final int MAX_COLUMN_INDEX = 3;
+    private int BUTTON_PREF_WIDTH = 200;
+    private int BUTTON_PREF_HEIGHT = 200;
+    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
     /**
      * Creates a new Button with the specified program name as its label.
      * Sets the preferred width and height for the button.
@@ -48,8 +51,8 @@ public class ProgramViewGridManager {
      */
     void addProgramToGrid(Program newProgram) {
         Button newProgramButton = new Button(newProgram.getTitle());
-        newProgramButton.setPrefWidth(200);
-        newProgramButton.setPrefHeight(200);
+        newProgramButton.setPrefWidth(BUTTON_PREF_HEIGHT);
+        newProgramButton.setPrefHeight(BUTTON_PREF_WIDTH);
 
         newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
 
@@ -59,11 +62,7 @@ public class ProgramViewGridManager {
         programViewListener.programGrid.getChildren().add(newProgramButton);
 
         // Update the column and row indices for the next button
-        programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= 3) {
-            programCurrentColumnIndex = 0;
-            programCurrentRowIndex++;
-        }
+        updateGridIndex(MAX_COLUMN_INDEX);
     }
 
     /**
@@ -91,11 +90,7 @@ public class ProgramViewGridManager {
                 programViewListener.programGrid.getChildren().add(newProgramButton);
 
                 // Update the column and row indices for the next button
-                programCurrentColumnIndex++;
-                if (programCurrentColumnIndex >= 3) {
-                    programCurrentColumnIndex = 0;
-                    programCurrentRowIndex++;
-                }
+                updateGridIndex(MAX_COLUMN_INDEX);
             }
         } catch (DatabaseException e) {
             throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
@@ -116,5 +111,12 @@ public class ProgramViewGridManager {
         programViewListener.programModifyButton.setVisible(true);
         programViewListener.programStartButton.setVisible(true);
         programViewListener.lastProgramSelected = selectedProgram;
+    }
+    private void updateGridIndex(int max_index) {
+        programCurrentColumnIndex++;
+        if (programCurrentColumnIndex >= max_index) {
+            programCurrentColumnIndex = 0;
+            programCurrentRowIndex++;
+        }
     }
 }

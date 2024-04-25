@@ -10,8 +10,8 @@ import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 
-public class DisplayController extends DisplayBase {
-    public DisplayController() throws DatabaseException {
+public class MainDisplayController extends DisplayBase {
+    public MainDisplayController() throws DatabaseException {
     }
 
     public interface DisplayListener {}
@@ -67,6 +67,7 @@ public class DisplayController extends DisplayBase {
         //TODO
     }
 
+    // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
 
     /**
      * Handles the start of the exercises routine. It initializes the list of exercises

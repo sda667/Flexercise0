@@ -7,7 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import view.DisplayController;
+import view.MainDisplayController;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import java.io.IOException;
@@ -16,7 +16,7 @@ import java.io.IOException;
 /**
  * Controller class as part of MVC architecture. This class launches the application.
  */
-public class MainController extends Application implements DisplayController.DisplayListener {
+public class MainController extends Application implements MainDisplayController.DisplayListener {
     private ExerciseViewController exerciseViewController;
     /**
      * Loads application from FXML and setting all controllers dependencies
@@ -40,19 +40,19 @@ public class MainController extends Application implements DisplayController.Dis
         leftPane.getChildren().addAll(programRoot, exerciseRoot);
         root.setLeft(leftPane);
         // GETTING THE CONTROLLERS
-        DisplayController displayController = mainFxmlLoader.getController();
+        MainDisplayController mainDisplayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
         ProgramViewController programViewController = programFxmlLoader.getController();
         // SETTING THE LISTENERS
-        displayController.setListener(this);
+        mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
         programViewController.setListener(programController);
         // INITIALIZING THE CONTROLLERS
         programViewController.postInitialize();
         exerciseViewController.postInitialize();
         // SETTING THE DEPENDENCIES
-        displayController.setExerciseViewController(exerciseViewController);
-        displayController.setProgramViewController(programViewController);
+        mainDisplayController.setExerciseViewController(exerciseViewController);
+        mainDisplayController.setProgramViewController(programViewController);
         exerciseViewController.setProgramViewController(programViewController);
         programViewController.setExerciseViewController(exerciseViewController);
         exerciseViewController.setParent(exerciseRoot);

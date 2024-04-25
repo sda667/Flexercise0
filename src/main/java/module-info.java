@@ -22,5 +22,6 @@ module infof307 {
     opens view.programView to javafx.fxml;
     exports view.exerciseView;
     opens view.exerciseView to javafx.fxml;
+    exports model.database;
 
 }

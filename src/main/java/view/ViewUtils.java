@@ -1,19 +1,7 @@
 package view;
 
 import javafx.scene.control.TextInputControl;
-import controller.DatabaseException;
-import javafx.fxml.FXML;
-import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import model.Exercise;
-import model.ExerciseDatabase;
-import model.Program;
-import model.ProgramDatabase;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Arrays;
 
 public class ViewUtils {
     /**

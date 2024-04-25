@@ -1,5 +1,7 @@
-package model;
+package model.database;
 import controller.DatabaseException;
+import model.ArrayUtil;
+import model.Exercise;
 
 import java.sql.Connection;
 import java.sql.ResultSet;

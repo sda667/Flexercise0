@@ -1,6 +1,8 @@
 package controller;
 
 import model.*;
+import model.database.ExerciseDatabase;
+import model.database.ProgramDatabase;
 import view.programView.ProgramViewController;
 
 
@@ -25,7 +27,6 @@ public class ProgramController {
         ProgramDatabase db = new ProgramDatabase();
         db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
         return program;
-//        programViewController.addProgram(program);
     }
     public String[] getAllProgramNames() throws DatabaseException {
         return programDatabase.getAllProgramNames();

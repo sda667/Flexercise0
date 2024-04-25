@@ -1,5 +1,6 @@
 package view.exerciseView;
 
+import com.almasb.fxgl.physics.SAT;
 import controller.DatabaseException;
 import controller.ExerciseController;
 import javafx.scene.control.*;
@@ -17,6 +18,8 @@ public class ExerciseViewGridManager {
     public static ExerciseViewController exerciseViewListener;
 
     public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
+
+    protected static int MAX_INDEX = 5;
 
     /**
      * Creates a new Button with the specified exercise name as its label.
@@ -62,8 +65,6 @@ public class ExerciseViewGridManager {
         ;
         exerciseModifyButton.setVisible(true);
         exerciseViewListener.lastExerciseSelected = selectedExercise;
-
-
     }
 
     /**
@@ -85,11 +86,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            exerciseCurrentColumnIndex++;
-            if (exerciseCurrentColumnIndex >= 5) {
-                exerciseCurrentColumnIndex = 0;
-                exerciseCurrentRowIndex++;
-            }
+            updateGridIndex(MAX_INDEX);
         }
     }
 
@@ -119,15 +116,18 @@ public class ExerciseViewGridManager {
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                     exerciseGrid.getChildren().add(newExerciseButton);
-                    exerciseCurrentColumnIndex++;
-                    if (exerciseCurrentColumnIndex >= 5) {
-                        exerciseCurrentColumnIndex = 0;
-                        exerciseCurrentRowIndex++;
-                    }
+                    updateGridIndex(MAX_INDEX);
                 }
             }
         } catch (DatabaseException e) {
             throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
+        }
+    }
+    private static void updateGridIndex(int max_index) {
+        exerciseCurrentColumnIndex++;
+        if (exerciseCurrentColumnIndex >= max_index) {
+            exerciseCurrentColumnIndex = 0;
+            exerciseCurrentRowIndex++;
         }
     }
 }

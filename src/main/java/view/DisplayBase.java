@@ -6,7 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.animation.Timeline;
-import model.ExerciseDatabase;
+import model.database.ExerciseDatabase;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
@@ -19,8 +19,6 @@ public class DisplayBase {
     public VBox statisticsMenu;
     public GridPane statisticGrid;
     public Label statisticDetailsLabel;
-
-
     @FXML
     public Label pretimer;
     @FXML
@@ -35,7 +33,6 @@ public class DisplayBase {
     protected Integer timeSeconds = 0;
     @FXML
     protected int currentExerciseIndex = 0;
-
     @FXML
     protected Label currentExerciseNameLabel;
     @FXML
@@ -45,18 +42,17 @@ public class DisplayBase {
     @FXML
     protected ProgramViewController programViewController;
 
-
     protected Program lastProgramSelected;
 
     protected List<String> muscles = new ArrayList<>();
     protected final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    protected DisplayController.DisplayListener listener;
+    protected MainDisplayController.DisplayListener listener;
 
     public DisplayBase() throws DatabaseException {
     }
 
 
-    public void setListener(DisplayController.DisplayListener listener) {
+    public void setListener(MainDisplayController.DisplayListener listener) {
         this.listener = listener;
     }
 }
