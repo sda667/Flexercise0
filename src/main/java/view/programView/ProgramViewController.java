@@ -1,25 +1,20 @@
 package view.programView;
 
 import controller.DatabaseException;
+import controller.ProgramController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Arrays;
-import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
-import view.exerciseView.ExerciseViewGridManager;
 import view.sessionView.SessionViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
-    @FXML
-    public VBox newProgramPane;
     @FXML
     protected TextField programNameTextField;
     @FXML
@@ -31,7 +26,7 @@ public class ProgramViewController {
     @FXML
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
-    public VBox programMenu;
+    public HBox programMenu;
     @FXML
     protected GridPane programGrid;
     @FXML
@@ -52,7 +47,7 @@ public class ProgramViewController {
     @FXML
     protected SessionViewController sessionViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-    public ProgramViewController() {}
+    public ProgramViewController() { /* TODO document why this constructor is empty */ }
     @FXML
     public void postInitialize() throws DatabaseException {
         programViewGridManager.setListener(this);
@@ -65,25 +60,7 @@ public class ProgramViewController {
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
     public void setListener(ProgramController listener) { this.listener = listener; }
-    /**
-     * Opens side pane on the left of the window to add new programs
-     */
-    @FXML
-    public void showNewProgramPane() {
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-        exerciseViewController.hideNewExercisePane();
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-        newProgramPane.setVisible(true);
-        programRoot.toFront();
-    }
-    /**
-     * Hide side pane on the left of the window to add new programs
-     */
-    @FXML
-    protected void hideNewProgramPane() {
-        newProgramPane.setVisible(false);
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-    }
+
     /**
      * Gather inputs and save program
      */
@@ -107,7 +84,6 @@ public class ProgramViewController {
      * with prefilled fields from the previous one
      */
     public void modifyProgram() throws DatabaseException {
-        showNewProgramPane();
         programNameTextField.setText(lastProgramSelected.getTitle());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
@@ -178,10 +154,10 @@ public class ProgramViewController {
             Exercise exercise = listener.getExerciseByName(exerciseName);
 
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
+                exerciseListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%n%n",
                         exercise.getName(), exercise.getReps(), exercise.getSets()));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
+                exerciseListInfo.append(String.format("Name: %s%nTime: %d%n%n",
                         exercise.getName(), exercise.getTime()));
             }
 

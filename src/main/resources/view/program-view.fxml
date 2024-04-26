@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<HBox fx:id="programMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.programView.ProgramViewController">
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.text.Font?>
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.programView.ProgramViewController">
-    <left>
-        <VBox fx:id="newProgramPane" prefWidth="200" spacing="10" styleClass="side-pane" visible="false">
+        <VBox prefWidth="200" spacing="10" styleClass="side-pane" >
             <Label text="Program name" />
             <TextField fx:id="programNameTextField" promptText="Program name" />
 
@@ -48,13 +46,10 @@
 
             <HBox alignment="CENTER" spacing="10">
                 <Button onAction="#saveProgram" text="Save" />
-                <Button onAction="#hideNewProgramPane" text="Close" />
             </HBox>
         </VBox>
-    </left>
-    <center>
 
-        <VBox fx:id="programMenu" alignment="TOP_CENTER" visible="false">
+        <VBox alignment="TOP_CENTER">
             <padding>
                 <Insets left="200"/>
             </padding>
@@ -65,6 +60,5 @@
             <Button fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" prefHeight="25" prefWidth="110" text="Modify program" textAlignment="CENTER" />
             <Button fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#generateSession" prefHeight="25" prefWidth="110" text="Start program" textAlignment="CENTER" />
         </VBox>
-    </center>
 
-</BorderPane>
+</HBox>
