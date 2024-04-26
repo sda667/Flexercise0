@@ -15,6 +15,7 @@ import model.Program;
 import model.database.StatisticDatabase;
 import org.jetbrains.annotations.NotNull;
 
+import java.awt.event.ActionEvent;
 import java.util.*;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
@@ -222,4 +223,13 @@ public class SessionViewController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
+
+    public void handleExerciseNext(javafx.event.ActionEvent actionEvent) {
+        try {
+            currentExerciseIndex++;
+            handleStart();
+        } catch (DatabaseException e) {
+            e.printStackTrace(); // Gérer l'exception correctement dans votre application
+        }
+    }
 }
