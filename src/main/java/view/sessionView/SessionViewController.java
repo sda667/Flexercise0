@@ -25,6 +25,8 @@ import view.programView.ProgramViewController;
 
 public class SessionViewController {
     @FXML
+    public VBox newSessionPane;
+    @FXML
     public Label pretimer;
     @FXML
     protected Label timerLabel;
@@ -58,6 +60,7 @@ public class SessionViewController {
     public void setListener(SessionController listener) { this.listener = listener; }
 
     int currentExerciseIndex = 0;
+    public SessionViewController() {}
 
     /**
      * Change view to session menu

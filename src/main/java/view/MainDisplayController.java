@@ -10,6 +10,8 @@ import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
+
 
 public class MainDisplayController extends DisplayBase {
     public MainDisplayController() throws DatabaseException {
@@ -24,6 +26,9 @@ public class MainDisplayController extends DisplayBase {
     }
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
+    }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {
+        this.statisticsViewController = statisticsViewController;
     }
 
     /**
@@ -67,7 +72,5 @@ public class MainDisplayController extends DisplayBase {
     /**
      * Change view to exercise menu
      */
-    public void showStatisticsMenu() {
-        //TODO
-    }
+    public void showStatisticsMenu() { statisticsViewController.showStatisticsMenu();}
 }

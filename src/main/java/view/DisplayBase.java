@@ -11,6 +11,7 @@ import model.Program;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
 import java.util.*;
 
@@ -44,6 +45,8 @@ public class DisplayBase {
     protected ProgramViewController programViewController;
     @FXML
     protected SessionViewController sessionViewController;
+    @FXML
+    protected StatisticsViewController statisticsViewController;
 
     protected Program lastProgramSelected;
 
