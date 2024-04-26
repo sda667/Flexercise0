@@ -8,10 +8,11 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 <BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController" style="-fx-background-color: #eaedf4;">
-
     <left>
         <fx:include source="exercise-view.fxml" />
         <fx:include source="program-view.fxml" />
+        <fx:include source="session-view.fxml" />
+<!--        ICI />-->
     </left>
     <right>
 

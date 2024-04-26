@@ -23,5 +23,7 @@ module infof307 {
     exports view.exerciseView;
     opens view.exerciseView to javafx.fxml;
     exports model.database;
+    exports view.sessionView;
+    opens view.sessionView to javafx.fxml;
 
 }

@@ -12,6 +12,7 @@ import javafx.stage.Popup;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionViewController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,6 +59,7 @@ public class ExerciseViewController {
     public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     @FXML
     protected ProgramViewController programViewController;
+    protected SessionViewController sessionViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
 
@@ -66,7 +68,7 @@ public class ExerciseViewController {
      * @param programViewController The program view controller to set
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
-
+    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
     /*
      * Set the listener for the controller
      * @param listener The listener to set
@@ -276,10 +278,10 @@ public class ExerciseViewController {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
         newExercisePane.setVisible(true);
-        programViewController.sessionMenu.setVisible(false);
+        sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
-//        programViewController.sessionDetailsScrollPane.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
     /**
