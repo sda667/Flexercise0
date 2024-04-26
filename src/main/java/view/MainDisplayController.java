@@ -9,6 +9,7 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionViewController;
 
 public class MainDisplayController extends DisplayBase {
     public MainDisplayController() throws DatabaseException {
@@ -20,6 +21,9 @@ public class MainDisplayController extends DisplayBase {
     }
     public void setProgramViewController(ProgramViewController programViewController) {
         this.programViewController = programViewController;
+    }
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
     }
 
     /**
@@ -42,7 +46,7 @@ public class MainDisplayController extends DisplayBase {
      * Change view to session menu
      */
     public void showSessionMenu() {
-        programViewController.showSessionMenu();
+        sessionViewController.showSessionMenu();
     }
 
 

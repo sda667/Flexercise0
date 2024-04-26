@@ -275,7 +275,7 @@ public class ExerciseViewController {
     public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
-        programViewController.sessionMenu.setVisible(false);
+//        programViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
 //        programViewController.sessionDetailsScrollPane.setVisible(false);

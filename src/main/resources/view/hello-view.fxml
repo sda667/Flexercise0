@@ -18,10 +18,10 @@
             </Menu>
         </MenuBar>
     </top>
-
     <left>
         <fx:include source="exercise-view.fxml" />
         <fx:include source="program-view.fxml" />
+        <fx:include source="session-view.fxml" />
 <!--        ICI />-->
     </left>
     <right>

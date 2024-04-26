@@ -10,6 +10,8 @@ import javafx.stage.Stage;
 import view.MainDisplayController;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionViewController;
+
 import java.io.IOException;
 
 
@@ -21,6 +23,7 @@ public class MainController extends Application implements MainDisplayController
     private static final String FXML_PATH_MAIN = "/view/hello-view.fxml";
     private static final String FXML_PATH_EXERCISE = "/view/exercise-view.fxml";
     private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
+    private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final int WINDOW_WIDTH = 1500;
     private static final int WINDOW_HEIGHT = 900;
     private static final String WINDOW_TITLE = "FleXercise!";
@@ -35,35 +38,45 @@ public class MainController extends Application implements MainDisplayController
         // CREATE THE CONTROLLERS
         ProgramController programController = new ProgramController();
         ExerciseController exerciseController = new ExerciseController();
+        SessionController sessionController = new SessionController();
         // LOAD THE FXML FILES
         FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MAIN));
         FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_EXERCISE));
         FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
+        FXMLLoader sessionFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_SESSION));
         // LOAD THE ROOTS FROM THE FXML FILES
         BorderPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
         Parent programRoot = programFxmlLoader.load();
+        Parent sessionRoot = sessionFxmlloader.load();
         StackPane leftPane = new StackPane();
-        leftPane.getChildren().addAll(programRoot, exerciseRoot);
+        leftPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot);
         root.setLeft(leftPane);
         // GETTING THE CONTROLLERS
         MainDisplayController mainDisplayController = mainFxmlLoader.getController();
         exerciseViewController = exerciseFxmlLoader.getController();
         ProgramViewController programViewController = programFxmlLoader.getController();
+        SessionViewController sessionViewController = sessionFxmlloader.getController();
         // SETTING THE LISTENERS
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
         programViewController.setListener(programController);
+        sessionViewController.setListener(sessionController);
         // INITIALIZING THE CONTROLLERS
         programViewController.postInitialize();
         exerciseViewController.postInitialize();
         // SETTING THE DEPENDENCIES
         mainDisplayController.setExerciseViewController(exerciseViewController);
         mainDisplayController.setProgramViewController(programViewController);
+        mainDisplayController.setSessionViewController(sessionViewController);
         exerciseViewController.setProgramViewController(programViewController);
         programViewController.setExerciseViewController(exerciseViewController);
+        programViewController.setSessionViewController(sessionViewController);
         exerciseViewController.setParent(exerciseRoot);
         programViewController.setParent(programRoot);
+        sessionViewController.setParent(sessionRoot);
+        sessionViewController.setProgramViewController(programViewController);
+        sessionViewController.setExerciseViewController(exerciseViewController);
         // SETTING THE SCENE
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);
