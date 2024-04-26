@@ -69,13 +69,11 @@ public class StatisticsViewController {
      */
     public void generateStatistics() throws DatabaseException {
         StringBuilder statisticsListInfo = new StringBuilder();
-        StatisticDatabase statisticDatabase = new StatisticDatabase();
-        ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-        String[] list = exerciseDatabase.getExerciseNames();
+        String[] list = listener.getExerciseNames();
         for (String exerciseName : list) {
-            int reps = statisticDatabase.getTotalRepetitions(exerciseName);
-            int sets = statisticDatabase.getTotalSets(exerciseName);
-            int Timer = statisticDatabase.getTotalTime(exerciseName);
+            int reps = listener.getTotalRepetitions(exerciseName);
+            int sets = listener.getTotalSets(exerciseName);
+            int Timer = listener.getTotalTime(exerciseName);
             statisticsListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%nTimer : %d%n%n",exerciseName,
                         reps,sets, Timer));
         }

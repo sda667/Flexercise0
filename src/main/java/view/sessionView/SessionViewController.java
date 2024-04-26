@@ -4,6 +4,7 @@ import controller.DatabaseException;
 
 import controller.SessionController;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -14,8 +15,9 @@ import model.Exercise;
 import model.Program;
 import model.database.StatisticDatabase;
 import org.jetbrains.annotations.NotNull;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
-import java.awt.event.ActionEvent;
 import java.util.*;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
@@ -223,13 +225,4 @@ public class SessionViewController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
-
-    public void handleExerciseNext(javafx.event.ActionEvent actionEvent) {
-        try {
-            currentExerciseIndex++;
-            handleStart();
-        } catch (DatabaseException e) {
-            e.printStackTrace(); // Gérer l'exception correctement dans votre application
-        }
-    }
 }

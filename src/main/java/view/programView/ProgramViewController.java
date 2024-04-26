@@ -162,10 +162,10 @@ public class ProgramViewController {
             Exercise exercise = listener.getExerciseByName(exerciseName);
 
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%n%n",
-                        exercise.getName(), exercise.getReps(), exercise.getSets()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getSets(), exercise.getReps() ));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s%nTime: %d%n%n",
+                exerciseListInfo.append(String.format("Exercise Name: %s%nTime: %d%n%n",
                         exercise.getName(), exercise.getTime()));
             }
 
