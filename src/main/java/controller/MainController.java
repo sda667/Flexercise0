@@ -70,6 +70,7 @@ public class MainController extends Application implements MainDisplayController
         mainDisplayController.setProgramViewController(programViewController);
         mainDisplayController.setSessionViewController(sessionViewController);
         exerciseViewController.setProgramViewController(programViewController);
+        exerciseViewController.setSessionViewController(sessionViewController);
         programViewController.setExerciseViewController(exerciseViewController);
         programViewController.setSessionViewController(sessionViewController);
         exerciseViewController.setParent(exerciseRoot);
