@@ -84,6 +84,7 @@ public class MainController extends Application implements MainDisplayController
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();
+        exerciseViewController.showExerciseMenu();
     }
     /**
      * main function to launch JavaFX application
