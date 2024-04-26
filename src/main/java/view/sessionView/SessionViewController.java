@@ -149,7 +149,6 @@ public class SessionViewController {
                                     throw new RuntimeException(ex);
                                 }
                             }
-
                         })
                 );
                 timeline.playFromStart();
@@ -157,7 +156,7 @@ public class SessionViewController {
                 timerLabel.setVisible(false);
                 sets.setVisible(true);
                 reps.setVisible(true);
-                currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+                currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
@@ -225,4 +224,30 @@ public class SessionViewController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
+    public void handleStop() {
+        if (timeline != null) {
+            timeline.stop();
+        }
+        timerLabel.setVisible(false);
+        currentExerciseNameLabel.setVisible(false);
+        currentExerciseNameDescription.setVisible(false);
+        sets.setVisible(false);
+        reps.setVisible(false);
+
+        // Create and configure the alert
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Session Stopped");
+        alert.setHeaderText(null);
+        alert.setContentText("You have stopped the sport session.");
+        alert.showAndWait();
+    }
+
+    public void handleNextExercise(){
+        try{
+            currentExerciseIndex++;
+            handleStart();
+        } catch (DatabaseException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

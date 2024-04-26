@@ -37,13 +37,13 @@
             <Region VBox.vgrow="ALWAYS" />
             <Region VBox.vgrow="ALWAYS" />
             <HBox>
-                <Button fx:id="sessionNextButton" text="End" prefHeight="50" prefWidth="200" >
+                <Button fx:id="sessionNextButton" text="End" prefHeight="50" prefWidth="200" onAction="#handleStop">
                     <font>
                         <Font size="16"/>
                     </font>
                 </Button>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="sessionEndButton" text="Next" prefHeight="50" prefWidth="200" />
+                <Button fx:id="sessionEndButton" text="Next" prefHeight="50" prefWidth="200" onAction="#handleNextExercise"/>
 
             </HBox>
         </VBox>
