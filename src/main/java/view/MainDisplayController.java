@@ -26,13 +26,6 @@ public class MainDisplayController extends DisplayBase {
         this.sessionViewController = sessionViewController;
     }
 
-    /**
-     * Opens side pane on the left of the window to add new programs
-     */
-    @FXML
-    protected void showNewProgramPane() {
-        programViewController.showNewProgramPane();
-    }
 
     /**
      * Change view to session menu

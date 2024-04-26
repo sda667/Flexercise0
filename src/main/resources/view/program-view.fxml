@@ -7,8 +7,9 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
-<HBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.programView.ProgramViewController">
-        <VBox fx:id="newProgramPane" prefWidth="200" spacing="10" styleClass="side-pane" >
+<HBox fx:id="programMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.programView.ProgramViewController">
+
+        <VBox prefWidth="200" spacing="10" styleClass="side-pane" >
             <Label text="Program name" />
             <TextField fx:id="programNameTextField" promptText="Program name" />
 
@@ -50,7 +51,7 @@
             </HBox>
         </VBox>
 
-        <VBox fx:id="programMenu" alignment="TOP_CENTER" visible="false">
+        <VBox alignment="TOP_CENTER">
             <padding>
                 <Insets left="200"/>
             </padding>
