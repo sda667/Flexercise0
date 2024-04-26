@@ -27,14 +27,6 @@ public class MainDisplayController extends DisplayBase {
     }
 
     /**
-     * Opens side pane on the left of the window to add new exercises
-     */
-    @FXML
-    protected void showNewExercisePane() {
-        exerciseViewController.showNewExercisePane();
-    }
-
-    /**
      * Opens side pane on the left of the window to add new programs
      */
     @FXML

@@ -71,7 +71,6 @@ public class ProgramViewController {
     @FXML
     public void showNewProgramPane() {
         ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-        exerciseViewController.hideNewExercisePane();
         ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
         newProgramPane.setVisible(true);
         programRoot.toFront();

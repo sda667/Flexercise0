@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
@@ -41,9 +42,7 @@ public class ExerciseViewController {
     @FXML
     protected GridPane exerciseGrid;
     @FXML
-    public VBox exerciseMenu;
-    @FXML
-    public VBox newExercisePane;
+    public HBox exerciseMenu;
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
     @FXML
@@ -120,15 +119,7 @@ public class ExerciseViewController {
             addExercise();
         }
     }
-    /**
-     * Closes side pane on the left of the window to add new exercises
-     */
-    @FXML
-    public void hideNewExercisePane() {
-        newExercisePane.setVisible(false);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        musclesUsed = "";
-    }
+
     /**
      * Set up the muscles suggestions
      */
@@ -224,24 +215,12 @@ public class ExerciseViewController {
     private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
         ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
-    /**
-     * Opens side pane on the left of the window to add new exercises
-     */
-    @FXML
-    public void showNewExercisePane() {
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        musclesUsed = "";
-        newExercisePane.setVisible(true);
-        timeTextField.setDisable(true);
-        exerciseRoot.toFront();
-    }
 
     /**
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
     public void modifyExercise() throws DatabaseException {
-        showNewExercisePane();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
@@ -277,7 +256,6 @@ public class ExerciseViewController {
     public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
-        newExercisePane.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
