@@ -28,5 +28,13 @@
 }
 
 .side-pane{
-    -fx-background-color: #eaedf4;
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: #313e5b;
+}
+
+/* Définition du style pour la croix */
+.close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+    -fx-padding: 10px;
 }

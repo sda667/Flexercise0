@@ -11,6 +11,9 @@
             <Button onAction="#updateSelectedExercisesList" text="+" />
         </HBox>
         <VBox fx:id="newExercisePane" prefWidth="200" spacing="10" styleClass="side-pane" visible="false">
+            <HBox alignment="CENTER_RIGHT">
+                <Button styleClass="close-button" onAction="#hideNewExercisePane" text="X" />
+            </HBox>
             <Label text="Exercise name" />
             <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
 
@@ -44,7 +47,6 @@
 
             <HBox alignment="CENTER" spacing="10">
                 <Button text="Save" onAction="#saveExercise"/>
-                <Button text="Close" onAction="#hideNewExercisePane"/>
             </HBox>
         </VBox>
     </left>
