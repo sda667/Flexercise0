@@ -19,7 +19,7 @@ public class ExerciseViewGridManager {
 
     public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
-    protected static int MAX_INDEX = 5;
+    protected static int MAX_INDEX = 4;
 
     /**
      * Creates a new Button with the specified exercise name as its label.

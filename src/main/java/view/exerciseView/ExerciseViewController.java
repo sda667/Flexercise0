@@ -233,6 +233,7 @@ public class ExerciseViewController {
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         exerciseDetailsLabel.setText("");
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        exerciseModifyButton.setVisible(false);
     }
     /**
      * Resets the menu to its default appearance
@@ -241,10 +242,10 @@ public class ExerciseViewController {
     public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        muscles = new ArrayList<>();
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
-        musclesUsed = "";
+        this.musclesUsed = "";
+        exerciseModifyButton.setVisible(false);
     }
     /**
      * Change view to exercise menu
@@ -255,7 +256,6 @@ public class ExerciseViewController {
         sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
-        exerciseModifyButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.exerciseResetDefaultMenu();
     }
