@@ -275,6 +275,7 @@ public class ExerciseViewController {
     public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
+        newExercisePane.setVisible(true);
         programViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);

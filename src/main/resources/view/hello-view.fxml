@@ -8,12 +8,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 <BorderPane prefHeight="443.0" prefWidth="521.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController" style="-fx-background-color: #eaedf4;">
-    <top>
-        <HBox>
-            <Button text="New exercise" onAction="#showNewExercisePane" prefWidth="100" />
-            <Button text="New program" onAction="#showNewProgramPane" prefWidth="100" />
-        </HBox>
-    </top>
 
     <left>
         <fx:include source="exercise-view.fxml" />

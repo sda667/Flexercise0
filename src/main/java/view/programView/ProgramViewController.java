@@ -130,6 +130,7 @@ public class ProgramViewController {
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
+        newProgramPane.setVisible(true);
         sessionMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
