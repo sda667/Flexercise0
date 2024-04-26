@@ -25,8 +25,7 @@ import view.statisticsView.StatisticsViewController;
 ;
 
 public class SessionViewController {
-    @FXML
-    public VBox newSessionPane;
+
     @FXML
     public Label pretimer;
     @FXML
@@ -75,7 +74,6 @@ public class SessionViewController {
         sessionMenu.setVisible(true);
         exerciseViewController.newExercisePane.setVisible(false);
         programViewController.newProgramPane.setVisible(false);
-
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
     }

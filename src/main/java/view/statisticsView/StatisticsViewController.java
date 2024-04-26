@@ -23,11 +23,8 @@ import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 
 public class StatisticsViewController {
-    @FXML
-    public VBox newStatisticsPane;
 
     public VBox statisticsMenu;
-
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -54,7 +51,6 @@ public class StatisticsViewController {
         statisticsMenu.setVisible(true);
         exerciseViewController.newExercisePane.setVisible(false);
         programViewController.newProgramPane.setVisible(false);
-        sessionViewController.newSessionPane.setVisible(false);
         programViewController.resetDetailsLabels();
     }
 
