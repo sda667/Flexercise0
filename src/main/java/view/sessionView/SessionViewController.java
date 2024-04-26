@@ -1,26 +1,31 @@
 package view.sessionView;
 
 import controller.DatabaseException;
+
 import controller.SessionController;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.util.Duration;
+import javafx.stage.Popup;
 import model.Exercise;
+import model.Program;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.*;
+import java.util.stream.Collectors;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
-
-import java.util.ArrayList;
-import java.util.List;
-
+import view.statisticsView.StatisticsViewController;
 ;
 
 public class SessionViewController {
+
     @FXML
     public Label pretimer;
     @FXML
@@ -46,15 +51,18 @@ public class SessionViewController {
     public Button sessionEndButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
+    protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
 
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     public void setParent(Parent sessionRoot) { this.sessionRoot = sessionRoot; }
     public void setListener(SessionController listener) { this.listener = listener; }
 
     int currentExerciseIndex = 0;
+    public SessionViewController() {}
 
     /**
      * Change view to session menu
@@ -64,6 +72,8 @@ public class SessionViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         sessionMenu.setVisible(true);
+//        exerciseViewController.newExercisePane.setVisible(false);
+//        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
     }

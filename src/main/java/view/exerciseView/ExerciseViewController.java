@@ -13,6 +13,7 @@ import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,6 +59,7 @@ public class ExerciseViewController {
     @FXML
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
+    protected StatisticsViewController statisticsViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
 
@@ -67,6 +69,7 @@ public class ExerciseViewController {
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     /*
      * Set the listener for the controller
      * @param listener The listener to set
@@ -131,7 +134,6 @@ public class ExerciseViewController {
         suggestionPopup.getContent().add(suggestionListView);
         suggestionListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null && !muscles.contains(newValue)) {
-
                 muscles.add(newValue);
                 musclesUsed += newValue + '\n';
             }
@@ -252,6 +254,8 @@ public class ExerciseViewController {
         exerciseMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
+        exerciseModifyButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.exerciseResetDefaultMenu();
     }

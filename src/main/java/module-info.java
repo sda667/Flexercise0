@@ -25,5 +25,7 @@ module infof307 {
     exports model.database;
     exports view.sessionView;
     opens view.sessionView to javafx.fxml;
+    exports view.statisticsView;
+    opens view.statisticsView to javafx.fxml;
 
 }

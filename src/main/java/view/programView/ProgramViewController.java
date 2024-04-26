@@ -12,6 +12,7 @@ import model.Exercise;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
 import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
@@ -46,6 +47,8 @@ public class ProgramViewController {
     protected ExerciseViewController exerciseViewController;
     @FXML
     protected SessionViewController sessionViewController;
+    @FXML
+    protected StatisticsViewController statisticsViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() { /* TODO document why this constructor is empty */ }
     @FXML
@@ -59,6 +62,7 @@ public class ProgramViewController {
     }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     public void setListener(ProgramController listener) { this.listener = listener; }
 
     /**
@@ -112,6 +116,7 @@ public class ProgramViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
