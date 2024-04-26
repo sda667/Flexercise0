@@ -1,12 +1,17 @@
 package view.statisticsView;
 
+import controller.DatabaseException;
 import controller.SessionController;
 import controller.StatisticsController;
 
 
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import model.database.ExerciseDatabase;
+import model.database.StatisticDatabase;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -25,6 +30,8 @@ import view.programView.ProgramViewController;
 public class StatisticsViewController {
 
     public VBox statisticsMenu;
+    public ScrollPane statisticsDetailsScrollPane;
+    public Label statisticsDetailsLabel;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -43,16 +50,37 @@ public class StatisticsViewController {
     /**
      * Change view to session menu
      */
-    public void showStatisticsMenu() {
+    public void showStatisticsMenu() throws DatabaseException {
         statisticsRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
+        statisticsDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
 //        exerciseViewController.newExercisePane.setVisible(false);
 //        programViewController.newProgramPane.setVisible(false);
         programViewController.resetDetailsLabels();
+        generateStatistics();
+    }
+
+    /**
+     * Generates a
+     */
+    public void generateStatistics() throws DatabaseException {
+        StringBuilder statisticsListInfo = new StringBuilder();
+        StatisticDatabase statisticDatabase = new StatisticDatabase();
+        ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+        String[] list = exerciseDatabase.getExerciseNames();
+        for (String exerciseName : list) {
+            int reps = statisticDatabase.getTotalRepetitions(exerciseName);
+            int sets = statisticDatabase.getTotalSets(exerciseName);
+            int Timer = statisticDatabase.getTotalTime(exerciseName);
+            statisticsListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%nTimer : %d%n%n",exerciseName,
+                        reps,sets, Timer));
+        }
+        this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
+        this.statisticsDetailsScrollPane.setVisible(true);
     }
 
 }
