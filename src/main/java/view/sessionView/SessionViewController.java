@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
 import model.Program;
+import model.database.StatisticDatabase;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -71,11 +72,13 @@ public class SessionViewController {
         sessionRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
         sessionMenu.setVisible(true);
 //        exerciseViewController.newExercisePane.setVisible(false);
 //        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
+
     }
     public void handlePreTimer(){
         pretimer.setText("Pre-timer : 5");
@@ -156,6 +159,9 @@ public class SessionViewController {
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
+            StatisticDatabase statisticDatabase = new StatisticDatabase();
+            statisticDatabase.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
+
         }
     }
     public void stopAndHidePretimer() {
