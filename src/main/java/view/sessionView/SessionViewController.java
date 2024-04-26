@@ -21,6 +21,7 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+import view.statisticsView.StatisticsViewController;
 ;
 
 public class SessionViewController {
@@ -51,11 +52,13 @@ public class SessionViewController {
     public Button sessionEndButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
+    protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
 
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     public void setParent(Parent sessionRoot) { this.sessionRoot = sessionRoot; }
     public void setListener(SessionController listener) { this.listener = listener; }
 
@@ -72,6 +75,7 @@ public class SessionViewController {
         sessionMenu.setVisible(true);
         exerciseViewController.newExercisePane.setVisible(false);
         programViewController.newProgramPane.setVisible(false);
+
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
     }

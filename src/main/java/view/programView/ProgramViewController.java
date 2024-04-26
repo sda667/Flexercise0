@@ -15,6 +15,7 @@ import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
 import view.exerciseView.ExerciseViewGridManager;
 import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
@@ -51,6 +52,8 @@ public class ProgramViewController {
     protected ExerciseViewController exerciseViewController;
     @FXML
     protected SessionViewController sessionViewController;
+    @FXML
+    protected StatisticsViewController statisticsViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() {}
     @FXML
@@ -64,6 +67,7 @@ public class ProgramViewController {
     }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     public void setListener(ProgramController listener) { this.listener = listener; }
     /**
      * Opens side pane on the left of the window to add new programs
@@ -135,6 +139,7 @@ public class ProgramViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);

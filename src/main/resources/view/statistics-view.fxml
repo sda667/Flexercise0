@@ -9,5 +9,12 @@
 <?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController">
-
+    <center>
+        <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false" >
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Statistic menu"/>
+        </VBox>
+    </center>
 </BorderPane>

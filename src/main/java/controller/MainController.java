@@ -26,9 +26,8 @@ public class MainController extends Application implements MainDisplayController
     private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
     private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final String FXML_PATH_STATISTICS = "/view/statistics-view.fxml";
-
-    private static final int WINDOW_WIDTH = 900;
-    private static final int WINDOW_HEIGHT = 900;
+    private static final int WINDOW_WIDTH = 1000;
+    private static final int WINDOW_HEIGHT = 700;
     private static final String WINDOW_TITLE = "FleXercise!";
     private ExerciseViewController exerciseViewController;
     /**
@@ -49,13 +48,13 @@ public class MainController extends Application implements MainDisplayController
         FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
         FXMLLoader sessionFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_SESSION));
         FXMLLoader statisticsFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_STATISTICS));
-
         // LOAD THE ROOTS FROM THE FXML FILES
         BorderPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
         Parent programRoot = programFxmlLoader.load();
         Parent sessionRoot = sessionFxmlloader.load();
         Parent statisticsRoot = statisticsFxmlloader.load();
+
         StackPane leftPane = new StackPane();
         leftPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot);
         root.setLeft(leftPane);
@@ -78,19 +77,24 @@ public class MainController extends Application implements MainDisplayController
         mainDisplayController.setExerciseViewController(exerciseViewController);
         mainDisplayController.setProgramViewController(programViewController);
         mainDisplayController.setSessionViewController(sessionViewController);
+        mainDisplayController.setStatisticsViewController(statisticsViewController);
         exerciseViewController.setProgramViewController(programViewController);
         exerciseViewController.setSessionViewController(sessionViewController);
+        exerciseViewController.setStatisticsViewController(statisticsViewController);
         programViewController.setExerciseViewController(exerciseViewController);
         programViewController.setSessionViewController(sessionViewController);
-        exerciseViewController.setParent(exerciseRoot);
-        programViewController.setParent(programRoot);
-        sessionViewController.setParent(sessionRoot);
+        programViewController.setStatisticsViewController(statisticsViewController);
         sessionViewController.setProgramViewController(programViewController);
         sessionViewController.setExerciseViewController(exerciseViewController);
-        statisticsViewController.setParent(statisticsRoot);
+        sessionViewController.setStatisticsViewController(statisticsViewController);
         statisticsViewController.setProgramViewController(programViewController);
         statisticsViewController.setExerciseViewController(exerciseViewController);
         statisticsViewController.setSessionViewController(sessionViewController);
+        exerciseViewController.setParent(exerciseRoot);
+        programViewController.setParent(programRoot);
+        sessionViewController.setParent(sessionRoot);
+        statisticsViewController.setParent(statisticsRoot);
+
         // SETTING THE SCENE
         StackPane rootPane = new StackPane();
         rootPane.getChildren().addAll(root);
