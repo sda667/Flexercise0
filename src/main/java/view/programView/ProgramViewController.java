@@ -14,11 +14,12 @@ import java.util.Arrays;
 import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
 import view.exerciseView.ExerciseViewGridManager;
+import view.sessionView.SessionViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
     @FXML
-    protected VBox newProgramPane;
+    public VBox newProgramPane;
     @FXML
     protected TextField programNameTextField;
     @FXML
@@ -38,7 +39,7 @@ public class ProgramViewController {
     public TextField programPauseTextField;
     public Button programModifyButton;
     public Button programStartButton;
-    protected Program lastProgramSelected;
+    public Program lastProgramSelected;
     public Label sessionDetailsLabel;
     public ScrollPane sessionDetailsScrollPane;
     public VBox sessionMenu;
@@ -48,6 +49,8 @@ public class ProgramViewController {
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
+    @FXML
+    protected SessionViewController sessionViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() {}
     @FXML
@@ -60,6 +63,7 @@ public class ProgramViewController {
         this.programRoot = programRoot;
     }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
     public void setListener(ProgramController listener) { this.listener = listener; }
     /**
      * Opens side pane on the left of the window to add new programs
@@ -118,7 +122,7 @@ public class ProgramViewController {
     /**
      * Remove exercise and program details from interface
      */
-    void resetDetailsLabels() {
+    public void resetDetailsLabels() {
         programDetailsLabel.setText("");
         exerciseViewController.exerciseDetailsLabel.setText("");
     }
@@ -130,10 +134,10 @@ public class ProgramViewController {
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
-        sessionMenu.setVisible(false);
+        sessionViewController.sessionMenu.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
-//        sessionDetailsScrollPane.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
 
@@ -163,18 +167,7 @@ public class ProgramViewController {
     }
 
     // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
-    /**
-     * Change view to session menu
-     */
-    public void showSessionMenu() {
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programMenu.setVisible(false);
-        sessionMenu.setVisible(true);
-        exerciseViewController.newExercisePane.setVisible(false);
-        newProgramPane.setVisible(false);
-        sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
-    }
+
     /**
      * Generates a session from a selected program and changes to the session menu
      */
@@ -193,8 +186,8 @@ public class ProgramViewController {
             }
 
         }
-        sessionDetailsLabel.setText(exerciseListInfo.toString());
-        sessionDetailsScrollPane.setVisible(true);
-        showSessionMenu();
+        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
+        sessionViewController.sessionDetailsScrollPane.setVisible(true);
+        sessionViewController.showSessionMenu();
     }
 }

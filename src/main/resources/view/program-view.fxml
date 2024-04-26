@@ -51,44 +51,9 @@
                 <Button onAction="#hideNewProgramPane" text="Close" />
             </HBox>
         </VBox>
-<!--        <StackPane>-->
-<!--            <ScrollPane fx:id="sessionDetailsScrollPane" visible="false">-->
-<!--                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>-->
-<!--            </ScrollPane>-->
-<!--        </StackPane>-->
     </left>
     <center>
-        <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
-            <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
-            </padding>
-            <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200"> <!-- onAction="#handlepreTimer" -->
-                <font>
-                    <Font size="16"/>
-                </font>
-            </Button>
-            <Label fx:id="pretimer" />
-            <Label fx:id="timerLabel"/>
-            <Label fx:id="currentExerciseNameLabel"/>
-            <Label fx:id="currentExerciseNameDescription" />
-            <Label fx:id="sets"/>
-            <Label fx:id="reps"/>
-            <Label fx:id="timerPause" />
 
-            <Region VBox.vgrow="ALWAYS" />
-
-
-            <Region VBox.vgrow="ALWAYS" />
-            <HBox>
-                <Button fx:id="sessionNextButton" text="Next" prefHeight="50" prefWidth="200"/>  <!-- onAction="#handleExerciseNext" -->
-                <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="sessionEndButton" text="End" prefHeight="50" prefWidth="200"> <!-- onAction="#handleStop" -->
-                    <font>
-                        <Font size="16"/>
-                    </font>
-                </Button>
-            </HBox>
-        </VBox>
         <VBox fx:id="programMenu" alignment="TOP_CENTER" visible="false">
             <padding>
                 <Insets left="200"/>
