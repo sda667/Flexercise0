@@ -72,8 +72,8 @@ public class SessionViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         sessionMenu.setVisible(true);
-        exerciseViewController.newExercisePane.setVisible(false);
-        programViewController.newProgramPane.setVisible(false);
+//        exerciseViewController.newExercisePane.setVisible(false);
+//        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
     }

@@ -14,7 +14,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Label text="Statistic menu"/>
+            <Label style="-fx-font-size: 50px" text="Statistics" />
         </VBox>
     </center>
 </BorderPane>

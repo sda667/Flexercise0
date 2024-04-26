@@ -49,8 +49,9 @@ public class StatisticsViewController {
         programViewController.programMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsMenu.setVisible(true);
-        exerciseViewController.newExercisePane.setVisible(false);
-        programViewController.newProgramPane.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
+//        exerciseViewController.newExercisePane.setVisible(false);
+//        programViewController.newProgramPane.setVisible(false);
         programViewController.resetDetailsLabels();
     }
 
