@@ -106,7 +106,8 @@ public class ProgramViewController {
     /**
      * Change view to program menu
      */
-    public void showProgramMenu() {
+    public void showProgramMenu() throws DatabaseException {
+        this.initializeComboBox();
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);

@@ -115,7 +115,7 @@ public class ExerciseViewController {
                 reps = Integer.parseInt(repsTextField.getText());
             }
             listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
-            addExercise();
+            exerciseResetDefaultMenu();
         }
     }
 
@@ -229,47 +229,31 @@ public class ExerciseViewController {
         repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
-        resetDetailsLabels();
+        exerciseDetailsLabel.setText("");
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
     }
     /**
-     * Adds a new exercise to the list of exercises, updates the exercise list combo box,
-     * updates the exercise grid, and resets the exercise fields.
-     *
+     * Resets the menu to its default appearance
      */
     @FXML
-    public void addExercise() throws DatabaseException {
-        programViewController.initializeComboBox();
+    public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        muscles = new ArrayList<>();
+        exerciseModifyButton.setVisible(false);
+        exerciseDetailsLabel.setText("");
         musclesUsed = "";
-    }
-    /**
-     * Visually update which exercises have been selected for a program
-     */
-    public void updateSelectedExercisesList(){
-        programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
     }
     /**
      * Change view to exercise menu
      */
-    public void showExerciseMenu() {
+    public void showExerciseMenu() throws DatabaseException {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
-        exerciseModifyButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        this.resetDetailsLabels();
-        musclesUsed = "";
-    }
-    /**
-     * Remove exercise and program details from interface
-     */
-    private void resetDetailsLabels() {
-        programViewController.programDetailsLabel.setText("");
-        exerciseDetailsLabel.setText("");
+        this.exerciseResetDefaultMenu();
     }
 }
 
