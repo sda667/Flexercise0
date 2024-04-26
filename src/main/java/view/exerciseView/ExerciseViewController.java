@@ -8,7 +8,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
@@ -34,7 +33,7 @@ public class ExerciseViewController {
     public CheckBox timerCheckbox;
     public Button exerciseModifyButton;
     @FXML
-    protected Label exerciseMusclesSelected;
+    protected Label exerciseMusclesSelectedLabel;
     @FXML
     public Label exerciseDetailsLabel;
     @FXML
@@ -51,7 +50,7 @@ public class ExerciseViewController {
     public Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
-    protected String musclesUsed;
+    protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
     public ExerciseController listener;
@@ -132,10 +131,11 @@ public class ExerciseViewController {
         suggestionPopup.getContent().add(suggestionListView);
         suggestionListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null && !muscles.contains(newValue)) {
+
                 muscles.add(newValue);
                 musclesUsed += newValue + '\n';
             }
-            exerciseMusclesSelected.setText(musclesUsed);
+            exerciseMusclesSelectedLabel.setText(musclesUsed);
             suggestionPopup.hide();
         });
         exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
@@ -241,7 +241,7 @@ public class ExerciseViewController {
     public void addExercise() throws DatabaseException {
         programViewController.initializeComboBox();
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         musclesUsed = "";
     }
     /**
@@ -260,7 +260,9 @@ public class ExerciseViewController {
         programViewController.programMenu.setVisible(false);
         exerciseModifyButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
         this.resetDetailsLabels();
+        musclesUsed = "";
     }
     /**
      * Remove exercise and program details from interface
