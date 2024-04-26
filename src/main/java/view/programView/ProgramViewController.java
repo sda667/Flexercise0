@@ -1,6 +1,7 @@
 package view.programView;
 
 import controller.DatabaseException;
+import controller.ProgramController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -9,12 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Arrays;
-import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
-import view.exerciseView.ExerciseViewGridManager;
 import view.sessionView.SessionViewController;
 
 public class ProgramViewController {
@@ -51,7 +47,7 @@ public class ProgramViewController {
     @FXML
     protected SessionViewController sessionViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-    public ProgramViewController() {}
+    public ProgramViewController() { /* TODO document why this constructor is empty */ }
     @FXML
     public void postInitialize() throws DatabaseException {
         programViewGridManager.setListener(this);
@@ -158,10 +154,10 @@ public class ProgramViewController {
             Exercise exercise = listener.getExerciseByName(exerciseName);
 
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
+                exerciseListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%n%n",
                         exercise.getName(), exercise.getReps(), exercise.getSets()));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
+                exerciseListInfo.append(String.format("Name: %s%nTime: %d%n%n",
                         exercise.getName(), exercise.getTime()));
             }
 

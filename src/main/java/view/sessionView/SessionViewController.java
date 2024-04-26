@@ -1,26 +1,23 @@
 package view.sessionView;
 
 import controller.DatabaseException;
-
 import controller.SessionController;
-import javafx.collections.FXCollections;
-import javafx.fxml.FXML;
-import javafx.scene.Parent;
-import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
-import model.Exercise;
-import model.Program;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.*;
-import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.fxml.FXML;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
+import model.Exercise;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+
+import java.util.ArrayList;
+import java.util.List;
+
 ;
 
 public class SessionViewController {

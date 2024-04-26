@@ -1,18 +1,13 @@
 package view;
 
 import controller.DatabaseException;
-import javafx.fxml.FXML;
-import model.Exercise;
-import java.util.*;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 
 public class MainDisplayController extends DisplayBase {
     public MainDisplayController() throws DatabaseException {
+        // TODO document why this constructor is empty
     }
 
     public interface DisplayListener {}
