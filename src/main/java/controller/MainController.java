@@ -79,9 +79,7 @@ public class MainController extends Application implements MainDisplayController
         sessionViewController.setProgramViewController(programViewController);
         sessionViewController.setExerciseViewController(exerciseViewController);
         // SETTING THE SCENE
-        StackPane rootPane = new StackPane();
-        rootPane.getChildren().addAll(root);
-        Scene scene = new Scene(rootPane, WINDOW_WIDTH, WINDOW_HEIGHT);
+        Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         scene.getStylesheets().add(getClass().getResource("/view/styles.css").toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
