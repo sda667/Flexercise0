@@ -35,20 +35,16 @@ public class ExerciseViewFieldsUtils {
         ViewUtils.resetField(exerciseNameTextField);
         exerciseWorkedMusclesTextField.clear();
         exerciseWorkedMusclesTextField.setStyle("");
-        muscles = new ArrayList<>();
+        muscles.clear();
         ViewUtils.resetField(exerciseDescriptionTextArea);
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         exerciseDifficultyComboBox.setStyle("");
         exerciseMusclesSelected.setText("");
-        resetAndDisableField(setsTextField);
-        resetAndDisableField(repsTextField);
+        repsTextField.setText("");
+        setsTextField.setText("");
         timerCheckbox.setSelected(false);
-        resetAndDisableField(timeTextField);
+        timeTextField.setText("");
+        timeTextField.setDisable(true);
 
     }
-    private static void resetAndDisableField(TextField field) {
-        field.setText("");
-        field.setDisable(true);
-    }
-
 }
