@@ -1,5 +1,7 @@
-package model;
+package model.database;
 import controller.DatabaseException;
+import model.ArrayUtil;
+import model.Exercise;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -72,7 +74,7 @@ public class ExerciseDatabase {
                 addExerciseToStatistics(name);
             }
         } catch (SQLException e) {
-            System.out.println("The exercise containing the muscles list already exists");
+            // If the exercise already exists, we don't want to add it again
         }
     }
 
@@ -208,7 +210,7 @@ public class ExerciseDatabase {
                 String exerciseName = rs.getString("name");
                 String description = rs.getString("description");
                 String difficulty = rs.getString("difficulty");
-                List<String> muscles = Arrays.asList(rs.getString("muscles").split(",")); // Suppose que muscles est une liste séparée par des virgules dans la base de données
+                List<String> muscles = Arrays.asList(rs.getString("muscles").split(","));
                 boolean timer = rs.getBoolean("timer");
                 int time = rs.getInt("time");
                 int sets = rs.getInt("sets");
