@@ -26,7 +26,7 @@ import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
-
+import javafx.scene.control.ButtonBar.ButtonData;
 public class SessionViewController {
 
     @FXML
@@ -83,6 +83,22 @@ public class SessionViewController {
 
     }
     public void handlePreTimer(){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Music Confirmation");
+        alert.setHeaderText("Do you want to train with music?");
+
+        ButtonType buttonTypeYes = new ButtonType("Yes", ButtonData.YES);
+        ButtonType buttonTypeNo = new ButtonType("No", ButtonData.NO);
+
+        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.get() == buttonTypeYes){
+            // handle yes response
+        } else {
+            // handle no response
+        }
+
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
         stopAndHideTimer();
