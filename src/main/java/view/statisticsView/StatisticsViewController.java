@@ -76,17 +76,22 @@ public class StatisticsViewController {
     public void generateStatistics() throws DatabaseException {
         StringBuilder statisticsListInfo = new StringBuilder();
         String[] list = listener.getExerciseNames();
+        StatisticDatabase statisticDatabase = new StatisticDatabase();
         for (String exerciseName : list) {
-            int reps = listener.getTotalRepetitions(exerciseName);
-            int sets = listener.getTotalSets(exerciseName);
-            int time = listener.getTotalTime(exerciseName);
+//            int reps = listener.getTotalRepetitions(exerciseName);
+//            int sets = listener.getTotalSets(exerciseName);
+//            int time = listener.getTotalTime(exerciseName);
+            //TODO need to be worked with the listner
+            int reps = statisticDatabase.getTotalRepetitions(exerciseName);
+            int sets = statisticDatabase.getTotalSets(exerciseName);
+            int time = statisticDatabase.getTotalTime(exerciseName);
             System.out.println("reps : "+ reps + "sets : "+ sets + "time :" + time);
             statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
                         reps,sets, time));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
-        //generateAverageDetails();
+        generateAverageDetails();
     }
 
     public void generateAverageDetails() {
