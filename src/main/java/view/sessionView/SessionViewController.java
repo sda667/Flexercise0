@@ -334,6 +334,7 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
+        stopMusic();
     }
 
     public void handleNextExercise(){
