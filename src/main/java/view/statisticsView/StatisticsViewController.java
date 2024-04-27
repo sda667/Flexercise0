@@ -79,9 +79,10 @@ public class StatisticsViewController {
         for (String exerciseName : list) {
             int reps = listener.getTotalRepetitions(exerciseName);
             int sets = listener.getTotalSets(exerciseName);
-            int Timer = listener.getTotalTime(exerciseName);
+            int time = listener.getTotalTime(exerciseName);
+            System.out.println("reps : "+ reps + "sets : "+ sets + "time :" + time);
             statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
-                        reps,sets, Timer));
+                        reps,sets, time));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
