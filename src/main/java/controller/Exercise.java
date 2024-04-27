@@ -1,5 +1,7 @@
 package controller;
 
+import model.ExerciseDetails;
+
 import java.util.List;
 
 
