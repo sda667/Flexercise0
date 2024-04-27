@@ -41,15 +41,11 @@ public class ExerciseViewController {
     @FXML
     public Label exerciseDetailsLabel;
     @FXML
-    protected Label programExerciseListLabel;
-    @FXML
     protected GridPane exerciseGrid;
     @FXML
     public HBox exerciseMenu;
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
-    @FXML
-    protected ComboBox<String> programExerciseListComboBox;
     // VARIABLES
     public Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();

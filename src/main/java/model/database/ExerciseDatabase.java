@@ -31,6 +31,7 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
+     * @param image The image for the exercise in the form of an array of bytes
      * @param util An instance of arrayUtil to convert the list in a string
      * @param preparedStatement The previously prepared statement
      * @return The result of the sql query execution
@@ -46,8 +47,7 @@ public class ExerciseDatabase {
         preparedStatement.setString(6, String.valueOf(time));
         preparedStatement.setString(7, String.valueOf(sets));
         preparedStatement.setString(8, String.valueOf(reps));
-        Blob blob = new SerialBlob(image);
-        preparedStatement.setBlob(9, blob);
+        preparedStatement.setBytes(9, image);
         return preparedStatement.executeUpdate();
     }
 
@@ -62,19 +62,19 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
+     * @param image The image for the exercise in the form of an array of bytes
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException, SQLException {
-        Blob blob = new SerialBlob(image);
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps, new SerialBlob(image)) VALUES(?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name,muscles,description,difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
-            System.out.println("asdasdasdad");
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, image, util, preparedStatement);
             if (created > 0) {
                 addExerciseToStatistics(name);
             }
         } catch (SQLException e) {
+            e.printStackTrace();
             // If the exercise already exists, we don't want to add it again
         }
     }
@@ -91,11 +91,11 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
-     * @param image The image of the exercise
+     * @param image The image for the exercise in the form of an array of bytes
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException {
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps, image) VALUES(?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name,muscles,description,difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, image, util, preparedStatement);
@@ -138,10 +138,11 @@ public class ExerciseDatabase {
      * @param newTime The (new) time for the exercise
      * @param newSets The (new) number of sets for the exercise
      * @param newReps The (new) number of repetitions for each set
+     * @param newImage The image for the exercise in the form of an array of bytes
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps) throws DatabaseException {
-        String sqlQuery = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=? WHERE name=?";
+    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,boolean newTimer, int newTime, int newSets, int newReps, byte[] newImage) throws DatabaseException {
+        String sqlQuery = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=?, image=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             String newMusclesStr = util.arrayToString(newMuscles);
@@ -152,7 +153,8 @@ public class ExerciseDatabase {
             preparedStatement.setString(5, String.valueOf(newTime));
             preparedStatement.setString(6, String.valueOf(newSets));
             preparedStatement.setString(7, String.valueOf(newReps));
-            preparedStatement.setString(8, name);
+            preparedStatement.setBytes(8, newImage);
+            preparedStatement.setString(9, name);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new DatabaseException("There is no exercise with the specified name. Please check and use the correct exercise name", e);
@@ -205,7 +207,7 @@ public class ExerciseDatabase {
      */
     public List<Exercise> getExercises() throws DatabaseException {
         List<Exercise> exercises = new ArrayList<>();
-        String sqlQuery = "SELECT name, description, difficulty, muscles, timer, time, sets, reps FROM Exercises";
+        String sqlQuery = "SELECT name, description, difficulty, muscles, timer, time, sets, reps, image FROM Exercises";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
