@@ -17,6 +17,9 @@ import model.database.StatisticDatabase;
 import org.jetbrains.annotations.NotNull;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import java.io.File;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -100,6 +103,14 @@ public class SessionViewController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.get() == buttonTypeYes){
             // handle yes response
+            try {
+                String musicFile = "src/main/resources/Music/sport music fr -01.mp3";
+                Media sound = new Media(new File(musicFile).toURI().toString());
+                MediaPlayer mediaPlayer = new MediaPlayer(sound);
+                mediaPlayer.play();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         } else {
             alert.close();
         }
