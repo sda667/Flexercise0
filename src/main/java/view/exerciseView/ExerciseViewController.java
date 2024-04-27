@@ -17,6 +17,7 @@ import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -234,7 +235,7 @@ public class ExerciseViewController {
         exerciseModifyButton.setVisible(false);
     }
     /**
-     * Resets the menu to its default appearance
+     * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
@@ -245,6 +246,7 @@ public class ExerciseViewController {
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
         exerciseModifyButton.setVisible(false);
+        imagePath = "src/main/resources/images/default.png";
     }
     /**
      * Change view to exercise menu
@@ -265,7 +267,14 @@ public class ExerciseViewController {
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
         );
-        imagePath = fileChooser.showOpenDialog(new Stage()).getAbsolutePath();
+        File chosenFile = fileChooser.showOpenDialog(new Stage());
+        if (chosenFile == null){
+            imagePath = "src/main/resources/images/default.png";
+        } else {
+            imagePath = chosenFile.getAbsolutePath();
+        }
+
+
 
     }
 
