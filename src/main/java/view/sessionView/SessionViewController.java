@@ -20,6 +20,9 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -55,7 +58,7 @@ public class SessionViewController {
     @FXML
     private void handleChangeMusic() {
         stopMusic();
-        showMusicConfirmationDialog();
+        playRandomMusic();
     }
     @FXML
     private void handlePlayPause() {
@@ -147,6 +150,27 @@ public class SessionViewController {
             }
         } else {
             alert.close();
+        }
+    }
+    private File getRandomMusicFile() {
+        File musicFolder = new File("src/main/resources/Music");
+        File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
+
+        if (musicFiles != null && musicFiles.length > 0) {
+            Random random = new Random();
+            return musicFiles[random.nextInt(musicFiles.length)];
+        }
+
+        return null;
+    }
+    private void playRandomMusic() {
+        File randomMusicFile = getRandomMusicFile();
+        if (randomMusicFile != null) {
+            Media sound = new Media(randomMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+            playPauseButton.setText("Pause");
         }
     }
 
