@@ -110,24 +110,6 @@ public class Exercise {
 
 
     /**
-     * Adds a muscle to the list of muscles used by the exercise
-     * @param muscle muscle to be added
-     */
-    public void addMuscle(String muscle) {
-        this.muscles.add(muscle);
-    }
-
-
-    /**
-     * Removes a muscle from list of muscles used by exercise
-     * @param muscle muscle to be removed
-     */
-    public void removeMuscle(String muscle) {
-        this.muscles.remove(muscle);
-    }
-
-
-    /**
      * Setter for timer variable
      * @param hasTimer whether exercise uses a timer
      */
