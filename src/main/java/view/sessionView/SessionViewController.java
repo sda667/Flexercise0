@@ -26,7 +26,6 @@ import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
-;
 
 public class SessionViewController {
 
@@ -156,6 +155,8 @@ public class SessionViewController {
                 timerLabel.setVisible(false);
                 sets.setVisible(true);
                 reps.setVisible(true);
+                currentExerciseNameLabel.setVisible(true);
+                currentExerciseNameDescription.setVisible(true);
                 currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getSets());
