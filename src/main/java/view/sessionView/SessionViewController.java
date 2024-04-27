@@ -139,14 +139,16 @@ public class SessionViewController {
         if (result.isPresent() && result.get() == buttonTypeYes) {
             // handle yes response
             try {
-                String musicFile = "src/main/resources/Music/sport music fr -01.mp3";
-                Media sound = new Media(new File(musicFile).toURI().toString());
-                mediaPlayer = new MediaPlayer(sound);
-                mediaPlayer.play();
-                isMusicPlaying = true;
-                playPauseButton.setText("Pause");
-                changeMusicButton.setVisible(true);
-                playPauseButton.setVisible(true);
+                File randomMusicFile = getRandomMusicFile();
+                if (randomMusicFile != null) {
+                    Media sound = new Media(randomMusicFile.toURI().toString());
+                    mediaPlayer = new MediaPlayer(sound);
+                    mediaPlayer.play();
+                    isMusicPlaying = true;
+                    playPauseButton.setText("Pause");
+                    changeMusicButton.setVisible(true);
+                    playPauseButton.setVisible(true);
+                }
             } catch (Exception e) {
                 e.printStackTrace();
             }
