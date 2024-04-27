@@ -44,8 +44,18 @@
                 </Button>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button fx:id="sessionEndButton" text="Next" prefHeight="50" prefWidth="200" onAction="#handleNextExercise"/>
-
+                <Button fx:id="changeMusicButton" text="Change Music" prefHeight="50" prefWidth="200" onAction="#handleChangeMusic">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
+                <Button fx:id="playPauseButton" text="Play/Pause" prefHeight="50" prefWidth="200" onAction="#handlePlayPause">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Button>
             </HBox>
         </VBox>
     </center>
+
 </BorderPane>

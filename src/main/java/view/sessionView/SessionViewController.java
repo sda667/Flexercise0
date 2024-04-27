@@ -30,6 +30,7 @@ import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.Alert.AlertType;
 public class SessionViewController {
 
     @FXML
@@ -46,6 +47,35 @@ public class SessionViewController {
     private Timeline timeline;
     @FXML
     private Integer timeSeconds = 0;
+    @FXML
+    private Button changeMusicButton;
+
+    @FXML
+    private Button playPauseButton;
+    @FXML
+    private void handleChangeMusic() {
+        stopMusic();
+        showMusicConfirmationDialog();
+    }
+    @FXML
+    private void handlePlayPause() {
+        if (isMusicPlaying) {
+            mediaPlayer.pause();
+            isMusicPlaying = false;
+            playPauseButton.setText("Play");
+        } else {
+            mediaPlayer.play();
+            isMusicPlaying = true;
+            playPauseButton.setText("Pause");
+        }
+    }
+
+    private void stopMusic() {
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+            mediaPlayer.dispose();
+        }
+    }
 
     public Label sets;
     public Label reps;
@@ -55,6 +85,8 @@ public class SessionViewController {
     public Button startSessionButton;
     public Button sessionNextButton;
     public Button sessionEndButton;
+    private MediaPlayer mediaPlayer;
+    private boolean isMusicPlaying = false;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
@@ -91,7 +123,7 @@ public class SessionViewController {
     }
 
     private void showMusicConfirmationDialog() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = new Alert(AlertType.CONFIRMATION);
         alert.setTitle("Music Confirmation");
         alert.setHeaderText("Do you want to train with music?");
 
@@ -101,13 +133,15 @@ public class SessionViewController {
         alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
 
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.get() == buttonTypeYes){
+        if (result.isPresent() && result.get() == buttonTypeYes) {
             // handle yes response
             try {
                 String musicFile = "src/main/resources/Music/sport music fr -01.mp3";
                 Media sound = new Media(new File(musicFile).toURI().toString());
-                MediaPlayer mediaPlayer = new MediaPlayer(sound);
+                mediaPlayer = new MediaPlayer(sound);
                 mediaPlayer.play();
+                isMusicPlaying = true;
+                playPauseButton.setText("Pause");
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -139,6 +173,8 @@ public class SessionViewController {
         preTimer.setCycleCount(5);
         preTimer.play();
     }
+
+
     public void stopAndHideTimer(){
         timerLabel.setVisible(false);
     }
