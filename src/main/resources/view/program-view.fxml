@@ -18,14 +18,14 @@
 
             <Label text="List of exercises" />
             <HBox>
-                <ComboBox fx:id="programExerciseListComboBox" maxWidth="150">
+                <ComboBox fx:id="programExerciseListComboBox" maxWidth="150" onMouseClicked="#updateSelectedExercisesList">
                     <items>
-                        <FXCollections fx:factory="observableArrayList">
+                        <FXCollections fx:factory="observableArrayList" >
                             <String fx:value="Pause" />
                         </FXCollections>
                     </items>
                 </ComboBox>
-                <Button onAction="#updateSelectedExercisesList" text="+" />
+
             </HBox>
             <Label fx:id="programExerciseListLabel" />
 

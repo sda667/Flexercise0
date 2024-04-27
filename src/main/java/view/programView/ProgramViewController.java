@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.Exercise;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
@@ -142,7 +143,13 @@ public class ProgramViewController {
      * Visually update which exercises have been selected for a program
      */
     public void updateSelectedExercisesList() {
-        programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+        programExerciseListComboBox.setOnAction(event -> {
+            String selectedItem = programExerciseListComboBox.getSelectionModel().getSelectedItem();
+            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");
+        });
+
+
+
     }
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
