@@ -17,7 +17,7 @@ public class Exercise {
     private int time;
     private int sets;
     private int reps;
-
+    private byte[] image;
 
     /**
      * Exercise constructor
@@ -30,7 +30,7 @@ public class Exercise {
      * @param sets sets needed to perform exercise if it isn't timed
      * @param reps repetitions needed to perform exercise if it isn't timed
      */
-    public Exercise(String name, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps){
+    public Exercise(String name, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps, byte[] image){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
@@ -39,6 +39,7 @@ public class Exercise {
         this.time = time;
         this.sets = sets;
         this.reps = reps;
+        this.image = image;
         }
 
 
@@ -179,7 +180,13 @@ public class Exercise {
         return time;
     }
 
-
+    /**
+     * Getter for image variable
+     * @return the image
+     */
+    public byte[] getImage() {
+        return image;
+    }
     /**
      * Setter for time variable
      * @param time time needed to perform the exercise

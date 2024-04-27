@@ -3,10 +3,8 @@ import controller.DatabaseException;
 import model.ArrayUtil;
 import model.Exercise;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.PreparedStatement;
+import javax.sql.rowset.serial.SerialBlob;
+import java.sql.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
@@ -38,7 +36,7 @@ public class ExerciseDatabase {
      * @return The result of the sql query execution
      * @throws SQLException Exception in case of a sql error
      */
-    public int prepareStatement(String name, String[] muscles, String description, String difficulty, boolean timer, int time, int sets, int reps, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
+    public int prepareStatement(String name, String[] muscles, String description, String difficulty, boolean timer, int time, int sets, int reps, byte[] image, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
         preparedStatement.setString(1, name);
         String musclesStr = util.arrayToString(muscles);
         preparedStatement.setString(2, musclesStr);
@@ -48,6 +46,8 @@ public class ExerciseDatabase {
         preparedStatement.setString(6, String.valueOf(time));
         preparedStatement.setString(7, String.valueOf(sets));
         preparedStatement.setString(8, String.valueOf(reps));
+        Blob blob = new SerialBlob(image);
+        preparedStatement.setBlob(9, blob);
         return preparedStatement.executeUpdate();
     }
 
@@ -64,12 +64,13 @@ public class ExerciseDatabase {
      * @param reps The number of repetitions for each set
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
-
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException, SQLException {
+        Blob blob = new SerialBlob(image);
+        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps, new SerialBlob(image)) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
-            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
+            System.out.println("asdasdasdad");
+            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, image, util, preparedStatement);
             if (created > 0) {
                 addExerciseToStatistics(name);
             }
@@ -90,13 +91,14 @@ public class ExerciseDatabase {
      * @param time The time for the exercise
      * @param sets The number of sets for the exercise
      * @param reps The number of repetitions for each set
+     * @param image The image of the exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+    public void addNewExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException {
+        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps, image) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
-            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, util, preparedStatement);
+            int created = prepareStatement(name, muscles, description, difficulty, timer, time, sets, reps, image, util, preparedStatement);
             if (created > 0) {
                 addExerciseToStatistics(name);
             }
@@ -215,8 +217,9 @@ public class ExerciseDatabase {
                 int time = rs.getInt("time");
                 int sets = rs.getInt("sets");
                 int reps = rs.getInt("reps");
+                byte[] image = rs.getBytes("image");
 
-                Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, timer, time, sets, reps);
+                Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, timer, time, sets, reps, image);
                 exercises.add(exercise);
             }
         } catch (SQLException e) {
@@ -329,8 +332,9 @@ public class ExerciseDatabase {
                     int reps = resultSet.getInt("reps");
                     String musclesStr = resultSet.getString("muscles");
                     List<String> muscles = Arrays.asList(musclesStr.split(","));
+                    byte[] image = resultSet.getBytes("image");
 
-                    return new Exercise(name, description, difficulty, muscles, hasTimer, time, sets, reps);
+                    return new Exercise(name, description, difficulty, muscles, hasTimer, time, sets, reps, image);
                 }
             }
         } catch (SQLException e) {

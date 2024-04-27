@@ -8,7 +8,9 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Popup;
+import javafx.stage.Stage;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
@@ -22,6 +24,7 @@ import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
+    private String imagePath;
     public TextField setsTextField;
     public TextField timeTextField;
     public TextField repsTextField;
@@ -117,7 +120,7 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps, imagePath);
             exerciseResetDefaultMenu();
         }
     }
@@ -150,12 +153,11 @@ public class ExerciseViewController {
      */
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
-
-        // Add a listener to the textProperty of workedMusclesTextField
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
+
         listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
         return Arrays.asList(listener.getAllMuscles());
     }
@@ -242,6 +244,7 @@ public class ExerciseViewController {
     public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        imagePath = "";
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
@@ -258,6 +261,24 @@ public class ExerciseViewController {
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.exerciseResetDefaultMenu();
+    }
+
+    public void loadImagePath() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose exercise image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
+        );
+        imagePath = fileChooser.showOpenDialog(new Stage()).getAbsolutePath();
+
+    }
+
+    public void exerciseImageMissing(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Default image not found");
+        alert.setContentText("Couldn't load exercise image path");
+        alert.showAndWait();
     }
 }
 
