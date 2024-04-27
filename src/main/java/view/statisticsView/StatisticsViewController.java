@@ -32,6 +32,8 @@ public class StatisticsViewController {
     public VBox statisticsMenu;
     public ScrollPane statisticsDetailsScrollPane;
     public Label statisticsDetailsLabel;
+    public ScrollPane averageDetailsScrollPane;
+    public Label averageDetailsLabel;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -56,6 +58,7 @@ public class StatisticsViewController {
         programViewController.programMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsDetailsScrollPane.setVisible(true);
+        averageDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
 //        exerciseViewController.newExercisePane.setVisible(false);
@@ -82,6 +85,40 @@ public class StatisticsViewController {
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
+        //generateAverageDetails();
     }
+
+    public void generateAverageDetails() {
+        int totalReps = 0;
+        int totalSets = 0;
+        int totalTime = 0;
+        int exerciseCount = 0;
+
+        String statisticsInfo = statisticsDetailsLabel.getText();
+        String[] lines = statisticsInfo.split("\n");
+
+        for (String line : lines) {
+            if (line.startsWith("Total Reps:")) {
+                int reps = Integer.parseInt(line.split(":")[1].trim());
+                totalReps += reps;
+            } else if (line.startsWith("Total Sets:")) {
+                int sets = Integer.parseInt(line.split(":")[1].trim());
+                totalSets += sets;
+                exerciseCount++;
+            } else if(line.startsWith("Total Time (seconds) :")) {
+                int timer = Integer.parseInt(line.split(":")[1].trim());
+                totalTime += timer;
+                exerciseCount++;
+            }
+        }
+
+        double averageReps = (double) totalReps / exerciseCount;
+        double averageSets = (double) totalSets / exerciseCount;
+        double averageTime = (double) totalTime / exerciseCount;
+
+        String averageDetails = String.format("Average Reps: %.2f%nAverage Sets: %.2f%nAverage Time: %.2f", averageReps, averageSets, averageTime);
+        averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);
+    }
+
 
 }

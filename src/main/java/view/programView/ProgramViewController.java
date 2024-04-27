@@ -151,13 +151,15 @@ public class ProgramViewController {
 
 
     }
+    /**
+     * intialize the add ExceriseListComboBox from the database
+     */
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
-    // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
 
     /**
      * Generates a session from a selected program and changes to the session menu
@@ -167,7 +169,6 @@ public class ProgramViewController {
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
-
             if (exercise.getTime() == 0) {
                 exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
                         exercise.getName(), exercise.getDescription(), exercise.getSets(), exercise.getReps() ));
