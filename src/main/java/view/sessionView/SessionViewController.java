@@ -145,6 +145,8 @@ public class SessionViewController {
                 mediaPlayer.play();
                 isMusicPlaying = true;
                 playPauseButton.setText("Pause");
+                changeMusicButton.setVisible(true);
+                playPauseButton.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -335,6 +337,8 @@ public class SessionViewController {
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
         stopMusic();
+        changeMusicButton.setVisible(false);
+        playPauseButton.setVisible(false);
     }
 
     public void handleNextExercise(){
