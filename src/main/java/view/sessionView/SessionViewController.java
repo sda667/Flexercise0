@@ -83,6 +83,11 @@ public class SessionViewController {
 
     }
     public void handlePreTimer(){
+        showMusicConfirmationDialog();
+        startPreTimer();
+    }
+
+    private void showMusicConfirmationDialog() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Music Confirmation");
         alert.setHeaderText("Do you want to train with music?");
@@ -98,7 +103,9 @@ public class SessionViewController {
         } else {
             // handle no response
         }
+    }
 
+    private void startPreTimer() {
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
         stopAndHideTimer();
