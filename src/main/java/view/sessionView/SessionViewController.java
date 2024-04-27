@@ -161,8 +161,7 @@ public class SessionViewController {
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
-            StatisticDatabase statisticDatabase = new StatisticDatabase();
-            statisticDatabase.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
+            listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
 
         }
     }
