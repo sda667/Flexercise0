@@ -65,18 +65,19 @@ public class StatisticsViewController {
     }
 
     /**
-     * Generates a
+     * Generates statistics for exercises done in the sport session.
+     * This method retrieves the list of exercise names, total repetitions, total sets,
+     * and total time from the statistics DB.
+     * @throws DatabaseException if there is an issue accessing the database
      */
     public void generateStatistics() throws DatabaseException {
         StringBuilder statisticsListInfo = new StringBuilder();
-        StatisticDatabase statisticDatabase = new StatisticDatabase();
-        ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-        String[] list = exerciseDatabase.getExerciseNames();
+        String[] list = listener.getExerciseNames();
         for (String exerciseName : list) {
-            int reps = statisticDatabase.getTotalRepetitions(exerciseName);
-            int sets = statisticDatabase.getTotalSets(exerciseName);
-            int Timer = statisticDatabase.getTotalTime(exerciseName);
-            statisticsListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%nTimer : %d%n%n",exerciseName,
+            int reps = listener.getTotalRepetitions(exerciseName);
+            int sets = listener.getTotalSets(exerciseName);
+            int Timer = listener.getTotalTime(exerciseName);
+            statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
                         reps,sets, Timer));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());

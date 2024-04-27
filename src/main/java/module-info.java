@@ -13,6 +13,7 @@ module infof307 {
     requires java.sql;
     requires org.xerial.sqlitejdbc;
     requires annotations;
+    requires java.desktop;
     exports view;
     opens view to javafx.fxml;
     exports controller;

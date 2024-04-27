@@ -21,14 +21,14 @@ import java.io.IOException;
  */
 public class MainController extends Application implements MainDisplayController.DisplayListener {
     // CONSTANTS
-    private static final String FXML_PATH_MAIN = "/view/hello-view.fxml";
+    private static final String FXML_PATH_MAIN = "/view/main-view.fxml";
     private static final String FXML_PATH_EXERCISE = "/view/exercise-view.fxml";
     private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
     private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final String FXML_PATH_STATISTICS = "/view/statistics-view.fxml";
     private static final int WINDOW_WIDTH = 1000;
     private static final int WINDOW_HEIGHT = 700;
-    private static final String WINDOW_TITLE = "FleXercise!";
+    private static final String WINDOW_TITLE = "FleXercise";
     private ExerciseViewController exerciseViewController;
     /**
      * Loads application from FXML and setting all controllers dependencies
