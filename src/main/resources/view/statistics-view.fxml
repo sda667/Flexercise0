@@ -15,6 +15,16 @@
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
             <Label style="-fx-font-size: 50px" text="Statistics" />
+
+                <ScrollPane fx:id="statisticsDetailsScrollPane" visible="false">
+                    <Label fx:id="statisticsDetailsLabel" prefWidth="200"  alignment="CENTER"/>
+                </ScrollPane>
+                <ScrollPane fx:id="averageDetailsScrollPane" visible="false">
+                    <Label style="-fx-font-size: 20px" text="true"/>
+                    <Label fx:id="averageDetailsLabel" text="Average :" prefWidth="200"  alignment="CENTER"/>
+                </ScrollPane>
+
+
         </VBox>
     </center>
 </BorderPane>

@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.Exercise;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
@@ -110,12 +111,15 @@ public class ProgramViewController {
     /**
      * Change view to program menu
      */
-    public void showProgramMenu() {
+    public void showProgramMenu() throws DatabaseException {
+        this.initializeComboBox();
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
+        statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
@@ -139,15 +143,23 @@ public class ProgramViewController {
      * Visually update which exercises have been selected for a program
      */
     public void updateSelectedExercisesList() {
-        programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+        programExerciseListComboBox.setOnAction(event -> {
+            String selectedItem = programExerciseListComboBox.getSelectionModel().getSelectedItem();
+            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");
+        });
+
+
+
     }
+    /**
+     * intialize the add ExceriseListComboBox from the database
+     */
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
-    // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
 
     /**
      * Generates a session from a selected program and changes to the session menu
@@ -157,15 +169,13 @@ public class ProgramViewController {
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
-
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s%nReps: %d%nSets: %d%n%n",
-                        exercise.getName(), exercise.getReps(), exercise.getSets()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getSets(), exercise.getReps() ));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s%nTime: %d%n%n",
-                        exercise.getName(), exercise.getTime()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nTime: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getTime()));
             }
-
         }
         sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
         sessionViewController.sessionDetailsScrollPane.setVisible(true);
