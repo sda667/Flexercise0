@@ -101,7 +101,7 @@ public class SessionViewController {
         if (result.get() == buttonTypeYes){
             // handle yes response
         } else {
-            // handle no response
+            alert.close();
         }
     }
 
