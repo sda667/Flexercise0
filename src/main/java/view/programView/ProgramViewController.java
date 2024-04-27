@@ -162,13 +162,12 @@ public class ProgramViewController {
             Exercise exercise = listener.getExerciseByName(exerciseName);
 
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Exercise Name: %s%nSets: %d%nReps: %d%n%n",
-                        exercise.getName(), exercise.getSets(), exercise.getReps() ));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getSets(), exercise.getReps() ));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Exercise Name: %s%nTime: %d%n%n",
-                        exercise.getName(), exercise.getTime()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nTime: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getTime()));
             }
-
         }
         sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
         sessionViewController.sessionDetailsScrollPane.setVisible(true);
