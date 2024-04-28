@@ -156,7 +156,7 @@ public class SessionViewController {
                 reps.setText("reps : "+currentExercise.getExerciseReps());
                 ExerciseFinishedButton.setVisible(true);
             }
-            listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
+            listener.updateStatistics(currentExercise.getName(),currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
 
         }
     }
