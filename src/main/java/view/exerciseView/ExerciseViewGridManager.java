@@ -109,17 +109,44 @@ public class ExerciseViewGridManager {
      * @param selectedExercise Exercise with the details to be shown
      */
     public static void showExerciseDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel, @NotNull Button exerciseModifyButton) {
+        if (selectedExercise.getTime() == 0) {
+            setExerciseNoTimerDetails(selectedExercise, exerciseDetailsLabel);
+        } else {
+            setExerciseTimerDetails(selectedExercise, exerciseDetailsLabel);
+        }
+        exerciseModifyButton.setVisible(true);
+        exerciseViewListener.lastExerciseSelected = selectedExercise;
+    }
+
+    /**
+     * Set the details of an exercise with a timer
+     * @param selectedExercise Exercise with the details to be shown
+     * @param exerciseDetailsLabel Label to display the details of the exercise
+     */
+    private static void setExerciseTimerDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel) {
+        String muscles = String.join(", ", selectedExercise.getMuscles()).replace("[", "").replace("]", "");
         exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
                 "Description : " + selectedExercise.getDescription() + "\n" +
-                "Muscles : " + selectedExercise.getMuscles() + "\n" +
+                "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Timer : " + selectedExercise.hasTimer()+ "\n" +
-                "Time : " + selectedExercise.getTime()+ "\n" +
+                "Time : " + selectedExercise.getTime() + " seconds")
+        ;
+    }
+
+    /**
+     * Set the details of an exercise without a timer
+     * @param selectedExercise Exercise with the details to be shown
+     * @param exerciseDetailsLabel Label to display the details of the exercise
+     */
+    private static void setExerciseNoTimerDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel) {
+        String muscles = String.join(", ", selectedExercise.getMuscles()).replace("[", "").replace("]", "");
+        exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
+                "Description : " + selectedExercise.getDescription() + "\n" +
+                "Muscles : " + muscles + "\n" +
+                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
                 "Sets : " + selectedExercise.getSets()+ "\n" +
                 "Reps : " + selectedExercise.getReps())
         ;
-        exerciseModifyButton.setVisible(true);
-        exerciseViewListener.lastExerciseSelected = selectedExercise;
     }
 
     /**

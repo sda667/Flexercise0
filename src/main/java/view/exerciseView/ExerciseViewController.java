@@ -25,9 +25,13 @@ import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
-    private String imagePath;
+    @FXML
+    public Label imagePathLabel;
+    @FXML
     public TextField setsTextField;
+    @FXML
     public TextField timeTextField;
+    @FXML
     public TextField repsTextField;
     @FXML
     private HBox details;
@@ -37,7 +41,9 @@ public class ExerciseViewController {
     protected TextField exerciseWorkedMusclesTextField;
     @FXML
     protected TextArea exerciseDescriptionTextArea;
+    @FXML
     public CheckBox timerCheckbox;
+    @FXML
     public Button exerciseModifyButton;
     @FXML
     protected Label exerciseMusclesSelectedLabel;
@@ -50,6 +56,7 @@ public class ExerciseViewController {
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
+    private String imagePath;
     public Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
@@ -58,7 +65,6 @@ public class ExerciseViewController {
     // CONTROLLERS
     public ExerciseController listener;
     public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
-    @FXML
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -282,9 +288,7 @@ public class ExerciseViewController {
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }
-
-
-
+        imagePathLabel.setText(imagePath);
     }
 
     public void exerciseImageMissing(){
