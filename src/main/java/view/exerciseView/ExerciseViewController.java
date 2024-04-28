@@ -170,7 +170,7 @@ public class ExerciseViewController {
             try {
                 filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
             } catch (DatabaseException e) {
-                throw new RuntimeException(e);
+                throw new IllegalArgumentException("Erreur lors du filtrage des muscles : " + e.getMessage(), e);
             }
         });
     }
