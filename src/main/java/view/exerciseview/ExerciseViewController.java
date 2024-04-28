@@ -193,18 +193,14 @@ public class ExerciseViewController {
      */
     private void timerCheck() {
         timerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
+            if (Boolean.TRUE.equals(newValue)) {
                 setsTextField.setDisable(true);
                 repsTextField.setDisable(true);
-                if (timeTextField.isDisable()) {
-                    timeTextField.setDisable(false);
-                }
+                timeTextField.setDisable(false);
             } else {
                 timeTextField.setDisable(true);
-                if (setsTextField.isDisable() || repsTextField.isDisable()) {
-                    setsTextField.setDisable(false);
-                    repsTextField.setDisable(false);
-                }
+                setsTextField.setDisable(false);
+                repsTextField.setDisable(false);
             }
         });
     }
