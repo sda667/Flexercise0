@@ -1,24 +1,24 @@
 package view.programView;
 
 import controller.DatabaseException;
+import controller.ProgramController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.Exercise;
 import model.Program;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.Arrays;
-import controller.ProgramController;
 import view.exerciseView.ExerciseViewController;
-import view.exerciseView.ExerciseViewGridManager;
+import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
 public class ProgramViewController {
     //JavaFX ELEMENTS
     @FXML
-    protected VBox newProgramPane;
+    private HBox details;
     @FXML
     protected TextField programNameTextField;
     @FXML
@@ -30,7 +30,7 @@ public class ProgramViewController {
     @FXML
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
-    public VBox programMenu;
+    public HBox programMenu;
     @FXML
     protected GridPane programGrid;
     @FXML
@@ -38,7 +38,7 @@ public class ProgramViewController {
     public TextField programPauseTextField;
     public Button programModifyButton;
     public Button programStartButton;
-    protected Program lastProgramSelected;
+    public Program lastProgramSelected;
     public Label sessionDetailsLabel;
     public ScrollPane sessionDetailsScrollPane;
     public VBox sessionMenu;
@@ -48,40 +48,67 @@ public class ProgramViewController {
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
+    @FXML
+    protected SessionViewController sessionViewController;
+    @FXML
+    protected StatisticsViewController statisticsViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-    public ProgramViewController() {}
+    public ProgramViewController() { /* TODO document why this constructor is empty */ }
+
+    /**
+     * Initialize the program view controller
+     */
+    public void initialize() {
+        details.visibleProperty().bind(programDetailsLabel.textProperty().isNotEmpty());
+    }
+
+    /**
+     * Post initialize the program view controller
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     @FXML
     public void postInitialize() throws DatabaseException {
         programViewGridManager.setListener(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }
+
+    /**
+     * Set the parent of the program view
+     * @param programRoot The parent of the program view
+     */
     public void setParent(Parent programRoot) {
         this.programRoot = programRoot;
     }
+
+    /**
+     * Set the listener of the program view controller
+     * @param exerciseViewController The exercise view controller
+     */
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+
+    /**
+     * Set the listener of the program view controller
+     * @param sessionViewController The session view controller
+     */
+    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+
+    /**
+     * Set the listener of the program view controller
+     * @param statisticsViewController The statistics view controller
+     */
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the listener of the program view controller
+     * @param listener The listener of the program view controller
+     */
     public void setListener(ProgramController listener) { this.listener = listener; }
+
+
     /**
-     * Opens side pane on the left of the window to add new programs
-     */
-    @FXML
-    public void showNewProgramPane() {
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-        exerciseViewController.hideNewExercisePane();
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-        newProgramPane.setVisible(true);
-        programRoot.toFront();
-    }
-    /**
-     * Hide side pane on the left of the window to add new programs
-     */
-    @FXML
-    protected void hideNewProgramPane() {
-        newProgramPane.setVisible(false);
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
-    }
-    /**
-     * Gather inputs and save program
+     * Set the last program selected
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     @FXML
     protected void saveProgram() throws DatabaseException {
@@ -101,9 +128,9 @@ public class ProgramViewController {
     /**
      * Modify an already existing program by deleting it and creating a new one
      * with prefilled fields from the previous one
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void modifyProgram() throws DatabaseException {
-        showNewProgramPane();
         programNameTextField.setText(lastProgramSelected.getTitle());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
@@ -118,22 +145,27 @@ public class ProgramViewController {
     /**
      * Remove exercise and program details from interface
      */
-    void resetDetailsLabels() {
+    public void resetDetailsLabels() {
         programDetailsLabel.setText("");
         exerciseViewController.exerciseDetailsLabel.setText("");
     }
 
     /**
      * Change view to program menu
+     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void showProgramMenu() {
+    public void showProgramMenu() throws DatabaseException {
+        this.initializeComboBox();
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
-        sessionMenu.setVisible(false);
+        sessionViewController.sessionMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
+        statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
-//        sessionDetailsScrollPane.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.resetDetailsLabels();
     }
 
@@ -141,7 +173,6 @@ public class ProgramViewController {
     /**
      * Adds a new program to the list of programs and updates the UI grid accordingly
      * and also resets the program fields of the menu after adding the program.
-     *
      * @param currentProgram The program to be added.
      */
     @FXML
@@ -154,47 +185,44 @@ public class ProgramViewController {
      * Visually update which exercises have been selected for a program
      */
     public void updateSelectedExercisesList() {
-        programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+        programExerciseListComboBox.setOnAction(event -> {
+            String selectedItem = programExerciseListComboBox.getSelectionModel().getSelectedItem();
+            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");
+        });
+
+
+
     }
+    /**
+     * intialize the add ExceriseListComboBox from the database
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
-    // -----S E S S I O N----- ( TO BE MOVED TO A SEPARATE CLASS )
-    /**
-     * Change view to session menu
-     */
-    public void showSessionMenu() {
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programMenu.setVisible(false);
-        sessionMenu.setVisible(true);
-        exerciseViewController.newExercisePane.setVisible(false);
-        newProgramPane.setVisible(false);
-        sessionMenu.setVisible(true);
-        this.resetDetailsLabels();
-    }
+
     /**
      * Generates a session from a selected program and changes to the session menu
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void generateSession() throws DatabaseException {
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
-
             if (exercise.getTime() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nReps: %d\nSets: %d\n\n",
-                        exercise.getName(), exercise.getReps(), exercise.getSets()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getSets(), exercise.getReps() ));
             } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
-                exerciseListInfo.append(String.format("Name: %s\nTime: %d\n\n",
-                        exercise.getName(), exercise.getTime()));
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nTime: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getTime()));
             }
-
         }
-        sessionDetailsLabel.setText(exerciseListInfo.toString());
-        sessionDetailsScrollPane.setVisible(true);
-        showSessionMenu();
+        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
+        sessionViewController.sessionDetailsScrollPane.setVisible(true);
+        sessionViewController.showSessionMenu();
     }
 }

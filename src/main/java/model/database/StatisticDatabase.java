@@ -92,4 +92,16 @@ public class StatisticDatabase {
             throw new DatabaseException(e);
         }
     }
+
+    public static void main(String[] args) throws DatabaseException {
+        StatisticDatabase db = new StatisticDatabase();
+        ExerciseDatabase ex = new ExerciseDatabase();
+        String[] list = ex.getExerciseNames();
+        for (String exercise : list) {
+            System.out.println(exercise);
+            System.out.println(db.getTotalSets(exercise));
+            System.out.println(db.getTotalRepetitions(exercise));
+            System.out.println(db.getTotalTime(exercise));
+        }
+    }
 }

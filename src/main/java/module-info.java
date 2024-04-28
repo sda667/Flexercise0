@@ -13,6 +13,7 @@ module infof307 {
     requires java.sql;
     requires org.xerial.sqlitejdbc;
     requires annotations;
+    requires java.desktop;
     exports view;
     opens view to javafx.fxml;
     exports controller;
@@ -23,5 +24,9 @@ module infof307 {
     exports view.exerciseView;
     opens view.exerciseView to javafx.fxml;
     exports model.database;
+    exports view.sessionView;
+    opens view.sessionView to javafx.fxml;
+    exports view.statisticsView;
+    opens view.statisticsView to javafx.fxml;
 
 }

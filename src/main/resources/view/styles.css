@@ -28,5 +28,38 @@
 }
 
 .side-pane{
-    -fx-background-color: #eaedf4;
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: #313e5b;
 }
+
+.details-view {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: #313e5b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+
+.details-view-label {
+    -fx-font-size: 16px;
+    -fx-text-fill: #1e2433;
+}
+
+.modify-button {
+    -fx-background-color: #a8b6d1;
+    -fx-text-fill: #1e2433;
+    -fx-border-color: #313e5b;
+    -fx-border-width: 3px;
+    -fx-border-radius: 9px;
+    -fx-transition: font-size 1s;
+}
+
+.modify-button:hover {
+    -fx-background-color: #87cefa;
+    -fx-background-insets: 0, 0 0 5 0;
+    -fx-background-radius: 9;
+    -fx-text-fill: #1e2433;
+    -fx-cursor: hand;
+}
+

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController">
+    <center>
+        <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false" >
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label style="-fx-font-size: 50px" text="Statistics" />
+
+                <ScrollPane fx:id="statisticsDetailsScrollPane" visible="false">
+                    <Label fx:id="statisticsDetailsLabel" prefWidth="200"  alignment="CENTER"/>
+                </ScrollPane>
+                <ScrollPane fx:id="averageDetailsScrollPane" visible="false">
+                    <Label style="-fx-font-size: 20px" text="true"/>
+                    <Label fx:id="averageDetailsLabel" text="Average :" prefWidth="200"  alignment="CENTER"/>
+                </ScrollPane>
+
+
+        </VBox>
+    </center>
+</BorderPane>

@@ -72,8 +72,8 @@ public class DatabaseManager {
                  timer text NOT NULL,
                  time INTEGER NOT NULL,
                  sets INTEGER NOT NULL,
-                 reps INTEGER NOT NULL
-              
+                 reps INTEGER NOT NULL,
+                 image BLOB NOT NULL                    
                 );"""; //Fields for the table values
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);

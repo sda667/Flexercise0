@@ -7,12 +7,17 @@ import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Popup;
+import javafx.stage.Stage;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionViewController;
+import view.statisticsView.StatisticsViewController;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -20,9 +25,12 @@ import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
+    private String imagePath;
     public TextField setsTextField;
     public TextField timeTextField;
     public TextField repsTextField;
+    @FXML
+    private HBox details;
     @FXML
     protected TextField exerciseNameTextField;
     @FXML
@@ -32,32 +40,28 @@ public class ExerciseViewController {
     public CheckBox timerCheckbox;
     public Button exerciseModifyButton;
     @FXML
-    protected Label exerciseMusclesSelected;
+    protected Label exerciseMusclesSelectedLabel;
     @FXML
     public Label exerciseDetailsLabel;
     @FXML
-    protected Label programExerciseListLabel;
-    @FXML
     protected GridPane exerciseGrid;
     @FXML
-    public VBox exerciseMenu;
-    @FXML
-    public VBox newExercisePane;
+    public HBox exerciseMenu;
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
-    @FXML
-    protected ComboBox<String> programExerciseListComboBox;
     // VARIABLES
     public Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
-    protected String musclesUsed;
+    protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
     public ExerciseController listener;
     public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     @FXML
     protected ProgramViewController programViewController;
+    protected SessionViewController sessionViewController;
+    protected StatisticsViewController statisticsViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
 
@@ -66,7 +70,8 @@ public class ExerciseViewController {
      * @param programViewController The program view controller to set
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
-
+    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     /*
      * Set the listener for the controller
      * @param listener The listener to set
@@ -81,6 +86,13 @@ public class ExerciseViewController {
      */
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
+    }
+
+    /**
+     * Initialize the controller after its root element has been completely processed
+     */
+    public void initialize(){
+        details.visibleProperty().bind(exerciseDetailsLabel.textProperty().isNotEmpty());
     }
 
     /**
@@ -114,19 +126,11 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
-            addExercise();
+            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps, imagePath);
+            exerciseResetDefaultMenu();
         }
     }
-    /**
-     * Closes side pane on the left of the window to add new exercises
-     */
-    @FXML
-    public void hideNewExercisePane() {
-        newExercisePane.setVisible(false);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        musclesUsed = "";
-    }
+
     /**
      * Set up the muscles suggestions
      */
@@ -142,7 +146,7 @@ public class ExerciseViewController {
                 muscles.add(newValue);
                 musclesUsed += newValue + '\n';
             }
-            exerciseMusclesSelected.setText(musclesUsed);
+            exerciseMusclesSelectedLabel.setText(musclesUsed);
             suggestionPopup.hide();
         });
         exerciseWorkedMusclesTextField.setOnMouseClicked(event -> suggestionPopup.show(exerciseWorkedMusclesTextField, event.getScreenX(), event.getScreenY()));
@@ -155,12 +159,11 @@ public class ExerciseViewController {
      */
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
-
-        // Add a listener to the textProperty of workedMusclesTextField
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
+
         listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
         return Arrays.asList(listener.getAllMuscles());
     }
@@ -222,24 +225,12 @@ public class ExerciseViewController {
     private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
         ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
-    /**
-     * Opens side pane on the left of the window to add new exercises
-     */
-    @FXML
-    public void showNewExercisePane() {
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        musclesUsed = "";
-        newExercisePane.setVisible(true);
-        timeTextField.setDisable(true);
-        exerciseRoot.toFront();
-    }
 
     /**
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
     public void modifyExercise() throws DatabaseException {
-        showNewExercisePane();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
@@ -248,45 +239,60 @@ public class ExerciseViewController {
         repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
-        resetDetailsLabels();
+        exerciseDetailsLabel.setText("");
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        exerciseModifyButton.setVisible(false);
     }
     /**
-     * Adds a new exercise to the list of exercises, updates the exercise list combo box,
-     * updates the exercise grid, and resets the exercise fields.
-     *
+     * Resets the menu to its default appearance and settings
      */
     @FXML
-    public void addExercise() throws DatabaseException {
-        programViewController.initializeComboBox();
+    public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelected, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
-        musclesUsed = "";
-    }
-    /**
-     * Visually update which exercises have been selected for a program
-     */
-    public void updateSelectedExercisesList(){
-        programExerciseListLabel.setText(programExerciseListLabel.getText() + programExerciseListComboBox.getValue() + "\n");
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        imagePath = "";
+        exerciseModifyButton.setVisible(false);
+        exerciseDetailsLabel.setText("");
+        this.musclesUsed = "";
+        exerciseModifyButton.setVisible(false);
+        imagePath = "src/main/resources/images/default.png";
     }
     /**
      * Change view to exercise menu
      */
-    public void showExerciseMenu() {
+    public void showExerciseMenu() throws DatabaseException {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
-        programViewController.sessionMenu.setVisible(false);
+        sessionViewController.sessionMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
-        exerciseModifyButton.setVisible(false);
-//        programViewController.sessionDetailsScrollPane.setVisible(false);
-        this.resetDetailsLabels();
+        statisticsViewController.statisticsMenu.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
+        this.exerciseResetDefaultMenu();
     }
-    /**
-     * Remove exercise and program details from interface
-     */
-    private void resetDetailsLabels() {
-        programViewController.programDetailsLabel.setText("");
-        exerciseDetailsLabel.setText("");
+
+    public void loadImagePath() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose exercise image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
+        );
+        File chosenFile = fileChooser.showOpenDialog(new Stage());
+        if (chosenFile == null){
+            imagePath = "src/main/resources/images/default.png";
+        } else {
+            imagePath = chosenFile.getAbsolutePath();
+        }
+
+
+
+    }
+
+    public void exerciseImageMissing(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Default image not found");
+        alert.setContentText("Couldn't load exercise image path");
+        alert.showAndWait();
     }
 }
 
