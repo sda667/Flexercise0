@@ -50,7 +50,7 @@ public class MainDisplayController extends DisplayBase {
     }
 
     /**
-     * Change view to exercise menu
+     * Change view to statistics menu
      */
-    public void showStatisticsMenu() { statisticsViewController.showStatisticsMenu();}
+    public void showStatisticsMenu() throws DatabaseException { statisticsViewController.showStatisticsMenu();}
 }

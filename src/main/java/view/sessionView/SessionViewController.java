@@ -4,6 +4,7 @@ import controller.DatabaseException;
 
 import controller.SessionController;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -12,7 +13,10 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import model.Exercise;
 import model.Program;
+import model.database.StatisticDatabase;
 import org.jetbrains.annotations.NotNull;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -22,7 +26,6 @@ import javafx.util.Duration;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
-;
 
 public class SessionViewController {
 
@@ -71,11 +74,13 @@ public class SessionViewController {
         sessionRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
         sessionMenu.setVisible(true);
 //        exerciseViewController.newExercisePane.setVisible(false);
 //        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
+
     }
     public void handlePreTimer(){
         pretimer.setText("Pre-timer : 5");
@@ -143,7 +148,6 @@ public class SessionViewController {
                                     throw new RuntimeException(ex);
                                 }
                             }
-
                         })
                 );
                 timeline.playFromStart();
@@ -151,11 +155,15 @@ public class SessionViewController {
                 timerLabel.setVisible(false);
                 sets.setVisible(true);
                 reps.setVisible(true);
-                currentExerciseNameLabel.setText("Exercice : " + currentExercise.getName());
+                currentExerciseNameLabel.setVisible(true);
+                currentExerciseNameDescription.setVisible(true);
+                currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
             }
+            listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
+
         }
     }
     public void stopAndHidePretimer() {
@@ -216,4 +224,30 @@ public class SessionViewController {
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
 
+    public void handleStop() {
+        if (timeline != null) {
+            timeline.stop();
+        }
+        timerLabel.setVisible(false);
+        currentExerciseNameLabel.setVisible(false);
+        currentExerciseNameDescription.setVisible(false);
+        sets.setVisible(false);
+        reps.setVisible(false);
+
+        // Create and configure the alert
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Session Stopped");
+        alert.setHeaderText(null);
+        alert.setContentText("You have stopped the sport session.");
+        alert.showAndWait();
+    }
+
+    public void handleNextExercise(){
+        try{
+            currentExerciseIndex++;
+            handleStart();
+        } catch (DatabaseException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
