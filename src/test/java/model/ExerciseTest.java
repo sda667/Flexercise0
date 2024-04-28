@@ -98,7 +98,7 @@ class ExerciseTest {
      */
     @Test
     void testGetterSetterReps(){
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(false, 0, 12, 10);
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
         exercise.setExerciseReps(10);
         assertEquals(10, exercise.getExerciseReps(), "There should be 10 repetitions after setting");
@@ -108,7 +108,7 @@ class ExerciseTest {
      */
     @Test
     void testGetterSetterSets(){
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(false, 0, 2, 10);
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
         exercise.setExerciseSets(2);
         assertEquals(2, exercise.getExerciseSets(), "There should be 2 sets after setting");
