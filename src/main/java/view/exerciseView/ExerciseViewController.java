@@ -30,6 +30,8 @@ public class ExerciseViewController {
     public TextField timeTextField;
     public TextField repsTextField;
     @FXML
+    private HBox details;
+    @FXML
     protected TextField exerciseNameTextField;
     @FXML
     protected TextField exerciseWorkedMusclesTextField;
@@ -84,6 +86,13 @@ public class ExerciseViewController {
      */
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
+    }
+
+    /**
+     * Initialize the controller after its root element has been completely processed
+     */
+    public void initialize(){
+        details.visibleProperty().bind(exerciseDetailsLabel.textProperty().isNotEmpty());
     }
 
     /**
