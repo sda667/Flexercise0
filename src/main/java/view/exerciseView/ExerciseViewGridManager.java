@@ -3,11 +3,16 @@ package view.exerciseView;
 import com.almasb.fxgl.physics.SAT;
 import controller.DatabaseException;
 import controller.ExerciseController;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.ByteArrayInputStream;
 import java.util.List;
 import java.util.Objects;
 
@@ -31,19 +36,28 @@ public class ExerciseViewGridManager {
      */
     @NotNull
     public static Button createNewExerciseButton(String exercise, ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) {
-        Button newExerciseButton = new Button(exercise);
+        Label titre = new Label(exercise);
+        Button newExerciseButton = new Button();
         newExerciseButton.setPrefWidth(100);
         newExerciseButton.setPrefHeight(100);
+        Exercise selectedExercise;
+        try {
+            selectedExercise = listener.getExerciseByName(exercise);
+        } catch (DatabaseException exc) {
+            throw new RuntimeException(exc);
+        }
+        Image image = new Image(new ByteArrayInputStream(selectedExercise.getImage()));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(70);
+        imageView.setFitHeight(70);
+        VBox vbox = new VBox(10);
+        vbox.getChildren().addAll(imageView, titre);
+        vbox.setAlignment(Pos.CENTER);
+        vbox.setSpacing(0);
+        newExerciseButton.setGraphic(vbox);
 
         // Set the action for the button to show exercise details
         newExerciseButton.setOnAction(e -> {
-
-            Exercise selectedExercise;
-            try {
-                selectedExercise = listener.getExerciseByName(exercise);
-            } catch (DatabaseException exc) {
-                throw new RuntimeException(exc);
-            }
             showExerciseDetails(selectedExercise, exerciseDetailsLabel, exerciseModifyButton);
         });
         return newExerciseButton;
@@ -72,13 +86,9 @@ public class ExerciseViewGridManager {
      *
      * @param newExercise Exercise being added
      */
-    protected static void addExerciseToGrid(Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    protected static void addExerciseToGrid(ExerciseController listener,Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
-            Button newExerciseButton = new Button(newExercise.getName());
-            newExerciseButton.setPrefWidth(100);
-            newExerciseButton.setPrefHeight(100);
-
-            newExerciseButton.setOnAction(e -> showExerciseDetails(newExercise, exerciseDetailsLabel, exerciseModifyButton));
+            Button newExerciseButton = createNewExerciseButton(newExercise.getName(),listener, exerciseDetailsLabel, exerciseModifyButton);
 
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
@@ -100,7 +110,7 @@ public class ExerciseViewGridManager {
         List<Exercise> allExercises = listener.getExercises();
 
         for (Exercise exercise : allExercises) {
-            addExerciseToGrid(exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
+            addExerciseToGrid(listener, exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
         }
     }
 
