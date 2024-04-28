@@ -71,7 +71,7 @@ public class ExerciseViewGridManager {
      *
      * @param newExercise Exercise being added
      */
-    protected static void addExerciseToGrid(Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    protected synchronized static void addExerciseToGrid(Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = new Button(newExercise.getName());
             newExerciseButton.setPrefWidth(100);
