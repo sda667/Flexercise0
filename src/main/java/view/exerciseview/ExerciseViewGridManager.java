@@ -16,7 +16,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentRowIndex = 0;
     public static ExerciseViewController exerciseViewListener;
 
-    public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
+    public synchronized static void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
     protected static int MAX_INDEX = 4;
 
