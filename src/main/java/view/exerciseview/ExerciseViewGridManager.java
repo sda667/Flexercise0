@@ -12,9 +12,9 @@ import java.util.Objects;
 
 public class ExerciseViewGridManager {
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
-    protected int exerciseCurrentColumnIndex = 0;
-    protected int exerciseCurrentRowIndex = 0;
-    public  ExerciseViewController exerciseViewListener;
+    protected static int exerciseCurrentColumnIndex = 0;
+    protected static int exerciseCurrentRowIndex = 0;
+    public static ExerciseViewController exerciseViewListener;
 
     public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
@@ -92,7 +92,7 @@ public class ExerciseViewGridManager {
     /**
      * Reload exercise grid with all existing exercises
      */
-    protected void updateExerciseGrid(GridPane exerciseGrid, ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
+    protected synchronized static void updateExerciseGrid(GridPane exerciseGrid, ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
