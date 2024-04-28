@@ -1,6 +1,5 @@
-package view.exerciseView;
+package view.exerciseview;
 
-import com.almasb.fxgl.physics.SAT;
 import controller.DatabaseException;
 import controller.ExerciseController;
 import javafx.scene.control.*;

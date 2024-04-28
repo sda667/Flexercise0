@@ -1,10 +1,9 @@
-package view.exerciseView;
+package view.exerciseview;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import view.ViewUtils;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ExerciseViewFieldsUtils {

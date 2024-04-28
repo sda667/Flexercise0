@@ -3,27 +3,19 @@ package view.sessionView;
 import controller.DatabaseException;
 
 import controller.SessionController;
-import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
 import model.Exercise;
-import model.Program;
-import model.database.StatisticDatabase;
-import org.jetbrains.annotations.NotNull;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 
 import java.util.*;
-import java.util.stream.Collectors;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
-import view.exerciseView.ExerciseViewController;
+import view.exerciseview.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 

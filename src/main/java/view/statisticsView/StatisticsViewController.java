@@ -1,31 +1,17 @@
 package view.statisticsView;
 
 import controller.DatabaseException;
-import controller.SessionController;
 import controller.StatisticsController;
 
 
-import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-import model.database.ExerciseDatabase;
 import model.database.StatisticDatabase;
-import view.exerciseView.ExerciseViewController;
+import view.exerciseview.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
-import model.Exercise;
-import model.Program;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.*;
-import java.util.stream.Collectors;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.util.Duration;
-import view.exerciseView.ExerciseViewController;
-import view.programView.ProgramViewController;
 
 public class StatisticsViewController {
 

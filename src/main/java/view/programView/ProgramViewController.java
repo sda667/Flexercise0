@@ -8,10 +8,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import model.Exercise;
 import model.Program;
-import view.exerciseView.ExerciseViewController;
+import view.exerciseview.ExerciseViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 

@@ -1,4 +1,4 @@
-package view.exerciseView;
+package view.exerciseview;
 
 import controller.DatabaseException;
 import controller.ExerciseController;
