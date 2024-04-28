@@ -44,13 +44,21 @@ public class SessionViewController {
     @FXML
     private Integer timeSeconds = 0;
 
+    @FXML
     public Label sets;
+    @FXML
     public Label reps;
+    @FXML
     public Label sessionDetailsLabel;
+    @FXML
     public ScrollPane sessionDetailsScrollPane;
+    @FXML
     public VBox sessionMenu;
+    @FXML
     public Button startSessionButton;
+    @FXML
     public Button sessionNextButton;
+    @FXML
     public Button sessionEndButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
@@ -58,10 +66,34 @@ public class SessionViewController {
     protected Parent sessionRoot;
     protected SessionController listener;
 
+    /**
+     * Set the listener for the session view controller
+     * @param programViewController ProgramViewController
+     */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
+
+    /**
+     * Set the listener for the session view controller
+     * @param exerciseViewController ExerciseViewController
+     */
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+
+    /**
+     * Set the listener for the session view controller
+     * @param statisticsViewController StatisticsViewController
+     */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the parent for the session view controller
+     * @param sessionRoot Parent
+     */
     public void setParent(Parent sessionRoot) { this.sessionRoot = sessionRoot; }
+
+    /**
+     * Set the listener for the session view controller
+     * @param listener SessionController
+     */
     public void setListener(SessionController listener) { this.listener = listener; }
 
     int currentExerciseIndex = 0;

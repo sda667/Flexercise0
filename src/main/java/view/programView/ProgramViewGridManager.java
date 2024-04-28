@@ -109,9 +109,10 @@ public class ProgramViewGridManager {
      * @param selectedProgram Program with the details to be shown
      */
     public void showProgramDetails(Program selectedProgram) {
+        String listExercises = Arrays.toString(selectedProgram.getExerciseListNames()).replace("[", "").replace("]", "");
         programViewListener.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
-                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
+                "Exercise list : " + listExercises + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
         programViewListener.programModifyButton.setVisible(true);
