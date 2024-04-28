@@ -1,13 +1,16 @@
 package model.database;
+
 import controller.DatabaseException;
 import model.ArrayUtil;
 import model.Exercise;
 
-import javax.sql.rowset.serial.SerialBlob;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Objects;
 
 public class ExerciseDatabase {
@@ -65,7 +68,7 @@ public class ExerciseDatabase {
      * @param image The image for the exercise in the form of an array of bytes
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException, SQLException {
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps, byte[] image) throws DatabaseException {
         String sqlQuery = "INSERT INTO Exercises(name,muscles,description,difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
@@ -74,7 +77,6 @@ public class ExerciseDatabase {
                 addExerciseToStatistics(name);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
             // If the exercise already exists, we don't want to add it again
         }
     }
@@ -332,8 +334,7 @@ public class ExerciseDatabase {
                     int time = resultSet.getInt("time");
                     int sets = resultSet.getInt("sets");
                     int reps = resultSet.getInt("reps");
-                    String musclesStr = resultSet.getString("muscles");
-                    List<String> muscles = Arrays.asList(musclesStr.split(","));
+                    List<String> muscles = Arrays.asList(resultSet.getString("muscles").split(","));
                     byte[] image = resultSet.getBytes("image");
 
                     return new Exercise(name, description, difficulty, muscles, hasTimer, time, sets, reps, image);
