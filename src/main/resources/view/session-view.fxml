@@ -19,7 +19,7 @@
     <center>
         <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
             <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
+                <Insets top="10" right="10" bottom="30" left="10"/>
             </padding>
             <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePreTimer"> <!-- onAction="#handlepreTimer" -->
                 <font>
@@ -44,16 +44,18 @@
                 </Button>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button fx:id="sessionEndButton" text="Next" prefHeight="50" prefWidth="200" onAction="#handleNextExercise"/>
-                <Button fx:id="changeMusicButton" text="Change Music" prefHeight="50" prefWidth="200" onAction="#handleChangeMusic" visible="false">
-                    <font>
-                        <Font size="16"/>
-                    </font>
-                </Button>
-                <Button fx:id="playPauseButton" text="Pause" prefHeight="50" prefWidth="200" onAction="#handlePlayPause" visible="false">
-                    <font>
-                        <Font size="16"/>
-                    </font>
-                </Button>
+                <VBox>
+                    <Button fx:id="changeMusicButton" text="Change Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="playPauseButton" text="Pause" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                </VBox>
             </HBox>
         </VBox>
     </center>
