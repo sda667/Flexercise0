@@ -12,7 +12,7 @@ import java.util.Objects;
 
 public class ExerciseViewGridManager {
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
-    protected static int exerciseCurrentColumnIndex = 0;
+    protected int exerciseCurrentColumnIndex = 0;
     protected int exerciseCurrentRowIndex = 0;
     public  ExerciseViewController exerciseViewListener;
 
