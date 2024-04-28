@@ -222,13 +222,8 @@ public class SessionViewController {
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
-            Platform.runLater(() -> {
-                Alert alert = new Alert(AlertType.INFORMATION);
-                alert.setTitle("Program finished");
-                alert.setHeaderText(null);
-                alert.setContentText("You have completed the program");
-                alert.showAndWait();
-            });
+            Platform.runLater(this::showProgramCompletionAlert);
+            principalDisplay.getChildren().remove(imageViewExercice);
         }
     }
 
@@ -269,12 +264,7 @@ public class SessionViewController {
                 principalDisplay.getChildren().remove(imageViewExercice);
                 handleStart();
             } else {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Program finished");
-                alert.setHeaderText(null);
-                alert.setContentText("You have completed the program");
-                alert.showAndWait();
-
+                showProgramCompletionAlert();
                 exerciseFinishedButton.setVisible(false);
                 currentExerciseNameLabel.setVisible(false);
                 currentExerciseNameDescription.setVisible(false);
@@ -287,11 +277,18 @@ public class SessionViewController {
         }
     }
 
+    private void showProgramCompletionAlert() {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Program finished");
+        alert.setHeaderText(null);
+        alert.setContentText("You have completed the program");
+        alert.showAndWait();
+    }
 
-    public void pauseTimerBetweenExercises() {
+
+    public void pauseTimerBetweenExercisesWithoutTimer() {
         int time = programViewController.lastProgramSelected.getPause();
         timerPause.setVisible(true);
-
         timeSeconds = time;
         timeline = new Timeline();
         timeline.setCycleCount(Timeline.INDEFINITE);
@@ -301,39 +298,38 @@ public class SessionViewController {
                     updatePauseTimer();
                     if (timeSeconds <= 0) {
                         if(currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length - 1){
-                            System.out.println(currentExerciseIndex);
-                            System.out.println(programViewController.lastProgramSelected.getExerciseListNames().length);
                         timeline.stop();
                         timerPause.setVisible(false);
-
-                        Platform.runLater(() -> {
-                            Alert alert = new Alert(AlertType.INFORMATION);
-                            alert.setTitle("Pause Time Over");
-                            alert.setHeaderText(null);
-                            alert.setContentText("Pause time is over. Proceed with the next exercise.");
-                            alert.showAndWait();
-                        });
-                    }else{
-                            timeline.stop();
-                            timerPause.setVisible(false);
-                            Platform.runLater(() -> {
-                            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                            alert.setTitle("Program finished");
-                            alert.setHeaderText(null);
-                            alert.setContentText("You have completed the program");
-                            alert.showAndWait();
-                            });
-                            exerciseFinishedButton.setVisible(false);
-                            currentExerciseNameLabel.setVisible(false);
-                            currentExerciseNameDescription.setVisible(false);
-                            sets.setVisible(false);
-                            reps.setVisible(false);
-                            principalDisplay.getChildren().remove(imageViewExercice);
+                        showPauseTimeIsOverAlert();
+                        }else{
+                            handleProgramCompletion();
                         }
                     }
                 })
         );
         timeline.playFromStart();
+    }
+
+    private void handleProgramCompletion() {
+        timeline.stop();
+        timerPause.setVisible(false);
+        Platform.runLater(this::showProgramCompletionAlert);
+        exerciseFinishedButton.setVisible(false);
+        currentExerciseNameLabel.setVisible(false);
+        currentExerciseNameDescription.setVisible(false);
+        sets.setVisible(false);
+        reps.setVisible(false);
+        principalDisplay.getChildren().remove(imageViewExercice);
+    }
+
+    private void showPauseTimeIsOverAlert() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(AlertType.INFORMATION);
+            alert.setTitle("Pause Time Over");
+            alert.setHeaderText(null);
+            alert.setContentText("Pause time is over. Proceed with the next exercise.");
+            alert.showAndWait();
+        });
     }
 
     public void pauseTimerBetweenExercisesWithTimer(List<Exercise> exerciseList) {
