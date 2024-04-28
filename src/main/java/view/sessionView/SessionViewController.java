@@ -68,8 +68,6 @@ public class SessionViewController {
         programViewController.programMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionMenu.setVisible(true);
-//        exerciseViewController.newExercisePane.setVisible(false);
-//        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
 
@@ -192,7 +190,7 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         Timeline pauseTimeLine = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    int remainingTime = Integer.parseInt(timerPause.getText().replaceAll("[^0-9]", ""));
+                    int remainingTime = Integer.parseInt(timerPause.getText().replaceAll("\\D", ""));
                     remainingTime--;
                     timerPause.setText("Pause : " + remainingTime);
                     if (remainingTime == 0) {

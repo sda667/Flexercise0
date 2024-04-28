@@ -31,7 +31,7 @@ public class ExerciseDatabase {
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
      * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
-     * @param exerciseDetails
+     * @param exerciseDetails sets reps timer and has timer of an exercise
      * @param util An instance of arrayUtil to convert the list in a string
      * @param preparedStatement The previously prepared statement
      * @return The result of the sql query execution
@@ -57,7 +57,7 @@ public class ExerciseDatabase {
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
      * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
-     * @param exerciseDetails
+     * @param exerciseDetails sets reps timer and has timer of an exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) throws DatabaseException {
@@ -82,7 +82,7 @@ public class ExerciseDatabase {
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
      * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
-     * @param exerciseDetails
+     * @param exerciseDetails sets reps timer and has timer of an exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addNewExercise(String name, String[] muscles, String description, String difficulty, ExerciseDetails exerciseDetails) throws DatabaseException {

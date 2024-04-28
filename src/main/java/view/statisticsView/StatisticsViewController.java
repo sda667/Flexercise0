@@ -33,7 +33,9 @@ public class StatisticsViewController {
     public void setListener(StatisticsController listener) { this.listener = listener; }
 
     int currentExerciseIndex = 0;
-    public StatisticsViewController() {}
+    public StatisticsViewController() {
+        //Public default constructor
+    }
 
     /**
      * Change view to session menu
@@ -47,8 +49,6 @@ public class StatisticsViewController {
         averageDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
-//        exerciseViewController.newExercisePane.setVisible(false);
-//        programViewController.newProgramPane.setVisible(false);
         programViewController.resetDetailsLabels();
         generateStatistics();
     }
@@ -64,9 +64,6 @@ public class StatisticsViewController {
         String[] list = listener.getExerciseNames();
         StatisticDatabase statisticDatabase = new StatisticDatabase();
         for (String exerciseName : list) {
-//            int reps = listener.getTotalRepetitions(exerciseName);
-//            int sets = listener.getTotalSets(exerciseName);
-//            int time = listener.getTotalTime(exerciseName);
             //TODO need to be worked with the listner
             int reps = statisticDatabase.getTotalRepetitions(exerciseName);
             int sets = statisticDatabase.getTotalSets(exerciseName);
@@ -103,13 +100,17 @@ public class StatisticsViewController {
                 exerciseCount++;
             }
         }
-
+        try{
         double averageReps = (double) totalReps / exerciseCount;
         double averageSets = (double) totalSets / exerciseCount;
         double averageTime = (double) totalTime / exerciseCount;
 
         String averageDetails = String.format("Average Reps: %.2f%nAverage Sets: %.2f%nAverage Time: %.2f", averageReps, averageSets, averageTime);
-        averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);
+        averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);}
+        catch(ArithmeticException e){
+            System.out.println("Division by zero is not allowed.");
+
+        }
     }
 
 

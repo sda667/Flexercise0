@@ -239,7 +239,7 @@ public class ExerciseViewController {
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, setsTextField, repsTextField, timerCheckbox, timeTextField);
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";

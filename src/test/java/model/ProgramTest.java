@@ -82,7 +82,7 @@ class ProgramTest {
      * Tests adding exercises to the program and verifying the list of exercises.
      */
     @Test
-    public void testAddExercise() {
+     void testAddExercise() {
         program.addExercise(exercise1);
         program.addExercise(exercise2);
         ArrayList<Exercise> programExercise = program.getProgramExercises();
@@ -95,7 +95,7 @@ class ProgramTest {
      * Tests removing an exercise from the program and verifying the list of exercises.
      */
     @Test
-    public void testRemoveExercise() {
+     void testRemoveExercise() {
         program.addExercise(exercise1);
         program.addExercise(exercise2);
         program.removeExercise(exercise1);
@@ -109,7 +109,7 @@ class ProgramTest {
      * Tests setting the list of exercise names in the program.
      */
     @Test
-    public void testSetExerciseList(){
+     void testSetExerciseList(){
         program.setExerciseListNames(new String[]{exercise1.getName(), exercise2.getName()});
         assertEquals("Push up", program.getExerciseListNames()[0]);
         assertEquals("Squats", program.getExerciseListNames()[1]);

@@ -18,7 +18,7 @@ public class ExerciseViewGridManager {
 
     public static synchronized void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
-    protected static int MAX_INDEX = 4;
+    protected static int maxIndex = 4;
 
     /**
      * Creates a new Button with the specified exercise name as its label.
@@ -85,7 +85,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            updateGridIndex(MAX_INDEX);
+            updateGridIndex(maxIndex);
         }
     }
 
@@ -108,23 +108,23 @@ public class ExerciseViewGridManager {
      */
     public static void initializeExercisesFromDatabaseToGrid(ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) throws DatabaseException {
         try {
-            String[] ExerciseNames = listener.getExerciseNames();
-            for (String exercise : ExerciseNames) {
+            String[] exerciseNames = listener.getExerciseNames();
+            for (String exercise : exerciseNames) {
                 if (!Objects.equals(exercise, "FirstTest")) {
                     Button newExerciseButton = createNewExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                     exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex(MAX_INDEX);
+                    updateGridIndex(maxIndex);
                 }
             }
         } catch (DatabaseException e) {
             throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
-    private static void updateGridIndex(int max_index) {
+    private static void updateGridIndex(int maxIndex) {
         exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= max_index) {
+        if (exerciseCurrentColumnIndex >= maxIndex) {
             exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }

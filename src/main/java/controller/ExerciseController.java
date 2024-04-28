@@ -7,7 +7,9 @@ import model.database.ExerciseDatabase;
 import java.util.List;
 
 public class ExerciseController {
-    public ExerciseController() throws DatabaseException {}
+    public ExerciseController() throws DatabaseException {
+        //Public default constructor
+    }
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
 
 
@@ -18,7 +20,7 @@ public class ExerciseController {
      * @param description Description of the exercise
      * @param difficulty Difficulty of the exercise
      * @param muscles Muscles used by the exercise
-     * @param exerciseDetails
+     * @param exerciseDetails sets reps timer and has timer of an exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails) throws DatabaseException {
