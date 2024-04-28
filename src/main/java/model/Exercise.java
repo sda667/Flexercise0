@@ -118,7 +118,22 @@ public class Exercise {
     }
 
 
-   
+   public boolean getExerciseTimer(){
+        return exerciseDetails.hasTimer();
+   }
+
+
+    public int getExerciseTime(){
+        return exerciseDetails.getTime();
+    }
+
+    public int getExerciseSets(){
+        return exerciseDetails.getSets();
+    }
+
+    public int getExerciseReps(){
+        return exerciseDetails.getReps();
+    }
 
     public ExerciseDetails getExerciseDetails() {
         return exerciseDetails;

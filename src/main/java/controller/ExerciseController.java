@@ -1,6 +1,7 @@
 package controller;
 
 import model.Exercise;
+import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
 
 import java.util.List;
@@ -23,10 +24,10 @@ public class ExerciseController {
      * @param reps Repetitions needed to perform exercise if it isn't timed
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
-        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+    public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails) throws DatabaseException {
+        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles,exerciseDetails);
         ExerciseDatabase exerciseDB = new ExerciseDatabase();
-        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
+        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.getExerciseTimer(),exercise.getExerciseTime(), exercise.getExerciseSets(), exercise.getExerciseReps());
         return exercise;
     }
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
