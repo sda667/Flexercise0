@@ -21,6 +21,7 @@ public class ExerciseDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
     public ExerciseDatabase() throws DatabaseException {
+        //Public default constructor
     }
 
     /**
