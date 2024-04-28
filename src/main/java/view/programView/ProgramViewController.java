@@ -8,7 +8,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 import model.Exercise;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
@@ -187,7 +186,8 @@ public class ProgramViewController {
     public void updateSelectedExercisesList() {
         programExerciseListComboBox.setOnAction(event -> {
             String selectedItem = programExerciseListComboBox.getSelectionModel().getSelectedItem();
-            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");
+            if (selectedItem != null && !selectedItem.equals("null")){
+            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");}
         });
 
 
@@ -213,12 +213,12 @@ public class ProgramViewController {
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
-            if (exercise.getTime() == 0) {
+            if (exercise.getExerciseTime() == 0) {
                 exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
-                        exercise.getName(), exercise.getDescription(), exercise.getSets(), exercise.getReps() ));
-            } else if (exercise.getReps() == 0 && exercise.getSets() == 0) {
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseSets(), exercise.getExerciseReps() ));
+            } else if (exercise.getExerciseReps() == 0 && exercise.getExerciseSets()== 0) {
                 exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nTime: %d%n%n",
-                        exercise.getName(), exercise.getDescription(), exercise.getTime()));
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }
         sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());

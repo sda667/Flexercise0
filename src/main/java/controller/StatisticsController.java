@@ -1,11 +1,11 @@
 package controller;
-
-import model.Exercise;
 import model.database.ExerciseDatabase;
 import model.database.StatisticDatabase;
 
 public class StatisticsController {
-    public StatisticsController() throws DatabaseException {}
+    public StatisticsController() throws DatabaseException {
+        //Public default constructor
+    }
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
 
     private final StatisticDatabase statisticDatabase = new StatisticDatabase();

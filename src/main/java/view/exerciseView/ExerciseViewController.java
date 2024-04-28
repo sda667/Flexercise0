@@ -12,6 +12,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
 import model.Exercise;
+import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -21,7 +22,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
@@ -132,7 +132,8 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps, imagePath);
+            ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails,imagePath);
             exerciseResetDefaultMenu();
         }
     }
@@ -165,12 +166,13 @@ public class ExerciseViewController {
      */
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
+
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-
-        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", exerciseDetails);
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -184,7 +186,7 @@ public class ExerciseViewController {
             try {
                 filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
             } catch (DatabaseException e) {
-                throw new RuntimeException(e);
+                throw new IllegalArgumentException("Erreur lors du filtrage des muscles : " + e.getMessage(), e);
             }
         });
     }
@@ -197,7 +199,7 @@ public class ExerciseViewController {
     private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
-                .collect(Collectors.toList());
+                .toList();
         suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
     }
 
@@ -208,18 +210,14 @@ public class ExerciseViewController {
      */
     private void timerCheck() {
         timerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
+            if (Boolean.TRUE.equals(newValue)) {
                 setsTextField.setDisable(true);
                 repsTextField.setDisable(true);
-                if (timeTextField.isDisable()) {
-                    timeTextField.setDisable(false);
-                }
+                timeTextField.setDisable(false);
             } else {
                 timeTextField.setDisable(true);
-                if (setsTextField.isDisable() || repsTextField.isDisable()) {
-                    setsTextField.setDisable(false);
-                    repsTextField.setDisable(false);
-                }
+                setsTextField.setDisable(false);
+                repsTextField.setDisable(false);
             }
         });
     }
@@ -240,13 +238,13 @@ public class ExerciseViewController {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
-        timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
-        setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
-        repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
+        timerCheckbox.setSelected(lastExerciseSelected.getExerciseTimer());
+        setsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseSets()));
+        repsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseReps()));
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         exerciseDetailsLabel.setText("");
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         exerciseModifyButton.setVisible(false);
     }
     /**
@@ -254,7 +252,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, setsTextField, repsTextField, timerCheckbox, timeTextField);
         imagePath = "";
         exerciseModifyButton.setVisible(false);
