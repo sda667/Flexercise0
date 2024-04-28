@@ -109,7 +109,7 @@ public class ExerciseViewGridManager {
      * @param selectedExercise Exercise with the details to be shown
      */
     public static void showExerciseDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel, @NotNull Button exerciseModifyButton) {
-        if (selectedExercise.getTime() == 0) {
+        if (selectedExercise.getExerciseTime() == 0) {
             setExerciseNoTimerDetails(selectedExercise, exerciseDetailsLabel);
         } else {
             setExerciseTimerDetails(selectedExercise, exerciseDetailsLabel);
@@ -129,7 +129,7 @@ public class ExerciseViewGridManager {
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Time : " + selectedExercise.getTime() + " seconds")
+                "Time : " + selectedExercise.getExerciseTime() + " seconds")
         ;
     }
 
@@ -144,11 +144,9 @@ public class ExerciseViewGridManager {
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Sets : " + selectedExercise.getSets()+ "\n" +
-                "Reps : " + selectedExercise.getReps())
+                "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
+                "Reps : " + selectedExercise.getExerciseReps())
         ;
-        exerciseModifyButton.setVisible(true);
-        exerciseViewListener.lastExerciseSelected = selectedExercise;
     }
 
     /**
@@ -166,7 +164,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            updateGridIndex(maxIndex);
+            updateGridIndex(MAX_INDEX);
         }
     }
 
