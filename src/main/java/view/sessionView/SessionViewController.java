@@ -50,35 +50,6 @@ public class SessionViewController {
     private Timeline timeline;
     @FXML
     private Integer timeSeconds = 0;
-    @FXML
-    private Button changeMusicButton;
-
-    @FXML
-    private Button playPauseButton;
-    @FXML
-    private void handleChangeMusic() {
-        stopMusic();
-        playRandomMusic();
-    }
-    @FXML
-    private void handlePlayPause() {
-        if (isMusicPlaying) {
-            mediaPlayer.pause();
-            isMusicPlaying = false;
-            playPauseButton.setText("Play");
-        } else {
-            mediaPlayer.play();
-            isMusicPlaying = true;
-            playPauseButton.setText("Pause");
-        }
-    }
-
-    private void stopMusic() {
-        if (mediaPlayer != null) {
-            mediaPlayer.stop();
-            mediaPlayer.dispose();
-        }
-    }
 
     public Label sets;
     public Label reps;
@@ -88,13 +59,16 @@ public class SessionViewController {
     public Button startSessionButton;
     public Button sessionNextButton;
     public Button sessionEndButton;
-    private MediaPlayer mediaPlayer;
-    private boolean isMusicPlaying = false;
+    @FXML
+    public Button changeMusicButton;
+    @FXML
+    public Button playPauseButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
+    private final SessionViewMusic sessionViewMusic;
 
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
@@ -103,7 +77,9 @@ public class SessionViewController {
     public void setListener(SessionController listener) { this.listener = listener; }
 
     int currentExerciseIndex = 0;
-    public SessionViewController() {}
+    public SessionViewController() {
+        sessionViewMusic = new SessionViewMusic();
+    }
 
     /**
      * Change view to session menu
@@ -121,61 +97,12 @@ public class SessionViewController {
 
     }
     public void handlePreTimer(){
-        showMusicConfirmationDialog();
+        boolean visible = sessionViewMusic.showMusicConfirmationDialog();
+        if(visible){
+            changeMusicButton.setVisible(true);
+            playPauseButton.setVisible(true);
+        }
         startPreTimer();
-    }
-
-    private void showMusicConfirmationDialog() {
-        Alert alert = new Alert(AlertType.CONFIRMATION);
-        alert.setTitle("Music Confirmation");
-        alert.setHeaderText("Do you want to train with music?");
-
-        ButtonType buttonTypeYes = new ButtonType("Yes", ButtonData.YES);
-        ButtonType buttonTypeNo = new ButtonType("No", ButtonData.NO);
-
-        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
-
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == buttonTypeYes) {
-            // handle yes response
-            try {
-                File randomMusicFile = getRandomMusicFile();
-                if (randomMusicFile != null) {
-                    Media sound = new Media(randomMusicFile.toURI().toString());
-                    mediaPlayer = new MediaPlayer(sound);
-                    mediaPlayer.play();
-                    isMusicPlaying = true;
-                    playPauseButton.setText("Pause");
-                    changeMusicButton.setVisible(true);
-                    playPauseButton.setVisible(true);
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        } else {
-            alert.close();
-        }
-    }
-    private File getRandomMusicFile() {
-        File musicFolder = new File("src/main/resources/Music");
-        File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
-
-        if (musicFiles != null && musicFiles.length > 0) {
-            Random random = new Random();
-            return musicFiles[random.nextInt(musicFiles.length)];
-        }
-
-        return null;
-    }
-    private void playRandomMusic() {
-        File randomMusicFile = getRandomMusicFile();
-        if (randomMusicFile != null) {
-            Media sound = new Media(randomMusicFile.toURI().toString());
-            mediaPlayer = new MediaPlayer(sound);
-            mediaPlayer.play();
-            isMusicPlaying = true;
-            playPauseButton.setText("Pause");
-        }
     }
 
     private void startPreTimer() {
@@ -338,7 +265,7 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
-        stopMusic();
+        sessionViewMusic.stopMusic();
         changeMusicButton.setVisible(false);
         playPauseButton.setVisible(false);
     }
@@ -349,6 +276,20 @@ public class SessionViewController {
             handleStart();
         } catch (DatabaseException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public void handleChangeMusic() {
+        sessionViewMusic.handleChangeMusic();
+    }
+
+    public void handlePlayPause() {
+        boolean play = sessionViewMusic.handlePlayPause();
+        if(play){
+            playPauseButton.setText("Pause");
+        }
+        else{
+            playPauseButton.setText("Play");
         }
     }
 }
