@@ -10,6 +10,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Popup;
 import model.Exercise;
+import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -116,7 +117,8 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+            ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails);
             exerciseResetDefaultMenu();
         }
     }
@@ -155,7 +157,8 @@ public class ExerciseViewController {
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", exerciseDetails);
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -221,9 +224,9 @@ public class ExerciseViewController {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
-        timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
-        setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
-        repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
+        timerCheckbox.setSelected(lastExerciseSelected.getExerciseTimer());
+        setsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseSets()));
+        repsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseReps()));
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         exerciseDetailsLabel.setText("");
