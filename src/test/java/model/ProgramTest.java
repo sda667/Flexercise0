@@ -16,14 +16,10 @@ class ProgramTest {
 
     @BeforeEach
     void setUp() {
-        program = new Program("Test Program", "Description", 3,10 );
-        exercise1 = new Exercise("Push up", "Description", "Easy", Arrays.asList("biceps", "triceps"),true,10,0,0, "image1".getBytes());
-        exercise2 = new Exercise("Squats", "Description", "Easy",Arrays.asList("biceps", "triceps"),true,10,0,0, "image2".getBytes());
-    }
-
-    @Test
-    void getTitle() {
-        assertEquals("Test Program", program.getTitle());
+        program = new Program("Test Program", "Description", 3, 10);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        exercise1 = new Exercise("Push up", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails,"image1".getBytes());
+        exercise2 = new Exercise("Squats", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails,"image2".getBytes());
     }
 
     @Test

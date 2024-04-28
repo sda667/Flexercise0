@@ -11,10 +11,10 @@ import java.sql.Statement;
 import java.sql.ResultSet;
 import java.util.Arrays;
 
-public class ProgramDatabaseTest {
+class ProgramDatabaseTest {
     String url = "jdbc:sqlite:src/main/resources/database.db";
     @Test
-    public void testAddNewProgram() throws DatabaseException {
+     void testAddNewProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercice1"};
         db.addNewProgram("TestProgram", exercises, "Program for a test", 0,10);
@@ -26,7 +26,7 @@ public class ProgramDatabaseTest {
 
 
     @Test
-    public void testGetProgramExercises() throws DatabaseException {
+    void testGetProgramExercises() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Push ups", "Pause", "Curls", "Stop" };
         db.addNewProgram("TestProgram", exercises, "Test Description", 0,10);
@@ -49,7 +49,7 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testUpdateExistingProgram() throws DatabaseException {
+    void testUpdateExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ExistingProgram";
@@ -60,14 +60,14 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testUpdateNonExistingProgram() throws DatabaseException {
+    void testUpdateNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String name = "NonExistingProgram";
         db.updateProgram(name, new String[]{"Exercise 1"}, "New Description", 1,10);
         assertNull(db.getDescription(name));
     }
     @Test
-    public void testDeleteExistingProgram() throws DatabaseException {
+    void testDeleteExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String[] exercises = {"Exercise 1"};
         String name = "ProgramToDelete";
@@ -77,7 +77,7 @@ public class ProgramDatabaseTest {
     }
 
     @Test
-    public void testDeleteNonExistingProgram() throws DatabaseException {
+     void testDeleteNonExistingProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
         String name = "NonExistingProgramToDelete";
         db.deleteProgram(name);

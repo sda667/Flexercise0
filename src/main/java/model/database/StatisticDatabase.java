@@ -14,6 +14,7 @@ public class StatisticDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
     public StatisticDatabase() throws DatabaseException {
+        //Public default constructor
     }
 
 

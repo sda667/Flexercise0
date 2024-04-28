@@ -3,14 +3,14 @@ package controller;
 import model.*;
 import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
-import view.programView.ProgramViewController;
 
 
 public class ProgramController {
-    public ProgramController() throws DatabaseException {}
+    public ProgramController() throws DatabaseException {
+        //Public default constructor
+    }
     private final ProgramDatabase programDatabase = new ProgramDatabase();
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private ProgramViewController programViewController;
 
     /**
      * Function to save a program in database

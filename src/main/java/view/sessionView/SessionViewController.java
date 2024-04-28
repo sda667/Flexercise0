@@ -130,8 +130,8 @@ public class SessionViewController {
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             sets.setVisible(false);
             reps.setVisible(false);
-            if(currentExercise.hasTimer()) {
-                timeSeconds = currentExercise.getTime();
+            if(currentExercise.getExerciseTimer()) {
+                timeSeconds = currentExercise.getExerciseTime();
                 timeline = new Timeline();
                 timeline.setCycleCount(Timeline.INDEFINITE);
                 timeline.getKeyFrames().add(
@@ -152,8 +152,8 @@ public class SessionViewController {
                 currentExerciseNameDescription.setVisible(true);
                 currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
-                sets.setText("sets : " +  currentExercise.getSets());
-                reps.setText("reps : "+currentExercise.getReps());
+                sets.setText("sets : " +  currentExercise.getExerciseSets());
+                reps.setText("reps : "+currentExercise.getExerciseReps());
                 ExerciseFinishedButton.setVisible(true);
             }
             listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
