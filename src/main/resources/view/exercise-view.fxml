@@ -38,6 +38,8 @@
                 </items>
             </ComboBox>
 
+            <Button text="Download image" onAction="#loadImagePath"/>
+
             <HBox alignment="CENTER" spacing="10">
                 <Button text="Save" onAction="#saveExercise"/>
             </HBox>

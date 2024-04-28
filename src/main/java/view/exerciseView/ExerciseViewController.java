@@ -8,13 +8,16 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Popup;
+import javafx.stage.Stage;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -22,6 +25,7 @@ import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
+    private String imagePath;
     public TextField setsTextField;
     public TextField timeTextField;
     public TextField repsTextField;
@@ -38,15 +42,11 @@ public class ExerciseViewController {
     @FXML
     public Label exerciseDetailsLabel;
     @FXML
-    protected Label programExerciseListLabel;
-    @FXML
     protected GridPane exerciseGrid;
     @FXML
     public HBox exerciseMenu;
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
-    @FXML
-    protected ComboBox<String> programExerciseListComboBox;
     // VARIABLES
     public Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
@@ -117,7 +117,7 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps, imagePath);
             exerciseResetDefaultMenu();
         }
     }
@@ -150,12 +150,11 @@ public class ExerciseViewController {
      */
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
-
-        // Add a listener to the textProperty of workedMusclesTextField
         String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
+
         listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
         return Arrays.asList(listener.getAllMuscles());
     }
@@ -236,16 +235,18 @@ public class ExerciseViewController {
         exerciseModifyButton.setVisible(false);
     }
     /**
-     * Resets the menu to its default appearance
+     * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        imagePath = "";
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
         exerciseModifyButton.setVisible(false);
+        imagePath = "src/main/resources/images/default.png";
     }
     /**
      * Change view to exercise menu
@@ -258,6 +259,31 @@ public class ExerciseViewController {
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.exerciseResetDefaultMenu();
+    }
+
+    public void loadImagePath() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose exercise image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
+        );
+        File chosenFile = fileChooser.showOpenDialog(new Stage());
+        if (chosenFile == null){
+            imagePath = "src/main/resources/images/default.png";
+        } else {
+            imagePath = chosenFile.getAbsolutePath();
+        }
+
+
+
+    }
+
+    public void exerciseImageMissing(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Default image not found");
+        alert.setContentText("Couldn't load exercise image path");
+        alert.showAndWait();
     }
 }
 
