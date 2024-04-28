@@ -30,6 +30,8 @@ public class ExerciseViewController {
     public TextField timeTextField;
     public TextField repsTextField;
     @FXML
+    private HBox details;
+    @FXML
     protected TextField exerciseNameTextField;
     @FXML
     protected TextField exerciseWorkedMusclesTextField;
@@ -84,6 +86,13 @@ public class ExerciseViewController {
      */
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
+    }
+
+    /**
+     * Initialize the controller after its root element has been completely processed
+     */
+    public void initialize(){
+        details.visibleProperty().bind(exerciseDetailsLabel.textProperty().isNotEmpty());
     }
 
     /**
@@ -240,7 +249,7 @@ public class ExerciseViewController {
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
         exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, setsTextField, repsTextField, timerCheckbox, timeTextField);
         imagePath = "";
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
