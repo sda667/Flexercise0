@@ -1,7 +1,7 @@
 package view;
 
 import controller.DatabaseException;
-import view.exerciseview.ExerciseViewController;
+import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;

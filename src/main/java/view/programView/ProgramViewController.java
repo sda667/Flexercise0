@@ -10,7 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import model.Program;
-import view.exerciseview.ExerciseViewController;
+import view.exerciseView.ExerciseViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 

@@ -8,7 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.animation.Timeline;
 import model.database.ExerciseDatabase;
 import model.Program;
-import view.exerciseview.ExerciseViewController;
+import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
