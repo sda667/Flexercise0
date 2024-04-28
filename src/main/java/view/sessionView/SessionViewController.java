@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
@@ -38,6 +39,9 @@ public class SessionViewController {
 
     @FXML
     public Label pretimer;
+    @FXML
+    public Slider volumeSlider;
+    public Label volume;
     @FXML
     protected Label timerLabel;
     @FXML
@@ -97,10 +101,18 @@ public class SessionViewController {
 
     }
     public void handlePreTimer(){
+        volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (sessionViewMusic.mediaPlayer != null) {
+                sessionViewMusic.mediaPlayer.setVolume(newValue.doubleValue());
+            }
+        });
         boolean visible = sessionViewMusic.showMusicConfirmationDialog();
         if(visible){
             changeMusicButton.setVisible(true);
             playPauseButton.setVisible(true);
+            volumeSlider.setVisible(true);
+            volume.setText("Volume :");
+            volume.setVisible(true);
         }
         startPreTimer();
     }
@@ -268,6 +280,7 @@ public class SessionViewController {
         sessionViewMusic.stopMusic();
         changeMusicButton.setVisible(false);
         playPauseButton.setVisible(false);
+        volumeSlider.setVisible(false);
     }
 
     public void handleNextExercise(){

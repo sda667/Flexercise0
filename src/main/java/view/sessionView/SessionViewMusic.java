@@ -36,7 +36,7 @@ public class SessionViewMusic {
             mediaPlayer.dispose();
         }
     }
-    private MediaPlayer mediaPlayer;
+    MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
     boolean showMusicConfirmationDialog() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
