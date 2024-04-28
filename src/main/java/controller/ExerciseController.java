@@ -4,12 +4,9 @@ import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
 import view.exerciseView.ExerciseViewController;
-
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.SQLException;
 import java.util.List;
 
 public class ExerciseController {

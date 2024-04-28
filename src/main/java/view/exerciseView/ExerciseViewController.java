@@ -238,7 +238,7 @@ public class ExerciseViewController {
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         exerciseDetailsLabel.setText("");
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         exerciseModifyButton.setVisible(false);
     }
     /**
@@ -246,7 +246,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, setsTextField, repsTextField, timerCheckbox, timeTextField);
         imagePath = "";
         exerciseModifyButton.setVisible(false);

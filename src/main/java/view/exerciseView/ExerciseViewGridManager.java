@@ -20,7 +20,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
     public static ExerciseViewController exerciseViewListener;
-    protected static int MAX_INDEX = 4;
+    protected static int maxIndex = 4;
 
     /**
      * Set the listener for the exercise view controller
@@ -137,7 +137,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            updateGridIndex(MAX_INDEX);
+            updateGridIndex(maxIndex);
         }
     }
 
@@ -178,7 +178,7 @@ public class ExerciseViewGridManager {
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                     exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex(MAX_INDEX);
+                    updateGridIndex(maxIndex);
                 }
             }
         } catch (DatabaseException e) {

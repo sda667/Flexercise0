@@ -129,9 +129,9 @@ public class Exercise {
 
     public void setExerciseTime(int time){exerciseDetails.setTime(time);}
 
-    public void setExerciseSets(int sets){exerciseDetails.setTime(sets);}
+    public void setExerciseSets(int sets){exerciseDetails.setSets(sets);}
 
-    public void setExerciseReps(int reps){exerciseDetails.setTime(reps);}
+    public void setExerciseReps(int reps){exerciseDetails.setReps(reps);}
 
     public int getExerciseTime(){
         return exerciseDetails.getTime();

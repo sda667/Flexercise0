@@ -1,5 +1,4 @@
 package model;
-import java.util.ArrayList;
 
 /**
  * Class used to represent a program and all information related to it.
