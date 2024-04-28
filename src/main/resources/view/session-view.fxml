@@ -33,6 +33,11 @@
             <Label fx:id="sets"/>
             <Label fx:id="reps"/>
             <Label fx:id="timerPause" />
+            <Button fx:id="ExerciseFinishedButton" text="Exercise Finished ?" visible="false" prefHeight="50" prefWidth="200" onAction="#pauseTimerBetweenExercises" >
+                <font>
+                    <Font size="10"/>
+                </font>
+            </Button>
 
             <Region VBox.vgrow="ALWAYS" />
             <Region VBox.vgrow="ALWAYS" />

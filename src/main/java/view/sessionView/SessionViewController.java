@@ -3,23 +3,17 @@ package view.sessionView;
 import controller.DatabaseException;
 
 import controller.SessionController;
-import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
 import model.Exercise;
-import model.Program;
-import model.database.StatisticDatabase;
-import org.jetbrains.annotations.NotNull;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.Alert.AlertType;
 
 import java.util.*;
-import java.util.stream.Collectors;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -32,6 +26,8 @@ public class SessionViewController {
     @FXML
     public Label pretimer;
     @FXML
+    public Button ExerciseFinishedButton;
+    @FXML
     protected Label timerLabel;
     @FXML
     public Label currentExerciseNameDescription;
@@ -41,6 +37,8 @@ public class SessionViewController {
     public Label timerPause;
     @FXML
     private Timeline timeline;
+    @FXML
+    private Timeline pauseTimeline;
     @FXML
     private Integer timeSeconds = 0;
 
@@ -119,6 +117,7 @@ public class SessionViewController {
         }
         stopAndHidePretimer();
         timerLabel.setVisible(true);
+        ExerciseFinishedButton.setVisible(false);
         List<Exercise> exerciseList = new ArrayList<>();
         if (programViewController.lastProgramSelected == null) {
             return;
@@ -142,11 +141,7 @@ public class SessionViewController {
                             timeSeconds--;
                             updateTimer();
                             if (timeSeconds <= 0) {
-                                try {
-                                    handleExerciseEnd(exerciseList);
-                                } catch (DatabaseException ex) {
-                                    throw new RuntimeException(ex);
-                                }
+                                pauseTimerBetweenExercisesWithTimer(exerciseList);
                             }
                         })
                 );
@@ -161,6 +156,7 @@ public class SessionViewController {
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getSets());
                 reps.setText("reps : "+currentExercise.getReps());
+                ExerciseFinishedButton.setVisible(true);
             }
             listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
 
@@ -178,13 +174,19 @@ public class SessionViewController {
      * @throws DatabaseException if there is an issue with the exercise database
      */
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
-        if (currentExerciseIndex <  exerciseList.size()) {
+        if (currentExerciseIndex <  exerciseList.size()-1) {
+            System.out.print(currentExerciseIndex);
+            System.out.print(exerciseList.size());
+
+
             currentExerciseIndex++;
-            handlePause();
-            stopAndHidePause();
+            //handlePause();
+            //stopAndHidePause();
             handleStart();
         } else {
             timeline.stop();
+            currentExerciseNameLabel.setVisible(false);
+            currentExerciseNameDescription.setVisible(false);
         }
     }
     /**
@@ -223,6 +225,11 @@ public class SessionViewController {
         int seconds = timeSeconds % 60;
         timerLabel.setText(String.format("Timer : %02d", seconds));
     }
+    private void updatePauseTimer() {
+        int seconds = timeSeconds % 60;
+        timerPause.setText(String.format("Pause timer : %02d", seconds));
+    }
+
 
     public void handleStop() {
         if (timeline != null) {
@@ -250,4 +257,70 @@ public class SessionViewController {
             throw new RuntimeException(e);
         }
     }
+
+
+    public void pauseTimerBetweenExercises() {
+        int time = programViewController.lastProgramSelected.getPause();
+
+        // Show the pause timer label
+        timerPause.setVisible(true);
+
+        timeSeconds = time;
+        timeline = new Timeline();
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.getKeyFrames().add(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    timeSeconds--;
+                    updatePauseTimer();
+                    if (timeSeconds <= 0) {
+                        timeline.stop(); // Stop the timeline when the pause time is over
+                        timerPause.setVisible(false); // Hide the pause timer label
+
+                        // Schedule the alert to be shown after the animation or layout processing has completed
+                        Platform.runLater(() -> {
+                            // Alert the user that the pause time is over
+                            Alert alert = new Alert(AlertType.INFORMATION);
+                            alert.setTitle("Pause Time Over");
+                            alert.setHeaderText(null);
+                            alert.setContentText("Pause time is over. Proceed with the next exercise.");
+                            alert.showAndWait();
+
+                            // Proceed with the next exercise or any other action
+                        });
+                    }
+                })
+        );
+        timeline.playFromStart();
+    }
+
+    public void pauseTimerBetweenExercisesWithTimer(List<Exercise> exerciseList) {
+        int time = programViewController.lastProgramSelected.getPause();
+
+        // Show the pause timer label
+        timerLabel.setVisible(false);
+        timerPause.setVisible(true);
+
+        timeSeconds = time;
+        pauseTimeline = new Timeline();
+        pauseTimeline.setCycleCount(Timeline.INDEFINITE);
+        pauseTimeline.getKeyFrames().add(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    timeSeconds--;
+                    updatePauseTimer();
+                    if (timeSeconds <= 0) {
+                        pauseTimeline.stop(); // Stop the timeline when the pause time is over
+                        timerPause.setVisible(false); // Hide the pause timer label
+                        try {
+                            handleExerciseEnd(exerciseList);
+                        } catch (DatabaseException ex) {
+                            throw new RuntimeException(ex);
+                        }
+
+                    }
+                })
+        );
+        pauseTimeline.playFromStart();
+    }
+
+
 }
