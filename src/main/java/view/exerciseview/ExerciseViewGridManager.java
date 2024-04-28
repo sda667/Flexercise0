@@ -16,7 +16,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentRowIndex = 0;
     public static ExerciseViewController exerciseViewListener;
 
-    public synchronized static void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
+    public static synchronized void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
     protected static int MAX_INDEX = 4;
 
@@ -71,7 +71,7 @@ public class ExerciseViewGridManager {
      *
      * @param newExercise Exercise being added
      */
-    protected synchronized static void addExerciseToGrid(Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    protected static synchronized void addExerciseToGrid(Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = new Button(newExercise.getName());
             newExerciseButton.setPrefWidth(100);
@@ -92,7 +92,7 @@ public class ExerciseViewGridManager {
     /**
      * Reload exercise grid with all existing exercises
      */
-    protected synchronized static void updateExerciseGrid(GridPane exerciseGrid, ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
+    protected static synchronized void updateExerciseGrid(GridPane exerciseGrid, ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
