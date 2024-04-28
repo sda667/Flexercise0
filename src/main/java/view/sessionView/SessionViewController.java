@@ -8,6 +8,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
@@ -18,6 +20,7 @@ import org.jetbrains.annotations.NotNull;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
+import java.io.ByteArrayInputStream;
 import java.util.*;
 import java.util.stream.Collectors;
 import javafx.animation.KeyFrame;
@@ -31,6 +34,8 @@ public class SessionViewController {
 
     @FXML
     public Label pretimer;
+    @FXML
+    public VBox principalDisplay;
     @FXML
     protected Label timerLabel;
     @FXML
@@ -65,6 +70,7 @@ public class SessionViewController {
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
+    private ImageView imageViewExercice;
 
     /**
      * Set the listener for the session view controller
@@ -163,6 +169,11 @@ public class SessionViewController {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
+            Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
+            imageViewExercice = new ImageView(image);
+            imageViewExercice.setFitHeight(300);
+            imageViewExercice.setFitWidth(300);
+            principalDisplay.getChildren().addAll(imageViewExercice);
             sets.setVisible(false);
             reps.setVisible(false);
             if(currentExercise.hasTimer()) {
@@ -212,6 +223,7 @@ public class SessionViewController {
     private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
         if (currentExerciseIndex <  exerciseList.size()) {
             currentExerciseIndex++;
+            principalDisplay.getChildren().remove(imageViewExercice);
             handlePause();
             stopAndHidePause();
             handleStart();
@@ -277,6 +289,7 @@ public class SessionViewController {
     public void handleNextExercise(){
         try{
             currentExerciseIndex++;
+            principalDisplay.getChildren().remove(imageViewExercice);
             handleStart();
         } catch (DatabaseException e) {
             throw new RuntimeException(e);

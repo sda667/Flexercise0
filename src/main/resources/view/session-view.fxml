@@ -11,8 +11,8 @@
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController">
     <left>
         <StackPane styleClass="side-pane">
-            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false">
-                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_LEFT"/>
+            <ScrollPane  styleClass="side-pane" fx:id="sessionDetailsScrollPane" visible="false">
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER"/>
             </ScrollPane>
         </StackPane>
     </left>
@@ -21,29 +21,31 @@
             <padding>
                 <Insets top="10" right="10" bottom="10" left="10"/>
             </padding>
-            <Button fx:id="startSessionButton"  text="Start" prefHeight="50" prefWidth="200" onAction="#handlePreTimer"> <!-- onAction="#handlepreTimer" -->
+            <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#handlePreTimer"> <!-- onAction="#handlepreTimer" -->
                 <font>
                     <Font size="16"/>
                 </font>
             </Button>
-            <Label fx:id="pretimer" />
-            <Label fx:id="timerLabel"/>
-            <Label fx:id="currentExerciseNameLabel"/>
-            <Label fx:id="currentExerciseNameDescription" />
-            <Label fx:id="sets"/>
-            <Label fx:id="reps"/>
-            <Label fx:id="timerPause" />
+            <VBox fx:id="principalDisplay" alignment="CENTER">
+                <Label fx:id="pretimer" alignment="CENTER"/>
+                <Label fx:id="timerLabel" alignment="CENTER"/>
+                <Label fx:id="currentExerciseNameLabel" alignment="CENTER"/>
+                <Label fx:id="currentExerciseNameDescription" alignment="CENTER" />
+                <Label fx:id="sets" alignment="CENTER"/>
+                <Label fx:id="reps" alignment="CENTER"/>
+                <Label fx:id="timerPause" alignment="CENTER"/>
+            </VBox>
 
             <Region VBox.vgrow="ALWAYS" />
             <Region VBox.vgrow="ALWAYS" />
-            <HBox>
-                <Button fx:id="sessionNextButton" text="End" prefHeight="50" prefWidth="200" onAction="#handleStop">
+            <HBox spacing="50">
+                <Button styleClass="session-button" fx:id="sessionNextButton" text="End" onAction="#handleStop">
                     <font>
                         <Font size="16"/>
                     </font>
                 </Button>
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="sessionEndButton" text="Next" prefHeight="50" prefWidth="200" onAction="#handleNextExercise"/>
+                <Button styleClass="session-button" fx:id="sessionEndButton" text="Next" onAction="#handleNextExercise"/>
 
             </HBox>
         </VBox>
