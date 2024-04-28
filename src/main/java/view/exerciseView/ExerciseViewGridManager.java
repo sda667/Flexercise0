@@ -1,6 +1,5 @@
 package view.exerciseView;
 
-import com.almasb.fxgl.physics.SAT;
 import controller.DatabaseException;
 import controller.ExerciseController;
 import javafx.geometry.Pos;
@@ -21,10 +20,14 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
     public static ExerciseViewController exerciseViewListener;
+    protected static int MAX_INDEX = 4;
 
+    /**
+     * Set the listener for the exercise view controller
+     * @param listener ExerciseViewController
+     */
     public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
-    protected static int MAX_INDEX = 4;
 
     /**
      * Create a button for an exercise
@@ -98,9 +101,7 @@ public class ExerciseViewGridManager {
      * @param exerciseModifyButton Button to modify the exercise
      */
     private static void setButtonAction(@NotNull Button button, Exercise selectedExercise, Label exerciseDetailsLabel, Button exerciseModifyButton) {
-        button.setOnAction(e -> {
-            showExerciseDetails(selectedExercise, exerciseDetailsLabel, exerciseModifyButton);
-        });
+        button.setOnAction(e -> showExerciseDetails(selectedExercise, exerciseDetailsLabel, exerciseModifyButton));
     }
 
     /**

@@ -55,26 +55,60 @@ public class ProgramViewController {
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() { /* TODO document why this constructor is empty */ }
 
+    /**
+     * Initialize the program view controller
+     */
     public void initialize() {
         details.visibleProperty().bind(programDetailsLabel.textProperty().isNotEmpty());
     }
 
+    /**
+     * Post initialize the program view controller
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     @FXML
     public void postInitialize() throws DatabaseException {
         programViewGridManager.setListener(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }
+
+    /**
+     * Set the parent of the program view
+     * @param programRoot The parent of the program view
+     */
     public void setParent(Parent programRoot) {
         this.programRoot = programRoot;
     }
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-    public void setListener(ProgramController listener) { this.listener = listener; }
 
     /**
-     * Gather inputs and save program
+     * Set the listener of the program view controller
+     * @param exerciseViewController The exercise view controller
+     */
+    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
+
+    /**
+     * Set the listener of the program view controller
+     * @param sessionViewController The session view controller
+     */
+    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+
+    /**
+     * Set the listener of the program view controller
+     * @param statisticsViewController The statistics view controller
+     */
+    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the listener of the program view controller
+     * @param listener The listener of the program view controller
+     */
+    public void setListener(ProgramController listener) { this.listener = listener; }
+
+
+    /**
+     * Set the last program selected
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     @FXML
     protected void saveProgram() throws DatabaseException {
@@ -94,6 +128,7 @@ public class ProgramViewController {
     /**
      * Modify an already existing program by deleting it and creating a new one
      * with prefilled fields from the previous one
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void modifyProgram() throws DatabaseException {
         programNameTextField.setText(lastProgramSelected.getTitle());
@@ -117,6 +152,7 @@ public class ProgramViewController {
 
     /**
      * Change view to program menu
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void showProgramMenu() throws DatabaseException {
         this.initializeComboBox();
@@ -137,7 +173,6 @@ public class ProgramViewController {
     /**
      * Adds a new program to the list of programs and updates the UI grid accordingly
      * and also resets the program fields of the menu after adding the program.
-     *
      * @param currentProgram The program to be added.
      */
     @FXML
@@ -160,6 +195,7 @@ public class ProgramViewController {
     }
     /**
      * intialize the add ExceriseListComboBox from the database
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void initializeComboBox() throws DatabaseException {
         programExerciseListComboBox.getItems().clear();
@@ -170,6 +206,7 @@ public class ProgramViewController {
 
     /**
      * Generates a session from a selected program and changes to the session menu
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void generateSession() throws DatabaseException {
         StringBuilder exerciseListInfo = new StringBuilder();
