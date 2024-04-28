@@ -218,9 +218,7 @@ public class SessionViewController {
         );
         pauseTimeLine.play();
     }
-    public void stopAndHidePause() {
-        timerPause.setVisible(false);
-    }
+
     private void updateTimer() {
         int seconds = timeSeconds % 60;
         timerLabel.setText(String.format("Timer : %02d", seconds));
