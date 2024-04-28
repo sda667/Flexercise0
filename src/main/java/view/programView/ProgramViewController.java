@@ -144,7 +144,8 @@ public class ProgramViewController {
     public void updateSelectedExercisesList() {
         programExerciseListComboBox.setOnAction(event -> {
             String selectedItem = programExerciseListComboBox.getSelectionModel().getSelectedItem();
-            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");
+            if (selectedItem != null && !selectedItem.equals("null")){
+            programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");}
         });
 
 

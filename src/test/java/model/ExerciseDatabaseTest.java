@@ -13,12 +13,12 @@ import java.sql.ResultSet;
 import java.util.Arrays;
 
 
-public class ExerciseDatabaseTest {
+class ExerciseDatabaseTest {
 
     String url = "jdbc:sqlite:src/main/resources/database.db";
 
     @Test
-    public void testAddNewExercise() throws DatabaseException {
+    void testAddNewExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
@@ -30,7 +30,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testUpdateExercise() throws DatabaseException {
+    void testUpdateExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
@@ -43,7 +43,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testDeleteExercise() throws DatabaseException {
+    void testDeleteExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         app.deleteExercise("TestExercise");
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
@@ -52,7 +52,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testGetExerciseDescription() throws DatabaseException {
+    void testGetExerciseDescription() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
@@ -63,7 +63,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testGetExerciseMuscles() throws DatabaseException {
+    void testGetExerciseMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
