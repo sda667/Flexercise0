@@ -30,7 +30,7 @@ public class SessionViewController {
     @FXML
     public VBox principalDisplay;
     @FXML
-    public Button ExerciseFinishedButton;
+    public Button exerciseFinishedButton;
     @FXML
     protected Label timerLabel;
     @FXML
@@ -152,7 +152,7 @@ public class SessionViewController {
         }
         stopAndHidePretimer();
         timerLabel.setVisible(true);
-        ExerciseFinishedButton.setVisible(false);
+        exerciseFinishedButton.setVisible(false);
         List<Exercise> exerciseList = new ArrayList<>();
         if (programViewController.lastProgramSelected == null) {
             return;
@@ -192,11 +192,11 @@ public class SessionViewController {
                 reps.setVisible(true);
                 currentExerciseNameLabel.setVisible(true);
                 currentExerciseNameDescription.setVisible(true);
-                currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
+                currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
                 sets.setText("sets : " +  currentExercise.getExerciseSets());
                 reps.setText("reps : "+currentExercise.getExerciseReps());
-                ExerciseFinishedButton.setVisible(true);
+                exerciseFinishedButton.setVisible(true);
             }
             listener.updateStatistics(currentExercise.getName(),currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
 
@@ -264,7 +264,8 @@ public class SessionViewController {
     public void handleNextExercise() {
         try {
             currentExerciseIndex++;
-            if (currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length ) {
+            int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
+            if (currentExerciseIndex < exerciseListLength) {
                 principalDisplay.getChildren().remove(imageViewExercice);
                 handleStart();
             } else {
@@ -273,6 +274,13 @@ public class SessionViewController {
                 alert.setHeaderText(null);
                 alert.setContentText("You have completed the program");
                 alert.showAndWait();
+
+                exerciseFinishedButton.setVisible(false);
+                currentExerciseNameLabel.setVisible(false);
+                currentExerciseNameDescription.setVisible(false);
+                sets.setVisible(false);
+                reps.setVisible(false);
+                principalDisplay.getChildren().remove(imageViewExercice);
             }
         } catch (DatabaseException e) {
             throw new RuntimeException(e);
@@ -282,7 +290,6 @@ public class SessionViewController {
 
     public void pauseTimerBetweenExercises() {
         int time = programViewController.lastProgramSelected.getPause();
-
         timerPause.setVisible(true);
 
         timeSeconds = time;
@@ -293,6 +300,9 @@ public class SessionViewController {
                     timeSeconds--;
                     updatePauseTimer();
                     if (timeSeconds <= 0) {
+                        if(currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length - 1){
+                            System.out.println(currentExerciseIndex);
+                            System.out.println(programViewController.lastProgramSelected.getExerciseListNames().length);
                         timeline.stop();
                         timerPause.setVisible(false);
 
@@ -303,6 +313,23 @@ public class SessionViewController {
                             alert.setContentText("Pause time is over. Proceed with the next exercise.");
                             alert.showAndWait();
                         });
+                    }else{
+                            timeline.stop();
+                            timerPause.setVisible(false);
+                            Platform.runLater(() -> {
+                            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                            alert.setTitle("Program finished");
+                            alert.setHeaderText(null);
+                            alert.setContentText("You have completed the program");
+                            alert.showAndWait();
+                            });
+                            exerciseFinishedButton.setVisible(false);
+                            currentExerciseNameLabel.setVisible(false);
+                            currentExerciseNameDescription.setVisible(false);
+                            sets.setVisible(false);
+                            reps.setVisible(false);
+                            principalDisplay.getChildren().remove(imageViewExercice);
+                        }
                     }
                 })
         );
@@ -329,12 +356,9 @@ public class SessionViewController {
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);
                         }
-
                     }
                 })
         );
         pauseTimeline.playFromStart();
     }
-
-
 }
