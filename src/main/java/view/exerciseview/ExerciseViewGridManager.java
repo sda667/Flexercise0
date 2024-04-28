@@ -14,7 +14,7 @@ public class ExerciseViewGridManager {
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
-    public static ExerciseViewController exerciseViewListener;
+    public  ExerciseViewController exerciseViewListener;
 
     public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 

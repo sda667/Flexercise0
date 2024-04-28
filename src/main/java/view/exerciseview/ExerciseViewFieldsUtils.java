@@ -34,7 +34,7 @@ public class ExerciseViewFieldsUtils {
     /**
      * Reset all previous inputs for a clean interface in the exercise menu
      */
-    public static void resetExerciseFields(TextField exerciseNameTextField, TextField exerciseWorkedMusclesTextField, List<String> muscles, TextArea exerciseDescriptionTextArea, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, TextField setsTextField, TextField repsTextField, CheckBox timerCheckbox, TextField timeTextField) {
+    public static void resetExerciseFields(TextField exerciseNameTextField, TextField exerciseWorkedMusclesTextField, List<String> muscles, TextArea exerciseDescriptionTextArea, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, String musclesUsed, TextField setsTextField, TextField repsTextField, CheckBox timerCheckbox, TextField timeTextField) {
         ViewUtils.resetField(exerciseNameTextField);
         exerciseWorkedMusclesTextField.clear();
         exerciseWorkedMusclesTextField.setStyle("");
