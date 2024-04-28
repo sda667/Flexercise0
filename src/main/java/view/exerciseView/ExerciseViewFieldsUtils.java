@@ -7,14 +7,21 @@ import view.ViewUtils;
 import java.util.List;
 
 public class ExerciseViewFieldsUtils {
+
     // Private constructor to prevent instantiation
     private ExerciseViewFieldsUtils() {
         throw new IllegalStateException("Utility class");
     }
     /**
      * Checks if all fields for new exercise creation are filled
-     *
-     * @return true if any field is empty, false otherwise
+     * @param exerciseNameTextField TextField
+     * @param exerciseDescriptionTextArea TextArea
+     * @param exerciseDifficultyComboBox ComboBox
+     * @param timerCheckbox CheckBox
+     * @param timeTextField TextField
+     * @param setsTextField TextField
+     * @param repsTextField TextField
+     * @return boolean
      */
     @FXML
     public static boolean isAnyExerciseFieldEmpty(TextField exerciseNameTextField, TextArea exerciseDescriptionTextArea, ComboBox<String> exerciseDifficultyComboBox, CheckBox timerCheckbox, TextField timeTextField, TextField setsTextField, TextField repsTextField) {
@@ -31,8 +38,19 @@ public class ExerciseViewFieldsUtils {
 
         return isAnyFieldEmpty;
     }
+
     /**
      * Reset all previous inputs for a clean interface in the exercise menu
+     * @param exerciseNameTextField TextField
+     * @param exerciseWorkedMusclesTextField TextField
+     * @param muscles List
+     * @param exerciseDescriptionTextArea TextArea
+     * @param exerciseDifficultyComboBox ComboBox
+     * @param exerciseMusclesSelected Label
+     * @param setsTextField TextField
+     * @param repsTextField TextField
+     * @param timerCheckbox CheckBox
+     * @param timeTextField TextField
      */
     public static void resetExerciseFields(TextField exerciseNameTextField, TextField exerciseWorkedMusclesTextField, List<String> muscles, TextArea exerciseDescriptionTextArea, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, TextField setsTextField, TextField repsTextField, CheckBox timerCheckbox, TextField timeTextField) {
         ViewUtils.resetField(exerciseNameTextField);

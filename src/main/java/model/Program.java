@@ -12,7 +12,6 @@ public class Program {
     private int difficulty;
     private String[] exerciseListNames;
     private final int pause;
-    private final ArrayList<Exercise> programExercises;
 
     /**
      * Program constructor
@@ -25,7 +24,6 @@ public class Program {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.programExercises = new ArrayList<>();
         this.pause = pause;
     }
 
@@ -84,24 +82,6 @@ public class Program {
 
 
     /**
-     * Add an exercise to the list of exercises in the program
-     * @param exercise exercise to be added
-     */
-    public void addExercise(Exercise exercise) {
-        this.programExercises.add(exercise);
-    }
-
-
-    /**
-     * Remove an exercise from the list of exercises in the program
-     * @param exercise exercise to be removed
-     */
-    public void removeExercise(Exercise exercise) {
-        this.programExercises.remove(exercise);
-    }
-
-
-    /**
      * Setter for exerciseListNames variable
      * @param exerciseListNames string array of names of exercises in the program
      */
@@ -127,12 +107,4 @@ public class Program {
         return pause;
     }
 
-
-    /**
-     * Getter for programExercises variable
-     * @return ArrayList with all the Exercises in the program
-     */
-    public ArrayList<Exercise> getProgramExercises() {
-        return programExercises;
-    }
 }

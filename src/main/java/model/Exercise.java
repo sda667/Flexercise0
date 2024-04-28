@@ -14,7 +14,7 @@ public class Exercise {
     private String difficulty;
     private final List<String> muscles;
     private ExerciseDetails exerciseDetails;
-
+    private byte[] image;
 
     /**
      * Exercise constructor
@@ -25,12 +25,13 @@ public class Exercise {
      * @param exerciseDetails sets reps timer and has timer of an exercise
      *
      */
-    public Exercise(String name, String description, String difficulty, List<String> muscles,ExerciseDetails exerciseDetails){
+    public Exercise(String name, String description, String difficulty, List<String> muscles,ExerciseDetails exerciseDetails, byte[] image){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
         this.muscles = muscles != null ? muscles : new ArrayList<>();
         this.exerciseDetails = exerciseDetails;
+        this.image = image;
         }
 
 
@@ -122,6 +123,7 @@ public class Exercise {
         return exerciseDetails.hasTimer();
    }
 
+
    public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
 
@@ -144,7 +146,13 @@ public class Exercise {
     }
 
     public ExerciseDetails getExerciseDetails() {
-        return exerciseDetails;
+        return exerciseDetails;}
+    /**
+     * Getter for image variable
+     * @return the image
+     */
+    public byte[] getImage() {
+        return image;
     }
 
     public void setExerciseDetails(ExerciseDetails exerciseDetails) {

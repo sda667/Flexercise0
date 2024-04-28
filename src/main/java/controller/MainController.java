@@ -64,6 +64,8 @@ public class MainController extends Application implements MainDisplayController
         ProgramViewController programViewController = programFxmlLoader.getController();
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
+
+        exerciseController.setExerciseViewController(exerciseViewController);
         // SETTING THE LISTENERS
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);

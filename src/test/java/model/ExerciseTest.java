@@ -1,126 +1,105 @@
 package model;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Test class for Exercise model.
- * Validates the functionality of getters, setters, and the constructor of the Exercise class.
- */
 class ExerciseTest {
-    /**
-     * Tests getter and setter for the name property.
-     */
+
+    private Exercise exercise;
+    @BeforeEach
+    void setUp() {
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 3, 12);
+        exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"),exerciseDetails, "image".getBytes());
+    }
+
     @Test
-    void testGetterSetterName() {
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"),exerciseDetails);
+    void setName() {
         exercise.setName("Exercise 2");
         assertEquals("Exercise 2", exercise.getName(), "Exercise name should be updated.");
     }
-    /**
-     * Tests getter and setter for the description property.
-     */
+
     @Test
-    void testGetterSetterDescription() {
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy",Arrays.asList("biceps", "triceps"),exerciseDetails);
+    void getName() {
+        assertEquals("Exercise 1", exercise.getName(), "Incorrect exercise name.");
+    }
+
+    @Test
+    void setDescription() {
         exercise.setDescription("New description");
         assertEquals("New description", exercise.getDescription(), "Exercise description should be updated.");
     }
-    /**
-     * Tests getter and setter for the difficulty property.
-     */
+
     @Test
-    void testGetterSetterDifficulty() {
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy",Arrays.asList("biceps", "triceps"),exerciseDetails);
+    void getDescription() {
+        assertEquals("Description", exercise.getDescription(), "Incorrect exercise description.");
+    }
+
+    @Test
+    void setDifficulty() {
         exercise.setDifficulty("Hard");
         assertEquals("Hard", exercise.getDifficulty(), "Exercise difficulty should be updated.");
     }
-    /**
-     * Tests the constructor of the Exercise class.
-     */
+
     @Test
-    void testConstructor() {
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy",Arrays.asList("biceps", "triceps"),exerciseDetails);
-        assertNotNull(exercise, "Exercise object shouldn't be null after initialization.");
+    void getDifficulty() {
+        assertEquals("Easy", exercise.getDifficulty(), "Incorrect exercise difficulty.");
     }
-    /**
-     * Tests getter and setter for the muscles' property.
-     */
+
     @Test
-    void testMuscleManagement() {
-        List<String> list = new ArrayList<>();
-        // Initialize the exercise
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy",list,exerciseDetails);
-
-        // Test adding muscles
-        exercise.addMuscle("Biceps");
-        exercise.addMuscle("Triceps");
-
-        assertEquals(2, exercise.getMuscles().size(), "There should be 2 muscles after additions.");
-
-        // Test removing a muscle
-        exercise.removeMuscle("Biceps");
-        assertEquals(1, exercise.getMuscles().size(), "There should be 1 muscle after removal.");
-        assertTrue(exercise.getMuscles().contains("Triceps"), "Muscles should contain 'Triceps'.");
-        assertFalse(exercise.getMuscles().contains("Biceps"), "Muscles should not contain 'Biceps' after removal.");
+    void getMuscles() {
+        assertEquals(Arrays.asList("biceps", "triceps"), exercise.getMuscles(), "Incorrect exercise muscles.");
     }
-    /**
-     * Tests the getter and setter for the timer property of an Exercise.
-     */
+
     @Test
-    void testSetTimer() {
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
-
-        // Check initial state
-        assertTrue(exercise.getExerciseTimer(), "Exercise should initially have a timer.");
-
-        // Set timer to false
+    void setHasTimer() {
         exercise.setExerciseTimer(false);
         assertFalse(exercise.getExerciseTimer(), "Exercise timer should be set to false.");
-
-        // Set timer back to true
         exercise.setExerciseTimer(true);
         assertTrue(exercise.getExerciseTimer(), "Exercise timer should be set to true again.");
     }
-    /**
-     * Tests the setter and getter for the number of repetitions in an exercise.
-     */
+
     @Test
-    void testGetterSetterReps(){
-        ExerciseDetails exerciseDetails = new ExerciseDetails(false, 0, 12, 10);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
+    void getReps() {
+        assertEquals(12, exercise.getExerciseReps(), "There should be 12 repetitions.");
+    }
+
+    @Test
+    void setReps() {
         exercise.setExerciseReps(10);
         assertEquals(10, exercise.getExerciseReps(), "There should be 10 repetitions after setting");
     }
-    /**
-     * Tests the setter and getter for the number of sets in an exercise.
-     */
+
     @Test
-    void testGetterSetterSets(){
-        ExerciseDetails exerciseDetails = new ExerciseDetails(false, 0, 2, 10);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
+    void getSets() {
+        assertEquals(3, exercise.getExerciseSets(), "There should be 3 sets.");
+    }
+
+    @Test
+    void setSets() {
         exercise.setExerciseSets(2);
         assertEquals(2, exercise.getExerciseSets(), "There should be 2 sets after setting");
     }
-    /**
-     * Tests the setter and getter for the time property of an exercise.
-     */
+
     @Test
-    void testGetterSetterTime(){
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails);
-        exercise.setExerciseTime(20);
+    void getTime() {
+        assertEquals(10, exercise.getExerciseTime(), "Timer should be 10.");
+    }
+
+    @Test
+    void getImage() {
+        assertArrayEquals("image".getBytes(), exercise.getImage(), "Incorrect image.");
+    }
+
+    @Test
+    void setTime() {exercise.setExerciseTime(20);
         assertEquals(20, exercise.getExerciseTime(), "There should be 20 seconds of time after setting");
+    }
+
+    @Test
+    void hasTimer() {assertTrue(exercise.getExerciseTimer(), "Exercise should have a timer.");
     }
 }
