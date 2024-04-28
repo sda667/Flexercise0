@@ -19,6 +19,7 @@ public class ProgramDatabase {
     private final Connection connection = DatabaseManager.getInstance().getConnection();
 
     public ProgramDatabase() throws DatabaseException {
+        //Public default constructor
     }
 
 

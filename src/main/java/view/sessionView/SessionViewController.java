@@ -3,23 +3,15 @@ package view.sessionView;
 import controller.DatabaseException;
 
 import controller.SessionController;
-import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
 import model.Exercise;
-import model.Program;
-import model.database.StatisticDatabase;
-import org.jetbrains.annotations.NotNull;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 
 import java.util.*;
-import java.util.stream.Collectors;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -76,8 +68,6 @@ public class SessionViewController {
         programViewController.programMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionMenu.setVisible(true);
-//        exerciseViewController.newExercisePane.setVisible(false);
-//        programViewController.newProgramPane.setVisible(false);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
 
@@ -133,8 +123,8 @@ public class SessionViewController {
             currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
             sets.setVisible(false);
             reps.setVisible(false);
-            if(currentExercise.hasTimer()) {
-                timeSeconds = currentExercise.getTime();
+            if(currentExercise.getExerciseTimer()) {
+                timeSeconds = currentExercise.getExerciseTime();
                 timeline = new Timeline();
                 timeline.setCycleCount(Timeline.INDEFINITE);
                 timeline.getKeyFrames().add(
@@ -159,10 +149,10 @@ public class SessionViewController {
                 currentExerciseNameDescription.setVisible(true);
                 currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
                 currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
-                sets.setText("sets : " +  currentExercise.getSets());
-                reps.setText("reps : "+currentExercise.getReps());
+                sets.setText("sets : " +  currentExercise.getExerciseSets());
+                reps.setText("reps : "+currentExercise.getExerciseReps());
             }
-            listener.updateStatistics(currentExercise.getName(),currentExercise.getSets(), currentExercise.getReps(), currentExercise.getTime());
+            listener.updateStatistics(currentExercise.getName(),currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
 
         }
     }
@@ -200,7 +190,7 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         Timeline pauseTimeLine = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    int remainingTime = Integer.parseInt(timerPause.getText().replaceAll("[^0-9]", ""));
+                    int remainingTime = Integer.parseInt(timerPause.getText().replaceAll("\\D", ""));
                     remainingTime--;
                     timerPause.setText("Pause : " + remainingTime);
                     if (remainingTime == 0) {

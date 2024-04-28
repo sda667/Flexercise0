@@ -6,7 +6,9 @@ import model.database.StatisticDatabase;
 
 
 public class SessionController {
-    public SessionController() throws DatabaseException {}
+    public SessionController() throws DatabaseException {
+        //Public default constructor
+    }
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     private final StatisticDatabase statisticDatabase = new StatisticDatabase();
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
