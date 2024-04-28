@@ -18,6 +18,8 @@ import view.statisticsView.StatisticsViewController;
 public class ProgramViewController {
     //JavaFX ELEMENTS
     @FXML
+    private HBox details;
+    @FXML
     protected TextField programNameTextField;
     @FXML
     protected TextArea programDescriptionTextArea;
@@ -52,6 +54,11 @@ public class ProgramViewController {
     protected StatisticsViewController statisticsViewController;
     public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() { /* TODO document why this constructor is empty */ }
+
+    public void initialize() {
+        details.visibleProperty().bind(programDetailsLabel.textProperty().isNotEmpty());
+    }
+
     @FXML
     public void postInitialize() throws DatabaseException {
         programViewGridManager.setListener(this);
