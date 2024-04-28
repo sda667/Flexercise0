@@ -10,12 +10,14 @@ public class ViewUtils {
      * @param field The field who check
      * @return True if empty
      */
+    public static final String BORDER_COLOR_RED = "-fx-border-color: red;";
+    public static final String BORDER_COLOR_LIGHTGREEN = "-fx-border-color: lightgreen;";
     public static boolean isFieldEmpty(TextInputControl field) {
         if (field.getText().isEmpty()) {
-            field.setStyle("-fx-border-color: red;");
+            field.setStyle(BORDER_COLOR_RED);
             return true;
         } else {
-            field.setStyle("-fx-border-color: lightgreen;");
+            field.setStyle(BORDER_COLOR_LIGHTGREEN);
             return false;
         }
 
@@ -28,13 +30,13 @@ public class ViewUtils {
      */
     public static boolean isComboEmpty(ComboBox<String> box) {
         if (box.getValue() == null || box.getValue().isEmpty()) {
-            box.setStyle("-fx-border-color: red;");
+            box.setStyle(BORDER_COLOR_RED);
             return true;
         } else {
             try {
-                box.setStyle("-fx-border-color: lightgreen;");
+                box.setStyle(BORDER_COLOR_LIGHTGREEN);
             } catch (NumberFormatException e) {
-                box.setStyle("-fx-border-color: red;");
+                box.setStyle(BORDER_COLOR_RED);
                 return true;
             }
         }
@@ -43,10 +45,10 @@ public class ViewUtils {
 
     public static boolean isLabelEmpty(Label label, ComboBox<String> box) {
         if (label.getText().isEmpty()) {
-            box.setStyle("-fx-border-color: red;");
+            box.setStyle(BORDER_COLOR_RED);
             return true;
         } else {
-            box.setStyle("-fx-border-color: lightgreen;");
+            box.setStyle(BORDER_COLOR_LIGHTGREEN);
         }
 
         return false;

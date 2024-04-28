@@ -109,17 +109,44 @@ public class ExerciseViewGridManager {
      * @param selectedExercise Exercise with the details to be shown
      */
     public static void showExerciseDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel, @NotNull Button exerciseModifyButton) {
-        exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
-                "Description : " + selectedExercise.getDescription() + "\n" +
-                "Muscles : " + selectedExercise.getMuscles() + "\n" +
-                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Timer : " + selectedExercise.hasTimer()+ "\n" +
-                "Time : " + selectedExercise.getTime()+ "\n" +
-                "Sets : " + selectedExercise.getSets()+ "\n" +
-                "Reps : " + selectedExercise.getReps())
-        ;
+        if (selectedExercise.getExerciseTime() == 0) {
+            setExerciseNoTimerDetails(selectedExercise, exerciseDetailsLabel);
+        } else {
+            setExerciseTimerDetails(selectedExercise, exerciseDetailsLabel);
+        }
         exerciseModifyButton.setVisible(true);
         exerciseViewListener.lastExerciseSelected = selectedExercise;
+    }
+
+    /**
+     * Set the details of an exercise with a timer
+     * @param selectedExercise Exercise with the details to be shown
+     * @param exerciseDetailsLabel Label to display the details of the exercise
+     */
+    private static void setExerciseTimerDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel) {
+        String muscles = String.join(", ", selectedExercise.getMuscles()).replace("[", "").replace("]", "");
+        exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
+                "Description : " + selectedExercise.getDescription() + "\n" +
+                "Muscles : " + muscles + "\n" +
+                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
+                "Time : " + selectedExercise.getExerciseTime() + " seconds")
+        ;
+    }
+
+    /**
+     * Set the details of an exercise without a timer
+     * @param selectedExercise Exercise with the details to be shown
+     * @param exerciseDetailsLabel Label to display the details of the exercise
+     */
+    private static void setExerciseNoTimerDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel) {
+        String muscles = String.join(", ", selectedExercise.getMuscles()).replace("[", "").replace("]", "");
+        exerciseDetailsLabel.setText("Name : " + selectedExercise.getName() + "\n" +
+                "Description : " + selectedExercise.getDescription() + "\n" +
+                "Muscles : " + muscles + "\n" +
+                "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
+                "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
+                "Reps : " + selectedExercise.getExerciseReps())
+        ;
     }
 
     /**
@@ -127,7 +154,7 @@ public class ExerciseViewGridManager {
      *
      * @param newExercise Exercise being added
      */
-    protected static void addExerciseToGrid(ExerciseController listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    protected static synchronized void addExerciseToGrid(ExerciseController listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = createExerciseButton(newExercise.getName(),listener, exerciseDetailsLabel, exerciseModifyButton);
 
@@ -149,7 +176,7 @@ public class ExerciseViewGridManager {
      * @param exerciseModifyButton Button
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    protected void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
+    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
@@ -171,8 +198,8 @@ public class ExerciseViewGridManager {
      */
     public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) throws DatabaseException {
         try {
-            String[] ExerciseNames = listener.getExerciseNames();
-            for (String exercise : ExerciseNames) {
+            String[] exerciseNames = listener.getExerciseNames();
+            for (String exercise : exerciseNames) {
                 if (!Objects.equals(exercise, "FirstTest")) {
                     Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
@@ -188,11 +215,11 @@ public class ExerciseViewGridManager {
 
     /**
      * Update the current column and row indices for the grid
-     * @param max_index Maximum index
+     * @param maxIndex Maximum index
      */
-    private static void updateGridIndex(int max_index) {
+    private static void updateGridIndex(int maxIndex) {
         exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= max_index) {
+        if (exerciseCurrentColumnIndex >= maxIndex) {
             exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }

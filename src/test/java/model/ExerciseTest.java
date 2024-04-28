@@ -12,7 +12,8 @@ class ExerciseTest {
     private Exercise exercise;
     @BeforeEach
     void setUp() {
-        exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"),true,10,3,12, "image".getBytes());
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 3, 12);
+        exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"),exerciseDetails, "image".getBytes());
     }
 
     @Test
@@ -55,37 +56,37 @@ class ExerciseTest {
 
     @Test
     void setHasTimer() {
-        exercise.setHasTimer(false);
-        assertFalse(exercise.hasTimer(), "Exercise timer should be set to false.");
-        exercise.setHasTimer(true);
-        assertTrue(exercise.hasTimer(), "Exercise timer should be set to true again.");
+        exercise.setExerciseTimer(false);
+        assertFalse(exercise.getExerciseTimer(), "Exercise timer should be set to false.");
+        exercise.setExerciseTimer(true);
+        assertTrue(exercise.getExerciseTimer(), "Exercise timer should be set to true again.");
     }
 
     @Test
     void getReps() {
-        assertEquals(12, exercise.getReps(), "There should be 12 repetitions.");
+        assertEquals(12, exercise.getExerciseReps(), "There should be 12 repetitions.");
     }
 
     @Test
     void setReps() {
-        exercise.setReps(10);
-        assertEquals(10, exercise.getReps(), "There should be 10 repetitions after update.");
+        exercise.setExerciseReps(10);
+        assertEquals(10, exercise.getExerciseReps(), "There should be 10 repetitions after setting");
     }
 
     @Test
     void getSets() {
-        assertEquals(3, exercise.getSets(), "There should be 3 sets.");
+        assertEquals(3, exercise.getExerciseSets(), "There should be 3 sets.");
     }
 
     @Test
     void setSets() {
-        exercise.setSets(2);
-        assertEquals(2, exercise.getSets(), "There should be 2 sets after update.");
+        exercise.setExerciseSets(2);
+        assertEquals(2, exercise.getExerciseSets(), "There should be 2 sets after setting");
     }
 
     @Test
     void getTime() {
-        assertEquals(10, exercise.getTime(), "Timer should be 10.");
+        assertEquals(10, exercise.getExerciseTime(), "Timer should be 10.");
     }
 
     @Test
@@ -94,11 +95,11 @@ class ExerciseTest {
     }
 
     @Test
-    void setTime() {exercise.setTime(20);
-        assertEquals(20, exercise.getTime(), "There should be 20 seconds of time after setting");
+    void setTime() {exercise.setExerciseTime(20);
+        assertEquals(20, exercise.getExerciseTime(), "There should be 20 seconds of time after setting");
     }
 
     @Test
-    void hasTimer() {assertTrue(exercise.hasTimer(), "Exercise should have a timer.");
+    void hasTimer() {assertTrue(exercise.getExerciseTimer(), "Exercise should have a timer.");
     }
 }
