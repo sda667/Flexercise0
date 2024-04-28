@@ -12,7 +12,6 @@ public class Program {
     private int difficulty;
     private String[] exerciseListNames;
     private final int pause;
-    private final ArrayList<Exercise> programExercises;
 
     /**
      * Program constructor
@@ -25,7 +24,6 @@ public class Program {
         this.title = title;
         this.description = description;
         this.difficulty = difficulty;
-        this.programExercises = new ArrayList<>();
         this.pause = pause;
     }
 

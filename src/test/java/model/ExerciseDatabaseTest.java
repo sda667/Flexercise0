@@ -112,9 +112,4 @@ public class ExerciseDatabaseTest {
 //        app.deleteExercise("TestExercise2");
 //        app.deleteExercise("TestExercise3");
 //    }
-
-    @Test
-    public void testMain() {
-        //To do.
-    }
 }
