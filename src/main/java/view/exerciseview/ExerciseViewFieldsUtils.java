@@ -7,6 +7,10 @@ import view.ViewUtils;
 import java.util.List;
 
 public class ExerciseViewFieldsUtils {
+    // Private constructor to prevent instantiation
+    private ExerciseViewFieldsUtils() {
+        throw new IllegalStateException("Utility class");
+    }
     /**
      * Checks if all fields for new exercise creation are filled
      *
