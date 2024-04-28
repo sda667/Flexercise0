@@ -183,7 +183,7 @@ public class ExerciseViewController {
     private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
-                .collect(Collectors.toList());
+                .toList();
         suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
     }
 
