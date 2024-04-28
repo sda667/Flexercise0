@@ -85,7 +85,7 @@ public class ExerciseDatabase {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addNewExercise(String name, String[] muscles, String description, String difficulty, ExerciseDetails exerciseDetails) throws DatabaseException {
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,timer,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps) VALUES(?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, exerciseDetails, util, preparedStatement);

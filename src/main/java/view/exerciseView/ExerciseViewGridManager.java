@@ -58,10 +58,10 @@ public class ExerciseViewGridManager {
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + selectedExercise.getMuscles() + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Timer : " + selectedExercise.hasTimer()+ "\n" +
-                "Time : " + selectedExercise.getTime()+ "\n" +
-                "Sets : " + selectedExercise.getSets()+ "\n" +
-                "Reps : " + selectedExercise.getReps())
+                "Timer : " + selectedExercise.getExerciseTimer()+ "\n" +
+                "Time : " + selectedExercise.getExerciseTime()+ "\n" +
+                "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
+                "Reps : " + selectedExercise.getExerciseReps())
         ;
         exerciseModifyButton.setVisible(true);
         exerciseViewListener.lastExerciseSelected = selectedExercise;

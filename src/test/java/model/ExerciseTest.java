@@ -77,15 +77,15 @@ public class ExerciseTest {
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 0, 0);
 
         // Check initial state
-        assertTrue(exercise.hasTimer(), "Exercise should initially have a timer.");
+        assertTrue(exercise.getExerciseTimer(), "Exercise should initially have a timer.");
 
         // Set timer to false
         exercise.setHasTimer(false);
-        assertFalse(exercise.hasTimer(), "Exercise timer should be set to false.");
+        assertFalse(exercise.getExerciseTimer(), "Exercise timer should be set to false.");
 
         // Set timer back to true
         exercise.setHasTimer(true);
-        assertTrue(exercise.hasTimer(), "Exercise timer should be set to true again.");
+        assertTrue(exercise.getExerciseTimer(), "Exercise timer should be set to true again.");
     }
     /**
      * Tests the setter and getter for the number of repetitions in an exercise.
@@ -94,7 +94,7 @@ public class ExerciseTest {
     public void testGetterSetterReps(){
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
         exercise.setReps(10);
-        assertEquals(10, exercise.getReps(), "There should be 10 repetitions after setting");
+        assertEquals(10, exercise.getExerciseReps(), "There should be 10 repetitions after setting");
     }
     /**
      * Tests the setter and getter for the number of sets in an exercise.
@@ -103,7 +103,7 @@ public class ExerciseTest {
     public void testGetterSetterSets(){
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
         exercise.setSets(2);
-        assertEquals(2, exercise.getSets(), "There should be 2 sets after setting");
+        assertEquals(2, exercise.getExerciseSets(), "There should be 2 sets after setting");
     }
     /**
      * Tests the setter and getter for the time property of an exercise.
@@ -112,6 +112,6 @@ public class ExerciseTest {
     public void testGetterSetterTime(){
         Exercise exercise = new Exercise("Exercise 1", "Description", "Easy", Arrays.asList("biceps", "triceps"), true, 10, 1, 15);
         exercise.setTime(20);
-        assertEquals(20, exercise.getTime(), "There should be 20 seconds of time after setting");
+        assertEquals(20, exercise.getExerciseTime(), "There should be 20 seconds of time after setting");
     }
 }
