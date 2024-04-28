@@ -122,6 +122,14 @@ public class Exercise {
         return exerciseDetails.hasTimer();
    }
 
+   public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
+
+
+    public void setExerciseTime(int time){exerciseDetails.setTime(time);}
+
+    public void setExerciseSets(int sets){exerciseDetails.setTime(sets);}
+
+    public void setExerciseReps(int reps){exerciseDetails.setTime(reps);}
 
     public int getExerciseTime(){
         return exerciseDetails.getTime();
