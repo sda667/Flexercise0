@@ -6,17 +6,17 @@ import javafx.scene.control.TextField;
 public class ExerciseTextFields {
 
 
-    public TextField timeTextField;
+    private TextField timeTextField;
 
-    public TextField repsTextField;
+    private TextField repsTextField;
 
-    public TextField setsTextField;
+    private TextField setsTextField;
 
-    public TextField exerciseNameTextField;
+    private TextField exerciseNameTextField;
 
-    public TextField exerciseWorkedMusclesTextField;
+    private TextField exerciseWorkedMusclesTextField;
 
-    public TextArea exerciseDescriptionTextArea;
+    private TextArea exerciseDescriptionTextArea;
 
     public ExerciseTextFields(TextField exerciseNameTextField,TextField exerciseWorkedMusclesTextField, TextArea exerciseDescriptionTextArea, TextField setsTextField,TextField repsTextField, TextField timeTextField ){
         this.exerciseNameTextField = exerciseNameTextField;

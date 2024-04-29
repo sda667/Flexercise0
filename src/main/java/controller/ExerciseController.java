@@ -22,14 +22,15 @@ public class ExerciseController {
 
     /**
      * Function to save an exercise in database
-     * @param exerciseName Name of the exercise
-     * @param description Description of the exercise
-     * @param difficulty Difficulty of the exercise
-     * @param muscles Muscles used by the exercise
+     *
+     * @param exerciseName    Name of the exercise
+     * @param description     Description of the exercise
+     * @param difficulty      Difficulty of the exercise
+     * @param muscles         Muscles used by the exercise
      * @param exerciseDetails sets reps timer and has timer of an exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles,ExerciseDetails exerciseDetails, String imagePath) throws DatabaseException {
+    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) throws DatabaseException {
         byte[] image = null;
         try {
             image = Files.readAllBytes(Path.of(imagePath));
@@ -39,12 +40,11 @@ public class ExerciseController {
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         ExerciseDatabase exerciseDB = new ExerciseDatabase();
         exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
-        return exercise;
     }
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
         return exerciseDatabase.getExerciseByName(exerciseName);
     }
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) throws DatabaseException {
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
             exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, exerciseDetails, image);

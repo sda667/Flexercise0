@@ -10,7 +10,6 @@ public class StatisticsController {
 
     private final StatisticDatabase statisticDatabase = new StatisticDatabase();
     public String[] getExerciseNames() throws DatabaseException {
-        //TODO handle exception here and remove throw from downstream signatures
         return exerciseDatabase.getExerciseNames();
     }
 
