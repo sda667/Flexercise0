@@ -3,6 +3,7 @@ package view.exerciseView;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import view.ViewUtils;
+import view.exerciseview.ExerciseFieldGroup;
 
 import java.util.List;
 
@@ -41,31 +42,26 @@ public class ExerciseViewFieldsUtils {
 
     /**
      * Reset all previous inputs for a clean interface in the exercise menu
-     * @param exerciseNameTextField TextField
-     * @param exerciseWorkedMusclesTextField TextField
+     * @param exerciseTextFields TextField
      * @param muscles List
-     * @param exerciseDescriptionTextArea TextArea
      * @param exerciseDifficultyComboBox ComboBox
      * @param exerciseMusclesSelected Label
-     * @param setsTextField TextField
-     * @param repsTextField TextField
      * @param timerCheckbox CheckBox
-     * @param timeTextField TextField
      */
-    public static void resetExerciseFields(TextField exerciseNameTextField, TextField exerciseWorkedMusclesTextField, List<String> muscles, TextArea exerciseDescriptionTextArea, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, TextField setsTextField, TextField repsTextField, CheckBox timerCheckbox, TextField timeTextField) {
-        ViewUtils.resetField(exerciseNameTextField);
-        exerciseWorkedMusclesTextField.clear();
-        exerciseWorkedMusclesTextField.setStyle("");
+    public static void resetExerciseFields(ExerciseTextFields exerciseTextFields, List<String> muscles, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, CheckBox timerCheckbox) {
+        ViewUtils.resetField(exerciseTextFields.getExerciseNameTextField());
+        exerciseTextFields.getExerciseWorkedMusclesTextField().clear();
+        exerciseTextFields.getExerciseWorkedMusclesTextField().setStyle("");
         muscles.clear();
-        ViewUtils.resetField(exerciseDescriptionTextArea);
+        ViewUtils.resetField(exerciseTextFields.getExerciseDescriptionTextArea());
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         exerciseDifficultyComboBox.setStyle("");
         exerciseMusclesSelected.setText("");
-        repsTextField.setText("");
-        setsTextField.setText("");
+        exerciseTextFields.getRepsTextField().setText("");
+        exerciseTextFields.getSetsTextField().setText("");
         timerCheckbox.setSelected(false);
-        timeTextField.setText("");
-        timeTextField.setDisable(true);
+        exerciseTextFields.getTimeTextField().setText("");
+        exerciseTextFields.getTimeTextField().setDisable(true);
 
     }
 }

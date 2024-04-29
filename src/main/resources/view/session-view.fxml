@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -26,16 +24,16 @@
                     <Font size="16"/>
                 </font>
             </Button>
-            <VBox fx:id="principalDisplay" alignment="CENTER">
-                <Label fx:id="pretimer" alignment="CENTER"/>
-                <Label fx:id="timerLabel" alignment="CENTER"/>
-                <Label fx:id="currentExerciseNameLabel" alignment="CENTER"/>
-                <Label fx:id="currentExerciseNameDescription" alignment="CENTER" />
-                <Label fx:id="sets" alignment="CENTER"/>
-                <Label fx:id="reps" alignment="CENTER"/>
-                <Label fx:id="timerPause" alignment="CENTER"/>
+            <VBox styleClass="session-display" fx:id="principalDisplay" alignment="CENTER">
+                <Label  styleClass="session-display-timer" fx:id="pretimer" alignment="CENTER" visible="false"/>
+                <Label  styleClass="session-display-timer" fx:id="timerLabel" alignment="CENTER" visible="false"/>
+                <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="currentExerciseNameDescription" alignment="CENTER" />
+                <Label  styleClass="session-display-label" fx:id="sets" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="reps" alignment="CENTER"/>
+                <Label  styleClass="session-display-timer" fx:id="timerPause" alignment="CENTER" visible="false"/>
             </VBox>
-            <Button fx:id="ExerciseFinishedButton" text="Exercise Finished ?" visible="false" prefHeight="50" prefWidth="200" onAction="#pauseTimerBetweenExercises" >
+            <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
                 <font>
                     <Font size="10"/>
                 </font>

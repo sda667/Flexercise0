@@ -1,8 +1,8 @@
 package view.sessionView;
 
 import controller.DatabaseException;
-
 import controller.SessionController;
+import javafx.animation.Animation;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -13,24 +13,23 @@ import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-
 import java.io.ByteArrayInputStream;
 import java.util.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
+import org.jetbrains.annotations.NotNull;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 
 public class SessionViewController {
-
     @FXML
     public Label pretimer;
     @FXML
     public VBox principalDisplay;
     @FXML
-    public Button ExerciseFinishedButton;
+    public Button exerciseFinishedButton;
     @FXML
     protected Label timerLabel;
     @FXML
@@ -45,7 +44,6 @@ public class SessionViewController {
     private Timeline pauseTimeline;
     @FXML
     private Integer timeSeconds = 0;
-
     @FXML
     public Label sets;
     @FXML
@@ -62,12 +60,13 @@ public class SessionViewController {
     public Button sessionNextButton;
     @FXML
     public Button sessionEndButton;
+    int currentExerciseIndex = 0;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
-    private ImageView imageViewExercice;
+    private ImageView imageViewExercise;
 
     /**
      * Set the listener for the session view controller
@@ -99,13 +98,11 @@ public class SessionViewController {
      */
     public void setListener(SessionController listener) { this.listener = listener; }
 
-    int currentExerciseIndex = 0;
-    public SessionViewController() {}
-
     /**
      * Change view to session menu
      */
     public void showSessionMenu() {
+        principalDisplay.setVisible(false);
         sessionRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
@@ -113,9 +110,148 @@ public class SessionViewController {
         sessionMenu.setVisible(true);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
-
     }
+
+    /**
+     * Handles the start of the exercises routine. It initializes the list of exercises
+     * for the program selected, start the timer and show details for the ongoing exercise.
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
+    private void handleStart() throws DatabaseException {
+        stopTimelineIfRunning();
+        stopAndHidePreTimer();
+        displayTimerLabel();
+        hideExerciseFinishedButton();
+
+        if (programViewController.lastProgramSelected == null) {
+            return;
+        }
+
+        List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
+        if (currentExerciseIndex < exerciseList.size()) {
+            Exercise currentExercise = exerciseList.get(currentExerciseIndex);
+            displayCurrentExerciseInformation(currentExercise);
+            displayExerciseImage(currentExercise);
+            if (currentExercise.getExerciseTimer()) {
+                handleRoutineExerciseWithTimer(currentExercise, exerciseList);
+            } else {
+                handleRoutineExerciseWithoutTimer(currentExercise);
+            }
+            listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
+        }
+    }
+
+    /**
+     * Stops the timeline if it is running.
+     */
+    private void stopTimelineIfRunning() {
+        if (timeline != null) {
+            timeline.stop();
+        }
+    }
+
+    /**
+     * Displays the timer label.
+     */
+    private void displayTimerLabel() {
+        timerLabel.setVisible(true);
+    }
+
+    /**
+     * Hides the exercise finished button.
+     */
+    private void hideExerciseFinishedButton() {
+        exerciseFinishedButton.setVisible(false);
+    }
+
+    /**
+     * Creates a list of exercises from the selected program.
+     * @return List of exercises from the selected program
+     * @throws DatabaseException if there is an issue with the exercise database
+     */
+    @NotNull
+    private List<Exercise> createExerciseListFromSelectedProgram() throws DatabaseException {
+        List<Exercise> exerciseList = new ArrayList<>();
+        for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = listener.getExerciseByName(exerciseName);
+            exerciseList.add(exercise);
+        }
+        return exerciseList;
+    }
+
+    /**
+     * Displays the information of the current exercise.
+     * @param exercise Exercise
+     */
+    private void displayCurrentExerciseInformation(@NotNull Exercise exercise) {
+        currentExerciseNameLabel.setText("Exercise : " + exercise.getName());
+        currentExerciseNameDescription.setText("Description : " + exercise.getDescription());
+        sets.setVisible(false);
+        reps.setVisible(false);
+    }
+
+
+    /**
+     * Displays the image of the given exercise.
+     * @param currentExercise The exercise containing the image data to display.
+     */
+    private void displayExerciseImage(@NotNull Exercise currentExercise) {
+        Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
+        imageViewExercise = new ImageView(image);
+        imageViewExercise.setFitHeight(300);
+        imageViewExercise.setFitWidth(300);
+        principalDisplay.getChildren().addAll(imageViewExercise);
+    }
+
+    /**
+     * Handles the routine exercise without a timer.
+     * This method updates the UI to display exercise details such as name, description, sets, and reps.
+     * @param currentExercise The current exercise without a timer
+     */
+    private void handleRoutineExerciseWithoutTimer(@NotNull Exercise currentExercise) {
+        timerLabel.setVisible(false);
+        sets.setVisible(true);
+        reps.setVisible(true);
+        currentExerciseNameLabel.setVisible(true);
+        currentExerciseNameDescription.setVisible(true);
+        currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
+        currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
+        sets.setText("sets : " +  currentExercise.getExerciseSets());
+        reps.setText("reps : "+ currentExercise.getExerciseReps());
+        exerciseFinishedButton.setVisible(true);
+    }
+
+    /**
+     * Handles the routine exercise with a timer.
+     * This method sets up a countdown timer for the current exercise.
+     * It updates the timer label every second until the exercise time is completed.
+     * Once the exercise time is over, it proceeds to the pause between exercises with timer.
+     * @param currentExercise The current exercise with a timer
+     * @param exerciseList The list of exercises in the routine
+     */
+    private void handleRoutineExerciseWithTimer(@NotNull Exercise currentExercise, List<Exercise> exerciseList) {
+        timeSeconds = currentExercise.getExerciseTime();
+        timeline = new Timeline();
+        timeline.setCycleCount(Animation.INDEFINITE);
+        timeline.getKeyFrames().add(
+                new KeyFrame(Duration.seconds(1), e -> {
+                    timeSeconds--;
+                    updateTimer(timerLabel,"");
+                    if (timeSeconds <= 0) {
+                        pauseTimerBetweenExercisesWithTimer(exerciseList);
+                    }
+                })
+        );
+        timeline.playFromStart();
+    }
+
+    /**
+     * Handles the pre-timer countdown before starting the exercise session.
+     * This method displays a countdown timer for 5 seconds, updating the pre-timer label accordingly.
+     * Once the countdown finishes, it hides the pre-timer label and starts the exercise session.
+     */
     public void handlePreTimer(){
+        principalDisplay.setVisible(true);
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
         stopAndHideTimer();
@@ -138,73 +274,21 @@ public class SessionViewController {
         preTimer.setCycleCount(5);
         preTimer.play();
     }
-    public void stopAndHideTimer(){
+
+    /**
+     * Stops and hides the timer label.
+     */
+    private void stopAndHideTimer(){
         timerLabel.setVisible(false);
     }
-    /**
-     * Handles the start of the exercises routine. It initializes the list of exercises
-     * for the program selected, start the timer and show details for the ongoing exercise.
-     * @throws DatabaseException if there is an issue with the exercise database
-     */
-    public void handleStart() throws DatabaseException {
-        if (timeline != null) {
-            timeline.stop();
-        }
-        stopAndHidePretimer();
-        timerLabel.setVisible(true);
-        ExerciseFinishedButton.setVisible(false);
-        List<Exercise> exerciseList = new ArrayList<>();
-        if (programViewController.lastProgramSelected == null) {
-            return;
-        }
-        for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {
-            Exercise exercise = listener.getExerciseByName(exerciseName);
-            exerciseList.add(exercise);
-        }
-        if (programViewController.lastProgramSelected.getExerciseListNames().length != 0 && currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length) {
-            Exercise currentExercise = exerciseList.get(currentExerciseIndex);
-            currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
-            currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
-            Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
-            imageViewExercice = new ImageView(image);
-            imageViewExercice.setFitHeight(300);
-            imageViewExercice.setFitWidth(300);
-            principalDisplay.getChildren().addAll(imageViewExercice);
-            sets.setVisible(false);
-            reps.setVisible(false);
-            if(currentExercise.getExerciseTimer()) {
-                timeSeconds = currentExercise.getExerciseTime();
-                timeline = new Timeline();
-                timeline.setCycleCount(Timeline.INDEFINITE);
-                timeline.getKeyFrames().add(
-                        new KeyFrame(Duration.seconds(1), e -> {
-                            timeSeconds--;
-                            updateTimer();
-                            if (timeSeconds <= 0) {
-                                pauseTimerBetweenExercisesWithTimer(exerciseList);
-                            }
-                        })
-                );
-                timeline.playFromStart();
-            }else{
-                timerLabel.setVisible(false);
-                sets.setVisible(true);
-                reps.setVisible(true);
-                currentExerciseNameLabel.setVisible(true);
-                currentExerciseNameDescription.setVisible(true);
-                currentExerciseNameLabel.setText("Exercise : " + currentExercise.getName());
-                currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
-                sets.setText("sets : " +  currentExercise.getExerciseSets());
-                reps.setText("reps : "+currentExercise.getExerciseReps());
-                ExerciseFinishedButton.setVisible(true);
-            }
-            listener.updateStatistics(currentExercise.getName(),currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
 
-        }
-    }
-    public void stopAndHidePretimer() {
+    /**
+     * Stops and hides the pretimer label.
+     */
+    private void stopAndHidePreTimer() {
         pretimer.setVisible(false);
     }
+
     /**
      * Handles the end of the current exercise in the exercise routine.
      * If there are more exercises remaining, it increments the current exercise
@@ -213,36 +297,35 @@ public class SessionViewController {
      * @param exerciseList the list of exercises in the exercise routine
      * @throws DatabaseException if there is an issue with the exercise database
      */
-    private void handleExerciseEnd(List<Exercise> exerciseList) throws DatabaseException {
+    private void handleExerciseEnd(@NotNull List<Exercise> exerciseList) throws DatabaseException {
         if (currentExerciseIndex <  exerciseList.size()-1) {
             currentExerciseIndex++;
-            principalDisplay.getChildren().remove(imageViewExercice);
+            principalDisplay.getChildren().remove(imageViewExercise);
             handleStart();
         } else {
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
-            Platform.runLater(() -> {
-                Alert alert = new Alert(AlertType.INFORMATION);
-                alert.setTitle("Program finished");
-                alert.setHeaderText(null);
-                alert.setContentText("You have completed the program");
-                alert.showAndWait();
-            });
+            Platform.runLater(this::showProgramCompletionAlert);
+            principalDisplay.getChildren().remove(imageViewExercise);
         }
     }
 
-
-    private void updateTimer() {
+    /**
+     * Updates the timer label with the current time.
+     * @param timerLabel The label to display the timer
+     */
+    private void updateTimer(@NotNull Label timerLabel, String time) {
+        int minutes = timeSeconds / 60;
         int seconds = timeSeconds % 60;
-        timerLabel.setText(String.format("Timer : %02d", seconds));
-    }
-    private void updatePauseTimer() {
-        int seconds = timeSeconds % 60;
-        timerPause.setText(String.format("Pause timer : %02d", seconds));
+        timerLabel.setText(String.format(time+"%02d:%02d", minutes, seconds));
     }
 
-
+    /**
+     * Handles the stopping of the sport session.
+     * This method stops the timeline if it is running, hides various UI elements related to exercise display,
+     * and displays an information alert indicating that the session has been stopped.
+     */
     public void handleStop() {
         if (timeline != null) {
             timeline.stop();
@@ -260,67 +343,125 @@ public class SessionViewController {
         alert.showAndWait();
     }
 
-
+    /**
+     * Handles the transition to the next exercise in the program.
+     * This method increments the current exercise index and checks if there are more exercises remaining.
+     * If there are more exercises, it removes the image of the current exercise and starts the next one.
+     * If there are no more exercises, it displays an alert indicating that the program has been completed
+     * and hides relevant UI elements.
+     * @throws RuntimeException if there is an error accessing the database.
+     */
     public void handleNextExercise() {
         try {
             currentExerciseIndex++;
-            if (currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length ) {
-                principalDisplay.getChildren().remove(imageViewExercice);
+            int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
+            if (currentExerciseIndex < exerciseListLength) {
+                principalDisplay.getChildren().remove(imageViewExercise);
                 handleStart();
             } else {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Program finished");
-                alert.setHeaderText(null);
-                alert.setContentText("You have completed the program");
-                alert.showAndWait();
+                showProgramCompletionAlert();
+                exerciseFinishedButton.setVisible(false);
+                currentExerciseNameLabel.setVisible(false);
+                currentExerciseNameDescription.setVisible(false);
+                sets.setVisible(false);
+                reps.setVisible(false);
+                principalDisplay.getChildren().remove(imageViewExercise);
             }
         } catch (DatabaseException e) {
             throw new RuntimeException(e);
         }
     }
 
+    /**
+     * Displays an alert indicating that the program has been completed.
+     * This method creates an alert with an information type, sets the title and content text,
+     * and shows the alert with a wait for user input.
+     */
+    private void showProgramCompletionAlert() {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Program finished");
+        alert.setHeaderText(null);
+        alert.setContentText("You have completed the program");
+        alert.showAndWait();
+    }
 
-    public void pauseTimerBetweenExercises() {
+    /**
+     * Handles the pause between exercises without using a timer.
+     * This method displays the pause timer, updates it every second, and when the pause time is over,
+     * it stops the timeline, hides the pause timer, and either shows an alert indicating the pause time is over
+     * or handles the completion of the program if the current exercise is the last one.
+     */
+    public void pauseTimerBetweenExercisesWithoutTimer() {
         int time = programViewController.lastProgramSelected.getPause();
-
         timerPause.setVisible(true);
-
         timeSeconds = time;
         timeline = new Timeline();
-        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.setCycleCount(Animation.INDEFINITE);
         timeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
-                    updatePauseTimer();
+                    updateTimer(timerPause, "Pause: ");
                     if (timeSeconds <= 0) {
+                        if(currentExerciseIndex < programViewController.lastProgramSelected.getExerciseListNames().length - 1){
                         timeline.stop();
                         timerPause.setVisible(false);
-
-                        Platform.runLater(() -> {
-                            Alert alert = new Alert(AlertType.INFORMATION);
-                            alert.setTitle("Pause Time Over");
-                            alert.setHeaderText(null);
-                            alert.setContentText("Pause time is over. Proceed with the next exercise.");
-                            alert.showAndWait();
-                        });
+                        showPauseTimeIsOverAlert();
+                        }else{
+                            handleProgramCompletion();
+                        }
                     }
                 })
         );
         timeline.playFromStart();
     }
 
-    public void pauseTimerBetweenExercisesWithTimer(List<Exercise> exerciseList) {
+    /**
+     * Handles the completion of the program.
+     * This method stops the timeline, hides the pause timer, displays an alert indicating program completion,
+     * hides UI elements related to the current exercise, and removes the exercise image from the display.
+     */
+    private void handleProgramCompletion() {
+        timeline.stop();
+        timerPause.setVisible(false);
+        Platform.runLater(this::showProgramCompletionAlert);
+        exerciseFinishedButton.setVisible(false);
+        currentExerciseNameLabel.setVisible(false);
+        currentExerciseNameDescription.setVisible(false);
+        sets.setVisible(false);
+        reps.setVisible(false);
+        principalDisplay.getChildren().remove(imageViewExercise);
+    }
+
+    /**
+     * Displays an alert to notify the user that the pause time is over.
+     * This method shows an information alert indicating that the pause time has ended and prompts the user to proceed with the next exercise.
+     */
+    private void showPauseTimeIsOverAlert() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(AlertType.INFORMATION);
+            alert.setTitle("Pause Time Over");
+            alert.setHeaderText(null);
+            alert.setContentText("Pause time is over. Proceed with the next exercise.");
+            alert.showAndWait();
+        });
+    }
+
+    /**
+     * Pauses the timer between exercises using a countdown timer.
+     * This method displays the pause timer and updates it every second until the pause time is over.
+     * @param exerciseList The list of exercises in the program
+     */
+    private void pauseTimerBetweenExercisesWithTimer(List<Exercise> exerciseList) {
         int time = programViewController.lastProgramSelected.getPause();
         timerLabel.setVisible(false);
         timerPause.setVisible(true);
-
         timeSeconds = time;
         pauseTimeline = new Timeline();
-        pauseTimeline.setCycleCount(Timeline.INDEFINITE);
+        pauseTimeline.setCycleCount(Animation.INDEFINITE);
         pauseTimeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
-                    updatePauseTimer();
+                    updateTimer(timerPause, "Pause: ");
                     if (timeSeconds <= 0) {
                         pauseTimeline.stop();
                         timerPause.setVisible(false);
@@ -329,12 +470,9 @@ public class SessionViewController {
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);
                         }
-
                     }
                 })
         );
         pauseTimeline.playFromStart();
     }
-
-
 }
