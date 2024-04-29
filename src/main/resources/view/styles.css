@@ -71,11 +71,25 @@
 }
 
 .modify-button:hover {
-    -fx-background-color: #87cefa;
+    -fx-background-color: #a8b6d1;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 9;
     -fx-text-fill: #1e2433;
     -fx-cursor: hand;
+}
+
+.colored-button {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-text-fill: black;
+}
+
+.colored-program-button {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-text-fill: black;
 }
 
 .session-button{
@@ -117,4 +131,24 @@
     -fx-text-fill: green;
     -fx-font-family: "Roboto Light";
 }
+
+#volumeSlider {
+    -fx-control-inner-background: #a8b6d1;
+    -fx-accent: #a8b6d1;
+}
+
+#changeMusicButton,
+#playPauseButton {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-text-fill: black;
+}
+
+#changeMusicButton:hover,
+#playPauseButton:hover {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-text-fill: black;}
 

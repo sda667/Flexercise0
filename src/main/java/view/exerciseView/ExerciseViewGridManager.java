@@ -42,6 +42,8 @@ public class ExerciseViewGridManager {
         Exercise selectedExercise = getSelectedExercise(exerciseName, listener);
         Button newExerciseButton = setupButton(selectedExercise.getName(), selectedExercise.getImage());
         setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton);
+        newExerciseButton.getStyleClass().add("colored-button");
+
         return newExerciseButton;
     }
 

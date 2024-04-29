@@ -37,6 +37,7 @@ public class ProgramViewGridManager {
         Button newProgramButton = new Button(programName);
         newProgramButton.setPrefWidth(100);
         newProgramButton.setPrefHeight(100);
+        newProgramButton.getStyleClass().add("colored-program-button");
         // Set the action for the button to show exercise details
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
@@ -58,7 +59,7 @@ public class ProgramViewGridManager {
         Button newProgramButton = new Button(newProgram.getTitle());
         newProgramButton.setPrefWidth(BUTTON_PREF_HEIGHT);
         newProgramButton.setPrefHeight(BUTTON_PREF_WIDTH);
-
+        newProgramButton.getStyleClass().add("colored-program-button");
         newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
 
         // Add the new button to the GridPane at the current column and row indices

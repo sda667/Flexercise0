@@ -8,7 +8,7 @@
 <HBox fx:id="programMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.programView.ProgramViewController">
 
         <VBox prefWidth="200" spacing="10" styleClass="side-pane" >
-            <Label styleClass="side-pane-label" text="Program name" />
+            <Label styleClass="side-pane-label" text="Program Name" />
             <TextField fx:id="programNameTextField" promptText="Program name" />
 
             <Label styleClass="side-pane-label" text="Description" />
@@ -16,7 +16,7 @@
             <Label styleClass="side-pane-label" text="Pause Time" />
             <TextField fx:id="programPauseTextField" promptText="Pause time" />
 
-            <Label styleClass="side-pane-label" text="List of exercises" />
+            <Label styleClass="side-pane-label" text="List of Exercises" />
             <HBox>
                 <ComboBox fx:id="programExerciseListComboBox" maxWidth="150" onMouseClicked="#updateSelectedExercisesList">
                     <items>
