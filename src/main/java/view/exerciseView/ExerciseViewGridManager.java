@@ -21,6 +21,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentRowIndex = 0;
     protected static ExerciseViewController exerciseViewListener;
     protected static int MAXINDEX = 4;
+
     /**
      * Set the listener for the exercise view controller
      * @param listener ExerciseViewController
@@ -128,8 +129,7 @@ public class ExerciseViewGridManager {
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Time : " + selectedExercise.getExerciseTime() + " seconds")
-        ;
+                "Time : " + selectedExercise.getExerciseTime() + " seconds");
     }
 
     /**
@@ -144,13 +144,11 @@ public class ExerciseViewGridManager {
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
                 "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
-                "Reps : " + selectedExercise.getExerciseReps())
-        ;
+                "Reps : " + selectedExercise.getExerciseReps());
     }
 
     /**
      * Add an exercise to the grid in the exercise menu
-     *
      * @param newExercise Exercise being added
      */
     protected static synchronized void addExerciseToGrid(ExerciseController listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
@@ -163,7 +161,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            updateGridIndex(MAXINDEX);
+            updateGridIndex();
         }
     }
 
@@ -186,7 +184,6 @@ public class ExerciseViewGridManager {
         }
     }
 
-
     /**
      * Initialize the exercises from the database to the grid
      * @param listener ExerciseController
@@ -204,7 +201,7 @@ public class ExerciseViewGridManager {
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                     exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex(MAXINDEX);
+                    updateGridIndex();
                 }
             }
         } catch (DatabaseException e) {
@@ -214,11 +211,10 @@ public class ExerciseViewGridManager {
 
     /**
      * Update the current column and row indices for the grid
-     * @param maxIndex Maximum index
      */
-    private static void updateGridIndex(int maxIndex) {
+    private static void updateGridIndex() {
         exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= maxIndex) {
+        if (exerciseCurrentColumnIndex >= MAXINDEX) {
             exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }

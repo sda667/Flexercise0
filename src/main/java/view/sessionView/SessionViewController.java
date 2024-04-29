@@ -75,7 +75,7 @@ public class SessionViewController {
     protected Parent sessionRoot;
     protected SessionController listener;
     private ImageView imageViewExercise;
-    private final SessionViewMusic sessionViewMusic;
+    private final SessionMusicView sessionViewMusic;
     int currentExerciseIndex = 0;
     private boolean programCompletionHandled = false;
     public Label volume;
@@ -110,7 +110,7 @@ public class SessionViewController {
     public void setListener(SessionController listener) { this.listener = listener; }
 
     public SessionViewController() {
-        sessionViewMusic = new SessionViewMusic();
+        sessionViewMusic = new SessionMusicView();
     }
 
     /**
@@ -289,6 +289,12 @@ public class SessionViewController {
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
         stopAndHideTimer();
+        Timeline preTimer = getTimeline();
+        preTimer.play();
+    }
+
+    @NotNull
+    private Timeline getTimeline() {
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
                     int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-5]", ""));
@@ -306,7 +312,7 @@ public class SessionViewController {
                 })
         );
         preTimer.setCycleCount(5);
-        preTimer.play();
+        return preTimer;
     }
 
     /**
@@ -555,5 +561,4 @@ public class SessionViewController {
         reps.setText("");
         timerPause.setText("");
     }
-
 }

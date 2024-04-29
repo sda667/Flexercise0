@@ -1,6 +1,5 @@
 package controller;
 import model.database.ExerciseDatabase;
-import model.database.StatisticDatabase;
 
 
 /**
@@ -15,7 +14,6 @@ public class StatisticsController {
         //Public default constructor
     }
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private final StatisticDatabase statisticDatabase = new StatisticDatabase();
 
 
     /**
@@ -25,17 +23,5 @@ public class StatisticsController {
      */
     public String[] getExerciseNames() throws DatabaseException {
         return exerciseDatabase.getExerciseNames();
-    }
-
-    public int getTotalRepetitions(String exerciseName) throws DatabaseException {
-        return statisticDatabase.getTotalRepetitions(exerciseName);
-    }
-
-    public int getTotalSets(String exerciseName) throws DatabaseException {
-        return statisticDatabase.getTotalSets(exerciseName);
-    }
-
-    public int getTotalTime(String exerciseName) throws DatabaseException {
-        return statisticDatabase.getTotalSets(exerciseName);
     }
 }

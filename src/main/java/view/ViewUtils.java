@@ -4,14 +4,16 @@ import javafx.scene.control.TextInputControl;
 import javafx.scene.control.*;
 
 public class ViewUtils {
+
+    public static final String BORDER_COLOR_RED = "-fx-border-color: red;";
+    public static final String BORDER_COLOR_LIGHTGREEN = "-fx-border-color: lightgreen;";
+
     /**
      * Check if the field is empty
      *
      * @param field The field who check
      * @return True if empty
      */
-    public static final String BORDER_COLOR_RED = "-fx-border-color: red;";
-    public static final String BORDER_COLOR_LIGHTGREEN = "-fx-border-color: lightgreen;";
     public static boolean isFieldEmpty(TextInputControl field) {
         if (field.getText().isEmpty()) {
             field.setStyle(BORDER_COLOR_RED);
@@ -61,5 +63,4 @@ public class ViewUtils {
         area.setText("");
         area.setStyle("");
     }
-
 }
