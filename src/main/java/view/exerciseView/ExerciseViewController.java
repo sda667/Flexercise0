@@ -257,7 +257,7 @@ public class ExerciseViewController {
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseTextFields exerciseTextFields = new ExerciseTextFields(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
+        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
         imagePath = "";
         exerciseModifyButton.setVisible(false);
@@ -303,5 +303,3 @@ public class ExerciseViewController {
         alert.showAndWait();
     }
 }
-
-
