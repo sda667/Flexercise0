@@ -4,7 +4,6 @@ import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
-import view.exerciseView.ExerciseViewController;
 import view.errorMessages.ExerciseAlertsBoxes;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,16 +26,6 @@ public class ExerciseController {
     }
 
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private ExerciseViewController exerciseViewController;
-
-
-    /**
-     * Set the view controller from the main controller
-     * @param exerciseViewController The controller to set
-     */
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) {
-        this.exerciseViewController = exerciseViewController;
-    }
 
     /**
      * Function to save an exercise in database
