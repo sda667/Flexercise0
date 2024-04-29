@@ -3,10 +3,13 @@ package controller;
 import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
+import view.errorMessages.DatabaseAlertsBoxes;
 import view.exerciseView.ExerciseViewController;
+import view.errorMessages.ExerciseAlertsBoxes;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -14,6 +17,7 @@ import java.util.List;
  * Class used to control the exercise part
  */
 public class ExerciseController {
+
     /**
      * Default empty constructor to allow the class to throws database exceptions
      * @throws DatabaseException Exception in case of incorrect database access
@@ -42,71 +46,99 @@ public class ExerciseController {
      * @param difficulty      Difficulty of the exercise
      * @param muscles         Muscles used by the exercise
      * @param exerciseDetails sets reps timer and has timer of an exercise
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) throws DatabaseException {
+    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) {
         byte[] image = null;
         try {
             image = Files.readAllBytes(Path.of(imagePath));
         } catch (IOException e) {
-            exerciseViewController.exerciseImageMissing();
+            ExerciseAlertsBoxes.exerciseImageMissing();
         }
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
-        ExerciseDatabase exerciseDB = new ExerciseDatabase();
-        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+        try {
+            ExerciseDatabase exerciseDB = new ExerciseDatabase();
+            exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+        } catch (DatabaseException e){
+            ExerciseAlertsBoxes.exerciseSaveError();
+        }
     }
 
     /**
      * Retrieves an exercise from the database based on its name.
      * @param exerciseName The name of the exercise to retrieve.
      * @return The Exercise object representing the exercise with the specified name.
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        return exerciseDatabase.getExerciseByName(exerciseName);
+    public Exercise getExerciseByName(String exerciseName){
+        try {
+            return exerciseDatabase.getExerciseByName(exerciseName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+            return null;
+        }
     }
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
+    public void addFirstExercise() {
+
+        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
+                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
+                "Tibialis anterior"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
-            exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, exerciseDetails, image);
+            exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (Exception e) {
-            exerciseViewController.exerciseImageMissing();
+            ExerciseAlertsBoxes.muscleListError();
         }
     }
 
     /**
      * Get all the muscles present in the table
      * @return An array of strings representing every muscle
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public String[] getAllMuscles() throws DatabaseException {
-        return exerciseDatabase.getAllMuscles();
+    public String[] getAllMuscles() {
+        try {
+            return exerciseDatabase.getAllMuscles();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+            return new String[0];
+        }
     }
 
     /**
      * Get all the exercises present in the table
      * @return An array of strings representing every exercise
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public String[] getExerciseNames() throws DatabaseException {
-        return exerciseDatabase.getExerciseNames();
+    public String[] getExerciseNames() {
+        try {
+            return exerciseDatabase.getExerciseNames();
+        } catch (DatabaseException e) {
+            ExerciseAlertsBoxes.exerciseNamesError();
+            return new String[0];
+        }
     }
 
     /**
      * Delete the exercise from the database
      * @param exerciseName The name of the exercise to delete
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
-        exerciseDatabase.deleteExercise(exerciseName);
+    public void deleteExerciseInDatabase(String exerciseName) {
+        try {
+            exerciseDatabase.deleteExercise(exerciseName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the exercise from the database.");
+        }
     }
 
     /**
      * Get a list of the exercises in the database
      * @return An array list of exercises
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public List<Exercise> getExercises() throws DatabaseException {
-        return exerciseDatabase.getExercises();
+    public List<Exercise> getExercises() {
+        try {
+            return exerciseDatabase.getExercises();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+        return Collections.emptyList();
     }
 }

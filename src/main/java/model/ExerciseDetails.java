@@ -1,24 +1,38 @@
 package model;
 
+/**
+ * Class which contains the information for the sets and reps or timer of an exercise
+ */
 public class ExerciseDetails {
     private boolean hasTimer;
     private int time;
     private int sets;
     private int reps;
-/**
-    * Exercise details constructor
-    * @param hasTimer whether the exercise is a timed exercise
-    * @param time timer needed to perform exercise if it is timed
-    * @param sets sets needed to perform exercise if it isn't timed
-    * @param reps repetitions needed to perform exercise if it isn't timed
+    /**
+        * Exercise details constructor
+        * @param hasTimer whether the exercise is a timed exercise
+        * @param time timer needed to perform exercise if it is timed
+        * @param sets sets needed to perform exercise if it isn't timed
+        * @param reps repetitions needed to perform exercise if it isn't timed
 
- **/
+     **/
     public ExerciseDetails(boolean hasTimer,int time, int sets, int reps) {
         this.hasTimer = hasTimer;
         this.time = time;
         this.sets = sets;
         this.reps = reps;
     }
+
+
+    /**
+     * Getter for hasTimer variable
+     * @return whether the exercise uses a timer
+     */
+    public boolean getHasTimer() {
+        return hasTimer;
+    }
+
+
     /**
      * Setter for timer variable
      * @param hasTimer whether exercise uses a timer
@@ -79,14 +93,5 @@ public class ExerciseDetails {
      */
     public void setTime(int time) {
         this.time = time;
-    }
-
-
-    /**
-     * Getter for hasTimer variable
-     * @return whether the exercise uses a timer
-     */
-    public boolean hasTimer() {
-        return hasTimer;
     }
 }

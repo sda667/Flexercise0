@@ -19,6 +19,13 @@ import java.util.Objects;
  Class creating the exercises database and interacting with it
  **/
 public class ExerciseDatabase {
+
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
+
+    //Avoid string duplication
+    static final String MUSCLES = "muscles";
+    static final String NAME = "name";
+
     /**
      * Default empty constructor to allow the class to throws database exceptions
      * @throws DatabaseException Exception in case of incorrect database access
@@ -26,8 +33,6 @@ public class ExerciseDatabase {
     public ExerciseDatabase() throws DatabaseException {
         //Public default constructor
     }
-    private final Connection connection = DatabaseManager.getInstance().getConnection();
-
 
     /**
      * Execute the sql query prepared previously
@@ -48,7 +53,7 @@ public class ExerciseDatabase {
         preparedStatement.setString(2, musclesStr);
         preparedStatement.setString(3, description);
         preparedStatement.setString(4, difficulty);
-        preparedStatement.setString(5, String.valueOf(exerciseDetails.hasTimer()));
+        preparedStatement.setString(5, String.valueOf(exerciseDetails.getHasTimer()));
         preparedStatement.setString(6, String.valueOf(exerciseDetails.getTime()));
         preparedStatement.setString(7, String.valueOf(exerciseDetails.getSets()));
         preparedStatement.setString(8, String.valueOf(exerciseDetails.getReps()));
@@ -67,7 +72,7 @@ public class ExerciseDatabase {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails,byte[] image) throws DatabaseException {
-        String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
+        String sqlQuery = "INSERT INTO Exercises(name,muscles,description,difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             int created = prepareStatement(name, muscles, description, difficulty, exerciseDetails, image, util, preparedStatement);
@@ -137,7 +142,7 @@ public class ExerciseDatabase {
             preparedStatement.setString(1, newMusclesStr);
             preparedStatement.setString(2, newDescription);
             preparedStatement.setString(3, newDifficulty);
-            preparedStatement.setString(4, String.valueOf(newExerciseDetails.hasTimer()));
+            preparedStatement.setString(4, String.valueOf(newExerciseDetails.getHasTimer()));
             preparedStatement.setString(5, String.valueOf(newExerciseDetails.getTime()));
             preparedStatement.setString(6, String.valueOf(newExerciseDetails.getSets()));
             preparedStatement.setString(7, String.valueOf(newExerciseDetails.getReps()));
@@ -193,10 +198,10 @@ public class ExerciseDatabase {
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                String exerciseName = resultSet.getString("name");
+                String exerciseName = resultSet.getString(NAME);
                 String description = resultSet.getString("description");
                 String difficulty = resultSet.getString("difficulty");
-                List<String> muscles = Arrays.asList(resultSet.getString("muscles").split(","));
+                List<String> muscles = Arrays.asList(resultSet.getString(MUSCLES).split(","));
                 boolean timer = resultSet.getBoolean("timer");
                 int time = resultSet.getInt("time");
                 int sets = resultSet.getInt("sets");
@@ -256,8 +261,8 @@ public class ExerciseDatabase {
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                if (!Objects.equals(resultSet.getString("name"), "FirstTest")) {
-                    exerciseList.add(resultSet.getString("name"));
+                if (!Objects.equals(resultSet.getString(NAME), "FirstTest")) {
+                    exerciseList.add(resultSet.getString(NAME));
                 }
             }
         } catch (SQLException e) {
@@ -277,7 +282,7 @@ public class ExerciseDatabase {
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                String[] muscles = resultSet.getString("muscles").split(",");
+                String[] muscles = resultSet.getString(MUSCLES).split(",");
                 muscleList.addAll(Arrays.asList(muscles));
             }
         } catch (SQLException e) {
@@ -306,7 +311,7 @@ public class ExerciseDatabase {
                     int sets = resultSet.getInt("sets");
                     int reps = resultSet.getInt("reps");
                     ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer,time,sets,reps);
-                    List<String> muscles = Arrays.asList(resultSet.getString("muscles").split(","));
+                    List<String> muscles = Arrays.asList(resultSet.getString(MUSCLES).split(","));
                     byte[] image = resultSet.getBytes("image");
 
                     return new Exercise(name, description, difficulty, muscles, exerciseDetails,image);
