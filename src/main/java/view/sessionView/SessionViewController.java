@@ -9,22 +9,13 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import java.io.ByteArrayInputStream;
-import javafx.scene.control.ButtonType;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-
-import java.util.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -32,8 +23,8 @@ import org.jetbrains.annotations.NotNull;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
-import javafx.scene.control.ButtonBar.ButtonData;
-import javafx.scene.control.Alert.AlertType;
+
+
 public class SessionViewController {
     @FXML
     public Label pretimer;
@@ -43,7 +34,7 @@ public class SessionViewController {
     public Button exerciseFinishedButton;
     @FXML
     public Slider volumeSlider;
-    public Label volume;
+
     @FXML
     protected Label timerLabel;
     @FXML
@@ -74,7 +65,6 @@ public class SessionViewController {
     public Button sessionNextButton;
     @FXML
     public Button sessionEndButton;
-    int currentExerciseIndex = 0;
     @FXML
     public Button changeMusicButton;
     @FXML
@@ -86,7 +76,8 @@ public class SessionViewController {
     protected SessionController listener;
     private ImageView imageViewExercise;
     private final SessionViewMusic sessionViewMusic;
-
+    int currentExerciseIndex = 0;
+    public Label volume;
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController
