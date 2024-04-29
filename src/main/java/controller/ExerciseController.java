@@ -4,7 +4,7 @@ import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
-import view.errorMessages.ExerciseAlertsBoxes;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,14 +41,14 @@ public class ExerciseController {
         try {
             image = Files.readAllBytes(Path.of(imagePath));
         } catch (IOException e) {
-            ExerciseAlertsBoxes.exerciseImageMissing();
+            DatabaseAlertsBoxes.exerciseImageMissing();
         }
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         try {
             ExerciseDatabase exerciseDB = new ExerciseDatabase();
             exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
         } catch (DatabaseException e){
-            ExerciseAlertsBoxes.exerciseSaveError();
+            DatabaseAlertsBoxes.exerciseSaveError();
         }
     }
 
@@ -76,7 +76,7 @@ public class ExerciseController {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
             exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (Exception e) {
-            ExerciseAlertsBoxes.muscleListError();
+            DatabaseAlertsBoxes.muscleListError();
         }
     }
 
@@ -101,7 +101,7 @@ public class ExerciseController {
         try {
             return exerciseDatabase.getExerciseNames();
         } catch (DatabaseException e) {
-            ExerciseAlertsBoxes.exerciseNamesError();
+            DatabaseAlertsBoxes.exerciseNamesError();
             return new String[0];
         }
     }

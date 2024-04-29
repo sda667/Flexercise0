@@ -3,6 +3,7 @@ package controller;
 import model.*;
 import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
+import view.errorMessages.DatabaseAlertsBoxes;
 
 
 /**
@@ -26,32 +27,45 @@ public class ProgramController {
      * @param difficulty Difficulty of program
      * @param pause Pause time between 2 exercises in the program
      * @param programExerciseList List of exercises in the program
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
+    public Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) {
         Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseListNames(programExerciseList);
-        ProgramDatabase programDB = new ProgramDatabase();
-        programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+        try {
+            ProgramDatabase programDB = new ProgramDatabase();
+            programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.programSaveError();
+        }
+
         return program;
     }
 
     /**
      * Get all the names of programs present in the table
      * @return An array of strings representing every program name
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public String[] getAllProgramNames() throws DatabaseException {
-        return programDatabase.getAllProgramNames();
+    public String[] getAllProgramNames() {
+        try {
+            return programDatabase.getAllProgramNames();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.programNamesError();
+            return new String[0];
+        }
+
     }
 
     /**
      * Get all the exercises present in the table
      * @return An array of strings representing every exercise
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public String[] getExerciseNames() throws DatabaseException {
-        return exerciseDatabase.getExerciseNames();
+    public String[] getExerciseNames() {
+        try {
+            return exerciseDatabase.getExerciseNames();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.exerciseNamesError();
+            return new String[0];
+        }
     }
 
     /**
@@ -59,27 +73,41 @@ public class ProgramController {
      * @param programName The name of the program to delete
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void deleteProgramInDatabase(String programName) throws DatabaseException {
-        programDatabase.deleteProgram(programName);
+    public void deleteProgramInDatabase(String programName) {
+        try {
+            programDatabase.deleteProgram(programName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.programDeleteError();
+        }
+
     }
 
     /**
      * Retrieves a program from the database based on its name
      * @param programName The name of the program to retrieve
      * @return The Program object representing the program with the specified name
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Program getProgramByName(String programName) throws DatabaseException {
-        return programDatabase.getProgramByName(programName);
+    public Program getProgramByName(String programName) {
+        try {
+            return programDatabase.getProgramByName(programName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.programByNameError();
+            return null;
+        }
     }
 
     /**
      * Retrieves an exercise from the database based on its name.
      * @param exerciseName The name of the exercise to retrieve.
      * @return The Exercise object representing the exercise with the specified name.
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        return exerciseDatabase.getExerciseByName(exerciseName);
+    public Exercise getExerciseByName(String exerciseName) {
+        try {
+            return exerciseDatabase.getExerciseByName(exerciseName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.exerciseByNameError();
+            return null;
+        }
+
     }
 }
