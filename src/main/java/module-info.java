@@ -29,5 +29,7 @@ module infof307 {
     exports view.statisticsView;
     opens view.statisticsView to javafx.fxml;
     opens model to javafx.fxml;
+    exports view.errorMessages;
+    opens view.errorMessages to javafx.fxml;
 
 }

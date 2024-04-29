@@ -3,7 +3,9 @@ package controller;
 import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
+import view.errorMessages.DatabaseAlertsBoxes;
 import view.exerciseView.ExerciseViewController;
+import view.errorMessages.ExerciseAlertsBoxes;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -35,46 +37,61 @@ public class ExerciseController {
         try {
             image = Files.readAllBytes(Path.of(imagePath));
         } catch (IOException e) {
-            exerciseViewController.exerciseImageMissing();
+            ExerciseAlertsBoxes.exerciseImageMissing();
         }
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         try {
             ExerciseDatabase exerciseDB = new ExerciseDatabase();
             exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
         } catch (DatabaseException e){
-            exerciseViewController.exerciseSaveError();
+            ExerciseAlertsBoxes.exerciseSaveError();
         }
     }
     public Exercise getExerciseByName(String exerciseName){
         try {
             return exerciseDatabase.getExerciseByName(exerciseName);
         } catch (DatabaseException e) {
-            exerciseViewController.databaseAccessError();
+            DatabaseAlertsBoxes.databaseAccessError();
             return null;
         }
     }
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
+    public void addFirstExercise() {
+
+        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
+                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
+                "Tibialis anterior"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
-            exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, exerciseDetails, image);
+            exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (Exception e) {
-            exerciseViewController.exerciseImageMissing();
+            ExerciseAlertsBoxes.muscleListError();
         }
     }
-    public String[] getAllMuscles() throws DatabaseException {
-        return exerciseDatabase.getAllMuscles();
+    public String[] getAllMuscles() {
+        try {
+            return exerciseDatabase.getAllMuscles();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.databaseAccessError();
+            return new String[0];
+        }
     }
     public String[] getExerciseNames() throws DatabaseException {
         return exerciseDatabase.getExerciseNames();
     }
-    public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
-        exerciseDatabase.deleteExercise(exerciseName);
+    public void deleteExerciseInDatabase(String exerciseName) {
+        try {
+            exerciseDatabase.deleteExercise(exerciseName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.showErrorAlert("There was a problem while trying to delete the exercise from the database.");
+        }
     }
     public List<Exercise> getExercises() {
         try {
             return exerciseDatabase.getExercises();
         } catch (DatabaseException e) {
-            exerciseViewController.databaseAccessError();
+            DatabaseAlertsBoxes.databaseAccessError();
         }
         return Collections.emptyList();
     }

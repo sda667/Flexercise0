@@ -165,14 +165,8 @@ public class ExerciseViewController {
      * @return List of default muscles suggestions
      */
     @NotNull
-    private List<String> getSuggestions() throws DatabaseException {
-
-        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
-                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
-                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
-                "Tibialis anterior"};
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        listener.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails);
+    private List<String> getSuggestions() {
+        listener.addFirstExercise();
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -234,7 +228,7 @@ public class ExerciseViewController {
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
-    public void modifyExercise() throws DatabaseException {
+    public void modifyExercise() {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
@@ -288,31 +282,6 @@ public class ExerciseViewController {
             imagePath = chosenFile.getAbsolutePath();
         }
         imagePathLabel.setText(imagePath);
-    }
-
-    public void exerciseImageMissing() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText("Default image not found");
-        alert.setContentText("Couldn't load exercise image path.");
-        alert.showAndWait();
-    }
-
-    public void exerciseSaveError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText("Error while saving exercise");
-        alert.setContentText("There was an error while trying to save the exercise in the database.");
-        alert.showAndWait();
-    }
-
-    public void databaseAccessError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setContentText("There was an error while trying to access the database. " +
-                "You may need to restart the program to ensure correct functionality. " +
-                "If the problem persists, please contact the developers.");
-        alert.showAndWait();
     }
 }
 

@@ -1,6 +1,6 @@
 package controller;
 
-import view.DatabaseAlertsBoxes;
+import view.errorMessages.DatabaseAlertsBoxes;
 
 /**
  * Class used for the gestion of database excpetions/errors
