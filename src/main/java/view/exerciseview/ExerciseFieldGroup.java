@@ -1,4 +1,4 @@
-package view.exerciseview;
+package view.exerciseView;
 
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;

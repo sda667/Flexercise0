@@ -32,7 +32,6 @@ public class ProgramController {
         return programDatabase.getAllProgramNames();
     }
     public String[] getExerciseNames() throws DatabaseException {
-        //TODO handle exception here and remove throw from downstream signatures
         return exerciseDatabase.getExerciseNames();
     }
     public void deleteProgramInDatabase(String programName) throws DatabaseException {
