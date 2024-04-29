@@ -55,37 +55,29 @@ class ExerciseTest {
     }
 
     @Test
-    void setHasTimer() {
-        exercise.setExerciseTimer(false);
-        assertFalse(exercise.getExerciseTimer(), "Exercise timer should be set to false.");
-        exercise.setExerciseTimer(true);
-        assertTrue(exercise.getExerciseTimer(), "Exercise timer should be set to true again.");
-    }
-
-    @Test
-    void getReps() {
+    void getExerciseReps() {
         assertEquals(12, exercise.getExerciseReps(), "There should be 12 repetitions.");
     }
 
     @Test
-    void setReps() {
+    void setExerciseReps() {
         exercise.setExerciseReps(10);
         assertEquals(10, exercise.getExerciseReps(), "There should be 10 repetitions after setting");
     }
 
     @Test
-    void getSets() {
+    void getExerciseSets() {
         assertEquals(3, exercise.getExerciseSets(), "There should be 3 sets.");
     }
 
     @Test
-    void setSets() {
+    void setExerciseSets() {
         exercise.setExerciseSets(2);
         assertEquals(2, exercise.getExerciseSets(), "There should be 2 sets after setting");
     }
 
     @Test
-    void getTime() {
+    void getExerciseTime() {
         assertEquals(10, exercise.getExerciseTime(), "Timer should be 10.");
     }
 
@@ -95,11 +87,19 @@ class ExerciseTest {
     }
 
     @Test
-    void setTime() {exercise.setExerciseTime(20);
+    void setExerciseTime() {exercise.setExerciseTime(20);
         assertEquals(20, exercise.getExerciseTime(), "There should be 20 seconds of time after setting");
     }
 
     @Test
-    void hasTimer() {assertTrue(exercise.getExerciseTimer(), "Exercise should have a timer.");
+    void getExerciseTimer() {assertTrue(exercise.getExerciseTimer(), "Exercise should have a timer.");
+    }
+
+    @Test
+    void setExerciseTimer() {
+        exercise.setExerciseTimer(false);
+        assertFalse(exercise.getExerciseTimer(), "Exercise timer should be set to false.");
+        exercise.setExerciseTimer(true);
+        assertTrue(exercise.getExerciseTimer(), "Exercise timer should be set to true again.");
     }
 }

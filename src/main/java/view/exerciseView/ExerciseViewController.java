@@ -106,7 +106,7 @@ public class ExerciseViewController {
      *Initialize the controller after its root element has been completely processed
      */
     @FXML
-    public void postInitialize() throws DatabaseException {
+    public void postInitialize() {
         ExerciseViewGridManager.setListener(this);
         setupMusclesSuggestions();
         timerCheck();
@@ -117,7 +117,7 @@ public class ExerciseViewController {
      * Gather inputs and save exercise
      */
     @FXML
-    protected void saveExercise() throws DatabaseException {
+    protected void saveExercise() {
         if (!ExerciseViewFieldsUtils.isAnyExerciseFieldEmpty(exerciseNameTextField, exerciseDescriptionTextArea, exerciseDifficultyComboBox, timerCheckbox, timeTextField, setsTextField, repsTextField)) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
@@ -142,7 +142,7 @@ public class ExerciseViewController {
     /**
      * Set up the muscles suggestions
      */
-    private void setupMusclesSuggestions() throws DatabaseException {
+    private void setupMusclesSuggestions() {
         List<String> suggestions = getSuggestions();
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
         setupMusclesAutoCompletion(suggestionListView);
@@ -166,14 +166,8 @@ public class ExerciseViewController {
      * @return List of default muscles suggestions
      */
     @NotNull
-    private List<String> getSuggestions() throws DatabaseException {
-
-        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
-                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
-                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
-                "Tibialis anterior"};
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        listener.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails);
+    private List<String> getSuggestions() {
+        listener.addFirstExercise();
         return Arrays.asList(listener.getAllMuscles());
     }
 
@@ -185,11 +179,7 @@ public class ExerciseViewController {
     private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
         exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             autoCompleteVariable = newValue;
-            try {
-                filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
-            } catch (DatabaseException e) {
-                throw new IllegalArgumentException("erreurr lors du filtrage des muscles : " + e.getMessage(), e);
-            }
+            filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
         });
     }
 
@@ -199,7 +189,7 @@ public class ExerciseViewController {
      * @param filter             The letter in the text field of muscle
      * @param suggestionListView List of the default muscles
      */
-    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
+    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
                 .toList();
@@ -229,7 +219,7 @@ public class ExerciseViewController {
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
-    private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
+    private void initializeExercisesFromDatabaseToGrid() {
         ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
 
@@ -237,7 +227,7 @@ public class ExerciseViewController {
      * Modify an already existing exercise by deleting it and creating a new one
      * with prefilled fields from the previous one
      */
-    public void modifyExercise() throws DatabaseException {
+    public void modifyExercise() {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
@@ -255,7 +245,7 @@ public class ExerciseViewController {
      * Resets the menu to its default appearance and settings
      */
     @FXML
-    public void exerciseResetDefaultMenu() throws DatabaseException {
+    public void exerciseResetDefaultMenu() {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
@@ -270,7 +260,7 @@ public class ExerciseViewController {
     /**
      * Change view to exercise menu
      */
-    public void showExerciseMenu() throws DatabaseException {
+    public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
@@ -293,13 +283,5 @@ public class ExerciseViewController {
             imagePath = chosenFile.getAbsolutePath();
         }
         imagePathLabel.setText(imagePath);
-    }
-
-    public void exerciseImageMissing(){
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText("Default image not found");
-        alert.setContentText("Couldn't load exercise image path");
-        alert.showAndWait();
     }
 }
