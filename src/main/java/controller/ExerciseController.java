@@ -79,7 +79,14 @@ public class ExerciseController {
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
             exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
-        } catch (Exception e) {
+        } catch (IOException e) {
+            DatabaseAlertsBoxes.exerciseDefaultImageMissing();
+            try {
+                exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, new byte[0]);
+            } catch (DatabaseException ex) {
+                DatabaseAlertsBoxes.muscleListError();
+            }
+        } catch (DatabaseException ex) {
             DatabaseAlertsBoxes.muscleListError();
         }
     }
