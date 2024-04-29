@@ -31,8 +31,8 @@ public class ProgramController {
     public Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) throws DatabaseException {
         Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseListNames(programExerciseList);
-        ProgramDatabase db = new ProgramDatabase();
-        db.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+        ProgramDatabase programDB = new ProgramDatabase();
+        programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
         return program;
     }
 
