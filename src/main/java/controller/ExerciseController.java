@@ -65,15 +65,6 @@ public class ExerciseController {
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
         return exerciseDatabase.getExerciseByName(exerciseName);
     }
-
-    /**
-     * @param name The name of the exercise
-     * @param muscles A list of the muscles used for this exercise
-     * @param description The description on the exercise
-     * @param difficulty The difficulty level being easy/medium/hard (1/2/3)
-     * @param exerciseDetails sets reps timer and has timer of an exercise
-     */
-
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));

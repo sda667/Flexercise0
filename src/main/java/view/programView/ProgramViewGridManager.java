@@ -14,15 +14,15 @@ public class ProgramViewGridManager {
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
     // CONSTANTS
-    private final int MAX_COLUMN_INDEX = 3;
-    private final int BUTTON_PREF_WIDTH = 100;
-    private final int BUTTON_PREF_HEIGHT = 100;
+    private static final int MAX_COLUMN_INDEX = 3;
+    private static final int BUTTON_PREF_WIDTH = 100;
+    private static final int BUTTON_PREF_HEIGHT = 100;
 
     /**
      * Set the listener for the program view controller
      * @param listener ProgramViewController
      */
-    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    public static void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
 
     /**
      * Creates a new Button with the specified program name as its label.
@@ -119,9 +119,9 @@ public class ProgramViewGridManager {
         programViewListener.programStartButton.setVisible(true);
         programViewListener.lastProgramSelected = selectedProgram;
     }
-    private void updateGridIndex(int max_index) {
+    private void updateGridIndex(int maxIndex) {
         programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= max_index) {
+        if (programCurrentColumnIndex >= maxIndex) {
             programCurrentColumnIndex = 0;
             programCurrentRowIndex++;
         }

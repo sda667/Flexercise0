@@ -57,14 +57,14 @@ public class ExerciseViewController {
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
     private String imagePath;
-    public Exercise lastExerciseSelected;
+    protected   Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
-    public ExerciseController listener;
-    public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
+    private ExerciseController listener;
+    private final ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -167,12 +167,12 @@ public class ExerciseViewController {
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
 
-        String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", exerciseDetails);
+        listener.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails);
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -186,7 +186,7 @@ public class ExerciseViewController {
             try {
                 filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
             } catch (DatabaseException e) {
-                throw new IllegalArgumentException("Erreur lors du filtrage des muscles : " + e.getMessage(), e);
+                throw new IllegalArgumentException("erreurr lors du filtrage des muscles : " + e.getMessage(), e);
             }
         });
     }

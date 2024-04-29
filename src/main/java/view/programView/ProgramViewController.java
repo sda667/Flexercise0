@@ -7,7 +7,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import model.Exercise;
 import model.Program;
 import view.exerciseView.ExerciseViewController;
@@ -34,13 +33,13 @@ public class ProgramViewController {
     protected GridPane programGrid;
     @FXML
     public Label programDetailsLabel;
+    @FXML
     public TextField programPauseTextField;
+    @FXML
     public Button programModifyButton;
+    @FXML
     public Button programStartButton;
     public Program lastProgramSelected;
-    public Label sessionDetailsLabel;
-    public ScrollPane sessionDetailsScrollPane;
-    public VBox sessionMenu;
     protected Parent programRoot;
     //LISTENER
     protected ProgramController listener;
@@ -51,7 +50,7 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
     @FXML
     protected StatisticsViewController statisticsViewController;
-    public ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
+    protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     public ProgramViewController() { /* TODO document why this constructor is empty */ }
 
     /**
@@ -194,7 +193,7 @@ public class ProgramViewController {
 
     }
     /**
-     * intialize the add ExceriseListComboBox from the database
+     * initialize the add ExerciseListComboBox from the database
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void initializeComboBox() throws DatabaseException {
