@@ -45,10 +45,11 @@ public class StatisticsViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         statisticsDetailsScrollPane.setVisible(true);
         averageDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
+
         programViewController.resetDetailsLabels();
         generateStatistics();
     }

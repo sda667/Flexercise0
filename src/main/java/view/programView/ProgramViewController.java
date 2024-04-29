@@ -159,7 +159,6 @@ public class ProgramViewController {
         programMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
         statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);

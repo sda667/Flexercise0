@@ -526,4 +526,15 @@ public class SessionViewController {
             playPauseButton.setText("Play");
         }
     }
+
+    public void resetSession(){
+        pretimer.setText("");
+        timerLabel.setText("");
+        currentExerciseNameLabel.setText("");
+        currentExerciseNameDescription.setText("");
+        sets.setText("");
+        reps.setText("");
+        timerPause.setText("");
+    }
+
 }
