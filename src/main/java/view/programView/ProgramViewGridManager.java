@@ -14,9 +14,9 @@ public class ProgramViewGridManager {
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
     // CONSTANTS
-    private final int MAX_COLUMN_INDEX = 3;
-    private final int BUTTON_PREF_WIDTH = 100;
-    private final int BUTTON_PREF_HEIGHT = 100;
+    private static final int MAX_COLUMN_INDEX = 3;
+    private static final int BUTTON_PREF_WIDTH = 100;
+    private static final int BUTTON_PREF_HEIGHT = 100;
 
     /**
      * Set the listener for the program view controller

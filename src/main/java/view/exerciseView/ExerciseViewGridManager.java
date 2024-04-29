@@ -20,7 +20,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
     public static ExerciseViewController exerciseViewListener;
-    protected static int MAX_INDEX = 4;
+    protected final static int MAX_INDEX = 4;
 
     /**
      * Set the listener for the exercise view controller

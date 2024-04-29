@@ -29,7 +29,7 @@ public class MainController extends Application implements MainDisplayController
     private static final int WINDOW_WIDTH = 1000;
     private static final int WINDOW_HEIGHT = 700;
     private static final String WINDOW_TITLE = "FleXercise";
-    private ExerciseViewController exerciseViewController;
+
     /**
      * Loads application from FXML and setting all controllers dependencies
      * @param stage Container in which to display application
@@ -60,7 +60,7 @@ public class MainController extends Application implements MainDisplayController
         root.setLeft(leftPane);
         // GETTING THE CONTROLLERS
         MainDisplayController mainDisplayController = mainFxmlLoader.getController();
-        exerciseViewController = exerciseFxmlLoader.getController();
+        ExerciseViewController exerciseViewController = exerciseFxmlLoader.getController();
         ProgramViewController programViewController = programFxmlLoader.getController();
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
