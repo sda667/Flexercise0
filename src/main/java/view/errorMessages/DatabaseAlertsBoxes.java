@@ -82,7 +82,7 @@ public class DatabaseAlertsBoxes {
     /**
      * Display error message when exercise names can't be loaded
      */
-    public static void exerciseByName() {
+    public static void exerciseByNameError() {
         displayAlertBox("Exercise couldn't be loaded",
                 "There was an error while trying to load the exercise from the database."
                         + RELOAD_WARNING_MESSAGE);
@@ -103,5 +103,22 @@ public class DatabaseAlertsBoxes {
     public static void programSaveError() {
         displayAlertBox("Error while saving program",
                 "There was an error while trying to save the program to the database.");
+    }
+
+    /**
+     * Display error message when program can't be deleted
+     */
+    public static void programDeleteError() {
+        displayAlertBox("Error while deleting program",
+                "There was an error while trying to delete the program from the database.");
+    }
+
+    /**
+     * Display error message when program names can't be loaded
+     */
+    public static void programByNameError() {
+        displayAlertBox("Program couldn't be loaded",
+                "There was an error while trying to load the program from the database."
+                        + RELOAD_WARNING_MESSAGE);
     }
 }
