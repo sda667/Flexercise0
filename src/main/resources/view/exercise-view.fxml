@@ -7,10 +7,10 @@
 <?import javafx.geometry.Insets?>
 <HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" style="-fx-background-color: #eaedf4;">
         <VBox fx:id="sideBox" prefWidth="200" spacing="10" styleClass="side-pane">
-            <Label styleClass="side-pane-label" text="Exercise name" />
+            <Label styleClass="side-pane-label" text="Exercise Name" />
             <TextField  styleClass="text-field" fx:id="exerciseNameTextField" promptText="Exercise name" />
 
-            <Label styleClass="side-pane-label" text="Worked muscles" />
+            <Label styleClass="side-pane-label" text="Worked Muscles" />
             <TextField styleClass="text-field" fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
             <Label styleClass="side-pane-label" fx:id="exerciseMusclesSelectedLabel"/>
 
