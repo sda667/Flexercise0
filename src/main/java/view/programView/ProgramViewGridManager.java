@@ -14,10 +14,16 @@ public class ProgramViewGridManager {
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
     // CONSTANTS
-    private final int MAX_COLUMN_INDEX = 3;
-    private int BUTTON_PREF_WIDTH = 200;
-    private int BUTTON_PREF_HEIGHT = 200;
-    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    private static final int MAX_COLUMN_INDEX = 3;
+    private static final int BUTTON_PREF_WIDTH = 100;
+    private static final int BUTTON_PREF_HEIGHT = 100;
+
+    /**
+     * Set the listener for the program view controller
+     * @param listener ProgramViewController
+     */
+    public static void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+
     /**
      * Creates a new Button with the specified program name as its label.
      * Sets the preferred width and height for the button.
@@ -29,8 +35,8 @@ public class ProgramViewGridManager {
     @NotNull
     Button createNewButton(String programName) {
         Button newProgramButton = new Button(programName);
-        newProgramButton.setPrefWidth(200);
-        newProgramButton.setPrefHeight(200);
+        newProgramButton.setPrefWidth(100);
+        newProgramButton.setPrefHeight(100);
         // Set the action for the button to show exercise details
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
@@ -46,7 +52,6 @@ public class ProgramViewGridManager {
 
     /**
      * Add a program to the grid in the program menu
-     *
      * @param newProgram Program being added
      */
     void addProgramToGrid(Program newProgram) {
@@ -67,6 +72,7 @@ public class ProgramViewGridManager {
 
     /**
      * Reload program grid with all existing exercises
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     void updateProgramGrid() throws DatabaseException {
         programCurrentColumnIndex = 0;
@@ -77,6 +83,7 @@ public class ProgramViewGridManager {
 
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     void initializeProgramsFromDatabase() throws DatabaseException {
         try {
@@ -99,22 +106,22 @@ public class ProgramViewGridManager {
 
     /**
      * Show details of a program on the app
-     *
      * @param selectedProgram Program with the details to be shown
      */
     public void showProgramDetails(Program selectedProgram) {
+        String listExercises = Arrays.toString(selectedProgram.getExerciseListNames()).replace("[", "").replace("]", "");
         programViewListener.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
-                "Exercise list : " + Arrays.toString(selectedProgram.getExerciseListNames()) + "\n" +
+                "Exercise list : " + listExercises + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
         programViewListener.programModifyButton.setVisible(true);
         programViewListener.programStartButton.setVisible(true);
         programViewListener.lastProgramSelected = selectedProgram;
     }
-    private void updateGridIndex(int max_index) {
+    private void updateGridIndex(int maxIndex) {
         programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= max_index) {
+        if (programCurrentColumnIndex >= maxIndex) {
             programCurrentColumnIndex = 0;
             programCurrentRowIndex++;
         }

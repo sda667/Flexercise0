@@ -8,55 +8,63 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Popup;
+import javafx.stage.Stage;
 import model.Exercise;
+import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
+    @FXML
+    public Label imagePathLabel;
+    @FXML
     public TextField setsTextField;
+    @FXML
     public TextField timeTextField;
+    @FXML
     public TextField repsTextField;
+    @FXML
+    private HBox details;
     @FXML
     protected TextField exerciseNameTextField;
     @FXML
     protected TextField exerciseWorkedMusclesTextField;
     @FXML
     protected TextArea exerciseDescriptionTextArea;
+    @FXML
     public CheckBox timerCheckbox;
+    @FXML
     public Button exerciseModifyButton;
     @FXML
     protected Label exerciseMusclesSelectedLabel;
     @FXML
     public Label exerciseDetailsLabel;
     @FXML
-    protected Label programExerciseListLabel;
-    @FXML
     protected GridPane exerciseGrid;
     @FXML
     public HBox exerciseMenu;
     @FXML
     protected ComboBox<String> exerciseDifficultyComboBox;
-    @FXML
-    protected ComboBox<String> programExerciseListComboBox;
     // VARIABLES
-    public Exercise lastExerciseSelected;
+    private String imagePath;
+    protected   Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
-    public ExerciseController listener;
-    public ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
-    @FXML
+    private ExerciseController listener;
+    private final ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -84,6 +92,13 @@ public class ExerciseViewController {
      */
     public void setParent(Parent exerciseRoot) {
         this.exerciseRoot = exerciseRoot;
+    }
+
+    /**
+     * Initialize the controller after its root element has been completely processed
+     */
+    public void initialize(){
+        details.visibleProperty().bind(exerciseDetailsLabel.textProperty().isNotEmpty());
     }
 
     /**
@@ -117,7 +132,8 @@ public class ExerciseViewController {
                 sets = Integer.parseInt(setsTextField.getText());
                 reps = Integer.parseInt(repsTextField.getText());
             }
-            listener.saveExercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+            ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails,imagePath);
             exerciseResetDefaultMenu();
         }
     }
@@ -151,12 +167,12 @@ public class ExerciseViewController {
     @NotNull
     private List<String> getSuggestions() throws DatabaseException {
 
-        // Add a listener to the textProperty of workedMusclesTextField
-        String[] muscles_list = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
                 "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
                 "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
                 "Tibialis anterior"};
-        listener.addFirstExercise("FirstTest", muscles_list, "Blank Exercise", "Easy", true, 10, 0, 0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        listener.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails);
         return Arrays.asList(listener.getAllMuscles());
     }
     /**
@@ -170,7 +186,7 @@ public class ExerciseViewController {
             try {
                 filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
             } catch (DatabaseException e) {
-                throw new RuntimeException(e);
+                throw new IllegalArgumentException("erreurr lors du filtrage des muscles : " + e.getMessage(), e);
             }
         });
     }
@@ -183,7 +199,7 @@ public class ExerciseViewController {
     private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
-                .collect(Collectors.toList());
+                .toList();
         suggestionListView.setItems(FXCollections.observableArrayList(filteredSuggestions));
     }
 
@@ -194,18 +210,14 @@ public class ExerciseViewController {
      */
     private void timerCheck() {
         timerCheckbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
+            if (Boolean.TRUE.equals(newValue)) {
                 setsTextField.setDisable(true);
                 repsTextField.setDisable(true);
-                if (timeTextField.isDisable()) {
-                    timeTextField.setDisable(false);
-                }
+                timeTextField.setDisable(false);
             } else {
                 timeTextField.setDisable(true);
-                if (setsTextField.isDisable() || repsTextField.isDisable()) {
-                    setsTextField.setDisable(false);
-                    repsTextField.setDisable(false);
-                }
+                setsTextField.setDisable(false);
+                repsTextField.setDisable(false);
             }
         });
     }
@@ -226,26 +238,29 @@ public class ExerciseViewController {
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
-        timerCheckbox.setSelected(lastExerciseSelected.hasTimer());
-        setsTextField.setText(String.valueOf(lastExerciseSelected.getSets()));
-        repsTextField.setText(String.valueOf(lastExerciseSelected.getReps()));
+        timerCheckbox.setSelected(lastExerciseSelected.getExerciseTimer());
+        setsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseSets()));
+        repsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseReps()));
         exercises.remove(lastExerciseSelected);
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         exerciseDetailsLabel.setText("");
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         exerciseModifyButton.setVisible(false);
     }
     /**
-     * Resets the menu to its default appearance
+     * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() throws DatabaseException {
-        exerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseNameTextField, exerciseWorkedMusclesTextField, muscles, exerciseDescriptionTextArea, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, musclesUsed, setsTextField, repsTextField, timerCheckbox, timeTextField);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseTextFields exerciseTextFields = new ExerciseTextFields(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
+        ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
+        imagePath = "";
         exerciseModifyButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
         exerciseModifyButton.setVisible(false);
+        imagePath = "src/main/resources/images/default.png";
     }
     /**
      * Change view to exercise menu
@@ -258,6 +273,29 @@ public class ExerciseViewController {
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         this.exerciseResetDefaultMenu();
+    }
+
+    public void loadImagePath() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose exercise image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
+        );
+        File chosenFile = fileChooser.showOpenDialog(new Stage());
+        if (chosenFile == null){
+            imagePath = "src/main/resources/images/default.png";
+        } else {
+            imagePath = chosenFile.getAbsolutePath();
+        }
+        imagePathLabel.setText(imagePath);
+    }
+
+    public void exerciseImageMissing(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Default image not found");
+        alert.setContentText("Couldn't load exercise image path");
+        alert.showAndWait();
     }
 }
 

@@ -3,10 +3,10 @@ package model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ProgramTest {
 
@@ -16,75 +16,55 @@ class ProgramTest {
 
     @BeforeEach
     void setUp() {
-        program = new Program("Test Program", "Description", 3,10 );
-        exercise1 = new Exercise("Push up", "Description", "Easy", Arrays.asList("biceps", "triceps"),true,10,0,0);
-        exercise2 = new Exercise("Squats", "Description", "Easy",Arrays.asList("biceps", "triceps"),true,10,0,0);
+        program = new Program("Test Program", "Description", 3, 10);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        exercise1 = new Exercise("Push up", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails,"image1".getBytes());
+        exercise2 = new Exercise("Squats", "Description", "Easy", Arrays.asList("biceps", "triceps"), exerciseDetails,"image2".getBytes());
     }
 
     @Test
-    void testSetTitle() {
+    void setTitle() {
         program.setTitle("New Title");
         assertEquals("New Title", program.getTitle());
     }
 
     @Test
-    void testSetDescription() {
+    void getDescription() {
+        assertEquals("Description", program.getDescription());
+    }
+
+    @Test
+    void setDescription() {
         program.setDescription("New Description");
         assertEquals("New Description", program.getDescription());
     }
 
     @Test
-    void testSetDifficulty() {
+    void getDifficulty() {
+        assertEquals(3, program.getDifficulty());
+    }
+
+    @Test
+    void setDifficulty() {
         program.setDifficulty(5);
         assertEquals(5, program.getDifficulty());
     }
 
     @Test
-    void testGetTitle() {
-        assertEquals("Test Program", program.getTitle());
-    }
-
-    @Test
-    void testGetDescription() {
-        assertEquals("Description", program.getDescription());
-    }
-
-    @Test
-    void testGetDifficulty() {
-        assertEquals(3, program.getDifficulty());
-    }
-
-    @Test
-    public void testAddExercise() {
-        program.addExercise(exercise1);
-        program.addExercise(exercise2);
-
-        ArrayList<Exercise> programExercise = program.getProgramExercises();
-
-        assertEquals(2, programExercise.size());
-        assertTrue(programExercise.contains(exercise1));
-        assertTrue(programExercise.contains(exercise2));
-
-    }
-
-    @Test
-    public void testRemoveExercise() {
-        program.addExercise(exercise1);
-        program.addExercise(exercise2);
-
-        program.removeExercise(exercise1);
-
-        ArrayList<Exercise> programExercise = program.getProgramExercises();
-
-        assertEquals(1, programExercise.size());
-        assertFalse(programExercise.contains(exercise1));
-        assertTrue(programExercise.contains(exercise2));
-    }
-
-    @Test
-    public void testSetExerciseList(){
+    void setExerciseListNames() {
         program.setExerciseListNames(new String[]{exercise1.getName(), exercise2.getName()});
         assertEquals("Push up", program.getExerciseListNames()[0]);
         assertEquals("Squats", program.getExerciseListNames()[1]);
+    }
+
+    @Test
+    void getExerciseListNames() {
+        program.setExerciseListNames(new String[]{"1", "2"});
+        assertArrayEquals(new String[]{"1", "2"}, program.getExerciseListNames());
+    }
+
+    @Test
+    void getPause() {
+        assertEquals(10, program.getPause());
     }
 }

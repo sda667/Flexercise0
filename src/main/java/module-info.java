@@ -29,5 +29,6 @@ module infof307 {
     opens view.sessionView to javafx.fxml;
     exports view.statisticsView;
     opens view.statisticsView to javafx.fxml;
+    opens model to javafx.fxml;
 
 }

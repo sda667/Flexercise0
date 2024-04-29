@@ -1,49 +1,111 @@
 package controller;
 
 import model.Exercise;
+import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
-
+import view.exerciseView.ExerciseViewController;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
-public class ExerciseController {
-    public ExerciseController() throws DatabaseException {}
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
 
+/**
+ * Class used to control the exercise part
+ */
+public class ExerciseController {
+    /**
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public ExerciseController() throws DatabaseException {
+        //Public default constructor
+    }
+
+    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private ExerciseViewController exerciseViewController;
 
 
     /**
+     * Set the view controller from the main controller
+     * @param exerciseViewController The controller to set
+     */
+    public void setExerciseViewController(ExerciseViewController exerciseViewController) {
+        this.exerciseViewController = exerciseViewController;
+    }
+
+    /**
      * Function to save an exercise in database
-     * @param exerciseName Name of the exercise
-     * @param description Description of the exercise
-     * @param difficulty Difficulty of the exercise
-     * @param muscles Muscles used by the exercise
-     * @param hasTimer Whether the exercise is a timed exercise or not
-     * @param time Timer needed to perform exercise if it is timed
-     * @param sets Sets needed to perform exercise if it isn't timed
-     * @param reps Repetitions needed to perform exercise if it isn't timed
+     *
+     * @param exerciseName    Name of the exercise
+     * @param description     Description of the exercise
+     * @param difficulty      Difficulty of the exercise
+     * @param muscles         Muscles used by the exercise
+     * @param exerciseDetails sets reps timer and has timer of an exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps) throws DatabaseException {
-        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, hasTimer, time, sets, reps);
+    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) throws DatabaseException {
+        byte[] image = null;
+        try {
+            image = Files.readAllBytes(Path.of(imagePath));
+        } catch (IOException e) {
+            exerciseViewController.exerciseImageMissing();
+        }
+        Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         ExerciseDatabase exerciseDB = new ExerciseDatabase();
-        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exercise.hasTimer(),exercise.getTime(), exercise.getSets(), exercise.getReps());
-        return exercise;
+        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
     }
+
+    /**
+     * Retrieves an exercise from the database based on its name.
+     * @param exerciseName The name of the exercise to retrieve.
+     * @return The Exercise object representing the exercise with the specified name.
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
         return exerciseDatabase.getExerciseByName(exerciseName);
     }
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,boolean timer, int time, int sets, int reps) throws DatabaseException {
-        exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, timer, time, sets, reps);
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
+        try {
+            byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
+            exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, exerciseDetails, image);
+        } catch (Exception e) {
+            exerciseViewController.exerciseImageMissing();
+        }
     }
+
+    /**
+     * Get all the muscles present in the table
+     * @return An array of strings representing every muscle
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public String[] getAllMuscles() throws DatabaseException {
         return exerciseDatabase.getAllMuscles();
     }
+
+    /**
+     * Get all the exercises present in the table
+     * @return An array of strings representing every exercise
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public String[] getExerciseNames() throws DatabaseException {
         return exerciseDatabase.getExerciseNames();
     }
+
+    /**
+     * Delete the exercise from the database
+     * @param exerciseName The name of the exercise to delete
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
         exerciseDatabase.deleteExercise(exerciseName);
     }
+
+    /**
+     * Get a list of the exercises in the database
+     * @return An array list of exercises
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public List<Exercise> getExercises() throws DatabaseException {
         return exerciseDatabase.getExercises();
     }

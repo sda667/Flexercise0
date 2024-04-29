@@ -13,11 +13,8 @@ public class Exercise {
     private String description;
     private String difficulty;
     private final List<String> muscles;
-    private boolean hasTimer;
-    private int time;
-    private int sets;
-    private int reps;
-
+    private final ExerciseDetails exerciseDetails;
+    private final byte[] image;
 
     /**
      * Exercise constructor
@@ -25,20 +22,16 @@ public class Exercise {
      * @param description description of exercise
      * @param difficulty difficulty of exercise
      * @param muscles muscles used by exercise
-     * @param hasTimer whether the exercise is a timed exercise
-     * @param time timer needed to perform exercise if it is timed
-     * @param sets sets needed to perform exercise if it isn't timed
-     * @param reps repetitions needed to perform exercise if it isn't timed
+     * @param exerciseDetails sets reps timer and has timer of an exercise
+     *
      */
-    public Exercise(String name, String description, String difficulty, List<String> muscles, boolean hasTimer, int time, int sets, int reps){
+    public Exercise(String name, String description, String difficulty, List<String> muscles,ExerciseDetails exerciseDetails, byte[] image){
         this.name = name;
         this.description = description;
         this.difficulty = difficulty;
         this.muscles = muscles != null ? muscles : new ArrayList<>();
-        this.hasTimer = hasTimer;
-        this.time = time;
-        this.sets = sets;
-        this.reps = reps;
+        this.exerciseDetails = exerciseDetails;
+        this.image = image;
         }
 
 
@@ -107,93 +100,36 @@ public class Exercise {
         return muscles;
     }
 
-
     /**
-     * Adds a muscle to the list of muscles used by the exercise
-     * @param muscle muscle to be added
+     * Getter for image variable
+     * @return the image
      */
-    public void addMuscle(String muscle) {
-        this.muscles.add(muscle);
+    public byte[] getImage() {
+        return image;
     }
 
+    public boolean getExerciseTimer(){
+        return exerciseDetails.hasTimer();
+   }
 
-    /**
-     * Removes a muscle from list of muscles used by exercise
-     * @param muscle muscle to be removed
-     */
-    public void removeMuscle(String muscle) {
-        this.muscles.remove(muscle);
+    public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
+
+    public void setExerciseTime(int time){exerciseDetails.setTime(time);}
+
+    public void setExerciseSets(int sets){exerciseDetails.setSets(sets);}
+
+    public void setExerciseReps(int reps){exerciseDetails.setReps(reps);}
+
+    public int getExerciseTime(){
+        return exerciseDetails.getTime();
     }
 
-
-    /**
-     * Setter for timer variable
-     * @param hasTimer whether exercise uses a timer
-     */
-    public void setHasTimer(boolean hasTimer) {
-        this.hasTimer = hasTimer;
+    public int getExerciseSets(){
+        return exerciseDetails.getSets();
     }
 
-
-    /**
-     * Getter for reps variable
-     * @return repetitions needed to perform the exercise
-     */
-    public int getReps() {
-        return reps;
+    public int getExerciseReps(){
+        return exerciseDetails.getReps();
     }
 
-
-    /**
-     * Setter for reps variable
-     * @param reps repetitions needed to perform the exercise
-     */
-    public void setReps(int reps) {
-        this.reps = reps;
-    }
-
-
-    /**
-     * Setter for sets variable
-     * @return sets needed to perform the exercise
-     */
-    public int getSets() {
-        return sets;
-    }
-
-
-    /**
-     * Setter for sets variable
-     * @param sets sets needed to perform the exercise
-     */
-    public void setSets(int sets) {
-        this.sets = sets;
-    }
-
-
-    /**
-     * Getter for time variable
-     * @return time needed to perform the exercise
-     */
-    public int getTime() {
-        return time;
-    }
-
-
-    /**
-     * Setter for time variable
-     * @param time time needed to perform the exercise
-     */
-    public void setTime(int time) {
-        this.time = time;
-    }
-
-
-    /**
-     * Getter for hasTimer variable
-     * @return whether the exercise uses a timer
-     */
-    public boolean hasTimer() {
-        return hasTimer;
-    }
 }

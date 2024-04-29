@@ -10,16 +10,18 @@ import java.sql.PreparedStatement;
  * Class creating the statistics database and interacting with it
  */
 public class StatisticDatabase {
-
-    private final Connection connection = DatabaseManager.getInstance().getConnection();
-
+    /**
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public StatisticDatabase() throws DatabaseException {
+        //Public default constructor
     }
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
     /**
      * Update an existing program in the table based on its name
-     *
      * @param exerciseName name of exercise being updated
      * @param set number of sets in exercise being updated
      * @param rep number of repetitions in exercise being updated
@@ -42,7 +44,6 @@ public class StatisticDatabase {
         }
     }
 
-
     /**
      * Get the actual number of sets done for an exercise
      * @param name The name of the target exercise
@@ -58,7 +59,6 @@ public class StatisticDatabase {
             throw new DatabaseException(e);
         }
     }
-
 
     /**
      * Get the actual number of repetitions done for an exercise
@@ -76,7 +76,6 @@ public class StatisticDatabase {
         }
     }
 
-
     /**
      * Get the actual time passed on the exercise
      * @param name The name of the target exercise
@@ -90,18 +89,6 @@ public class StatisticDatabase {
             return preparedStatement.executeQuery().getInt(1);
         } catch (SQLException e) {
             throw new DatabaseException(e);
-        }
-    }
-
-    public static void main(String[] args) throws DatabaseException {
-        StatisticDatabase db = new StatisticDatabase();
-        ExerciseDatabase ex = new ExerciseDatabase();
-        String[] list = ex.getExerciseNames();
-        for (String exercise : list) {
-            System.out.println(exercise);
-            System.out.println(db.getTotalSets(exercise));
-            System.out.println(db.getTotalRepetitions(exercise));
-            System.out.println(db.getTotalTime(exercise));
         }
     }
 }

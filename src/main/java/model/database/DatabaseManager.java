@@ -14,7 +14,6 @@ public class DatabaseManager {
     private static DatabaseManager instance;
     private final Connection connection;
 
-
     /**
      * Class constructor used to initialize the connection at launch and create the database tables at first launch
      * @throws DatabaseException Exception in case of incorrect database access
@@ -27,7 +26,6 @@ public class DatabaseManager {
             throw new DatabaseException("DatabaseManager constructor error", e);
         }
 
-        // Database tables creation
         createProgramTable();
         createExerciseTable();
         createStatisticsTable();
@@ -37,7 +35,6 @@ public class DatabaseManager {
     /**
      * Create a DatabaseManager instance or return the correct one if already existing
      * @throws DatabaseException Exception in case of incorrect database access
-     *
      * @return The database instance
      */
     public static DatabaseManager getInstance() throws DatabaseException {
@@ -47,16 +44,13 @@ public class DatabaseManager {
         return instance;
     }
 
-
     /**
      * Getter for the private connection
-     *
      * @return The connection object
      */
     public Connection getConnection() {
         return connection;
     }
-
 
     /**
      * Create the exercise table at the first connection if not existing from a previous use
@@ -72,16 +66,15 @@ public class DatabaseManager {
                  timer text NOT NULL,
                  time INTEGER NOT NULL,
                  sets INTEGER NOT NULL,
-                 reps INTEGER NOT NULL
-              
-                );"""; //Fields for the table values
+                 reps INTEGER NOT NULL,
+                 image BLOB NOT NULL
+                );""";
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
             throw new DatabaseException("An error occurred during the creation of the exercise table", e);
         }
     }
-
 
     /**
      * Create the program table at the first connection if not existing from a previous use
@@ -95,14 +88,13 @@ public class DatabaseManager {
                  description text NOT NULL,
                  difficulty INTEGER NOT NULL,
                  pause INTEGER NOT NULL
-                );"""; //Fields for the table values
+                );""";
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
             throw new DatabaseException("An error occurred during the creation of the program table", e);
         }
     }
-
 
     /**
      * Create the statistics table at the first connection if not existing from a previous use
@@ -115,7 +107,7 @@ public class DatabaseManager {
                  sets INTEGER NOT NULL,
                  repetitions INTEGER NOT NULL,
                  time INTEGER NOT NULL
-                );"""; //Fields for the table values
+                );""";
         try (Statement statement = connection.createStatement()) {
             statement.execute(sqlQuery);
         } catch (SQLException e) {

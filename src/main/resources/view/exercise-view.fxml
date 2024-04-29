@@ -7,28 +7,28 @@
 <?import javafx.geometry.Insets?>
 <HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" style="-fx-background-color: #eaedf4;">
         <VBox prefWidth="200" spacing="10" styleClass="side-pane">
-            <Label text="Exercise name" />
-            <TextField fx:id="exerciseNameTextField" promptText="Exercise name" />
+            <Label styleClass="side-pane-label" text="Exercise name" />
+            <TextField  styleClass="text-field" fx:id="exerciseNameTextField" promptText="Exercise name" />
 
-            <Label text="Worked muscles" />
-            <TextField fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
-            <Label fx:id="exerciseMusclesSelectedLabel"/>
+            <Label styleClass="side-pane-label" text="Worked muscles" />
+            <TextField styleClass="text-field" fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
+            <Label styleClass="side-pane-label" fx:id="exerciseMusclesSelectedLabel"/>
 
-            <Label text="Description" />
-            <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
+            <Label styleClass="side-pane-label" text="Description" />
+            <TextArea styleClass="text-area" fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
 
             <HBox spacing="5">
-                <Label text="Timer" />
+                <Label styleClass="side-pane-label" text="Timer" />
                 <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" />
             </HBox>
 
-            <TextField fx:id="timeTextField" disable="true" promptText="Time" />
-            <Label text="Sets" />
-            <TextField fx:id="setsTextField" promptText="Sets" />
-            <Label text="Reps" />
-            <TextField fx:id="repsTextField" promptText="Reps" />
-            <Label text="Difficulty" />
-            <ComboBox fx:id="exerciseDifficultyComboBox">
+            <TextField styleClass="text-field" fx:id="timeTextField" disable="true" promptText="Time" />
+            <Label styleClass="side-pane-label" text="Sets" />
+            <TextField styleClass="text-field" fx:id="setsTextField" promptText="Sets" />
+            <Label styleClass="side-pane-label" text="Reps" />
+            <TextField styleClass="text-field" fx:id="repsTextField" promptText="Reps" />
+            <Label styleClass="side-pane-label" text="Difficulty" />
+            <ComboBox styleClass="combo-box" fx:id="exerciseDifficultyComboBox">
                 <items>
                     <FXCollections fx:factory="observableArrayList">
                         <String fx:value="Easy" />
@@ -38,8 +38,11 @@
                 </items>
             </ComboBox>
 
+            <Button text="Download image" onAction="#loadImagePath"/>
+            <Label styleClass="side-pane-label" fx:id="imagePathLabel" />
+
             <HBox alignment="CENTER" spacing="10">
-                <Button text="Save" onAction="#saveExercise"/>
+                <Button styleClass="save-button" text="Save" onAction="#saveExercise"/>
             </HBox>
         </VBox>
 
@@ -50,12 +53,11 @@
             <Label style="-fx-font-size: 50px" text="Exercises" />
             <GridPane fx:id="exerciseGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
             <Region VBox.vgrow="ALWAYS" />
-            <HBox>
-                <Label fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" />
+            <HBox styleClass="details-view" fx:id="details" >
+                <Label styleClass="details-view-label" fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" prefHeight="25" prefWidth="100" text="Modify exercise" visible="false" />
+                <Button styleClass="modify-button" fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" text="Modify" visible="false" />
             </HBox>
-
         </VBox>
 
 </HBox>

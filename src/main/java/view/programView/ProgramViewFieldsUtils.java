@@ -7,10 +7,16 @@ import javafx.scene.control.TextField;
 import view.ViewUtils;
 
 public class ProgramViewFieldsUtils {
+
     /**
      * Checks if all fields for new program creation are filled
-     *
-     * @return true if any fields is empty, false otherwise
+     * @param programNameTextField TextField
+     * @param programPauseTextField TextField
+     * @param programDescriptionTextArea TextArea
+     * @param programExerciseListLabel Label
+     * @param programDifficultyComboBox ComboBox
+     * @param programExerciseListComboBox ComboBox
+     * @return boolean
      */
     public static boolean isAnyProgramFieldEmpty(TextField programNameTextField, TextField programPauseTextField, TextArea programDescriptionTextArea, Label programExerciseListLabel, ComboBox<String> programDifficultyComboBox, ComboBox<String> programExerciseListComboBox) {
         boolean isAnyFieldEmpty = false;
@@ -21,8 +27,15 @@ public class ProgramViewFieldsUtils {
         isAnyFieldEmpty |= ViewUtils.isComboEmpty(programDifficultyComboBox);
         return isAnyFieldEmpty;
     }
+
     /**
      * Reset all previous inputs for a clean interface in the program menu
+     * @param programNameTextField TextField
+     * @param programPauseTextField TextField
+     * @param programDescriptionTextArea TextArea
+     * @param programExerciseListLabel Label
+     * @param programDifficultyComboBox ComboBox
+     * @param programExerciseListComboBox ComboBox
      */
     public static void resetProgramFields(TextField programNameTextField, TextArea programDescriptionTextArea, ComboBox<String> programDifficultyComboBox, ComboBox<String> programExerciseListComboBox, Label programExerciseListLabel, TextField programPauseTextField) {
         ViewUtils.resetField(programNameTextField);

@@ -13,15 +13,18 @@ import java.sql.ResultSet;
 import java.util.Arrays;
 
 
-public class ExerciseDatabaseTest {
+class ExerciseDatabaseTest {
 
     String url = "jdbc:sqlite:src/main/resources/database.db";
 
     @Test
-    public void testAddNewExercise() throws DatabaseException {
+    void testAddNewExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
+
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
         app.deleteExercise("TestExercise");
@@ -29,11 +32,13 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testUpdateExercise() throws DatabaseException {
+    void testUpdateExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExerciseU", muscles, "Exercise for a test", "Test", true,10,0,0);
-        app.updateExercise("TestExerciseU", muscles, "Updated Test", "Test",true,10,0,0);
+        byte[] image = "image".getBytes();
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        app.addNewExercise("TestExerciseU", muscles, "Exercise for a test", "Test", exerciseDetails,image);
+        app.updateExercise("TestExerciseU", muscles, "Updated Test", "Test",exerciseDetails,image);
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExerciseU'";
         String actualDescription = getDescriptionFromQuery(app, sql);
         app.deleteExercise("TestExerciseU");
@@ -41,7 +46,7 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testDeleteExercise() throws DatabaseException {
+    void testDeleteExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         app.deleteExercise("TestExercise");
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
@@ -50,20 +55,24 @@ public class ExerciseDatabaseTest {
     }
 
     @Test
-    public void testGetExerciseDescription() throws DatabaseException {
+    void testGetExerciseDescription() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
+        byte[] image = "image".getBytes();
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
         String description = app.getExerciseDescription("TestExercise");
         app.deleteExercise("TestExercise");
         assertEquals("Exercise for a test", description);
     }
 
     @Test
-    public void testGetExerciseMuscles() throws DatabaseException {
+    void testGetExerciseMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",true,10,0,0);
+        byte[] image = "image".getBytes();
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
         String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
         app.deleteExercise("TestExercise");
         assertEquals(Arrays.toString(muscles), muscle_get);
@@ -108,9 +117,4 @@ public class ExerciseDatabaseTest {
 //        app.deleteExercise("TestExercise2");
 //        app.deleteExercise("TestExercise3");
 //    }
-
-    @Test
-    public void testMain() {
-        //To do.
-    }
 }
