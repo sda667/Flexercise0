@@ -77,6 +77,7 @@ public class SessionViewController {
     private ImageView imageViewExercise;
     private final SessionViewMusic sessionViewMusic;
     int currentExerciseIndex = 0;
+    private boolean programCompletionHandled = false;
     public Label volume;
     /**
      * Set the listener for the session view controller
@@ -137,6 +138,7 @@ public class SessionViewController {
         displayTimerLabel();
         hideExerciseFinishedButton();
 
+
         if (programViewController.lastProgramSelected == null) {
             return;
         }
@@ -152,6 +154,10 @@ public class SessionViewController {
                 handleRoutineExerciseWithoutTimer(currentExercise);
             }
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
+        }
+        if (currentExerciseIndex == exerciseList.size() || programCompletionHandled) {
+            currentExerciseIndex = 0;
+            programCompletionHandled = false;
         }
     }
 
@@ -229,7 +235,7 @@ public class SessionViewController {
         currentExerciseNameLabel.setVisible(true);
         currentExerciseNameDescription.setVisible(true);
         currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
-        currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
+        currentExerciseNameDescription.setText(currentExercise.getDescription());
         sets.setText("sets : " +  currentExercise.getExerciseSets());
         reps.setText("reps : "+ currentExercise.getExerciseReps());
         exerciseFinishedButton.setVisible(true);
@@ -331,6 +337,7 @@ public class SessionViewController {
             principalDisplay.getChildren().remove(imageViewExercise);
             handleStart();
         } else {
+            programCompletionHandled = true;
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
@@ -368,7 +375,7 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         sets.setVisible(false);
         reps.setVisible(false);
-
+        programCompletionHandled = true;
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Session Stopped");
         alert.setHeaderText(null);
@@ -397,6 +404,7 @@ public class SessionViewController {
                 principalDisplay.getChildren().remove(imageViewExercise);
                 handleStart();
             } else {
+                programCompletionHandled = true;
                 showProgramCompletionAlert();
                 exerciseFinishedButton.setVisible(false);
                 currentExerciseNameLabel.setVisible(false);
@@ -416,11 +424,13 @@ public class SessionViewController {
      * and shows the alert with a wait for user input.
      */
     private void showProgramCompletionAlert() {
+        programCompletionHandled = true;
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Program finished");
         alert.setHeaderText(null);
         alert.setContentText("You have completed the program");
-        alert.showAndWait();
+        alert.show();
+
     }
 
     /**
@@ -445,6 +455,9 @@ public class SessionViewController {
                         timerPause.setVisible(false);
                         showPauseTimeIsOverAlert();
                         }else{
+                            if (programCompletionHandled){
+                                return;
+                            }
                             handleProgramCompletion();
                         }
                     }
@@ -459,6 +472,7 @@ public class SessionViewController {
      * hides UI elements related to the current exercise, and removes the exercise image from the display.
      */
     private void handleProgramCompletion() {
+        programCompletionHandled = true;
         timeline.stop();
         timerPause.setVisible(false);
         Platform.runLater(this::showProgramCompletionAlert);
@@ -468,6 +482,8 @@ public class SessionViewController {
         sets.setVisible(false);
         reps.setVisible(false);
         principalDisplay.getChildren().remove(imageViewExercise);
+
+
     }
 
     /**
@@ -504,6 +520,9 @@ public class SessionViewController {
                         pauseTimeline.stop();
                         timerPause.setVisible(false);
                         try {
+                            if(programCompletionHandled){
+                                return;
+                            }
                             handleExerciseEnd(exerciseList);
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);

@@ -68,7 +68,6 @@ public class StatisticsViewController {
             int reps = statisticDatabase.getTotalRepetitions(exerciseName);
             int sets = statisticDatabase.getTotalSets(exerciseName);
             int time = statisticDatabase.getTotalTime(exerciseName);
-            System.out.println("reps : "+ reps + "sets : "+ sets + "time :" + time);
             statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
                         reps,sets, time));
         }
