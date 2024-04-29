@@ -13,16 +13,19 @@
             </padding>
             <Label style="-fx-font-size: 50px" text="Statistics" />
 
-            <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false">
+            <ScrollPane styleClass="statistics-display"  fx:id="statisticsDetailsScrollPane" visible="false" fitToWidth="true">
                 <content>
-                    <VBox styleClass="content" VBox.vgrow="ALWAYS">
+                    <VBox styleClass="content" >
                         <Label styleClass="content" fx:id="statisticsDetailsLabel" />
                     </VBox>
                 </content>
             </ScrollPane>
-                <ScrollPane styleClass="statistics-display" fx:id="averageDetailsScrollPane" visible="false">
-                    <Label style="-fx-font-size: 20px" text="true"/>
-                    <Label fx:id="averageDetailsLabel" text="Average :" prefWidth="200"  alignment="CENTER"/>
+                <ScrollPane styleClass="statistics-display" fx:id="averageDetailsScrollPane" visible="false" fitToWidth="true">
+                    <content>
+                        <VBox styleClass="content" >
+                            <Label styleClass="content" fx:id="averageDetailsLabel" text="Average :" prefWidth="200"/>
+                        </VBox>
+                    </content>
                 </ScrollPane>
         </VBox>
     </center>
