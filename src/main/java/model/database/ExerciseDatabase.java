@@ -14,20 +14,23 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+
+/**
+ Class creating the exercises database and interacting with it
+ **/
 public class ExerciseDatabase {
     /**
-     Class creating the exercises database and interacting with it
-     **/
-
-    private final Connection connection = DatabaseManager.getInstance().getConnection();
-
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public ExerciseDatabase() throws DatabaseException {
         //Public default constructor
     }
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
+
 
     /**
      * Execute the sql query prepared previously
-     *
      * @param name The name of the exercise
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
@@ -55,7 +58,6 @@ public class ExerciseDatabase {
 
     /**
      * Add the first exercise to the database to get a muscle list suggestion
-     *
      * @param name The name of the exercise
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
@@ -65,7 +67,6 @@ public class ExerciseDatabase {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails,byte[] image) throws DatabaseException {
-
         String sqlQuery = "INSERT INTO Exercises(name, muscles, description, difficulty,timer,time,sets,reps,image) VALUES(?,?,?,?,?,?,?,?,?)";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
@@ -78,10 +79,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Add a new program to the database with the given parameters
-     *
      * @param name The name of the exercise
      * @param muscles A list of the muscles used for this exercise
      * @param description The description on the exercise
@@ -103,8 +102,6 @@ public class ExerciseDatabase {
         }
     }
 
-
-
     /**
      * @param name The name of the exercise to add
      * @throws DatabaseException Exception in case of incorrect database access
@@ -122,10 +119,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Update an existing exercise in the table based on its name
-     *
      * @param name The name of the exercise to modify
      * @param newMuscles A (new) list of the muscles used
      * @param newDescription The (new) description of the exercise
@@ -154,10 +149,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Delete the exercise from the table
-     *
      * @param name The name of the exercise to delete
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -174,10 +167,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Delete the exercise from the statistic table
-     *
      * @param name The name of the exercise to delete
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -191,10 +182,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Get a list of the exercises in the database
-     *
      * @return An array list of exercises
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -202,18 +191,18 @@ public class ExerciseDatabase {
         List<Exercise> exercises = new ArrayList<>();
         String sqlQuery = "SELECT name, description, difficulty, muscles, timer, time, sets, reps, image FROM Exercises";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
-            ResultSet rs = preparedStatement.executeQuery();
-            while (rs.next()) {
-                String exerciseName = rs.getString("name");
-                String description = rs.getString("description");
-                String difficulty = rs.getString("difficulty");
-                List<String> muscles = Arrays.asList(rs.getString("muscles").split(","));
-                boolean timer = rs.getBoolean("timer");
-                int time = rs.getInt("time");
-                int sets = rs.getInt("sets");
-                int reps = rs.getInt("reps");
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                String exerciseName = resultSet.getString("name");
+                String description = resultSet.getString("description");
+                String difficulty = resultSet.getString("difficulty");
+                List<String> muscles = Arrays.asList(resultSet.getString("muscles").split(","));
+                boolean timer = resultSet.getBoolean("timer");
+                int time = resultSet.getInt("time");
+                int sets = resultSet.getInt("sets");
+                int reps = resultSet.getInt("reps");
                 ExerciseDetails exerciseDetails = new ExerciseDetails(timer,time,sets,reps);
-                byte[] image = rs.getBytes("image");
+                byte[] image = resultSet.getBytes("image");
 
                 Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails,image);
                 exercises.add(exercise);
@@ -224,10 +213,8 @@ public class ExerciseDatabase {
         return exercises;
     }
 
-
     /**
      * Get the muscles used in the exercise
-     *
      * @param name The name of the target exercise
      * @return An array of strings representing the muscles
      * @throws DatabaseException Exception in case of incorrect database access
@@ -242,10 +229,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Get the description of the exercise
-     *
      * @param name The name of the target exercise
      * @return A string containing the description
      * @throws DatabaseException Exception in case of incorrect database access
@@ -260,10 +245,8 @@ public class ExerciseDatabase {
         }
     }
 
-
     /**
      * Get all the exercises present in the table
-     *
      * @return An array of strings representing every exercise
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -283,10 +266,8 @@ public class ExerciseDatabase {
         return exerciseList.toArray(new String[0]);
     }
 
-
     /**
      * Get all the muscles present in the table
-     *
      * @return An array of strings representing every muscle
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -305,10 +286,8 @@ public class ExerciseDatabase {
         return muscleList.toArray(new String[0]);
     }
 
-
     /**
      * Retrieves an exercise from the database based on its name.
-     *
      * @param exerciseName The name of the exercise to retrieve.
      * @return The Exercise object representing the exercise with the specified name.
      * @throws DatabaseException Exception in case of incorrect database access
