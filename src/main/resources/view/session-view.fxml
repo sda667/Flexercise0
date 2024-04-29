@@ -10,8 +10,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController">
     <left>
-        <StackPane styleClass="side-pane">
-            <ScrollPane  styleClass="side-pane" fx:id="sessionDetailsScrollPane" visible="false">
+        <StackPane>
+            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false">
                 <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER"/>
             </ScrollPane>
         </StackPane>

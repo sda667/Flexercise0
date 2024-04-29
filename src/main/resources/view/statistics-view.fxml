@@ -16,7 +16,7 @@
             <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false">
                 <content>
                     <VBox styleClass="content" VBox.vgrow="ALWAYS">
-                        <Label fx:id="statisticsDetailsLabel" />
+                        <Label styleClass="content" fx:id="statisticsDetailsLabel" />
                     </VBox>
                 </content>
             </ScrollPane>
