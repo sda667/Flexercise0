@@ -34,20 +34,21 @@ You can run the app with:
 mvn clean javafx:run
 ```
 
-# test 
-you can test the code with(delete the database.db file):
+# Test 
+You can test the code with:
 ```bash
 mvn test 
 ```
-
+Some tests might not pass if you have a preexisting database.
 ### Release
 
-You can also run the app by executing the .jar
+You can also run the app by executing the `.jar` file. For this to work you will need a file called `default.png` in the same directory as `demo.jar`.
 
 Download `demo.jar` from the latest release and run it with:
 ```bash
 java -jar demo.jar
 ```
+A `default.png` file is also provided in the release.
 
 
 ### IntelliJ
