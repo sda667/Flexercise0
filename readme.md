@@ -34,6 +34,11 @@ You can run the app with:
 mvn clean javafx:run
 ```
 
+# test 
+you can test the code with(delete the database.db file):
+```bash
+mvn test 
+```
 
 ### Release
 
@@ -59,5 +64,6 @@ You may need to install the following libraries if you don't use Maven to manage
 - ControlsFX (11.1.2)
 - Ikonli (12.3.1)
 - Bootstrapfx (0.4.0)
+- Hansolo (11.48)
 
 The minimum required version of Java is 21
