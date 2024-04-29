@@ -25,48 +25,33 @@ Join the FleXercise community today and elevate your fitness experience.
 
 ## Compilation and launch
 
-## Release
+### Maven
 
-Download demo.jar file from the latest release.
-Launch .jar with command :
+The compilation and management of dependencies is managed by `maven'. 
+You can run the app with:
+
 ```bash
-    java -jar demo.jar
+mvn clean javafx:run
 ```
 
-### CLI
 
-The compilation and management of dependencies is managed by `maven'. Thus, execute:
-delete the file database.db before running
+### Release
 
+You can also run the app by executing the .jar
+
+Download `demo.jar` from the latest release and run it with:
+```bash
+java -jar demo.jar
+```
 
 
 ### IntelliJ
-You must add a launch configuration as follows:
-
-`Run` → `Edit Configurations…` → `+` → `Maven`
-
-And put the following command in the `Command Line Field` like :
-
-```bash
-javafx:run
-```
-
-```bash
-mvn test        # test the program
-mvn package     # to generate the . jar
-```
-and in the maven interface (delete database.db file before running):
-
-`Build` → `Build Artifacts` → `demo:jar` → `Build`
-
-to run the jar file right click and run in the :
-
-`out` → `artifacts` → `demo_jar` → `demo.jar`
+You can also run the app through IntelliJ by cloning this repository and launching the main function of the class `Starter` located in `src/main/java/controller/Starter.java`.
 
 
-## external libraries
+## Requirements
 
-The following libraries are used:
+You may need to install the following libraries if you don't use Maven to manage the dependencies:
 
 - Junit (5.10)
 - SQLite-JDBC (3.44)
@@ -75,4 +60,4 @@ The following libraries are used:
 - Ikonli (12.3.1)
 - Bootstrapfx (0.4.0)
 
-
+The minimum required version of Java is 21

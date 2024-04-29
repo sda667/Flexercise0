@@ -13,8 +13,8 @@ public class Exercise {
     private String description;
     private String difficulty;
     private final List<String> muscles;
-    private ExerciseDetails exerciseDetails;
-    private byte[] image;
+    private final ExerciseDetails exerciseDetails;
+    private final byte[] image;
 
     /**
      * Exercise constructor
@@ -100,32 +100,19 @@ public class Exercise {
         return muscles;
     }
 
-
     /**
-     * Adds a muscle to the list of muscles used by the exercise
-     * @param muscle muscle to be added
+     * Getter for image variable
+     * @return the image
      */
-    public void addMuscle(String muscle) {
-        this.muscles.add(muscle);
+    public byte[] getImage() {
+        return image;
     }
 
-
-    /**
-     * Removes a muscle from list of muscles used by exercise
-     * @param muscle muscle to be removed
-     */
-    public void removeMuscle(String muscle) {
-        this.muscles.remove(muscle);
-    }
-
-
-   public boolean getExerciseTimer(){
+    public boolean getExerciseTimer(){
         return exerciseDetails.hasTimer();
    }
 
-
-   public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
-
+    public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
     public void setExerciseTime(int time){exerciseDetails.setTime(time);}
 
@@ -145,18 +132,4 @@ public class Exercise {
         return exerciseDetails.getReps();
     }
 
-
-    public ExerciseDetails getExerciseDetails() {
-        return exerciseDetails;}
-    /**
-     * Getter for image variable
-     * @return the image
-     */
-    public byte[] getImage() {
-        return image;
-    }
-
-    public void setExerciseDetails(ExerciseDetails exerciseDetails) {
-        this.exerciseDetails = exerciseDetails;
-    }
 }
