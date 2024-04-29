@@ -9,13 +9,27 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+
+/**
+ * Class used to control the exercise part
+ */
 public class ExerciseController {
+    /**
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public ExerciseController() throws DatabaseException {
         //Public default constructor
     }
+
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     private ExerciseViewController exerciseViewController;
 
+
+    /**
+     * Set the view controller from the main controller
+     * @param exerciseViewController The controller to set
+     */
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
@@ -41,6 +55,13 @@ public class ExerciseController {
         ExerciseDatabase exerciseDB = new ExerciseDatabase();
         exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
     }
+
+    /**
+     * Retrieves an exercise from the database based on its name.
+     * @param exerciseName The name of the exercise to retrieve.
+     * @return The Exercise object representing the exercise with the specified name.
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
         return exerciseDatabase.getExerciseByName(exerciseName);
     }
@@ -52,15 +73,39 @@ public class ExerciseController {
             exerciseViewController.exerciseImageMissing();
         }
     }
+
+    /**
+     * Get all the muscles present in the table
+     * @return An array of strings representing every muscle
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public String[] getAllMuscles() throws DatabaseException {
         return exerciseDatabase.getAllMuscles();
     }
+
+    /**
+     * Get all the exercises present in the table
+     * @return An array of strings representing every exercise
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public String[] getExerciseNames() throws DatabaseException {
         return exerciseDatabase.getExerciseNames();
     }
+
+    /**
+     * Delete the exercise from the database
+     * @param exerciseName The name of the exercise to delete
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
         exerciseDatabase.deleteExercise(exerciseName);
     }
+
+    /**
+     * Get a list of the exercises in the database
+     * @return An array list of exercises
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public List<Exercise> getExercises() throws DatabaseException {
         return exerciseDatabase.getExercises();
     }
