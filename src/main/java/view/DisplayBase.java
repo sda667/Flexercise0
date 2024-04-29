@@ -1,7 +1,6 @@
 package view;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -11,8 +10,6 @@ import java.util.*;
 
 
 public class DisplayBase {
-    public Label sets;
-    public Label reps;
     @FXML
     protected ExerciseViewController exerciseViewController;
     @FXML

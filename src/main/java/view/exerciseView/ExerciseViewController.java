@@ -1,6 +1,5 @@
 package view.exerciseView;
 
-import controller.DatabaseException;
 import controller.ExerciseController;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -8,7 +7,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
@@ -34,7 +32,6 @@ public class ExerciseViewController {
     public TextField timeTextField;
     @FXML
     public TextField repsTextField;
-    public VBox sideBox;
     @FXML
     private HBox details;
     @FXML

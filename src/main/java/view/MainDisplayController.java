@@ -35,14 +35,14 @@ public class MainDisplayController extends DisplayBase {
     /**
      * Change view to program menu
      */
-    public void showProgramMenu() throws DatabaseException {
+    public void showProgramMenu() {
         programViewController.showProgramMenu();
     }
 
     /**
      * Change view to exercise menu
      */
-    public void showExerciseMenu() throws DatabaseException {
+    public void showExerciseMenu() {
         exerciseViewController.showExerciseMenu();
     }
 

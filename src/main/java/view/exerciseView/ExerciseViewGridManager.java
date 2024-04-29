@@ -1,6 +1,5 @@
 package view.exerciseView;
 
-import controller.DatabaseException;
 import controller.ExerciseController;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;

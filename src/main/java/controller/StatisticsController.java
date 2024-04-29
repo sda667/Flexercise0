@@ -4,7 +4,7 @@ import model.database.StatisticDatabase;
 
 
 /**
- * Class used to control the stqtistics part
+ * Class used to control the statistics part
  */
 public class StatisticsController {
     /**

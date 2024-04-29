@@ -78,7 +78,8 @@ public class SessionViewController {
     private final SessionMusicView sessionViewMusic;
     int currentExerciseIndex = 0;
     private boolean programCompletionHandled = false;
-    public Label volume;
+    @FXML
+    private Label volume;
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController

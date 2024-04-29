@@ -19,7 +19,7 @@ public class SessionMusicView {
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
-
+    private Random random = new Random();
     /**
      * Linked to the button to change the music
      */
@@ -98,7 +98,6 @@ public class SessionMusicView {
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
 
         if (musicFiles != null && musicFiles.length > 0) {
-            Random random = new Random();
             return musicFiles[random.nextInt(musicFiles.length)];
         }
         return null;

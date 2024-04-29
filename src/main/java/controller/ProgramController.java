@@ -71,7 +71,6 @@ public class ProgramController {
     /**
      * Delete the program from the database
      * @param programName The name of the program to delete
-     * @throws DatabaseException Exception in case of incorrect database access
      */
     public void deleteProgramInDatabase(String programName) {
         try {
