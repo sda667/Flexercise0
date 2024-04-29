@@ -91,4 +91,16 @@ public class StatisticDatabase {
             throw new DatabaseException(e);
         }
     }
+
+    /**
+     * Delete all statistics from the table.
+     */
+    public void clearStatisticsTable() throws DatabaseException {
+        String sql = "DELETE FROM Statistics";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException(e.getMessage());
+        }
+    }
 }

@@ -172,4 +172,16 @@ public class ProgramDatabase {
         }
         return null; // If no program found with the given name
     }
+
+    /**
+     * Delete all programs from the table.
+     */
+    public void clearProgramTable() throws DatabaseException {
+        String sql = "DELETE FROM Programs";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException(e.getMessage());
+        }
+    }
 }

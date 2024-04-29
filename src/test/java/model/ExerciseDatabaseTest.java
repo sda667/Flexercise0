@@ -1,7 +1,10 @@
 package model;
 import controller.DatabaseException;
 import model.database.ExerciseDatabase;
+import model.database.StatisticDatabase;
 import org.jetbrains.annotations.Nullable;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,6 +20,21 @@ class ExerciseDatabaseTest {
 
     String url = "jdbc:sqlite:src/main/resources/database.db";
 
+
+    @BeforeEach
+    void setupTests() throws  DatabaseException{
+        ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+        exerciseDatabase.clearExercisesTable();
+    }
+
+    @AfterAll
+    static void finishTests() throws DatabaseException {
+        ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+        exerciseDatabase.clearExercisesTable();
+        StatisticDatabase statisticDatabase = new StatisticDatabase();
+        statisticDatabase.clearStatisticsTable();
+    }
+
     @Test
     void testAddNewExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
@@ -27,7 +45,6 @@ class ExerciseDatabaseTest {
 
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
-        app.deleteExercise("TestExercise");
         assertEquals("Exercise for a test", actualDescription);
     }
 
@@ -41,7 +58,6 @@ class ExerciseDatabaseTest {
         app.updateExercise("TestExerciseU", muscles, "Updated Test", "Test",exerciseDetails,image);
         String sql = "SELECT description FROM Exercises WHERE name = 'TestExerciseU'";
         String actualDescription = getDescriptionFromQuery(app, sql);
-        app.deleteExercise("TestExerciseU");
         assertEquals("Updated Test", actualDescription);
     }
 
@@ -62,7 +78,6 @@ class ExerciseDatabaseTest {
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
         String description = app.getExerciseDescription("TestExercise");
-        app.deleteExercise("TestExercise");
         assertEquals("Exercise for a test", description);
     }
 
@@ -74,7 +89,6 @@ class ExerciseDatabaseTest {
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
         String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
-        app.deleteExercise("TestExercise");
         assertEquals(Arrays.toString(muscles), muscle_get);
     }
 
@@ -93,28 +107,4 @@ class ExerciseDatabaseTest {
             return null;
         }
     }
-
-
-//    @Test
-//    public void testGetAllMuscles() throws DatabaseException {
-//        ExerciseDatabase app = new ExerciseDatabase();
-//        String[] muscles1 = {"biceps"};
-//        String[] muscles2 = {"quadriceps"};
-//        String[] muscles3 = {"triceps"};
-//        app.addNewExercise("TestExercise1", muscles1, "Exercise 1 for test", "Test",true,10,0,0);
-//        app.addNewExercise("TestExercise2", muscles2, "Exercise 2 for test", "Test",true,10,0,0);
-//        app.addNewExercise("TestExercise3", muscles3, "Exercise 3 for test", "Test",true,10,0,0);
-//
-//        String[] expectedMuscles = {"biceps", "triceps", "quadriceps"};
-//        String[] actualMuscles = app.getAllMuscles();
-//
-//        Arrays.sort(expectedMuscles);
-//        Arrays.sort(actualMuscles);
-//
-//        assertArrayEquals(expectedMuscles, actualMuscles);
-//
-//        app.deleteExercise("TestExercise1");
-//        app.deleteExercise("TestExercise2");
-//        app.deleteExercise("TestExercise3");
-//    }
 }

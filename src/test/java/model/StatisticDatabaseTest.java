@@ -2,12 +2,12 @@ package model;
 
 import controller.DatabaseException;
 import model.database.StatisticDatabase;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
@@ -16,20 +16,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
  */
 class StatisticDatabaseTest {
 
-    /**
-     * Instance of the StatisticDatabase class that is being tested.
-     */
     private StatisticDatabase statisticDatabase;
 
-    /**
-     * Connection to the SQLite database.
-     */
     private Connection connection;
 
-    /**
-     * URL of the SQLite database.
-     */
-    private String url = "jdbc:sqlite:src/main/resources/database.db";
+    private final String url = "jdbc:sqlite:src/main/resources/database.db";
 
     /**
      * This method is executed before each test. It sets up a connection to the SQLite database,
@@ -42,12 +33,12 @@ class StatisticDatabaseTest {
     @BeforeEach
     void setUp() throws SQLException, DatabaseException {
         connection = DriverManager.getConnection(url);
-        try (Statement statement = connection.createStatement()) {
-            statement.execute("CREATE TABLE IF NOT EXISTS STATISTICS (sets INT, repetitions INT, time INT, exercise VARCHAR(255))");
-            statement.execute("INSERT INTO STATISTICS (sets, repetitions, time, exercise) VALUES (0, 0, 0, 'exercise')");
-        }
-
         statisticDatabase = new StatisticDatabase();
+    }
+    @AfterAll
+    static void finishTests() throws DatabaseException {
+        StatisticDatabase statisticDB = new StatisticDatabase();
+        statisticDB.clearStatisticsTable();
     }
 
     /**

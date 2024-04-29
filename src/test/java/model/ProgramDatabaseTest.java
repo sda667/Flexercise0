@@ -1,6 +1,8 @@
 package model;
 import controller.DatabaseException;
 import model.database.ProgramDatabase;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,6 +15,19 @@ import java.util.Arrays;
 
 class ProgramDatabaseTest {
     String url = "jdbc:sqlite:src/main/resources/database.db";
+
+    @BeforeEach
+    void setupTests() throws  DatabaseException{
+        ProgramDatabase programDatabase = new ProgramDatabase();
+        programDatabase.clearProgramTable();
+    }
+
+    @AfterAll
+    static void finishTests() throws DatabaseException {
+        ProgramDatabase programDatabase = new ProgramDatabase();
+        programDatabase.clearProgramTable();
+    }
+
     @Test
      void testAddNewProgram() throws DatabaseException {
         ProgramDatabase db = new ProgramDatabase();
@@ -20,7 +35,6 @@ class ProgramDatabaseTest {
         db.addNewProgram("TestProgram", exercises, "Program for a test", 0,10);
         String sql = "SELECT description FROM Programs WHERE name = 'TestProgram'";
         String actualDescription = getDescriptionFromQuery(sql);
-        db.deleteProgram("TestProgram");
         assertEquals("Program for a test", actualDescription);
     }
 
@@ -31,7 +45,6 @@ class ProgramDatabaseTest {
         String[] exercises = {"Push ups", "Pause", "Curls", "Stop" };
         db.addNewProgram("TestProgram", exercises, "Test Description", 0,10);
         String exercises_get = Arrays.toString(db.getExercises("TestProgram"));
-        db.deleteProgram("TestProgram");
         assertEquals(Arrays.toString(exercises), exercises_get);
     }
 
@@ -56,7 +69,6 @@ class ProgramDatabaseTest {
         db.addNewProgram(name, exercises, "Original Description", 1,10);
         db.updateProgram(name, new String[]{"Exercise 2"}, "Updated Description", 2,10);
         assertEquals("Updated Description", db.getDescription(name));
-        db.deleteProgram("ExistingProgram");
     }
 
     @Test
@@ -83,5 +95,4 @@ class ProgramDatabaseTest {
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
     }
-
 }
