@@ -35,7 +35,7 @@
                 <Label fx:id="reps" alignment="CENTER"/>
                 <Label fx:id="timerPause" alignment="CENTER"/>
             </VBox>
-            <Button fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" prefHeight="50" prefWidth="200" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
+            <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
                 <font>
                     <Font size="10"/>
                 </font>
