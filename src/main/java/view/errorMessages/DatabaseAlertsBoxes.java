@@ -8,13 +8,15 @@ import javafx.scene.control.Alert;
  */
 public class DatabaseAlertsBoxes {
 
+    private DatabaseAlertsBoxes(){}
+
     private static final String DEFAULT_ERROR_TITLE = "Error";
 
     /**
      * Used during exception handling to display a custom error message to the user.
      * @param message message displayed to user when error happens
      */
-    public static void showErrorAlert(String message) {
+    public static void customDatabaseAccessError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(DEFAULT_ERROR_TITLE);
         alert.setHeaderText("A database error occurred");
@@ -23,15 +25,11 @@ public class DatabaseAlertsBoxes {
     }
 
     /**
-     * Used during exception handling to display a custom error message to the user.
+     * Used during exception handling to display a default error message to the user.
      */
-    public static void databaseAccessError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(DEFAULT_ERROR_TITLE);
-        alert.setHeaderText("A database error occurred");
-        alert.setContentText("There was an error while trying to access the database. " +
-                "You may need to restart the program to ensure correct functionality. " +
-                "If the problem persists, please contact the developers.");
-        alert.showAndWait();
+    public static void defaultDatabaseAccessError() {
+        DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to access the database. " +
+            "You may need to restart the program to ensure correct functionality. " +
+            "If the problem persists, please contact the developers.");
     }
 }

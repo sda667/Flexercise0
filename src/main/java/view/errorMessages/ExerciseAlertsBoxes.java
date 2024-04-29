@@ -15,35 +15,39 @@ public class ExerciseAlertsBoxes {
     private static final String DEFAULT_ERROR_TITLE = "Error";
 
     /**
+     * Displays the customized AlertBox
+     * @param header Header of AlertBox
+     * @param content Main text content of AlertBox
+     */
+    private static void displayAlertBox(String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(DEFAULT_ERROR_TITLE);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    /**
      * Display error message when exercise image has an incorrect path
      */
     public static void exerciseImageMissing() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(DEFAULT_ERROR_TITLE);
-        alert.setHeaderText("Default image not found");
-        alert.setContentText("Couldn't load exercise image path.");
-        alert.showAndWait();
+        displayAlertBox("Default image not found",
+                "Couldn't load exercise image path.");
     }
 
     /**
      * Display error message when exercise couldn't be saved
      */
     public static void exerciseSaveError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(DEFAULT_ERROR_TITLE);
-        alert.setHeaderText("Error while saving exercise");
-        alert.setContentText("There was an error while trying to save the exercise in the database.");
-        alert.showAndWait();
+        displayAlertBox("Error while saving exercise",
+                "There was an error while trying to save the exercise in the database.");
     }
 
     /**
      * Display error message when muscle list couldn't be loaded
      */
     public static void muscleListError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(DEFAULT_ERROR_TITLE);
-        alert.setHeaderText("Error while loading muscle list");
-        alert.setContentText("There was an error while trying to load the muscle list for exercise creation.");
-        alert.showAndWait();
+        displayAlertBox("Error while loading muscle list",
+                "There was an error while trying to load the muscle list for exercise creation.");
     }
 }

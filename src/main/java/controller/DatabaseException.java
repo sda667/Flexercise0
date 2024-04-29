@@ -3,11 +3,13 @@ package controller;
 import view.errorMessages.DatabaseAlertsBoxes;
 
 /**
- * Class used for the gestion of database excpetions/errors
+ * Class used for the handling of database exceptions/errors
  */
 public class DatabaseException extends Exception {
 
-    DatabaseAlertsBoxes alertBox = new DatabaseAlertsBoxes();
+    /**
+     * Private default constructor to hide the public one
+     */
     public DatabaseException(){
         super();
     }
@@ -18,7 +20,7 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(String message){
         super(message);
-        alertBox.showErrorAlert(message);
+        DatabaseAlertsBoxes.customDatabaseAccessError(message);
     }
 
     /**
@@ -27,7 +29,7 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(Throwable cause){
         super(cause);
-        alertBox.showErrorAlert(cause.getMessage());
+        DatabaseAlertsBoxes.customDatabaseAccessError(cause.getMessage());
     }
 
     /**
@@ -37,6 +39,6 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(String message, Throwable cause){
         super(message, cause);
-        alertBox.showErrorAlert(message + cause.getMessage());
+        DatabaseAlertsBoxes.customDatabaseAccessError(message + cause.getMessage());
     }
 }

@@ -51,7 +51,7 @@ public class ExerciseController {
         try {
             return exerciseDatabase.getExerciseByName(exerciseName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.databaseAccessError();
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
             return null;
         }
     }
@@ -73,7 +73,7 @@ public class ExerciseController {
         try {
             return exerciseDatabase.getAllMuscles();
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.databaseAccessError();
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
             return new String[0];
         }
     }
@@ -84,14 +84,14 @@ public class ExerciseController {
         try {
             exerciseDatabase.deleteExercise(exerciseName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.showErrorAlert("There was a problem while trying to delete the exercise from the database.");
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the exercise from the database.");
         }
     }
     public List<Exercise> getExercises() {
         try {
             return exerciseDatabase.getExercises();
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.databaseAccessError();
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
         return Collections.emptyList();
     }
