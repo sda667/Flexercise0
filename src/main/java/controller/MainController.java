@@ -14,6 +14,7 @@ import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 import java.io.IOException;
+import java.util.Objects;
 
 
 /**
@@ -65,7 +66,6 @@ public class MainController extends Application implements MainDisplayController
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
 
-        exerciseController.setExerciseViewController(exerciseViewController);
         // SETTING THE LISTENERS
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
@@ -99,7 +99,7 @@ public class MainController extends Application implements MainDisplayController
 
         // SETTING THE SCENE
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(getClass().getResource("/view/styles.css").toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();

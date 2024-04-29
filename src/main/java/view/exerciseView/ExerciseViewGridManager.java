@@ -20,7 +20,7 @@ public class ExerciseViewGridManager {
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
     protected static ExerciseViewController exerciseViewListener;
-    protected static int MAXINDEX = 4;
+    protected static final int MAX_INDEX = 4;
 
     /**
      * Set the listener for the exercise view controller
@@ -54,11 +54,7 @@ public class ExerciseViewGridManager {
      * @return Exercise with the name
      */
     private static Exercise getSelectedExercise(String exerciseName, @NotNull ExerciseController listener) {
-        try {
-            return listener.getExerciseByName(exerciseName);
-        } catch (DatabaseException exc) {
-            throw new RuntimeException(exc);
-        }
+        return listener.getExerciseByName(exerciseName);
     }
 
     /**
@@ -173,9 +169,8 @@ public class ExerciseViewGridManager {
      * @param listener ExerciseController
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
+    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
@@ -192,22 +187,17 @@ public class ExerciseViewGridManager {
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
      * @param exerciseGrid GridPane
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) throws DatabaseException {
-        try {
-            String[] exerciseNames = listener.getExerciseNames();
-            for (String exercise : exerciseNames) {
-                if (!Objects.equals(exercise, "FirstTest")) {
-                    Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
-                    GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
-                    GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
-                    exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex();
-                }
+    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+        String[] exerciseNames = listener.getExerciseNames();
+        for (String exercise : exerciseNames) {
+            if (!Objects.equals(exercise, "FirstTest")) {
+                Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
+                GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
+                GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
+                exerciseGrid.getChildren().add(newExerciseButton);
+                updateGridIndex();
             }
-        } catch (DatabaseException e) {
-            throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
 
@@ -216,7 +206,7 @@ public class ExerciseViewGridManager {
      */
     private static void updateGridIndex() {
         exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= MAXINDEX) {
+        if (exerciseCurrentColumnIndex >= MAX_INDEX) {
             exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }

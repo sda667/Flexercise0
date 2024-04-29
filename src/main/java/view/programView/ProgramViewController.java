@@ -1,6 +1,5 @@
 package view.programView;
 
-import controller.DatabaseException;
 import controller.ProgramController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -61,10 +60,9 @@ public class ProgramViewController {
 
     /**
      * Post initialize the program view controller
-     * @throws DatabaseException Exception in case of incorrect database access
      */
     @FXML
-    public void postInitialize() throws DatabaseException {
+    public void postInitialize() {
         ProgramViewGridManager.setListener(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
@@ -105,13 +103,10 @@ public class ProgramViewController {
 
     /**
      * Set the last program selected
-     * @throws DatabaseException Exception in case of incorrect database access
      */
     @FXML
-    protected void saveProgram() throws DatabaseException {
-        /*
-        Check if any field is empty and if not, add the program to the list
-         */
+    protected void saveProgram() {
+        // Check if any field is empty and if not, add the program to the list
         if (!ProgramViewFieldsUtils.isAnyProgramFieldEmpty(programNameTextField, programPauseTextField, programDescriptionTextArea, programExerciseListLabel, programDifficultyComboBox, programExerciseListComboBox)) {
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
@@ -119,15 +114,16 @@ public class ProgramViewController {
             int pause = Integer.parseInt(programPauseTextField.getText());
             Program program;
             program = listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
-            addProgram(program);
+            if (program != null){
+                addProgram(program);
+            }
         }
     }
     /**
      * Modify an already existing program by deleting it and creating a new one
      * with prefilled fields from the previous one
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void modifyProgram() throws DatabaseException {
+    public void modifyProgram() {
         programNameTextField.setText(lastProgramSelected.getTitle());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
@@ -149,9 +145,8 @@ public class ProgramViewController {
 
     /**
      * Change view to program menu
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void showProgramMenu() throws DatabaseException {
+    public void showProgramMenu() {
         this.initializeComboBox();
         programRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
@@ -192,9 +187,8 @@ public class ProgramViewController {
     }
     /**
      * initialize the add ExerciseListComboBox from the database
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void initializeComboBox() throws DatabaseException {
+    public void initializeComboBox() {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
@@ -203,9 +197,8 @@ public class ProgramViewController {
 
     /**
      * Generates a session from a selected program and changes to the session menu
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void generateSession() throws DatabaseException {
+    public void generateSession() {
         sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");

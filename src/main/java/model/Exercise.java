@@ -101,35 +101,68 @@ public class Exercise {
     }
 
     /**
-     * Getter for image variable
-     * @return the image
+     * Getter for timer variable
+     * @return whether the exercise has a timer or not
      */
-    public byte[] getImage() {
-        return image;
-    }
-
-    public boolean getExerciseTimer(){
-        return exerciseDetails.hasTimer();
+   public boolean getExerciseTimer(){
+        return exerciseDetails.getHasTimer();
    }
 
+    /**
+     * Setter for time variable
+     * @param timer whether the exercise has a timer or not
+     */
     public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
+
+    /**
+     * Setter for time variable
+     * @param time the time in seconds to perform an exercise
+     */
     public void setExerciseTime(int time){exerciseDetails.setTime(time);}
 
+    /**
+     * Setter for sets variable
+     * @param sets the number of set to perform the exercise
+     */
     public void setExerciseSets(int sets){exerciseDetails.setSets(sets);}
 
+    /**
+     * Setter for reps variable
+     * @param reps the number of repetitions in one set of the exercise
+     */
     public void setExerciseReps(int reps){exerciseDetails.setReps(reps);}
 
+    /**
+     * Getter for time variable
+     * @return the time in seconds to perform the exercise
+     */
     public int getExerciseTime(){
         return exerciseDetails.getTime();
     }
 
+    /**
+     * Getter for sets variable
+     * @return the number of sets to perform the exercise
+     */
     public int getExerciseSets(){
         return exerciseDetails.getSets();
     }
 
+    /**
+     * Getter for reps variable
+     * @return the number of repetitions in one set of the exercise
+     */
     public int getExerciseReps(){
         return exerciseDetails.getReps();
+    }
+
+    /**
+     * Getter for image variable
+     * @return the image for the exercise
+     */
+    public byte[] getImage() {
+        return image;
     }
 
 }
