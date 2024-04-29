@@ -257,6 +257,7 @@ public class SessionViewController {
             principalDisplay.getChildren().remove(imageViewExercise);
             handleStart();
         } else {
+            System.out.println("test");
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
@@ -434,7 +435,7 @@ public class SessionViewController {
                         pauseTimeline.stop();
                         timerPause.setVisible(false);
                         try {
-                            handleExerciseEnd(exerciseList);
+                             handleExerciseEnd(exerciseList);
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);
                         }
@@ -442,5 +443,15 @@ public class SessionViewController {
                 })
         );
         pauseTimeline.playFromStart();
+    }
+
+    public void resetSession(){
+        pretimer.setText("");
+        timerLabel.setText("");
+        currentExerciseNameLabel.setText("");
+        currentExerciseNameDescription.setText("");
+        sets.setText("");
+        reps.setText("");
+        timerPause.setText("");
     }
 }

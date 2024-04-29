@@ -209,6 +209,7 @@ public class ProgramViewController {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void generateSession() throws DatabaseException {
+        sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {

@@ -145,6 +145,7 @@ public class Exercise {
         return exerciseDetails.getReps();
     }
 
+
     public ExerciseDetails getExerciseDetails() {
         return exerciseDetails;}
     /**
