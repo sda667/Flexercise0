@@ -62,13 +62,12 @@ public class StatisticsViewController {
     public void generateStatistics() throws DatabaseException {
         StringBuilder statisticsListInfo = new StringBuilder();
         String[] list = listener.getExerciseNames();
-        StatisticDatabase statisticDatabase = new StatisticDatabase();
         for (String exerciseName : list) {
-            int reps = statisticDatabase.getTotalRepetitions(exerciseName);
-            int sets = statisticDatabase.getTotalSets(exerciseName);
-            int time = statisticDatabase.getTotalTime(exerciseName);
+            int reps = listener.getTotalRepetitions(exerciseName);
+            int sets = listener.getTotalSets(exerciseName);
+            int timer = listener.getTotalTime(exerciseName);
             statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
-                        reps,sets, time));
+                        reps,sets, timer));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
@@ -107,7 +106,6 @@ public class StatisticsViewController {
         averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);}
         catch(ArithmeticException e){
             System.out.println("Division by zero is not allowed.");
-
         }
     }
 
