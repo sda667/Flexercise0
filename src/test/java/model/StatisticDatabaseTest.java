@@ -28,5 +28,10 @@ class StatisticDatabaseTest {
         statisticDatabase = new StatisticDatabase();
     }
 
-
+    @Test
+    void testUpdateStatistics() {
+        assertDoesNotThrow(() -> {
+            statisticDatabase.updateStatistics("exercise", 1, 1, 1);
+        });
+    }
 }
