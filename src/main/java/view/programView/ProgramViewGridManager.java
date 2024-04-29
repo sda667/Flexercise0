@@ -67,7 +67,7 @@ public class ProgramViewGridManager {
         programViewListener.programGrid.getChildren().add(newProgramButton);
 
         // Update the column and row indices for the next button
-        updateGridIndex(MAX_COLUMN_INDEX);
+        updateGridIndex();
     }
 
     /**
@@ -97,7 +97,7 @@ public class ProgramViewGridManager {
                 programViewListener.programGrid.getChildren().add(newProgramButton);
 
                 // Update the column and row indices for the next button
-                updateGridIndex(MAX_COLUMN_INDEX);
+                updateGridIndex();
             }
         } catch (DatabaseException e) {
             throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
@@ -119,9 +119,9 @@ public class ProgramViewGridManager {
         programViewListener.programStartButton.setVisible(true);
         programViewListener.lastProgramSelected = selectedProgram;
     }
-    private void updateGridIndex(int max_index) {
+    private void updateGridIndex() {
         programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= max_index) {
+        if (programCurrentColumnIndex >= MAX_COLUMN_INDEX) {
             programCurrentColumnIndex = 0;
             programCurrentRowIndex++;
         }
