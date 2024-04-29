@@ -11,6 +11,9 @@ public class DatabaseAlertsBoxes {
     private DatabaseAlertsBoxes(){}
 
     private static final String DEFAULT_ERROR_TITLE = "Error";
+    private static final String RELOAD_WARNING_MESSAGE =
+            "\nYou may need to restart the application to ensure correct functionality. " +
+            "If the problem persists, please contact the developers.";
 
     /**
      * Used during exception handling to display a custom error message to the user.
@@ -28,8 +31,7 @@ public class DatabaseAlertsBoxes {
      * Used during exception handling to display a default error message to the user.
      */
     public static void defaultDatabaseAccessError() {
-        DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to access the database. " +
-            "You may need to restart the program to ensure correct functionality. " +
-            "If the problem persists, please contact the developers.");
+        DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to access the database. "
+                + RELOAD_WARNING_MESSAGE);
     }
 }

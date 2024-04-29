@@ -13,6 +13,9 @@ public class ExerciseAlertsBoxes {
      */
     private ExerciseAlertsBoxes(){}
     private static final String DEFAULT_ERROR_TITLE = "Error";
+    private static final String RELOAD_WARNING_MESSAGE =
+            "\nYou may need to restart the application to ensure correct functionality. " +
+            "If the problem persists, please contact the developers.";
 
     /**
      * Displays the customized AlertBox
@@ -48,6 +51,16 @@ public class ExerciseAlertsBoxes {
      */
     public static void muscleListError() {
         displayAlertBox("Error while loading muscle list",
-                "There was an error while trying to load the muscle list for exercise creation.");
+                "There was an error while trying to load the muscle list for exercise creation."
+                        + RELOAD_WARNING_MESSAGE);
+    }
+
+    /**
+     * Display error message when exercise names couldn't be loaded
+     */
+    public static void exerciseNamesError() {
+        displayAlertBox("Error while loading exercise names",
+                "There was an error while trying to load the list of the names of all saved exercises from the database."
+                        + RELOAD_WARNING_MESSAGE);
     }
 }

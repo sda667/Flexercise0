@@ -105,7 +105,7 @@ public class ExerciseViewController {
      *Initialize the controller after its root element has been completely processed
      */
     @FXML
-    public void postInitialize() throws DatabaseException {
+    public void postInitialize() {
         exerciseViewGridManager.setListener(this);
         setupMusclesSuggestions();
         timerCheck();
@@ -141,7 +141,7 @@ public class ExerciseViewController {
     /**
      * Set up the muscles suggestions
      */
-    private void setupMusclesSuggestions() throws DatabaseException {
+    private void setupMusclesSuggestions() {
         List<String> suggestions = getSuggestions();
         ListView<String> suggestionListView = new ListView<>(FXCollections.observableArrayList(suggestions));
         setupMusclesAutoCompletion(suggestionListView);
@@ -177,11 +177,7 @@ public class ExerciseViewController {
     private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
         exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             autoCompleteVariable = newValue;
-            try {
                 filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
-            } catch (DatabaseException e) {
-                throw new IllegalArgumentException("Erreur lors du filtrage des muscles : " + e.getMessage(), e);
-            }
         });
     }
     /**
@@ -190,7 +186,7 @@ public class ExerciseViewController {
      * @param filter             The letter in the text field of muscle
      * @param suggestionListView List of the default muscles
      */
-    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) throws DatabaseException {
+    private void filterMusclesSuggestions(String filter, @NotNull ListView<String> suggestionListView) {
         List<String> filteredSuggestions = getSuggestions().stream()
                 .filter(suggestion -> suggestion.toLowerCase().startsWith(filter.toLowerCase()))
                 .toList();
@@ -220,7 +216,7 @@ public class ExerciseViewController {
     /**
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
-    private void initializeExercisesFromDatabaseToGrid() throws DatabaseException {
+    private void initializeExercisesFromDatabaseToGrid() {
         ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
     }
 

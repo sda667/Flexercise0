@@ -77,8 +77,13 @@ public class ExerciseController {
             return new String[0];
         }
     }
-    public String[] getExerciseNames() throws DatabaseException {
-        return exerciseDatabase.getExerciseNames();
+    public String[] getExerciseNames() {
+        try {
+            return exerciseDatabase.getExerciseNames();
+        } catch (DatabaseException e) {
+            ExerciseAlertsBoxes.exerciseNamesError();
+            return new String[0];
+        }
     }
     public void deleteExerciseInDatabase(String exerciseName) {
         try {

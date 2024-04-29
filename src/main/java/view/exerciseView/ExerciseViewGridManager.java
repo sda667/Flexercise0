@@ -186,20 +186,16 @@ public class ExerciseViewGridManager {
      * @param exerciseGrid GridPane
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) throws DatabaseException {
-        try {
-            String[] exerciseNames = listener.getExerciseNames();
-            for (String exercise : exerciseNames) {
-                if (!Objects.equals(exercise, "FirstTest")) {
-                    Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
-                    GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
-                    GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
-                    exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex();
-                }
+    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+        String[] exerciseNames = listener.getExerciseNames();
+        for (String exercise : exerciseNames) {
+            if (!Objects.equals(exercise, "FirstTest")) {
+                Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
+                GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
+                GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
+                exerciseGrid.getChildren().add(newExerciseButton);
+                updateGridIndex();
             }
-        } catch (DatabaseException e) {
-            throw new DatabaseException("An error occurred when retrieving the exercises in the DB. Please reload the program", e);
         }
     }
 
