@@ -27,8 +27,7 @@ Join the FleXercise community today and elevate your fitness experience.
 
 ### Maven
 
-The compilation and management of dependencies is managed by `maven'. 
-You can run the app with:
+The compilation and management of dependencies is managed by `maven'. Once you clone this repository, you can run the app with:
 
 ```bash
 mvn clean javafx:run
@@ -42,7 +41,7 @@ mvn test
 Some tests might not pass if you have a preexisting database.
 ### Release
 
-You can also run the app by executing the `.jar` file. For this to work you will need a file called `default.png` in the same directory as `demo.jar`.
+You can also run the app by executing the `.jar` file. For this to work you will need a file called `default.png` in the same directory as `demo.jar`. However, you will not have access to music while working out, so it is recommended to follow the instructions to run the program with Maven.
 
 Download `demo.jar` from the latest release and run it with:
 ```bash
