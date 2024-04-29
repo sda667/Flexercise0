@@ -14,6 +14,7 @@ import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 import java.io.IOException;
+import java.util.Objects;
 
 
 /**
@@ -26,8 +27,8 @@ public class MainController extends Application implements MainDisplayController
     private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
     private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final String FXML_PATH_STATISTICS = "/view/statistics-view.fxml";
-    private static final int WINDOW_WIDTH = 1000;
-    private static final int WINDOW_HEIGHT = 700;
+    private static final int WINDOW_WIDTH = 1100;
+    private static final int WINDOW_HEIGHT = 800;
     private static final String WINDOW_TITLE = "FleXercise";
 
     /**
@@ -65,7 +66,6 @@ public class MainController extends Application implements MainDisplayController
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
 
-        exerciseController.setExerciseViewController(exerciseViewController);
         // SETTING THE LISTENERS
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
@@ -99,7 +99,7 @@ public class MainController extends Application implements MainDisplayController
 
         // SETTING THE SCENE
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(getClass().getResource("/view/styles.css").toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();

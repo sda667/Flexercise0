@@ -14,7 +14,8 @@ import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import java.io.ByteArrayInputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -23,6 +24,7 @@ import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 
+
 public class SessionViewController {
     @FXML
     public Label pretimer;
@@ -30,6 +32,9 @@ public class SessionViewController {
     public VBox principalDisplay;
     @FXML
     public Button exerciseFinishedButton;
+    @FXML
+    public Slider volumeSlider;
+
     @FXML
     protected Label timerLabel;
     @FXML
@@ -60,14 +65,20 @@ public class SessionViewController {
     public Button sessionNextButton;
     @FXML
     public Button sessionEndButton;
-    int currentExerciseIndex = 0;
+    @FXML
+    public Button changeMusicButton;
+    @FXML
+    public Button playPauseButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
     private ImageView imageViewExercise;
-
+    private final SessionMusicView sessionViewMusic;
+    int currentExerciseIndex = 0;
+    private boolean programCompletionHandled = false;
+    public Label volume;
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController
@@ -98,6 +109,10 @@ public class SessionViewController {
      */
     public void setListener(SessionController listener) { this.listener = listener; }
 
+    public SessionViewController() {
+        sessionViewMusic = new SessionMusicView();
+    }
+
     /**
      * Change view to session menu
      */
@@ -118,16 +133,21 @@ public class SessionViewController {
      * @throws DatabaseException if there is an issue with the exercise database
      */
     private void handleStart() throws DatabaseException {
+        if (currentExerciseIndex==0){
+            programCompletionHandled = false;
+        }
+        List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
         stopTimelineIfRunning();
         stopAndHidePreTimer();
         displayTimerLabel();
         hideExerciseFinishedButton();
 
+
         if (programViewController.lastProgramSelected == null) {
             return;
         }
 
-        List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
+
         if (currentExerciseIndex < exerciseList.size()) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             displayCurrentExerciseInformation(currentExercise);
@@ -139,6 +159,7 @@ public class SessionViewController {
             }
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
         }
+
     }
 
     /**
@@ -215,7 +236,7 @@ public class SessionViewController {
         currentExerciseNameLabel.setVisible(true);
         currentExerciseNameDescription.setVisible(true);
         currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
-        currentExerciseNameDescription.setText("Description : " + currentExercise.getDescription());
+        currentExerciseNameDescription.setText(currentExercise.getDescription());
         sets.setText("sets : " +  currentExercise.getExerciseSets());
         reps.setText("reps : "+ currentExercise.getExerciseReps());
         exerciseFinishedButton.setVisible(true);
@@ -251,10 +272,30 @@ public class SessionViewController {
      * Once the countdown finishes, it hides the pre-timer label and starts the exercise session.
      */
     public void handlePreTimer(){
+        volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (sessionViewMusic.mediaPlayer != null) {
+                sessionViewMusic.mediaPlayer.setVolume(newValue.doubleValue());
+            }
+        });
+        boolean visible = sessionViewMusic.showMusicConfirmationDialog();
+        if(visible){
+            changeMusicButton.setVisible(true);
+            playPauseButton.setVisible(true);
+            volumeSlider.setVisible(true);
+            volume.setText("Volume :");
+            volume.setVisible(true);
+        }
+
         principalDisplay.setVisible(true);
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
         stopAndHideTimer();
+        Timeline preTimer = getTimeline();
+        preTimer.play();
+    }
+
+    @NotNull
+    private Timeline getTimeline() {
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
                     int remainingTime = Integer.parseInt(pretimer.getText().replaceAll("[^0-5]", ""));
@@ -272,7 +313,7 @@ public class SessionViewController {
                 })
         );
         preTimer.setCycleCount(5);
-        preTimer.play();
+        return preTimer;
     }
 
     /**
@@ -303,11 +344,17 @@ public class SessionViewController {
             principalDisplay.getChildren().remove(imageViewExercise);
             handleStart();
         } else {
+            programCompletionHandled = true;
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
             Platform.runLater(this::showProgramCompletionAlert);
             principalDisplay.getChildren().remove(imageViewExercise);
+            sessionViewMusic.stopMusic();
+            changeMusicButton.setVisible(false);
+            playPauseButton.setVisible(false);
+            volumeSlider.setVisible(false);
+            volume.setVisible(false);
         }
     }
 
@@ -335,12 +382,17 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         sets.setVisible(false);
         reps.setVisible(false);
-
+        programCompletionHandled = true;
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Session Stopped");
         alert.setHeaderText(null);
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
+        sessionViewMusic.stopMusic();
+        changeMusicButton.setVisible(false);
+        playPauseButton.setVisible(false);
+        volumeSlider.setVisible(false);
+        volume.setVisible(false);
     }
 
     /**
@@ -359,6 +411,7 @@ public class SessionViewController {
                 principalDisplay.getChildren().remove(imageViewExercise);
                 handleStart();
             } else {
+                programCompletionHandled = true;
                 showProgramCompletionAlert();
                 exerciseFinishedButton.setVisible(false);
                 currentExerciseNameLabel.setVisible(false);
@@ -378,11 +431,13 @@ public class SessionViewController {
      * and shows the alert with a wait for user input.
      */
     private void showProgramCompletionAlert() {
+        programCompletionHandled = true;
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Program finished");
         alert.setHeaderText(null);
         alert.setContentText("You have completed the program");
-        alert.showAndWait();
+        alert.show();
+
     }
 
     /**
@@ -407,7 +462,15 @@ public class SessionViewController {
                         timerPause.setVisible(false);
                         showPauseTimeIsOverAlert();
                         }else{
+                            if (programCompletionHandled){
+                                return;
+                            }
                             handleProgramCompletion();
+                            if (programCompletionHandled){
+                                currentExerciseIndex= 0;
+                            }
+
+
                         }
                     }
                 })
@@ -421,6 +484,7 @@ public class SessionViewController {
      * hides UI elements related to the current exercise, and removes the exercise image from the display.
      */
     private void handleProgramCompletion() {
+        programCompletionHandled = true;
         timeline.stop();
         timerPause.setVisible(false);
         Platform.runLater(this::showProgramCompletionAlert);
@@ -430,6 +494,8 @@ public class SessionViewController {
         sets.setVisible(false);
         reps.setVisible(false);
         principalDisplay.getChildren().remove(imageViewExercise);
+
+
     }
 
     /**
@@ -466,7 +532,13 @@ public class SessionViewController {
                         pauseTimeline.stop();
                         timerPause.setVisible(false);
                         try {
+                            if (programCompletionHandled){
+                                return;
+                            }
                             handleExerciseEnd(exerciseList);
+                            if (programCompletionHandled){
+                                currentExerciseIndex = 0;
+                            }
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);
                         }
@@ -474,5 +546,28 @@ public class SessionViewController {
                 })
         );
         pauseTimeline.playFromStart();
+    }
+    public void handleChangeMusic() {
+        sessionViewMusic.handleChangeMusic();
+    }
+
+    public void handlePlayPause() {
+        boolean play = sessionViewMusic.handlePlayPause();
+        if(play){
+            playPauseButton.setText("Pause");
+        }
+        else{
+            playPauseButton.setText("Play");
+        }
+    }
+
+    public void resetSession(){
+        pretimer.setText("");
+        timerLabel.setText("");
+        currentExerciseNameLabel.setText("");
+        currentExerciseNameDescription.setText("");
+        sets.setText("");
+        reps.setText("");
+        timerPause.setText("");
     }
 }

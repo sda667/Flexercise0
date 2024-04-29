@@ -12,6 +12,8 @@ public class ExerciseViewFieldsUtils {
     private ExerciseViewFieldsUtils() {
         throw new IllegalStateException("Utility class");
     }
+
+
     /**
      * Checks if all fields for new exercise creation are filled
      * @param exerciseNameTextField TextField
@@ -35,7 +37,6 @@ public class ExerciseViewFieldsUtils {
             isAnyFieldEmpty |= ViewUtils.isFieldEmpty(setsTextField);
             isAnyFieldEmpty |= ViewUtils.isFieldEmpty(repsTextField);
         }
-
         return isAnyFieldEmpty;
     }
 
@@ -47,20 +48,19 @@ public class ExerciseViewFieldsUtils {
      * @param exerciseMusclesSelected Label
      * @param timerCheckbox CheckBox
      */
-    public static void resetExerciseFields(ExerciseTextFields exerciseTextFields, List<String> muscles, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, CheckBox timerCheckbox) {
-        ViewUtils.resetField(exerciseTextFields.getExerciseNameTextField());
-        exerciseTextFields.getExerciseWorkedMusclesTextField().clear();
-        exerciseTextFields.getExerciseWorkedMusclesTextField().setStyle("");
+    public static void resetExerciseFields(ExerciseViewRecord exerciseTextFields, List<String> muscles, ComboBox<String> exerciseDifficultyComboBox, Label exerciseMusclesSelected, CheckBox timerCheckbox) {
+        ViewUtils.resetField(exerciseTextFields.exerciseNameTextField());
+        exerciseTextFields.exerciseWorkedMusclesTextField().clear();
+        exerciseTextFields.exerciseWorkedMusclesTextField().setStyle("");
         muscles.clear();
-        ViewUtils.resetField(exerciseTextFields.getExerciseDescriptionTextArea());
+        ViewUtils.resetField(exerciseTextFields.exerciseDescriptionTextArea());
         exerciseDifficultyComboBox.getSelectionModel().clearSelection();
         exerciseDifficultyComboBox.setStyle("");
         exerciseMusclesSelected.setText("");
-        exerciseTextFields.getRepsTextField().setText("");
-        exerciseTextFields.getSetsTextField().setText("");
+        exerciseTextFields.repsTextField().setText("");
+        exerciseTextFields.setsTextField().setText("");
         timerCheckbox.setSelected(false);
-        exerciseTextFields.getTimeTextField().setText("");
-        exerciseTextFields.getTimeTextField().setDisable(true);
-
+        exerciseTextFields.timeTextField().setText("");
+        exerciseTextFields.timeTextField().setDisable(true);
     }
 }

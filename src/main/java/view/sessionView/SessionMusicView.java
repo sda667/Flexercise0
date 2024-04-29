@@ -1,0 +1,119 @@
+package view.sessionView;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+
+import java.io.File;
+import java.util.Optional;
+import java.util.Random;
+
+
+/**
+ * Class used to manage the view for the music elements during the session
+ */
+public class SessionMusicView {
+
+    MediaPlayer mediaPlayer;
+    boolean isMusicPlaying = false;
+
+    /**
+     * Linked to the button to change the music
+     */
+    @FXML
+    void handleChangeMusic() {
+        stopMusic();
+        playRandomMusic();
+    }
+
+    /**
+     * Linked to the button to pause the music
+     * @return A boolean for the state of the music
+     */
+    @FXML
+    boolean handlePlayPause() {
+        if (isMusicPlaying) {
+            mediaPlayer.pause();
+            isMusicPlaying = false;
+        } else {
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+        return isMusicPlaying;
+    }
+
+    /**
+     * Stop the music playing
+     */
+    void stopMusic() {
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+            mediaPlayer.dispose();
+        }
+    }
+
+    /**
+     * Show a pop-up window to activate or not the music during the session
+     * @return A boolean meaning if music is asked or not
+     */
+    boolean showMusicConfirmationDialog() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Music Confirmation");
+        alert.setHeaderText("Do you want to train with music?");
+
+        ButtonType buttonTypeYes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
+        ButtonType buttonTypeNo = new ButtonType("No", ButtonBar.ButtonData.NO);
+
+        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == buttonTypeYes) {
+            try {
+                File randomMusicFile = getRandomMusicFile();
+                if (randomMusicFile != null) {
+                    Media sound = new Media(randomMusicFile.toURI().toString());
+                    mediaPlayer = new MediaPlayer(sound);
+                    mediaPlayer.play();
+                    isMusicPlaying = true;
+                    return true;
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            alert.close();
+        }
+        return false;
+    }
+
+    /**
+     * Choose a random music in the files
+     * @return The new music file
+     */
+    private File getRandomMusicFile() {
+        File musicFolder = new File("src/main/resources/Music");
+        File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
+
+        if (musicFiles != null && musicFiles.length > 0) {
+            Random random = new Random();
+            return musicFiles[random.nextInt(musicFiles.length)];
+        }
+        return null;
+    }
+
+    /**
+     * Play a random music from the list
+     */
+    private void playRandomMusic() {
+        File randomMusicFile = getRandomMusicFile();
+        if (randomMusicFile != null) {
+            Media sound = new Media(randomMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+    }
+}

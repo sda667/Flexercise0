@@ -13,8 +13,8 @@ public class Exercise {
     private String description;
     private String difficulty;
     private final List<String> muscles;
-    private ExerciseDetails exerciseDetails;
-    private byte[] image;
+    private final ExerciseDetails exerciseDetails;
+    private final byte[] image;
 
     /**
      * Exercise constructor
@@ -100,62 +100,69 @@ public class Exercise {
         return muscles;
     }
 
-
     /**
-     * Adds a muscle to the list of muscles used by the exercise
-     * @param muscle muscle to be added
+     * Getter for timer variable
+     * @return whether the exercise has a timer or not
      */
-    public void addMuscle(String muscle) {
-        this.muscles.add(muscle);
-    }
-
-
-    /**
-     * Removes a muscle from list of muscles used by exercise
-     * @param muscle muscle to be removed
-     */
-    public void removeMuscle(String muscle) {
-        this.muscles.remove(muscle);
-    }
-
-
    public boolean getExerciseTimer(){
-        return exerciseDetails.hasTimer();
+        return exerciseDetails.getHasTimer();
    }
 
+    /**
+     * Setter for time variable
+     * @param timer whether the exercise has a timer or not
+     */
+    public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
-   public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
-
+    /**
+     * Setter for time variable
+     * @param time the time in seconds to perform an exercise
+     */
     public void setExerciseTime(int time){exerciseDetails.setTime(time);}
 
+    /**
+     * Setter for sets variable
+     * @param sets the number of set to perform the exercise
+     */
     public void setExerciseSets(int sets){exerciseDetails.setSets(sets);}
 
+    /**
+     * Setter for reps variable
+     * @param reps the number of repetitions in one set of the exercise
+     */
     public void setExerciseReps(int reps){exerciseDetails.setReps(reps);}
 
+    /**
+     * Getter for time variable
+     * @return the time in seconds to perform the exercise
+     */
     public int getExerciseTime(){
         return exerciseDetails.getTime();
     }
 
+    /**
+     * Getter for sets variable
+     * @return the number of sets to perform the exercise
+     */
     public int getExerciseSets(){
         return exerciseDetails.getSets();
     }
 
+    /**
+     * Getter for reps variable
+     * @return the number of repetitions in one set of the exercise
+     */
     public int getExerciseReps(){
         return exerciseDetails.getReps();
     }
 
-    public ExerciseDetails getExerciseDetails() {
-        return exerciseDetails;}
     /**
      * Getter for image variable
-     * @return the image
+     * @return the image for the exercise
      */
     public byte[] getImage() {
         return image;
     }
 
-    public void setExerciseDetails(ExerciseDetails exerciseDetails) {
-        this.exerciseDetails = exerciseDetails;
-    }
 }

@@ -2,6 +2,7 @@ module infof307 {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires javafx.media;
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
@@ -29,5 +30,7 @@ module infof307 {
     exports view.statisticsView;
     opens view.statisticsView to javafx.fxml;
     opens model to javafx.fxml;
+    exports view.errorMessages;
+    opens view.errorMessages to javafx.fxml;
 
 }

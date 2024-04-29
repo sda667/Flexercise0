@@ -8,9 +8,6 @@ import view.statisticsView.StatisticsViewController;
 
 
 public class MainDisplayController extends DisplayBase {
-    public MainDisplayController() throws DatabaseException {
-        // TODO document why this constructor is empty
-    }
 
     public interface DisplayListener {}
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {

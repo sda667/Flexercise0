@@ -15,17 +15,18 @@ import java.util.List;
  * Class used to manage the programs database
  */
 public class ProgramDatabase {
-
-    private final Connection connection = DatabaseManager.getInstance().getConnection();
-
+    /**
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public ProgramDatabase() throws DatabaseException {
         //Public default constructor
     }
+    private final Connection connection = DatabaseManager.getInstance().getConnection();
 
 
     /**
      * Add a new program to the database with the given parameters
-     *
      * @param name The name of the program
      * @param exercises A list of exercises and pauses in order
      * @param description The description on the program
@@ -50,7 +51,6 @@ public class ProgramDatabase {
 
     /**
      * Update an existing program in the table based on its name
-     *
      * @param name The name of the program to modify
      * @param exercises A (new) list of exercises and pauses in order to change
      * @param newDescription The (new) description of the program
@@ -74,10 +74,8 @@ public class ProgramDatabase {
         }
     }
 
-
     /**
      * Delete the program from the table
-     *
      * @param name The name of the program to delete
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -91,10 +89,8 @@ public class ProgramDatabase {
         }
     }
 
-
     /**
      * Return the description of the program with the given name
-     *
      * @param name The name of the target program
      * @return A string containing the description of the program
      * @throws DatabaseException Exception in case of incorrect database access
@@ -111,7 +107,6 @@ public class ProgramDatabase {
 
     /**
      * Get all the names of programs present in the table
-     *
      * @return An array of strings representing every program name
      * @throws DatabaseException Exception in case of incorrect database access
      */
@@ -129,10 +124,8 @@ public class ProgramDatabase {
         return programList.toArray(new String[0]);
     }
 
-
     /**
      * Return the exercises of the program with the given name
-     *
      * @param name The name of the target program
      * @return An array of strings representing the exercises and the pauses
      * @throws DatabaseException Exception in case of incorrect database access
@@ -150,7 +143,6 @@ public class ProgramDatabase {
 
     /**
      * Retrieves a program from the database based on its name.
-     *
      * @param programName The name of the program to retrieve.
      * @return The Program object representing the program with the specified name.
      * @throws DatabaseException Exception in case of incorrect database access
