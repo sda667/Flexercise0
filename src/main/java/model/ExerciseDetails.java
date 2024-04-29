@@ -89,7 +89,4 @@ public class ExerciseDetails {
     public boolean hasTimer() {
         return hasTimer;
     }
-
-
-
 }

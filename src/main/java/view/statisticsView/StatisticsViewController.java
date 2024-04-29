@@ -32,7 +32,6 @@ public class StatisticsViewController {
     public void setParent(Parent statisticsRoot) { this.statisticsRoot = statisticsRoot; }
     public void setListener(StatisticsController listener) { this.listener = listener; }
 
-    int currentExerciseIndex = 0;
     public StatisticsViewController() {
         //Public default constructor
     }
@@ -64,7 +63,6 @@ public class StatisticsViewController {
         String[] list = listener.getExerciseNames();
         StatisticDatabase statisticDatabase = new StatisticDatabase();
         for (String exerciseName : list) {
-            //TODO need to be worked with the listner
             int reps = statisticDatabase.getTotalRepetitions(exerciseName);
             int sets = statisticDatabase.getTotalSets(exerciseName);
             int time = statisticDatabase.getTotalTime(exerciseName);

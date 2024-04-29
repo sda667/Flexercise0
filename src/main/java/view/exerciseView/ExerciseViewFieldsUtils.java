@@ -12,6 +12,8 @@ public class ExerciseViewFieldsUtils {
     private ExerciseViewFieldsUtils() {
         throw new IllegalStateException("Utility class");
     }
+
+
     /**
      * Checks if all fields for new exercise creation are filled
      * @param exerciseNameTextField TextField
@@ -35,7 +37,6 @@ public class ExerciseViewFieldsUtils {
             isAnyFieldEmpty |= ViewUtils.isFieldEmpty(setsTextField);
             isAnyFieldEmpty |= ViewUtils.isFieldEmpty(repsTextField);
         }
-
         return isAnyFieldEmpty;
     }
 
@@ -61,6 +62,5 @@ public class ExerciseViewFieldsUtils {
         timerCheckbox.setSelected(false);
         exerciseTextFields.getTimeTextField().setText("");
         exerciseTextFields.getTimeTextField().setDisable(true);
-
     }
 }

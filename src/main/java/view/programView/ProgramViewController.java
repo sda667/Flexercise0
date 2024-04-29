@@ -51,7 +51,6 @@ public class ProgramViewController {
     @FXML
     protected StatisticsViewController statisticsViewController;
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-    public ProgramViewController() { /* TODO document why this constructor is empty */ }
 
     /**
      * Initialize the program view controller
@@ -66,7 +65,7 @@ public class ProgramViewController {
      */
     @FXML
     public void postInitialize() throws DatabaseException {
-        programViewGridManager.setListener(this);
+        ProgramViewGridManager.setListener(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }

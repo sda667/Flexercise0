@@ -64,7 +64,6 @@ public class ExerciseViewController {
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
     private ExerciseController listener;
-    private final ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -78,7 +77,7 @@ public class ExerciseViewController {
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-    /*
+    /**
      * Set the listener for the controller
      * @param listener The listener to set
      */
@@ -106,7 +105,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void postInitialize() throws DatabaseException {
-        exerciseViewGridManager.setListener(this);
+        ExerciseViewGridManager.setListener(this);
         setupMusclesSuggestions();
         timerCheck();
         initializeExercisesFromDatabaseToGrid();
@@ -175,6 +174,7 @@ public class ExerciseViewController {
         listener.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails);
         return Arrays.asList(listener.getAllMuscles());
     }
+
     /**
      * Set up the listener of worked muscles text field
      *
@@ -190,6 +190,7 @@ public class ExerciseViewController {
             }
         });
     }
+
     /**
      * Filter the list of suggestions muscles
      *
@@ -247,6 +248,7 @@ public class ExerciseViewController {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         exerciseModifyButton.setVisible(false);
     }
+
     /**
      * Resets the menu to its default appearance and settings
      */
@@ -262,6 +264,7 @@ public class ExerciseViewController {
         exerciseModifyButton.setVisible(false);
         imagePath = "src/main/resources/images/default.png";
     }
+
     /**
      * Change view to exercise menu
      */

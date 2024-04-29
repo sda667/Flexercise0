@@ -15,7 +15,7 @@ import java.util.Random;
 /**
  * Class used to manage the view for the music elements during the session
  */
-public class SessionViewMusic {
+public class SessionMusicView {
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;

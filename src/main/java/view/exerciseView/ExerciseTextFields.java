@@ -5,7 +5,6 @@ import javafx.scene.control.TextField;
 
 public class ExerciseTextFields {
 
-
     private TextField timeTextField;
 
     private TextField repsTextField;
@@ -31,48 +30,23 @@ public class ExerciseTextFields {
         return repsTextField;
     }
 
-    public void setRepsTextField(TextField repsTextField) {
-        this.repsTextField = repsTextField;
-    }
-
     public TextField getTimeTextField() {
         return timeTextField;
-    }
-
-    public void setTimeTextField(TextField timeTextField) {
-        this.timeTextField = timeTextField;
     }
 
     public TextField getSetsTextField() {
         return setsTextField;
     }
 
-    public void setSetsTextField(TextField setsTextField) {
-        this.setsTextField = setsTextField;
-    }
-
     public TextField getExerciseWorkedMusclesTextField() {
         return exerciseWorkedMusclesTextField;
-    }
-
-    public void setExerciseWorkedMusclesTextField(TextField exerciseWorkedMusclesTextField) {
-        this.exerciseWorkedMusclesTextField = exerciseWorkedMusclesTextField;
     }
 
     public TextField getExerciseNameTextField() {
         return exerciseNameTextField;
     }
 
-    public void setExerciseNameTextField(TextField exerciseNameTextField) {
-        this.exerciseNameTextField = exerciseNameTextField;
-    }
-
     public TextArea getExerciseDescriptionTextArea() {
         return exerciseDescriptionTextArea;
     }
-
-    public void setExerciseDescriptionTextArea(TextArea exerciseDescriptionTextArea) {
-        this.exerciseDescriptionTextArea = exerciseDescriptionTextArea;
-    }
-
 }
