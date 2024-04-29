@@ -9,6 +9,9 @@ import view.statisticsView.StatisticsViewController;
 import java.util.*;
 
 
+/**
+ * Base class for the display
+ */
 public class DisplayBase {
     @FXML
     protected ExerciseViewController exerciseViewController;
@@ -22,6 +25,10 @@ public class DisplayBase {
     protected List<String> muscles = new ArrayList<>();
     protected MainDisplayController.DisplayListener listener;
 
+    /**
+     * Set the listener for the display
+     * @param listener MainDisplayController.DisplayListener
+     */
     public void setListener(MainDisplayController.DisplayListener listener) {
         this.listener = listener;
     }

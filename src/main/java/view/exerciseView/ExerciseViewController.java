@@ -22,6 +22,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Class used to manage the exercise view and its elements
+ */
 public class ExerciseViewController {
     // JAVA FX ELEMENTS
     @FXML
@@ -74,7 +77,17 @@ public class ExerciseViewController {
      * @param programViewController The program view controller to set
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
+
+    /**
+     * Set the session view controller
+     * @param sessionViewController The session view controller to set
+     */
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
+
+    /**
+     * Set the statistics view controller
+     * @param statisticsViewController The statistics view controller to set
+     */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
     /**
      * Set the listener for the controller

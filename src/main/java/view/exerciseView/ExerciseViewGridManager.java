@@ -14,6 +14,9 @@ import java.io.ByteArrayInputStream;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Class used to manage the grid of exercises in the exercise view
+ */
 public class ExerciseViewGridManager {
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
     protected static int exerciseCurrentColumnIndex = 0;

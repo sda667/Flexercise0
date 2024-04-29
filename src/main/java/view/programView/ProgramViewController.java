@@ -12,6 +12,9 @@ import view.exerciseView.ExerciseViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
+/**
+ * Class used to manage the program view
+ */
 public class ProgramViewController {
     //JavaFX ELEMENTS
     @FXML

@@ -6,6 +6,9 @@ import view.ViewUtils;
 
 import java.util.List;
 
+/**
+ * Utility class for ExerciseView
+ */
 public class ExerciseViewFieldsUtils {
 
     // Private constructor to prevent instantiation

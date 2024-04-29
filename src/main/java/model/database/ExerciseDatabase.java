@@ -4,6 +4,7 @@ import controller.DatabaseException;
 import model.ArrayUtil;
 import model.Exercise;
 import model.ExerciseDetails;
+import org.jetbrains.annotations.NotNull;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -47,7 +48,7 @@ public class ExerciseDatabase {
      * @return The result of the sql query execution
      * @throws SQLException Exception in case of a sql error
      */
-    public int prepareStatement(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails, byte[] image, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
+    public int prepareStatement(String name, String[] muscles, String description, String difficulty, @NotNull ExerciseDetails exerciseDetails, byte[] image, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
         preparedStatement.setString(1, name);
         String musclesStr = util.arrayToString(muscles);
         preparedStatement.setString(2, musclesStr);
@@ -134,7 +135,7 @@ public class ExerciseDatabase {
      * @param newImage The image for the exercise in the form of an array of bytes
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty,ExerciseDetails newExerciseDetails, byte[] newImage) throws DatabaseException {
+    public void updateExercise(String name, String[] newMuscles, String newDescription, String newDifficulty, @NotNull ExerciseDetails newExerciseDetails, byte[] newImage) throws DatabaseException {
         String sqlQuery = "UPDATE Exercises SET muscles=?, description=?, difficulty=?, timer=?, time=?, sets=?, reps=?, image=? WHERE name=?";
         ArrayUtil util = new ArrayUtil();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {

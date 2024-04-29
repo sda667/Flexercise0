@@ -10,15 +10,34 @@ import view.statisticsView.StatisticsViewController;
 public class MainDisplayController extends DisplayBase {
 
     public interface DisplayListener {}
+
+    /**
+     * @param exerciseViewController ExerciseViewController
+     */
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
+
+    /**
+     * Set the program view controller
+     * @param programViewController ProgramViewController
+     */
     public void setProgramViewController(ProgramViewController programViewController) {
         this.programViewController = programViewController;
     }
+
+    /**
+     * Set the session view controller
+     * @param sessionViewController SessionViewController
+     */
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
     }
+
+    /**
+     * Set the statistics view controller
+     * @param statisticsViewController StatisticsViewController
+     */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {
         this.statisticsViewController = statisticsViewController;
     }

@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import org.jetbrains.annotations.NotNull;
 import view.MainDisplayController;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
@@ -66,16 +67,28 @@ public class MainController extends Application implements MainDisplayController
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
 
-        // SETTING THE LISTENERS
-        mainDisplayController.setListener(this);
-        exerciseViewController.setListener(exerciseController);
-        programViewController.setListener(programController);
-        sessionViewController.setListener(sessionController);
-        statisticsViewController.setListener(statisticsController);
-        // INITIALIZING THE CONTROLLERS
-        programViewController.postInitialize();
-        exerciseViewController.postInitialize();
-        // SETTING THE DEPENDENCIES
+        setListeners(mainDisplayController, exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController);
+
+        initControllers(programViewController, exerciseViewController);
+
+        setDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot);
+
+        setScene(stage, root, exerciseViewController);
+    }
+
+    /**
+     * Set the dependencies for the controllers
+     * @param mainDisplayController MainDisplayController
+     * @param exerciseViewController ExerciseViewController
+     * @param programViewController  ProgramViewController
+     * @param sessionViewController SessionViewController
+     * @param statisticsViewController StatisticsViewController
+     * @param exerciseRoot Parent
+     * @param programRoot Parent
+     * @param sessionRoot Parent
+     * @param statisticsRoot Parent
+     */
+    private static void setDependencies(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot) {
         mainDisplayController.setExerciseViewController(exerciseViewController);
         mainDisplayController.setProgramViewController(programViewController);
         mainDisplayController.setSessionViewController(sessionViewController);
@@ -96,8 +109,45 @@ public class MainController extends Application implements MainDisplayController
         programViewController.setParent(programRoot);
         sessionViewController.setParent(sessionRoot);
         statisticsViewController.setParent(statisticsRoot);
+    }
 
-        // SETTING THE SCENE
+    /**
+     * Set the listeners for the controllers
+     * @param mainDisplayController MainDisplayController
+     * @param exerciseViewController ExerciseViewController
+     * @param exerciseController ExerciseController
+     * @param programViewController ProgramViewController
+     * @param programController ProgramController
+     * @param sessionViewController SessionViewController
+     * @param sessionController SessionController
+     * @param statisticsViewController StatisticsViewController
+     * @param statisticsController StatisticsController
+     */
+    private void setListeners(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ExerciseController exerciseController, ProgramViewController programViewController, ProgramController programController, SessionViewController sessionViewController, SessionController sessionController, StatisticsViewController statisticsViewController, StatisticsController statisticsController) {
+        mainDisplayController.setListener(this);
+        exerciseViewController.setListener(exerciseController);
+        programViewController.setListener(programController);
+        sessionViewController.setListener(sessionController);
+        statisticsViewController.setListener(statisticsController);
+    }
+
+    /**
+     * Initialize the controllers
+     * @param programViewController ProgramViewController
+     * @param exerciseViewController ExerciseViewController
+     */
+    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController) {
+        programViewController.postInitialize();
+        exerciseViewController.postInitialize();
+    }
+
+    /**
+     * Set the scene for the application
+     * @param stage Container in which to display application
+     * @param root BorderPane root
+     * @param exerciseViewController ExerciseViewController
+     */
+    private void setScene(@NotNull Stage stage, BorderPane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
@@ -105,6 +155,7 @@ public class MainController extends Application implements MainDisplayController
         stage.show();
         exerciseViewController.showExerciseMenu();
     }
+
     /**
      * main function to launch JavaFX application
      * @param args arguments from terminal

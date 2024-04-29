@@ -8,6 +8,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 
+/**
+ * Class used to manage the grid of programs in the program view
+ */
 public class ProgramViewGridManager {
     private static ProgramViewController programViewListener;
     protected int programCurrentColumnIndex = 0;

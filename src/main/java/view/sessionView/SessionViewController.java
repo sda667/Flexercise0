@@ -25,6 +25,9 @@ import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 
 
+/**
+ * Class used to manage the view for the session
+ */
 public class SessionViewController {
     @FXML
     public Label pretimer;
@@ -295,6 +298,10 @@ public class SessionViewController {
         preTimer.play();
     }
 
+    /**
+     * Gets a timeline for the pre-timer countdown.
+     * @return a timeline for the pre-timer countdown
+     */
     @NotNull
     private Timeline getTimeline() {
         Timeline preTimer = new Timeline(
@@ -548,10 +555,17 @@ public class SessionViewController {
         );
         pauseTimeline.playFromStart();
     }
+
+    /**
+     * Handles the completion of the current exercise in the exercise routine.
+     */
     public void handleChangeMusic() {
         sessionViewMusic.handleChangeMusic();
     }
 
+    /**
+     * Handles the play/pause button for the music.
+     */
     public void handlePlayPause() {
         boolean play = sessionViewMusic.handlePlayPause();
         if(play){
@@ -562,6 +576,9 @@ public class SessionViewController {
         }
     }
 
+    /**
+     * Resets the session view.
+     */
     public void resetSession(){
         pretimer.setText("");
         timerLabel.setText("");

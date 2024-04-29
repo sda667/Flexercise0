@@ -65,6 +65,10 @@ public class ExerciseController {
             return null;
         }
     }
+
+    /**
+     * Add the first exercise in the database
+     */
     public void addFirstExercise() {
 
         String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",

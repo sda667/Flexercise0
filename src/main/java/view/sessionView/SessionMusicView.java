@@ -19,7 +19,7 @@ public class SessionMusicView {
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
-    private Random random = new Random();
+    private final Random random = new Random();
     /**
      * Linked to the button to change the music
      */
