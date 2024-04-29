@@ -23,8 +23,6 @@
                     <Label style="-fx-font-size: 20px" text="true"/>
                     <Label fx:id="averageDetailsLabel" text="Average :" prefWidth="200"  alignment="CENTER"/>
                 </ScrollPane>
-
-
         </VBox>
     </center>
 </BorderPane>

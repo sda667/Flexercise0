@@ -345,6 +345,11 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have completed the program");
         alert.showAndWait();
+        timeline.stop();
+        pauseTimeline = new Timeline();
+        Platform.runLater(() -> pauseTimeline.stop());
+        timerLabel.setVisible(false);
+        timerPause.setVisible(false);
     }
 
     /**
@@ -358,6 +363,7 @@ public class SessionViewController {
         timerPause.setVisible(true);
         timeSeconds = time;
         timeline = new Timeline();
+
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
