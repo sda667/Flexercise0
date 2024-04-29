@@ -26,8 +26,8 @@ public class MainController extends Application implements MainDisplayController
     private static final String FXML_PATH_PROGRAM = "/view/program-view.fxml";
     private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final String FXML_PATH_STATISTICS = "/view/statistics-view.fxml";
-    private static final int WINDOW_WIDTH = 1000;
-    private static final int WINDOW_HEIGHT = 700;
+    private static final int WINDOW_WIDTH = 1100;
+    private static final int WINDOW_HEIGHT = 800;
     private static final String WINDOW_TITLE = "FleXercise";
 
     /**

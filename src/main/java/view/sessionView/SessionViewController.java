@@ -345,6 +345,11 @@ public class SessionViewController {
             currentExerciseNameDescription.setVisible(false);
             Platform.runLater(this::showProgramCompletionAlert);
             principalDisplay.getChildren().remove(imageViewExercise);
+            sessionViewMusic.stopMusic();
+            changeMusicButton.setVisible(false);
+            playPauseButton.setVisible(false);
+            volumeSlider.setVisible(false);
+            volume.setVisible(false);
         }
     }
 
@@ -382,6 +387,7 @@ public class SessionViewController {
         changeMusicButton.setVisible(false);
         playPauseButton.setVisible(false);
         volumeSlider.setVisible(false);
+        volume.setVisible(false);
     }
 
     /**
