@@ -1,6 +1,5 @@
 package view.programView;
 
-import controller.DatabaseException;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
@@ -30,7 +29,6 @@ public class ProgramViewGridManager {
      * Sets the action for the button to show the details of the program when clicked.
      * @param programName the name of the program associated with the button
      * @return the newly created Button
-     * @throws RuntimeException if there is an issue accessing the program database
      */
     @NotNull
     Button createNewButton(String programName) {
@@ -40,11 +38,7 @@ public class ProgramViewGridManager {
         // Set the action for the button to show exercise details
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
-            try {
-                selectedProgram = programViewListener.listener.getProgramByName(programName);
-            } catch (DatabaseException exc) {
-                throw new RuntimeException(exc);
-            }
+            selectedProgram = programViewListener.listener.getProgramByName(programName);
             showProgramDetails(selectedProgram);
         });
         return newProgramButton;
@@ -72,9 +66,8 @@ public class ProgramViewGridManager {
 
     /**
      * Reload program grid with all existing exercises
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    void updateProgramGrid() throws DatabaseException {
+    void updateProgramGrid() {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
         programViewListener.programGrid.getChildren().clear();
@@ -83,24 +76,19 @@ public class ProgramViewGridManager {
 
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    void initializeProgramsFromDatabase() throws DatabaseException {
-        try {
-            String[] allProgramNames = programViewListener.listener.getAllProgramNames();
+    void initializeProgramsFromDatabase() {
+        String[] allProgramNames = programViewListener.listener.getAllProgramNames();
 
-            for (String programName : allProgramNames) {
-                Button newProgramButton = createNewButton(programName);
-                // Add the new button to the GridPane at the current column and row indices
-                GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
-                GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-                programViewListener.programGrid.getChildren().add(newProgramButton);
+        for (String programName : allProgramNames) {
+            Button newProgramButton = createNewButton(programName);
+            // Add the new button to the GridPane at the current column and row indices
+            GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
+            GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
+            programViewListener.programGrid.getChildren().add(newProgramButton);
 
-                // Update the column and row indices for the next button
-                updateGridIndex();
-            }
-        } catch (DatabaseException e) {
-            throw new DatabaseException("An error occurred when retrieving the programs in the DB. Please reload the program", e);
+            // Update the column and row indices for the next button
+            updateGridIndex();
         }
     }
 
