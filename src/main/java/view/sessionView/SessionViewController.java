@@ -133,6 +133,12 @@ public class SessionViewController {
      * @throws DatabaseException if there is an issue with the exercise database
      */
     private void handleStart() throws DatabaseException {
+        System.out.println("No of ex" + programViewController.lastProgramSelected.getExerciseListNames().length);
+        System.out.println("index of ex" + currentExerciseIndex);
+        if (currentExerciseIndex==0){
+            programCompletionHandled = false;
+        }
+        List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
         stopTimelineIfRunning();
         stopAndHidePreTimer();
         displayTimerLabel();
@@ -143,7 +149,7 @@ public class SessionViewController {
             return;
         }
 
-        List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
+
         if (currentExerciseIndex < exerciseList.size()) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             displayCurrentExerciseInformation(currentExercise);
@@ -155,10 +161,7 @@ public class SessionViewController {
             }
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
         }
-        if (currentExerciseIndex == exerciseList.size() || programCompletionHandled) {
-            currentExerciseIndex = 0;
-            programCompletionHandled = false;
-        }
+
     }
 
     /**
@@ -459,6 +462,13 @@ public class SessionViewController {
                                 return;
                             }
                             handleProgramCompletion();
+                            if (programCompletionHandled){
+                                System.out.println("initialize index and handler");
+                                currentExerciseIndex= 0;
+                                programCompletionHandled = false;
+                            }
+
+
                         }
                     }
                 })
@@ -520,10 +530,14 @@ public class SessionViewController {
                         pauseTimeline.stop();
                         timerPause.setVisible(false);
                         try {
-                            if(programCompletionHandled){
+                            if (programCompletionHandled){
                                 return;
                             }
                             handleExerciseEnd(exerciseList);
+                            if (programCompletionHandled){
+                                System.out.println("initialize index and handler");
+                                currentExerciseIndex = 0;
+                            }
                         } catch (DatabaseException ex) {
                             throw new RuntimeException(ex);
                         }
