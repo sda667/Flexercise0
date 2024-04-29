@@ -11,7 +11,7 @@ import java.util.List;
 
 
 /**
- * Class used to control the exercise part of the program
+ * Class used to control the exercise part
  */
 public class ExerciseController {
     /**

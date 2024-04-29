@@ -5,6 +5,9 @@ import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
 
 
+/**
+ * Class used to control the program part
+ */
 public class ProgramController {
     /**
      * Default empty constructor to allow the class to throws database exceptions
