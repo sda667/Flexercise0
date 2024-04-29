@@ -52,11 +52,7 @@ public class ExerciseViewGridManager {
      * @return Exercise with the name
      */
     private static Exercise getSelectedExercise(String exerciseName, @NotNull ExerciseController listener) {
-        try {
-            return listener.getExerciseByName(exerciseName);
-        } catch (DatabaseException exc) {
-            throw new RuntimeException(exc);
-        }
+        return listener.getExerciseByName(exerciseName);
     }
 
     /**
@@ -149,11 +145,6 @@ public class ExerciseViewGridManager {
         ;
     }
 
-    /**
-     * Add an exercise to the grid in the exercise menu
-     *
-     * @param newExercise Exercise being added
-     */
     protected static synchronized void addExerciseToGrid(ExerciseController listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = createExerciseButton(newExercise.getName(),listener, exerciseDetailsLabel, exerciseModifyButton);
@@ -174,9 +165,8 @@ public class ExerciseViewGridManager {
      * @param listener ExerciseController
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) throws DatabaseException {
+    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton) {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();

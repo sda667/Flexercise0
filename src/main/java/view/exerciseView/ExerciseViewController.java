@@ -116,7 +116,7 @@ public class ExerciseViewController {
      * Gather inputs and save exercise
      */
     @FXML
-    protected void saveExercise() throws DatabaseException {
+    protected void saveExercise() {
         if (!ExerciseViewFieldsUtils.isAnyExerciseFieldEmpty(exerciseNameTextField, exerciseDescriptionTextArea, exerciseDifficultyComboBox, timerCheckbox, timeTextField, setsTextField, repsTextField)) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
@@ -251,7 +251,7 @@ public class ExerciseViewController {
      * Resets the menu to its default appearance and settings
      */
     @FXML
-    public void exerciseResetDefaultMenu() throws DatabaseException {
+    public void exerciseResetDefaultMenu() {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         ExerciseTextFields exerciseTextFields = new ExerciseTextFields(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
@@ -265,7 +265,7 @@ public class ExerciseViewController {
     /**
      * Change view to exercise menu
      */
-    public void showExerciseMenu() throws DatabaseException {
+    public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
@@ -290,11 +290,28 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 
-    public void exerciseImageMissing(){
+    public void exerciseImageMissing() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
         alert.setHeaderText("Default image not found");
-        alert.setContentText("Couldn't load exercise image path");
+        alert.setContentText("Couldn't load exercise image path.");
+        alert.showAndWait();
+    }
+
+    public void exerciseSaveError() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Error while saving exercise");
+        alert.setContentText("There was an error while trying to save the exercise in the database.");
+        alert.showAndWait();
+    }
+
+    public void databaseAccessError() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setContentText("There was an error while trying to access the database. " +
+                "You may need to restart the program to ensure correct functionality. " +
+                "If the problem persists, please contact the developers.");
         alert.showAndWait();
     }
 }

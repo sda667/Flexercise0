@@ -7,6 +7,7 @@ import view.exerciseView.ExerciseViewController;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.List;
 
 public class ExerciseController {
@@ -22,14 +23,14 @@ public class ExerciseController {
 
     /**
      * Function to save an exercise in database
-     * @param exerciseName Name of the exercise
-     * @param description Description of the exercise
-     * @param difficulty Difficulty of the exercise
-     * @param muscles Muscles used by the exercise
+     *
+     * @param exerciseName    Name of the exercise
+     * @param description     Description of the exercise
+     * @param difficulty      Difficulty of the exercise
+     * @param muscles         Muscles used by the exercise
      * @param exerciseDetails sets reps timer and has timer of an exercise
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise saveExercise(String exerciseName, String description, String difficulty, List<String> muscles,ExerciseDetails exerciseDetails, String imagePath) throws DatabaseException {
+    public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) {
         byte[] image = null;
         try {
             image = Files.readAllBytes(Path.of(imagePath));
@@ -37,14 +38,22 @@ public class ExerciseController {
             exerciseViewController.exerciseImageMissing();
         }
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
-        ExerciseDatabase exerciseDB = new ExerciseDatabase();
-        exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
-        return exercise;
+        try {
+            ExerciseDatabase exerciseDB = new ExerciseDatabase();
+            exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+        } catch (DatabaseException e){
+            exerciseViewController.exerciseSaveError();
+        }
     }
-    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        return exerciseDatabase.getExerciseByName(exerciseName);
+    public Exercise getExerciseByName(String exerciseName){
+        try {
+            return exerciseDatabase.getExerciseByName(exerciseName);
+        } catch (DatabaseException e) {
+            exerciseViewController.databaseAccessError();
+            return null;
+        }
     }
-    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) throws DatabaseException {
+    public void addFirstExercise(String name, String[] muscles, String description, String difficulty,ExerciseDetails exerciseDetails) {
         try {
             byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
             exerciseDatabase.addFirstExercise(name, muscles, description, difficulty, exerciseDetails, image);
@@ -61,7 +70,12 @@ public class ExerciseController {
     public void deleteExerciseInDatabase(String exerciseName) throws DatabaseException {
         exerciseDatabase.deleteExercise(exerciseName);
     }
-    public List<Exercise> getExercises() throws DatabaseException {
-        return exerciseDatabase.getExercises();
+    public List<Exercise> getExercises() {
+        try {
+            return exerciseDatabase.getExercises();
+        } catch (DatabaseException e) {
+            exerciseViewController.databaseAccessError();
+        }
+        return Collections.emptyList();
     }
 }
