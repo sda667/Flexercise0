@@ -2,7 +2,6 @@ package view.sessionView;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.media.Media;
@@ -12,12 +11,28 @@ import java.io.File;
 import java.util.Optional;
 import java.util.Random;
 
+
+/**
+ * Class used to manage the view for the music elements during the session
+ */
 public class SessionViewMusic {
+
+    MediaPlayer mediaPlayer;
+    boolean isMusicPlaying = false;
+
+    /**
+     * Linked to the button to change the music
+     */
     @FXML
     void handleChangeMusic() {
         stopMusic();
         playRandomMusic();
     }
+
+    /**
+     * Linked to the button to pause the music
+     * @return A boolean for the state of the music
+     */
     @FXML
     boolean handlePlayPause() {
         if (isMusicPlaying) {
@@ -30,14 +45,20 @@ public class SessionViewMusic {
         return isMusicPlaying;
     }
 
+    /**
+     * Stop the music playing
+     */
     void stopMusic() {
         if (mediaPlayer != null) {
             mediaPlayer.stop();
             mediaPlayer.dispose();
         }
     }
-    MediaPlayer mediaPlayer;
-    boolean isMusicPlaying = false;
+
+    /**
+     * Show a pop-up window to activate or not the music during the session
+     * @return A boolean meaning if music is asked or not
+     */
     boolean showMusicConfirmationDialog() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Music Confirmation");
@@ -50,7 +71,6 @@ public class SessionViewMusic {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeYes) {
-            // handle yes response
             try {
                 File randomMusicFile = getRandomMusicFile();
                 if (randomMusicFile != null) {
@@ -68,6 +88,11 @@ public class SessionViewMusic {
         }
         return false;
     }
+
+    /**
+     * Choose a random music in the files
+     * @return The new music file
+     */
     private File getRandomMusicFile() {
         File musicFolder = new File("src/main/resources/Music");
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
@@ -76,9 +101,12 @@ public class SessionViewMusic {
             Random random = new Random();
             return musicFiles[random.nextInt(musicFiles.length)];
         }
-
         return null;
     }
+
+    /**
+     * Play a random music from the list
+     */
     private void playRandomMusic() {
         File randomMusicFile = getRandomMusicFile();
         if (randomMusicFile != null) {
