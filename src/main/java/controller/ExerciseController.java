@@ -12,13 +12,28 @@ import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
+
+/**
+ * Class used to control the exercise part
+ */
 public class ExerciseController {
+
+    /**
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
     public ExerciseController() throws DatabaseException {
         //Public default constructor
     }
+
     private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
     private ExerciseViewController exerciseViewController;
 
+
+    /**
+     * Set the view controller from the main controller
+     * @param exerciseViewController The controller to set
+     */
     public void setExerciseViewController(ExerciseViewController exerciseViewController) {
         this.exerciseViewController = exerciseViewController;
     }
@@ -47,6 +62,12 @@ public class ExerciseController {
             ExerciseAlertsBoxes.exerciseSaveError();
         }
     }
+
+    /**
+     * Retrieves an exercise from the database based on its name.
+     * @param exerciseName The name of the exercise to retrieve.
+     * @return The Exercise object representing the exercise with the specified name.
+     */
     public Exercise getExerciseByName(String exerciseName){
         try {
             return exerciseDatabase.getExerciseByName(exerciseName);
@@ -69,6 +90,11 @@ public class ExerciseController {
             ExerciseAlertsBoxes.muscleListError();
         }
     }
+
+    /**
+     * Get all the muscles present in the table
+     * @return An array of strings representing every muscle
+     */
     public String[] getAllMuscles() {
         try {
             return exerciseDatabase.getAllMuscles();
@@ -77,6 +103,11 @@ public class ExerciseController {
             return new String[0];
         }
     }
+
+    /**
+     * Get all the exercises present in the table
+     * @return An array of strings representing every exercise
+     */
     public String[] getExerciseNames() {
         try {
             return exerciseDatabase.getExerciseNames();
@@ -85,6 +116,11 @@ public class ExerciseController {
             return new String[0];
         }
     }
+
+    /**
+     * Delete the exercise from the database
+     * @param exerciseName The name of the exercise to delete
+     */
     public void deleteExerciseInDatabase(String exerciseName) {
         try {
             exerciseDatabase.deleteExercise(exerciseName);
@@ -92,6 +128,11 @@ public class ExerciseController {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the exercise from the database.");
         }
     }
+
+    /**
+     * Get a list of the exercises in the database
+     * @return An array list of exercises
+     */
     public List<Exercise> getExercises() {
         try {
             return exerciseDatabase.getExercises();

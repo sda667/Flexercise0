@@ -19,23 +19,23 @@
     <center>
         <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
             <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
+                <Insets top="10" right="10" bottom="30" left="10"/>
             </padding>
             <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#handlePreTimer"> <!-- onAction="#handlepreTimer" -->
                 <font>
                     <Font size="16"/>
                 </font>
             </Button>
-            <VBox fx:id="principalDisplay" alignment="CENTER">
-                <Label fx:id="pretimer" alignment="CENTER"/>
-                <Label fx:id="timerLabel" alignment="CENTER"/>
-                <Label fx:id="currentExerciseNameLabel" alignment="CENTER"/>
-                <Label fx:id="currentExerciseNameDescription" alignment="CENTER" />
-                <Label fx:id="sets" alignment="CENTER"/>
-                <Label fx:id="reps" alignment="CENTER"/>
-                <Label fx:id="timerPause" alignment="CENTER"/>
+            <VBox styleClass="session-display" fx:id="principalDisplay" alignment="CENTER">
+                <Label  styleClass="session-display-timer" fx:id="pretimer" alignment="CENTER" visible="false"/>
+                <Label  styleClass="session-display-timer" fx:id="timerLabel" alignment="CENTER" visible="false"/>
+                <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="currentExerciseNameDescription" alignment="CENTER" />
+                <Label  styleClass="session-display-label" fx:id="sets" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="reps" alignment="CENTER"/>
+                <Label  styleClass="session-display-timer" fx:id="timerPause" alignment="CENTER" visible="false"/>
             </VBox>
-            <Button fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" prefHeight="50" prefWidth="200" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
+            <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
                 <font>
                     <Font size="10"/>
                 </font>
@@ -43,6 +43,12 @@
 
             <Region VBox.vgrow="ALWAYS" />
             <Region VBox.vgrow="ALWAYS" />
+
+            <HBox alignment="BASELINE_RIGHT">
+                <Label fx:id="volume" visible="false"/>
+                <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
+            </HBox>
+
             <HBox spacing="50">
                 <Button styleClass="session-button" fx:id="sessionNextButton" text="End" onAction="#handleStop">
                     <font>
@@ -51,7 +57,18 @@
                 </Button>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button styleClass="session-button" fx:id="sessionEndButton" text="Next" onAction="#handleNextExercise"/>
-
+                <VBox>
+                    <Button fx:id="changeMusicButton" text="Change Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="playPauseButton" text="Pause" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                </VBox>
             </HBox>
         </VBox>
     </center>

@@ -19,14 +19,14 @@ public class ExerciseViewGridManager {
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
-    public static ExerciseViewController exerciseViewListener;
+    protected static ExerciseViewController exerciseViewListener;
     protected static final int MAX_INDEX = 4;
 
     /**
      * Set the listener for the exercise view controller
      * @param listener ExerciseViewController
      */
-    public void setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
+    public static void  setListener(ExerciseViewController listener) { ExerciseViewGridManager.exerciseViewListener = listener; }
 
 
     /**
@@ -125,8 +125,7 @@ public class ExerciseViewGridManager {
                 "Description : " + selectedExercise.getDescription() + "\n" +
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
-                "Time : " + selectedExercise.getExerciseTime() + " seconds")
-        ;
+                "Time : " + selectedExercise.getExerciseTime() + " seconds");
     }
 
     /**
@@ -141,10 +140,13 @@ public class ExerciseViewGridManager {
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
                 "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
-                "Reps : " + selectedExercise.getExerciseReps())
-        ;
+                "Reps : " + selectedExercise.getExerciseReps());
     }
 
+    /**
+     * Add an exercise to the grid in the exercise menu
+     * @param newExercise Exercise being added
+     */
     protected static synchronized void addExerciseToGrid(ExerciseController listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = createExerciseButton(newExercise.getName(),listener, exerciseDetailsLabel, exerciseModifyButton);
@@ -177,14 +179,12 @@ public class ExerciseViewGridManager {
         }
     }
 
-
     /**
      * Initialize the exercises from the database to the grid
      * @param listener ExerciseController
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
      * @param exerciseGrid GridPane
-     * @throws DatabaseException Exception in case of incorrect database access
      */
     public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseController listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
         String[] exerciseNames = listener.getExerciseNames();

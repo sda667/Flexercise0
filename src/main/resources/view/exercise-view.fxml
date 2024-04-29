@@ -5,9 +5,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<?import javax.naming.Binding?>
 <HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" style="-fx-background-color: #eaedf4;">
-        <VBox prefWidth="200" spacing="10" styleClass="side-pane">
+        <VBox fx:id="sideBox" prefWidth="200" spacing="10" styleClass="side-pane">
             <Label styleClass="side-pane-label" text="Exercise name" />
             <TextField  styleClass="text-field" fx:id="exerciseNameTextField" promptText="Exercise name" />
 

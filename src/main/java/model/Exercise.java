@@ -100,7 +100,6 @@ public class Exercise {
         return muscles;
     }
 
-
     /**
      * Getter for timer variable
      * @return whether the exercise has a timer or not
@@ -109,12 +108,11 @@ public class Exercise {
         return exerciseDetails.getHasTimer();
    }
 
-
     /**
      * Setter for time variable
      * @param timer whether the exercise has a timer or not
      */
-   public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
+    public void setExerciseTimer(boolean timer) {exerciseDetails.setHasTimer(timer);}
 
 
     /**

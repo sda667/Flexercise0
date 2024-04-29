@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
@@ -33,6 +34,7 @@ public class ExerciseViewController {
     public TextField timeTextField;
     @FXML
     public TextField repsTextField;
+    public VBox sideBox;
     @FXML
     private HBox details;
     @FXML
@@ -57,14 +59,13 @@ public class ExerciseViewController {
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
     private String imagePath;
-    public Exercise lastExerciseSelected;
+    protected   Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
-    public ExerciseController listener;
-    private final ExerciseViewGridManager exerciseViewGridManager = new ExerciseViewGridManager();
+    private ExerciseController listener;
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -78,7 +79,7 @@ public class ExerciseViewController {
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-    /*
+    /**
      * Set the listener for the controller
      * @param listener The listener to set
      */
@@ -106,7 +107,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void postInitialize() {
-        exerciseViewGridManager.setListener(this);
+        ExerciseViewGridManager.setListener(this);
         setupMusclesSuggestions();
         timerCheck();
         initializeExercisesFromDatabaseToGrid();
@@ -169,6 +170,7 @@ public class ExerciseViewController {
         listener.addFirstExercise();
         return Arrays.asList(listener.getAllMuscles());
     }
+
     /**
      * Set up the listener of worked muscles text field
      *
@@ -177,9 +179,10 @@ public class ExerciseViewController {
     private void setupMusclesAutoCompletion(ListView<String> suggestionListView) {
         exerciseWorkedMusclesTextField.textProperty().addListener((observable, oldValue, newValue) -> {
             autoCompleteVariable = newValue;
-                filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
+            filterMusclesSuggestions(autoCompleteVariable, suggestionListView);
         });
     }
+
     /**
      * Filter the list of suggestions muscles
      *
@@ -237,13 +240,14 @@ public class ExerciseViewController {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
         exerciseModifyButton.setVisible(false);
     }
+
     /**
      * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseTextFields exerciseTextFields = new ExerciseTextFields(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
+        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
         imagePath = "";
         exerciseModifyButton.setVisible(false);
@@ -252,6 +256,7 @@ public class ExerciseViewController {
         exerciseModifyButton.setVisible(false);
         imagePath = "src/main/resources/images/default.png";
     }
+
     /**
      * Change view to exercise menu
      */
@@ -280,5 +285,3 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 }
-
-

@@ -22,7 +22,7 @@ public class ProgramViewGridManager {
      * Set the listener for the program view controller
      * @param listener ProgramViewController
      */
-    public void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    public static void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
 
     /**
      * Creates a new Button with the specified program name as its label.
@@ -121,7 +121,7 @@ public class ProgramViewGridManager {
     }
     private void updateGridIndex() {
         programCurrentColumnIndex++;
-        if (programCurrentColumnIndex >= MAX_COLUMN_INDEX) {
+        if (programCurrentColumnIndex >= ProgramViewGridManager.MAX_COLUMN_INDEX) {
             programCurrentColumnIndex = 0;
             programCurrentRowIndex++;
         }
