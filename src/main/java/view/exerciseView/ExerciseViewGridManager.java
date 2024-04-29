@@ -155,7 +155,7 @@ public class ExerciseViewGridManager {
             exerciseGrid.getChildren().add(newExerciseButton);
 
             // Update the column and row indices for the next button
-            updateGridIndex(MAX_INDEX);
+            updateGridIndex();
         }
     }
 
@@ -195,7 +195,7 @@ public class ExerciseViewGridManager {
                     GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                     GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                     exerciseGrid.getChildren().add(newExerciseButton);
-                    updateGridIndex(MAX_INDEX);
+                    updateGridIndex();
                 }
             }
         } catch (DatabaseException e) {
@@ -205,11 +205,10 @@ public class ExerciseViewGridManager {
 
     /**
      * Update the current column and row indices for the grid
-     * @param maxIndex Maximum index
      */
-    private static void updateGridIndex(int maxIndex) {
+    private static void updateGridIndex() {
         exerciseCurrentColumnIndex++;
-        if (exerciseCurrentColumnIndex >= maxIndex) {
+        if (exerciseCurrentColumnIndex >= MAX_INDEX) {
             exerciseCurrentColumnIndex = 0;
             exerciseCurrentRowIndex++;
         }
