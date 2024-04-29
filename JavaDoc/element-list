@@ -1,4 +1,10 @@
 module:infof307
 controller
 model
+model.database
 view
+view.errorMessages
+view.exerciseView
+view.programView
+view.sessionView
+view.statisticsView
