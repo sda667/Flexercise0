@@ -45,7 +45,7 @@ public class ExerciseDatabase {
         preparedStatement.setString(2, musclesStr);
         preparedStatement.setString(3, description);
         preparedStatement.setString(4, difficulty);
-        preparedStatement.setString(5, String.valueOf(exerciseDetails.hasTimer()));
+        preparedStatement.setString(5, String.valueOf(exerciseDetails.getHasTimer()));
         preparedStatement.setString(6, String.valueOf(exerciseDetails.getTime()));
         preparedStatement.setString(7, String.valueOf(exerciseDetails.getSets()));
         preparedStatement.setString(8, String.valueOf(exerciseDetails.getReps()));
@@ -142,7 +142,7 @@ public class ExerciseDatabase {
             preparedStatement.setString(1, newMusclesStr);
             preparedStatement.setString(2, newDescription);
             preparedStatement.setString(3, newDifficulty);
-            preparedStatement.setString(4, String.valueOf(newExerciseDetails.hasTimer()));
+            preparedStatement.setString(4, String.valueOf(newExerciseDetails.getHasTimer()));
             preparedStatement.setString(5, String.valueOf(newExerciseDetails.getTime()));
             preparedStatement.setString(6, String.valueOf(newExerciseDetails.getSets()));
             preparedStatement.setString(7, String.valueOf(newExerciseDetails.getReps()));

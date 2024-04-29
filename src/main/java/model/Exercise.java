@@ -106,7 +106,7 @@ public class Exercise {
      * @return whether the exercise has a timer or not
      */
    public boolean getExerciseTimer(){
-        return exerciseDetails.hasTimer();
+        return exerciseDetails.getHasTimer();
    }
 
 
