@@ -74,8 +74,16 @@ public class DatabaseAlertsBoxes {
     /**
      * Display error message when exercise image has an incorrect path
      */
+    public static void exerciseDefaultImageMissing() {
+        displayAlertBox("Exercise default image not found",
+                "Couldn't load path to default exercise image.");
+    }
+
+    /**
+     * Display error message when exercise image has an incorrect path
+     */
     public static void exerciseImageMissing() {
-        displayAlertBox("Default image not found",
+        displayAlertBox("Exercise image not found",
                 "Couldn't load exercise image path.");
     }
 
