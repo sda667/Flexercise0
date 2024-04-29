@@ -51,7 +51,6 @@ public class ProgramViewController {
     @FXML
     protected StatisticsViewController statisticsViewController;
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-    public ProgramViewController() { /* TODO document why this constructor is empty */ }
 
     /**
      * Initialize the program view controller
@@ -66,7 +65,7 @@ public class ProgramViewController {
      */
     @FXML
     public void postInitialize() throws DatabaseException {
-        programViewGridManager.setListener(this);
+        ProgramViewGridManager.setListener(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }
@@ -159,7 +158,6 @@ public class ProgramViewController {
         programMenu.setVisible(true);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
         statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
@@ -208,6 +206,7 @@ public class ProgramViewController {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public void generateSession() throws DatabaseException {
+        sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append("Program details\n\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {

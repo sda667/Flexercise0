@@ -32,7 +32,6 @@ public class StatisticsViewController {
     public void setParent(Parent statisticsRoot) { this.statisticsRoot = statisticsRoot; }
     public void setListener(StatisticsController listener) { this.listener = listener; }
 
-    int currentExerciseIndex = 0;
     public StatisticsViewController() {
         //Public default constructor
     }
@@ -45,10 +44,11 @@ public class StatisticsViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
+        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         statisticsDetailsScrollPane.setVisible(true);
         averageDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
+
         programViewController.resetDetailsLabels();
         generateStatistics();
     }
@@ -64,7 +64,6 @@ public class StatisticsViewController {
         String[] list = listener.getExerciseNames();
         StatisticDatabase statisticDatabase = new StatisticDatabase();
         for (String exerciseName : list) {
-            //TODO need to be worked with the listner
             int reps = statisticDatabase.getTotalRepetitions(exerciseName);
             int sets = statisticDatabase.getTotalSets(exerciseName);
             int time = statisticDatabase.getTotalTime(exerciseName);
