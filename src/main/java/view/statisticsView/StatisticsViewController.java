@@ -98,6 +98,9 @@ public class StatisticsViewController {
             }
         }
         try{
+            if (exerciseCount == 0){
+                return;
+            }
         double averageReps = (double) totalReps / exerciseCount;
         double averageSets = (double) totalSets / exerciseCount;
         double averageTime = (double) totalTime / exerciseCount;

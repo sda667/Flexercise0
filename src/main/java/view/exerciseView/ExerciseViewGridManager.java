@@ -18,6 +18,9 @@ import java.util.Objects;
  * Class used to manage the grid of exercises in the exercise view
  */
 public class ExerciseViewGridManager {
+    private ExerciseViewGridManager(){
+        //Non public constructor
+    }
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
     protected static int exerciseCurrentColumnIndex = 0;
     protected static int exerciseCurrentRowIndex = 0;
