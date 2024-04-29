@@ -14,7 +14,8 @@ import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import java.io.ByteArrayInputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.util.Duration;
@@ -23,6 +24,7 @@ import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 
+
 public class SessionViewController {
     @FXML
     public Label pretimer;
@@ -30,6 +32,9 @@ public class SessionViewController {
     public VBox principalDisplay;
     @FXML
     public Button exerciseFinishedButton;
+    @FXML
+    public Slider volumeSlider;
+
     @FXML
     protected Label timerLabel;
     @FXML
@@ -60,14 +65,19 @@ public class SessionViewController {
     public Button sessionNextButton;
     @FXML
     public Button sessionEndButton;
-    int currentExerciseIndex = 0;
+    @FXML
+    public Button changeMusicButton;
+    @FXML
+    public Button playPauseButton;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
     private ImageView imageViewExercise;
-
+    private final SessionViewMusic sessionViewMusic;
+    int currentExerciseIndex = 0;
+    public Label volume;
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController
@@ -97,6 +107,10 @@ public class SessionViewController {
      * @param listener SessionController
      */
     public void setListener(SessionController listener) { this.listener = listener; }
+
+    public SessionViewController() {
+        sessionViewMusic = new SessionViewMusic();
+    }
 
     /**
      * Change view to session menu
@@ -251,6 +265,20 @@ public class SessionViewController {
      * Once the countdown finishes, it hides the pre-timer label and starts the exercise session.
      */
     public void handlePreTimer(){
+        volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (sessionViewMusic.mediaPlayer != null) {
+                sessionViewMusic.mediaPlayer.setVolume(newValue.doubleValue());
+            }
+        });
+        boolean visible = sessionViewMusic.showMusicConfirmationDialog();
+        if(visible){
+            changeMusicButton.setVisible(true);
+            playPauseButton.setVisible(true);
+            volumeSlider.setVisible(true);
+            volume.setText("Volume :");
+            volume.setVisible(true);
+        }
+
         principalDisplay.setVisible(true);
         pretimer.setText("Pre-timer : 5");
         pretimer.setVisible(true);
@@ -308,6 +336,11 @@ public class SessionViewController {
             currentExerciseNameDescription.setVisible(false);
             Platform.runLater(this::showProgramCompletionAlert);
             principalDisplay.getChildren().remove(imageViewExercise);
+            sessionViewMusic.stopMusic();
+            changeMusicButton.setVisible(false);
+            playPauseButton.setVisible(false);
+            volumeSlider.setVisible(false);
+            volume.setVisible(false);
         }
     }
 
@@ -341,6 +374,11 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
+        sessionViewMusic.stopMusic();
+        changeMusicButton.setVisible(false);
+        playPauseButton.setVisible(false);
+        volumeSlider.setVisible(false);
+        volume.setVisible(false);
     }
 
     /**
@@ -474,5 +512,18 @@ public class SessionViewController {
                 })
         );
         pauseTimeline.playFromStart();
+    }
+    public void handleChangeMusic() {
+        sessionViewMusic.handleChangeMusic();
+    }
+
+    public void handlePlayPause() {
+        boolean play = sessionViewMusic.handlePlayPause();
+        if(play){
+            playPauseButton.setText("Pause");
+        }
+        else{
+            playPauseButton.setText("Play");
+        }
     }
 }
