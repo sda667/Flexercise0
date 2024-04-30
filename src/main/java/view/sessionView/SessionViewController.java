@@ -240,7 +240,7 @@ public class SessionViewController {
         currentExerciseNameLabel.setVisible(true);
         currentExerciseNameDescription.setVisible(true);
         currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
-        currentExerciseNameDescription.setText(currentExercise.getDescription());
+        currentExerciseNameDescription.setText("Description: " +currentExercise.getDescription());
         sets.setText("sets : " +  currentExercise.getExerciseSets());
         reps.setText("reps : "+ currentExercise.getExerciseReps());
         exerciseFinishedButton.setVisible(true);
@@ -264,6 +264,7 @@ public class SessionViewController {
                     updateTimer(timerLabel,"");
                     if (timeSeconds <= 0) {
                         pauseTimerBetweenExercisesWithTimer(exerciseList);
+                        timeline.stop();
                     }
                 })
         );
@@ -363,6 +364,8 @@ public class SessionViewController {
             playPauseButton.setVisible(false);
             volumeSlider.setVisible(false);
             volume.setVisible(false);
+            currentExerciseIndex=0;
+
         }
     }
 
