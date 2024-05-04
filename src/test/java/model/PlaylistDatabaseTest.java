@@ -71,5 +71,21 @@ class PlaylistDatabaseTest {
             }
         }
     }
+    @Test
+    void testDeletePlaylist() throws DatabaseException, SQLException {
+        String playlistName = "PartyHits";
+        String songNames = "Uptown Funk, 24K Magic";
+
+        playlistDb.addPlaylist(playlistName, songNames);
+        playlistDb.deletePlaylist(playlistName);
+
+        String sql = "SELECT playlistName FROM Playlists WHERE playlistName = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, playlistName);
+            try (ResultSet rs = stmt.executeQuery()) {
+                assertFalse(rs.next(), "Playlist should not be found after deletion");
+            }
+        }
+    }
 
 }
