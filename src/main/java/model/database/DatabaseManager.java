@@ -112,6 +112,12 @@ public class DatabaseManager {
             throw new DatabaseException("An error occurred during the creation of the statistics table", e);
         }
     }
+    /**
+     * Creates the Music table upon first connection if it does not already exist.
+     * The Music table contains the following columns: name (primary key), artist, image, and music.
+     *
+     * @throws DatabaseException if a SQL error occurs during the creation of the table.
+     */
     private void createMusicTable() throws DatabaseException {
         String sql = "CREATE TABLE IF NOT EXISTS Music (" +
                 "name TEXT PRIMARY KEY," +
