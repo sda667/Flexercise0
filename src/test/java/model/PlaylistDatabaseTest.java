@@ -13,6 +13,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  * This class contains tests for the PlaylistDatabase class.
@@ -87,5 +88,19 @@ class PlaylistDatabaseTest {
             }
         }
     }
-
+    @Test
+    void testGetAllPlaylistsAfterDeletion() throws DatabaseException, SQLException {
+        playlistDb.addPlaylist("Morning Vibes", "Sunrise, Morning Coffee");
+        playlistDb.addPlaylist("Workout Hits", "Eye of the Tiger, Pump It");
+        playlistDb.addPlaylist("Evening Chills", "Moonlight Sonata, Clair de Lune");
+        playlistDb.deletePlaylist("Workout Hits");
+        List<String[]> result = playlistDb.getAllPlaylists();
+        assertEquals(2, result.size(), "Should return two playlists after one deletion");
+        assertTrue(result.stream().anyMatch(item -> item[0].equals("Morning Vibes")),
+                "Morning Vibes playlist should still be present");
+        assertTrue(result.stream().anyMatch(item -> item[0].equals("Evening Chills")),
+                "Evening Chills playlist should still be present");
+        assertFalse(result.stream().anyMatch(item -> item[0].equals("Workout Hits")),
+                "Workout Hits playlist should not be found after deletion");
+    }
 }
