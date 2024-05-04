@@ -47,4 +47,18 @@ public class MusicDatabase {
         }
         return musicList;
     }
+    public void addMusic(String name, String artist, byte[] image, byte[] music) throws DatabaseException {
+        String sql = "INSERT INTO Music (name, artist, image, music) VALUES (?, ?, ?, ?);";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, name);
+            stmt.setString(2, artist);
+            stmt.setBytes(3, image);
+            stmt.setBytes(4, music);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException("Error adding music: " + e.getMessage(), e);
+        }
+    }
+
 }
