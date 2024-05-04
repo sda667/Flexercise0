@@ -1,10 +1,7 @@
 package model.database;
 import controller.DatabaseException;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 
 /**
@@ -29,6 +26,7 @@ public class DatabaseManager {
         createProgramTable();
         createExerciseTable();
         createStatisticsTable();
+        createMusicTable();
     }
 
 
@@ -112,6 +110,25 @@ public class DatabaseManager {
             statement.execute(sqlQuery);
         } catch (SQLException e) {
             throw new DatabaseException("An error occurred during the creation of the statistics table", e);
+        }
+    }
+    /**
+     * Creates the Music table upon first connection if it does not already exist.
+     * The Music table contains the following columns: name (primary key), artist, image, and music.
+     *
+     * @throws DatabaseException if a SQL error occurs during the creation of the table.
+     */
+    private void createMusicTable() throws DatabaseException {
+        String sql = "CREATE TABLE IF NOT EXISTS Music (" +
+                "name TEXT PRIMARY KEY," +
+                "artist TEXT NOT NULL," +
+                "image BLOB," +
+                "music BLOB NOT NULL);";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.execute();
+        } catch (SQLException e) {
+            throw new DatabaseException("Error creating Music table: " + e.getMessage(), e);
         }
     }
 }
