@@ -27,6 +27,7 @@ public class DatabaseManager {
         createExerciseTable();
         createStatisticsTable();
         createMusicTable();
+        createPlaylistTable();
     }
 
 
@@ -131,4 +132,16 @@ public class DatabaseManager {
             throw new DatabaseException("An error occurred during the creation of the Music table", e);
         }
     }
+    private void createPlaylistTable() throws DatabaseException {
+        String sql = "CREATE TABLE IF NOT EXISTS Playlists (" +
+                "playlistName TEXT PRIMARY KEY," +
+                "songNames TEXT);";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.execute();
+        } catch (SQLException e) {
+            throw new DatabaseException("An error occurred during the creation of the Playlist table", e);
+        }
+    }
+
 }
