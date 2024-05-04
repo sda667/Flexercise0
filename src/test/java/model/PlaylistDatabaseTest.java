@@ -53,5 +53,23 @@ class PlaylistDatabaseTest {
             }
         }
     }
+    @Test
+    void testUpdatePlaylist() throws DatabaseException, SQLException {
+        String playlistName = "ChillVibes";
+        String songNames = "Someone Like You, Hello";
+        String updatedSongNames = "Someone Like You, Hello, Rolling in the Deep";
+
+        playlistDb.addPlaylist(playlistName, songNames);
+        playlistDb.updatePlaylist(playlistName, updatedSongNames);
+
+        String sql = "SELECT songNames FROM Playlists WHERE playlistName = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, playlistName);
+            try (ResultSet rs = stmt.executeQuery()) {
+                assertTrue(rs.next(), "Updated playlist should be found in the database");
+                assertEquals(updatedSongNames, rs.getString("songNames"));
+            }
+        }
+    }
 
 }
