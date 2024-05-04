@@ -60,5 +60,14 @@ public class MusicDatabase {
             throw new DatabaseException("Error adding music: " + e.getMessage(), e);
         }
     }
+    public void deleteMusic(String name) throws DatabaseException {
+        String sql = "DELETE FROM Music WHERE name = ?;";
 
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, name);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException("Error deleting music: " + e.getMessage(), e);
+        }
+    }
 }
