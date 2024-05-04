@@ -128,7 +128,7 @@ public class DatabaseManager {
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.execute();
         } catch (SQLException e) {
-            throw new DatabaseException("Error creating Music table: " + e.getMessage(), e);
+            throw new DatabaseException("An error occurred during the creation of the Music table", e);
         }
     }
 }
