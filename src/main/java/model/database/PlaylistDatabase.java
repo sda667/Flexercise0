@@ -62,5 +62,41 @@ public class PlaylistDatabase {
             throw new DatabaseException("Error updating playlist: " + e.getMessage(), e);
         }
     }
+    /**
+     * Deletes a playlist from the database.
+     *
+     * @param playlistName the name of the playlist to delete.
+     * @throws DatabaseException if a database access error occurs.
+     */
+    public void deletePlaylist(String playlistName) throws DatabaseException {
+        String sql = "DELETE FROM Playlists WHERE playlistName = ?;";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, playlistName);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException("Error deleting playlist: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Retrieves a list of all playlists in the database.
+     * @return a List of arrays where each array contains playlistName and songNames.
+     * @throws DatabaseException if a database access error occurs.
+     */
+    public List<String[]> getAllPlaylists() throws DatabaseException {
+        List<String[]> playlists = new ArrayList<>();
+        String sql = "SELECT playlistName, songNames FROM Playlists;";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                playlists.add(new String[]{rs.getString("playlistName"), rs.getString("songNames")});
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error retrieving playlists: " + e.getMessage(), e);
+        }
+        return playlists;
+    }
 
 }
