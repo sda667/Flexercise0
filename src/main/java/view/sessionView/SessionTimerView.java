@@ -4,24 +4,33 @@ import controller.DatabaseException;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.File;
 import java.util.List;
-import java.util.Optional;
-import java.util.Random;
 
-
+/**
+ * This class represents the view for the session timer in the application.
+ * It contains methods to handle the timers functionalities during a session.
+ */
 public class SessionTimerView {
+    @FXML
+    Integer timeSeconds = 0;
+
+
+    /**
+     * Constructor for the SessionTimerView class.
+     * @param listener The SessionViewController instance
+     */
+    public SessionTimerView(SessionViewController listener) {
+        setListener(listener);
+
+    }
     protected static SessionViewController listener;
 
     /**
@@ -33,7 +42,7 @@ public class SessionTimerView {
      */
     public void displayTimerLabel() { listener.timerLabel.setVisible(true); }
     /**
-     * Stops the timeline if it is running.
+     * Stops the listener.timeline if it is running.
      */
      void stopTimelineIfRunning() {
         if (listener.timeline != null) {
@@ -49,14 +58,14 @@ public class SessionTimerView {
      * @param exerciseList The list of exercises in the routine
      */
     void handleRoutineExerciseWithTimer(@NotNull Exercise currentExercise, List<Exercise> exerciseList) {
-        listener.timeSeconds = currentExercise.getExerciseTime();
+        timeSeconds = currentExercise.getExerciseTime();
         listener.timeline = new Timeline();
         listener.timeline.setCycleCount(Animation.INDEFINITE);
         listener.timeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    listener.timeSeconds--;
+                    timeSeconds--;
                     updateTimer(listener.timerLabel,"");
-                    if (listener.timeSeconds <= 0) {
+                    if (timeSeconds <= 0) {
                         pauseTimerBetweenExercisesWithTimer(exerciseList);
                         listener.timeline.stop();
                     }
@@ -69,8 +78,8 @@ public class SessionTimerView {
      * @param timerLabel The label to display the timer
      */
     void updateTimer(@NotNull Label timerLabel, String time) {
-        int minutes = listener.timeSeconds / 60;
-        int seconds = listener.timeSeconds % 60;
+        int minutes = timeSeconds / 60;
+        int seconds = timeSeconds % 60;
         timerLabel.setText(String.format(time+"%02d:%02d", minutes, seconds));
     }
     /**
@@ -79,11 +88,20 @@ public class SessionTimerView {
      * Once the countdown finishes, it hides the pre-timer label and starts the exercise session.
      */
     public void handlePreTimer(){
+        adjustMusicVolume();
+        displayMusicElements();
+        startPreTimer();
+    }
+
+    private void adjustMusicVolume() {
         listener.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             if (listener.sessionViewMusic.mediaPlayer != null) {
                 listener.sessionViewMusic.mediaPlayer.setVolume(newValue.doubleValue());
             }
         });
+    }
+
+    private void displayMusicElements() {
         boolean visible = listener.sessionViewMusic.showMusicConfirmationDialog();
         if(visible){
             listener.changeMusicButton.setVisible(true);
@@ -92,7 +110,9 @@ public class SessionTimerView {
             listener.volume.setText("Volume :");
             listener.volume.setVisible(true);
         }
+    }
 
+    private void startPreTimer() {
         listener.principalDisplay.setVisible(true);
         listener.pretimer.setText("Pre-timer : 5");
         listener.pretimer.setVisible(true);
@@ -101,8 +121,8 @@ public class SessionTimerView {
         preTimer.play();
     }
     /**
-     * Gets a timeline for the pre-timer countdown.
-     * @return a timeline for the pre-timer countdown
+     * Gets a listener.timeline for the pre-timer countdown.
+     * @return a listener.timeline for the pre-timer countdown
      */
     @NotNull
     Timeline getTimeline() {
@@ -125,55 +145,61 @@ public class SessionTimerView {
         preTimer.setCycleCount(5);
         return preTimer;
     }
+
     /**
      * Stops and hides the timer label.
      */
     void stopAndHideTimer(){
         listener.timerLabel.setVisible(false);
     }
+
     /**
      * Stops and hides the pretimer label.
      */
     void stopAndHidePreTimer() {
         listener.pretimer.setVisible(false);
     }
+
+    private void handePauseTimerEnd() {
+        if (timeSeconds <= 0) {
+            if(listener.currentExerciseIndex < listener.programViewController.lastProgramSelected.getExerciseListNames().length - 1){
+                listener.timeline.stop();
+                listener.timerPause.setVisible(false);
+                showPauseTimeIsOverAlert();
+            }
+            else{
+                if (listener.programCompletionHandled){
+                    return;
+                }
+                listener.handleProgramCompletion();
+                if (listener.programCompletionHandled){
+                    listener.currentExerciseIndex= 0;
+                }
+            }
+        }
+    }
     /**
      * Handles the pause between exercises without using a timer.
      * This method displays the pause timer, updates it every second, and when the pause time is over,
-     * it stops the timeline, hides the pause timer, and either shows an alert indicating the pause time is over
+     * it stops the listener.timeline, hides the pause timer, and either shows an alert indicating the pause time is over
      * or handles the completion of the program if the current exercise is the last one.
      */
     public void pauseTimerBetweenExercisesWithoutTimer() {
         int time = listener.programViewController.lastProgramSelected.getPause();
         listener.timerPause.setVisible(true);
-        listener.timeSeconds = time;
+        timeSeconds = time;
         listener.timeline = new Timeline();
         listener.timeline.setCycleCount(Animation.INDEFINITE);
         listener.timeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    listener.timeSeconds--;
+                    timeSeconds--;
                     listener.sessionTimerView.updateTimer(listener.timerPause, "Pause: ");
-                    if (listener.timeSeconds <= 0) {
-                        if(listener.currentExerciseIndex < listener.programViewController.lastProgramSelected.getExerciseListNames().length - 1){
-                            listener.timeline.stop();
-                            listener.timerPause.setVisible(false);
-                            listener.showPauseTimeIsOverAlert();
-                        }else{
-                            if (listener.programCompletionHandled){
-                                return;
-                            }
-                            listener.handleProgramCompletion();
-                            if (listener.programCompletionHandled){
-                                listener.currentExerciseIndex= 0;
-                            }
-
-
-                        }
-                    }
+                    handePauseTimerEnd();
                 })
         );
         listener.timeline.playFromStart();
     }
+
     /**
      * Pauses the timer between exercises using a countdown timer.
      * This method displays the pause timer and updates it every second until the pause time is over.
@@ -183,30 +209,48 @@ public class SessionTimerView {
         int time = listener.programViewController.lastProgramSelected.getPause();
         listener.timerLabel.setVisible(false);
         listener.timerPause.setVisible(true);
-        listener.timeSeconds = time;
+        timeSeconds = time;
         listener.pauseTimeline = new Timeline();
         listener.pauseTimeline.setCycleCount(Animation.INDEFINITE);
         listener.pauseTimeline.getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    listener.timeSeconds--;
+                    timeSeconds--;
                     listener.sessionTimerView.updateTimer(listener.timerPause, "Pause: ");
-                    if (listener.timeSeconds <= 0) {
-                        listener.pauseTimeline.stop();
-                        listener.timerPause.setVisible(false);
-                        try {
-                            if (listener.programCompletionHandled){
-                                return;
-                            }
-                            listener.handleExerciseEnd(exerciseList);
-                            if (listener.programCompletionHandled){
-                                listener.currentExerciseIndex = 0;
-                            }
-                        } catch (DatabaseException ex) {
-                            throw new RuntimeException(ex);
-                        }
-                    }
+                    handleExerciseEnd(exerciseList);
                 })
         );
         listener.pauseTimeline.playFromStart();
+    }
+
+    private void handleExerciseEnd(List<Exercise> exerciseList) {
+        if (timeSeconds <= 0) {
+            listener.pauseTimeline.stop();
+            listener.timerPause.setVisible(false);
+            try {
+                if (listener.programCompletionHandled){
+                    return;
+                }
+                listener.handleExerciseEnd(exerciseList);
+                if (listener.programCompletionHandled){
+                    listener.currentExerciseIndex = 0;
+                }
+            } catch (DatabaseException ex) {
+                throw new RuntimeException(ex);
+            }
+        }
+    }
+
+    /**
+     * Displays an alert to notify the user that the pause time is over.
+     * This method shows an information alert indicating that the pause time has ended and prompts the user to proceed with the next exercise.
+     */
+    void showPauseTimeIsOverAlert() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Pause Time Over");
+            alert.setHeaderText(null);
+            alert.setContentText("Pause time is over. Proceed with the next exercise.");
+            alert.showAndWait();
+        });
     }
 }

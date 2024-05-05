@@ -51,8 +51,6 @@ public class SessionViewController {
     @FXML
     Timeline pauseTimeline;
     @FXML
-    Integer timeSeconds = 0;
-    @FXML
     public Label sets;
     @FXML
     public Label reps;
@@ -77,9 +75,10 @@ public class SessionViewController {
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
-    private ImageView imageViewExercise;
+    ImageView imageViewExercise;
     final SessionMusicView sessionViewMusic;
     final SessionTimerView sessionTimerView;
+    final SessionExerciseView sessionExerciseView;
     int currentExerciseIndex = 0;
     boolean programCompletionHandled = false;
     @FXML
@@ -116,12 +115,10 @@ public class SessionViewController {
 
     public SessionViewController() {
         sessionViewMusic = new SessionMusicView();
-        sessionTimerView = new SessionTimerView();
+        sessionTimerView = new SessionTimerView(this);
+        sessionExerciseView = new SessionExerciseView(this);
     }
-    public void postInitialize(){
-        sessionTimerView.setListener(this);
-
-    }
+    public void postInitialize(){}
 
     /**
      * Change view to session menu
@@ -160,8 +157,8 @@ public class SessionViewController {
 
         if (currentExerciseIndex < exerciseList.size()) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
-            displayCurrentExerciseInformation(currentExercise);
-            displayExerciseImage(currentExercise);
+            sessionExerciseView.displayCurrentExerciseInformation(currentExercise);
+            sessionExerciseView.displayExerciseImage(currentExercise);
             if (currentExercise.getExerciseTimer()) {
                 sessionTimerView.handleRoutineExerciseWithTimer(currentExercise, exerciseList);
             } else {
@@ -192,30 +189,6 @@ public class SessionViewController {
             exerciseList.add(exercise);
         }
         return exerciseList;
-    }
-
-    /**
-     * Displays the information of the current exercise.
-     * @param exercise Exercise
-     */
-    private void displayCurrentExerciseInformation(@NotNull Exercise exercise) {
-        currentExerciseNameLabel.setText("Exercise : " + exercise.getName());
-        currentExerciseNameDescription.setText("Description : " + exercise.getDescription());
-        sets.setVisible(false);
-        reps.setVisible(false);
-    }
-
-
-    /**
-     * Displays the image of the given exercise.
-     * @param currentExercise The exercise containing the image data to display.
-     */
-    private void displayExerciseImage(@NotNull Exercise currentExercise) {
-        Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
-        imageViewExercise = new ImageView(image);
-        imageViewExercise.setFitHeight(300);
-        imageViewExercise.setFitWidth(300);
-        principalDisplay.getChildren().addAll(imageViewExercise);
     }
 
     /**
@@ -364,22 +337,7 @@ public class SessionViewController {
         reps.setVisible(false);
         principalDisplay.getChildren().remove(imageViewExercise);
     }
-
-    /**
-     * Displays an alert to notify the user that the pause time is over.
-     * This method shows an information alert indicating that the pause time has ended and prompts the user to proceed with the next exercise.
-     */
-    void showPauseTimeIsOverAlert() {
-        Platform.runLater(() -> {
-            Alert alert = new Alert(AlertType.INFORMATION);
-            alert.setTitle("Pause Time Over");
-            alert.setHeaderText(null);
-            alert.setContentText("Pause time is over. Proceed with the next exercise.");
-            alert.showAndWait();
-        });
-    }
     public void finishExercise() { sessionTimerView.pauseTimerBetweenExercisesWithoutTimer(); }
-
 
     /**
      * Handles the completion of the current exercise in the exercise routine.

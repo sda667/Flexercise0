@@ -1,13 +1,23 @@
+@font-face {
+    font-family: 'Roboto Black';
+    src: url(fonts/Roboto-Black.ttf);
+}
+@font-face {
+    font-family: 'Inter Regular';
+    src: url(fonts/Inter-Regular.ttf);
+}
+
 .right-menu-button {
     -fx-background-color: #a8b6d1;
     -fx-text-fill: #1e2433;
-    -fx-font-size: 16px;
     -fx-min-width: 150px;
     -fx-min-height: 100px;
     -fx-border-color: #313e5b;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
     -fx-transition: font-size 1s;
+    -fx-font-family: 'Inter Regular', sans-serif;
+    -fx-font-size: 16px;
 
 }
 
