@@ -264,7 +264,7 @@ public class ExerciseViewController {
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
         exerciseModifyButton.setVisible(false);
-        imagePath = "src/main/resources/images/default.png";
+        imagePath = "jdbc:sqlite:src/main/resources/images/default.png";
     }
 
     /**
@@ -288,7 +288,7 @@ public class ExerciseViewController {
         );
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile == null){
-            imagePath = "src/main/resources/images/default.png";
+            imagePath = "jdbc:sqlite:src/main/resources/images/default.png";
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }
