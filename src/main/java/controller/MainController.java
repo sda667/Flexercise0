@@ -69,7 +69,7 @@ public class MainController extends Application implements MainDisplayController
 
         setListeners(mainDisplayController, exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController);
 
-        initControllers(programViewController, exerciseViewController);
+        initControllers(programViewController, exerciseViewController, sessionViewController);
 
         setDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot);
 
@@ -136,9 +136,10 @@ public class MainController extends Application implements MainDisplayController
      * @param programViewController ProgramViewController
      * @param exerciseViewController ExerciseViewController
      */
-    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController) {
+    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController) {
         programViewController.postInitialize();
         exerciseViewController.postInitialize();
+        sessionViewController.postInitialize();
     }
 
     /**

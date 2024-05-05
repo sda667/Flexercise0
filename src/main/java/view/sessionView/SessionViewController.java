@@ -47,7 +47,7 @@ public class SessionViewController {
     @FXML
     public Label timerPause;
     @FXML
-    private Timeline timeline;
+    Timeline timeline;
     @FXML
     private Timeline pauseTimeline;
     @FXML
@@ -79,6 +79,7 @@ public class SessionViewController {
     protected SessionController listener;
     private ImageView imageViewExercise;
     private final SessionMusicView sessionViewMusic;
+    private final SessionTimerView sessionTimerView;
     int currentExerciseIndex = 0;
     private boolean programCompletionHandled = false;
     @FXML
@@ -115,6 +116,11 @@ public class SessionViewController {
 
     public SessionViewController() {
         sessionViewMusic = new SessionMusicView();
+        sessionTimerView = new SessionTimerView();
+    }
+    public void postInitialize(){
+        sessionTimerView.setListener(this);
+
     }
 
     /**
@@ -141,9 +147,9 @@ public class SessionViewController {
             programCompletionHandled = false;
         }
         List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
-        stopTimelineIfRunning();
+        sessionTimerView.stopTimelineIfRunning();
         stopAndHidePreTimer();
-        displayTimerLabel();
+        sessionTimerView.displayTimerLabel();
         hideExerciseFinishedButton();
 
 
@@ -164,22 +170,6 @@ public class SessionViewController {
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
         }
 
-    }
-
-    /**
-     * Stops the timeline if it is running.
-     */
-    private void stopTimelineIfRunning() {
-        if (timeline != null) {
-            timeline.stop();
-        }
-    }
-
-    /**
-     * Displays the timer label.
-     */
-    private void displayTimerLabel() {
-        timerLabel.setVisible(true);
     }
 
     /**
