@@ -16,6 +16,7 @@ import java.util.Random;
  * Class used to manage the view for the music elements during the session
  */
 public class SessionMusicView {
+    private String MUSIC_FOLDER_PATH = "src/main/resources/Music";
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
@@ -94,7 +95,7 @@ public class SessionMusicView {
      * @return The new music file
      */
     private File getRandomMusicFile() {
-        File musicFolder = new File("src/main/resources/Music");
+        File musicFolder = new File(MUSIC_FOLDER_PATH);
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
 
         if (musicFiles != null && musicFiles.length > 0) {

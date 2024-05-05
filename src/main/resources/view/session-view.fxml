@@ -21,7 +21,7 @@
             <padding>
                 <Insets top="10" right="10" bottom="30" left="10"/>
             </padding>
-            <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#handlePreTimer"> <!-- onAction="#handlepreTimer" -->
+            <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#startSession"> <!-- onAction="#handlepreTimer" -->
                 <font>
                     <Font size="16"/>
                 </font>
@@ -35,7 +35,7 @@
                 <Label  styleClass="session-display-label" fx:id="reps" alignment="CENTER"/>
                 <Label  styleClass="session-display-timer" fx:id="timerPause" alignment="CENTER" visible="false"/>
             </VBox>
-            <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#pauseTimerBetweenExercisesWithoutTimer" >
+            <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#finishExercise" >
                 <font>
                     <Font size="10"/>
                 </font>
