@@ -321,7 +321,7 @@ public class ExerciseDatabase {
         } catch (SQLException e) {
             throw new DatabaseException("Error getting exercise by name: " + e.getMessage());
         }
-        return null; // If no exercise found with the given name
+        return null;
     }
 
     /**
