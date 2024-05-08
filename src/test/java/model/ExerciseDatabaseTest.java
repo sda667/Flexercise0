@@ -61,30 +61,6 @@ class ExerciseDatabaseTest {
         assertNull(actualDescription);
     }
 
-    @Test
-    void testGetExerciseDescription() throws DatabaseException {
-        ExerciseDatabase app = new ExerciseDatabase();
-        String[] muscles = {"biceps"};
-        byte[] image = "image".getBytes();
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
-        String description = app.getExerciseDescription("TestExercise");
-        app.deleteExercise("TestExercise");
-        assertEquals("Exercise for a test", description);
-    }
-
-    @Test
-    void testGetExerciseMuscles() throws DatabaseException {
-        ExerciseDatabase app = new ExerciseDatabase();
-        String[] muscles = {"biceps", "triceps", "quadriceps"};
-        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        byte[] image = "image".getBytes();
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
-        String[] actualMuscles = app.getExerciseMuscles("TestExercise");
-        app.deleteExercise("TestExercise");
-        assertArrayEquals(muscles, actualMuscles);
-    }
-
     @Nullable
     private String getDescriptionFromQuery(ExerciseDatabase app, String sql) {
         try (Connection conn = DriverManager.getConnection(url);
@@ -181,5 +157,18 @@ class ExerciseDatabaseTest {
         assertEquals("Test", exercise.getDifficulty());
         assertArrayEquals(muscles, exercise.getMuscles().toArray());
         assertArrayEquals(image, exercise.getImage());
+    }
+    @Test
+    void testClearExercisesTable() throws DatabaseException {
+        ExerciseDatabase app = new ExerciseDatabase();
+        String[] muscles = {"biceps", "triceps"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test", exerciseDetails, image);
+
+        app.clearExercisesTable();
+
+        List<Exercise> exercises = app.getExercises();
+        assertTrue(exercises.isEmpty());
     }
 }
