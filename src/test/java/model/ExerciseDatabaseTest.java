@@ -77,12 +77,12 @@ class ExerciseDatabaseTest {
     void testGetExerciseMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps", "triceps", "quadriceps"};
-        byte[] image = "image".getBytes();
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
         app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
-        String muscle_get = Arrays.toString(app.getExerciseMuscles("TestExercise"));
+        String[] actualMuscles = app.getExerciseMuscles("TestExercise");
         app.deleteExercise("TestExercise");
-        assertEquals(Arrays.toString(muscles), muscle_get);
+        assertArrayEquals(muscles, actualMuscles);
     }
 
     @Nullable
@@ -128,4 +128,5 @@ class ExerciseDatabaseTest {
         app.deleteExercise("TestExercise1");
         app.deleteExercise("TestExercise2");
     }
+
 }
