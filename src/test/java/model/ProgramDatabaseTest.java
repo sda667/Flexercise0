@@ -95,4 +95,31 @@ class ProgramDatabaseTest {
         db.deleteProgram(name);
         assertNull(db.getDescription(name));
     }
+    @Test
+    void testGetAllProgramNames() throws DatabaseException {
+        ProgramDatabase db = new ProgramDatabase();
+        String[] exercises = {"Exercice1"};
+        db.addNewProgram("TestProgram1", exercises, "Program for a test", 0,10);
+        db.addNewProgram("TestProgram2", exercises, "Another program for a test", 0,10);
+
+        String[] programNames = db.getAllProgramNames();
+        String[] expectedNames = {"TestProgram1", "TestProgram2"};
+        Arrays.sort(programNames);
+        Arrays.sort(expectedNames);
+        assertArrayEquals(expectedNames, programNames);
+    }
+    @Test
+    void testGetProgramByName() throws DatabaseException {
+        ProgramDatabase db = new ProgramDatabase();
+        String[] exercises = {"Exercice1"};
+        String programName = "TestProgram";
+        db.addNewProgram(programName, exercises, "Program for a test", 0,10);
+
+        Program program = db.getProgramByName(programName);
+
+        assertEquals("Program for a test", program.getDescription());
+        assertEquals(0, program.getDifficulty());
+        assertEquals(10, program.getPause());
+        assertArrayEquals(exercises, program.getExerciseListNames());
+    }
 }

@@ -321,18 +321,6 @@ public class ExerciseDatabase {
         } catch (SQLException e) {
             throw new DatabaseException("Error getting exercise by name: " + e.getMessage());
         }
-        return null; // If no exercise found with the given name
-    }
-
-    /**
-     * Delete all exercises from the table.
-     */
-    public void clearExercisesTable() throws DatabaseException {
-        String sql = "DELETE FROM Exercises";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            throw new DatabaseException(e.getMessage());
-        }
+        return null;
     }
 }
