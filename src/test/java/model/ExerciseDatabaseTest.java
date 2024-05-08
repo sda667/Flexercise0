@@ -11,6 +11,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.ResultSet;
 import java.util.Arrays;
+import java.util.List;
 
 
 class ExerciseDatabaseTest {
@@ -112,5 +113,19 @@ class ExerciseDatabaseTest {
         app.deleteExercise("TestFirstExercise");
         assertEquals("First exercise for a test", actualDescription);
     }
+    @Test
+    void testGetExercises() throws DatabaseException {
+        ExerciseDatabase app = new ExerciseDatabase();
+        String[] muscles = {"biceps"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExercise1", muscles, "Exercise for a test", "Test", exerciseDetails, image);
+        app.addNewExercise("TestExercise2", muscles, "Another exercise for a test", "Test", exerciseDetails, image);
 
+        List<Exercise> exercises = app.getExercises();
+        assertEquals(2, exercises.size());
+
+        app.deleteExercise("TestExercise1");
+        app.deleteExercise("TestExercise2");
+    }
 }
