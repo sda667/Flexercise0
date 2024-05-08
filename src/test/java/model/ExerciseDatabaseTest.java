@@ -36,14 +36,19 @@ class ExerciseDatabaseTest {
     void testUpdateExercise() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
         String[] muscles = {"biceps"};
-        byte[] image = "image".getBytes();
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
-        app.addNewExercise("TestExerciseU", muscles, "Exercise for a test", "Test", exerciseDetails,image);
-        app.updateExercise("TestExerciseU", muscles, "Updated Test", "Test",exerciseDetails,image);
-        String sql = "SELECT description FROM Exercises WHERE name = 'TestExerciseU'";
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExerciseToUpdate", muscles, "Exercise for a test", "Test", exerciseDetails, image);
+
+        String[] newMuscles = {"triceps"};
+        ExerciseDetails newExerciseDetails = new ExerciseDetails(false, 15, 1, 1);
+        byte[] newImage = "newImage".getBytes();
+        app.updateExercise("TestExerciseToUpdate", newMuscles, "Updated exercise for a test", "Hard", newExerciseDetails, newImage);
+
+        String sql = "SELECT description FROM Exercises WHERE name = 'TestExerciseToUpdate'";
         String actualDescription = getDescriptionFromQuery(app, sql);
-        app.deleteExercise("TestExerciseU");
-        assertEquals("Updated Test", actualDescription);
+        app.deleteExercise("TestExerciseToUpdate");
+        assertEquals("Updated exercise for a test", actualDescription);
     }
 
     @Test
@@ -107,4 +112,5 @@ class ExerciseDatabaseTest {
         app.deleteExercise("TestFirstExercise");
         assertEquals("First exercise for a test", actualDescription);
     }
+
 }
