@@ -24,12 +24,12 @@ class ExerciseDatabaseTest {
         String[] muscles = {"biceps"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         byte[] image = "image".getBytes();
-        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test",exerciseDetails,image);
+        app.addNewExercise("TestNewExercise", muscles, "New exercise for a test", "Test", exerciseDetails, image);
 
-        String sql = "SELECT description FROM Exercises WHERE name = 'TestExercise'";
+        String sql = "SELECT description FROM Exercises WHERE name = 'TestNewExercise'";
         String actualDescription = getDescriptionFromQuery(app, sql);
-        app.deleteExercise("TestExercise");
-        assertEquals("Exercise for a test", actualDescription);
+        app.deleteExercise("TestNewExercise");
+        assertEquals("New exercise for a test", actualDescription);
     }
 
     @Test
