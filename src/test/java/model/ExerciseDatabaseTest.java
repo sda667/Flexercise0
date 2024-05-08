@@ -94,4 +94,17 @@ class ExerciseDatabaseTest {
             return null;
         }
     }
+    @Test
+    void testAddFirstExercise() throws DatabaseException {
+        ExerciseDatabase app = new ExerciseDatabase();
+        String[] muscles = {"biceps"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addFirstExercise("TestFirstExercise", muscles, "First exercise for a test", "Test", exerciseDetails, image);
+
+        String sql = "SELECT description FROM Exercises WHERE name = 'TestFirstExercise'";
+        String actualDescription = getDescriptionFromQuery(app, sql);
+        app.deleteExercise("TestFirstExercise");
+        assertEquals("First exercise for a test", actualDescription);
+    }
 }
