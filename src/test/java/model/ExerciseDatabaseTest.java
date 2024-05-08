@@ -146,4 +146,23 @@ class ExerciseDatabaseTest {
         app.deleteExercise("TestExercise1");
         app.deleteExercise("TestExercise2");
     }
+    @Test
+    void testGetAllMuscles() throws DatabaseException {
+        ExerciseDatabase app = new ExerciseDatabase();
+        String[] muscles1 = {"biceps", "triceps"};
+        String[] muscles2 = {"quadriceps", "hamstrings"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExercise1", muscles1, "Exercise for a test", "Test", exerciseDetails, image);
+        app.addNewExercise("TestExercise2", muscles2, "Another exercise for a test", "Test", exerciseDetails, image);
+
+        String[] allMuscles = app.getAllMuscles();
+        String[] expectedMuscles = {"biceps", "triceps", "quadriceps", "hamstrings"};
+        Arrays.sort(allMuscles);
+        Arrays.sort(expectedMuscles);
+        assertArrayEquals(expectedMuscles, allMuscles);
+
+        app.deleteExercise("TestExercise1");
+        app.deleteExercise("TestExercise2");
+    }
 }
