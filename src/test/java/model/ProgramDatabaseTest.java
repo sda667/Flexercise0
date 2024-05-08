@@ -108,4 +108,18 @@ class ProgramDatabaseTest {
         Arrays.sort(expectedNames);
         assertArrayEquals(expectedNames, programNames);
     }
+    @Test
+    void testGetProgramByName() throws DatabaseException {
+        ProgramDatabase db = new ProgramDatabase();
+        String[] exercises = {"Exercice1"};
+        String programName = "TestProgram";
+        db.addNewProgram(programName, exercises, "Program for a test", 0,10);
+
+        Program program = db.getProgramByName(programName);
+
+        assertEquals("Program for a test", program.getDescription());
+        assertEquals(0, program.getDifficulty());
+        assertEquals(10, program.getPause());
+        assertArrayEquals(exercises, program.getExerciseListNames());
+    }
 }

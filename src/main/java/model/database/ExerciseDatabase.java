@@ -323,16 +323,4 @@ public class ExerciseDatabase {
         }
         return null;
     }
-
-    /**
-     * Delete all exercises from the table.
-     */
-    public void clearExercisesTable() throws DatabaseException {
-        String sql = "DELETE FROM Exercises";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            throw new DatabaseException(e.getMessage());
-        }
-    }
 }
