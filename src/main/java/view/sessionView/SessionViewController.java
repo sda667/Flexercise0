@@ -162,7 +162,7 @@ public class SessionViewController {
             if (currentExercise.getExerciseTimer()) {
                 sessionTimerView.handleRoutineExerciseWithTimer(currentExercise, exerciseList);
             } else {
-                handleRoutineExerciseWithoutTimer(currentExercise);
+                sessionTimerView.handleRoutineExerciseWithoutTimer(currentExercise);
             }
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
         }
@@ -189,24 +189,6 @@ public class SessionViewController {
             exerciseList.add(exercise);
         }
         return exerciseList;
-    }
-
-    /**
-     * Handles the routine exercise without a timer.
-     * This method updates the UI to display exercise details such as name, description, sets, and reps.
-     * @param currentExercise The current exercise without a timer
-     */
-    private void handleRoutineExerciseWithoutTimer(@NotNull Exercise currentExercise) {
-        timerLabel.setVisible(false);
-        sets.setVisible(true);
-        reps.setVisible(true);
-        currentExerciseNameLabel.setVisible(true);
-        currentExerciseNameDescription.setVisible(true);
-        currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
-        currentExerciseNameDescription.setText("Description: " +currentExercise.getDescription());
-        sets.setText("sets : " +  currentExercise.getExerciseSets());
-        reps.setText("reps : "+ currentExercise.getExerciseReps());
-        exerciseFinishedButton.setVisible(true);
     }
 
     /**

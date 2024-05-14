@@ -74,6 +74,23 @@ public class SessionTimerView {
         listener.timeline.playFromStart();
     }
     /**
+     * Handles the routine exercise without a timer.
+     * This method updates the UI to display exercise details such as name, description, sets, and reps.
+     * @param currentExercise The current exercise without a timer
+     */
+    void handleRoutineExerciseWithoutTimer(@NotNull Exercise currentExercise) {
+        listener.timerLabel.setVisible(false);
+        listener.sets.setVisible(true);
+        listener.reps.setVisible(true);
+        listener.currentExerciseNameLabel.setVisible(true);
+        listener.currentExerciseNameDescription.setVisible(true);
+        listener.currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
+        listener.currentExerciseNameDescription.setText("Description: " +currentExercise.getDescription());
+        listener.sets.setText("sets : " +  currentExercise.getExerciseSets());
+        listener.reps.setText("reps : "+ currentExercise.getExerciseReps());
+        listener.exerciseFinishedButton.setVisible(true);
+    }
+    /**
      * Updates the timer label with the current time.
      * @param timerLabel The label to display the timer
      */
