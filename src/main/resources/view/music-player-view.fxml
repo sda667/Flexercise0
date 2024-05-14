@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionMusicView">
+    <HBox alignment="BASELINE_RIGHT">
+        <Label fx:id="volume" text="Volume" visible="false"/>
+        <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
+    </HBox>
+    <VBox>
+        <Button fx:id="changeMusicButton" text="Change Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
+            <font>
+                <Font size="12"/>
+            </font>
+        </Button>
+        <Button fx:id="playPauseButton" text="Pause" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">
+            <font>
+                <Font size="12"/>
+            </font>
+        </Button>
+    </VBox>
+</VBox>

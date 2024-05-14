@@ -111,21 +111,19 @@ public class SessionTimerView {
     }
 
     private void adjustMusicVolume() {
-        listener.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            if (listener.sessionViewMusic.mediaPlayer != null) {
-                listener.sessionViewMusic.mediaPlayer.setVolume(newValue.doubleValue());
+        listener.musicControlsController.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (listener.musicControlsController.mediaPlayer != null) {
+                listener.musicControlsController.mediaPlayer.setVolume(newValue.doubleValue());
             }
         });
     }
 
     private void displayMusicElements() {
-        boolean visible = listener.sessionViewMusic.showMusicConfirmationDialog();
+        boolean visible = listener.musicControlsController.showMusicConfirmationDialog();
         if(visible){
-            listener.changeMusicButton.setVisible(true);
-            listener.playPauseButton.setVisible(true);
-            listener.volumeSlider.setVisible(true);
-            listener.volume.setText("Volume :");
-            listener.volume.setVisible(true);
+            listener.showMusicControls(true);
+            listener.musicControlsController.volume.setText("Volume :");
+
         }
     }
 

@@ -2,23 +2,22 @@ package view.sessionView;
 
 import controller.DatabaseException;
 import controller.SessionController;
-import javafx.animation.Animation;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import java.io.ByteArrayInputStream;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import javafx.animation.KeyFrame;
+
 import javafx.animation.Timeline;
-import javafx.util.Duration;
 import org.jetbrains.annotations.NotNull;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
@@ -67,20 +66,20 @@ public class SessionViewController {
     @FXML
     public Button sessionEndButton;
     @FXML
-    public Button changeMusicButton;
-    @FXML
     public Button playPauseButton;
+    @FXML
+    private VBox musicControlsContainer;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
     protected SessionController listener;
     ImageView imageViewExercise;
-    final SessionMusicView sessionViewMusic;
     final SessionTimerView sessionTimerView;
     final SessionExerciseView sessionExerciseView;
     int currentExerciseIndex = 0;
     boolean programCompletionHandled = false;
+    SessionMusicView musicControlsController;
     @FXML
     Label volume;
     /**
@@ -114,9 +113,26 @@ public class SessionViewController {
     public void setListener(SessionController listener) { this.listener = listener; }
 
     public SessionViewController() {
-        sessionViewMusic = new SessionMusicView();
         sessionTimerView = new SessionTimerView(this);
         sessionExerciseView = new SessionExerciseView(this);
+    }
+    @FXML
+    private void initialize() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/music-player-view.fxml"));
+            VBox musicControls = loader.load();
+            musicControlsController = loader.getController();
+            musicControlsController.setSessionViewController(this);
+            musicControlsContainer.getChildren().add(musicControls);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    public void showMusicControls(boolean show) {
+        musicControlsController.changeMusicButton.setVisible(show);
+        musicControlsController.playPauseButton.setVisible(show);
+        musicControlsController.volume.setVisible(show);
+        musicControlsController.volumeSlider.setVisible(show);
     }
     public void postInitialize(){}
 
@@ -220,11 +236,8 @@ public class SessionViewController {
             currentExerciseNameDescription.setVisible(false);
             Platform.runLater(this::showProgramCompletionAlert);
             principalDisplay.getChildren().remove(imageViewExercise);
-            sessionViewMusic.stopMusic();
-            changeMusicButton.setVisible(false);
-            playPauseButton.setVisible(false);
-            volumeSlider.setVisible(false);
-            volume.setVisible(false);
+            musicControlsController.stopMusic();
+            showMusicControls(false);
             currentExerciseIndex=0;
 
         }
@@ -250,11 +263,8 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have stopped the sport session.");
         alert.showAndWait();
-        sessionViewMusic.stopMusic();
-        changeMusicButton.setVisible(false);
-        playPauseButton.setVisible(false);
-        volumeSlider.setVisible(false);
-        volume.setVisible(false);
+        musicControlsController.stopMusic();
+        showMusicControls(false);
     }
 
     /**
@@ -320,26 +330,6 @@ public class SessionViewController {
         principalDisplay.getChildren().remove(imageViewExercise);
     }
     public void finishExercise() { sessionTimerView.pauseTimerBetweenExercisesWithoutTimer(); }
-
-    /**
-     * Handles the completion of the current exercise in the exercise routine.
-     */
-    public void handleChangeMusic() {
-        sessionViewMusic.handleChangeMusic();
-    }
-
-    /**
-     * Handles the play/pause button for the music.
-     */
-    public void handlePlayPause() {
-        boolean play = sessionViewMusic.handlePlayPause();
-        if(play){
-            playPauseButton.setText("Pause");
-        }
-        else{
-            playPauseButton.setText("Play");
-        }
-    }
 
     /**
      * Resets the session view.

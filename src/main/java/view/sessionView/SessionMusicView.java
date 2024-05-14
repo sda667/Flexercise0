@@ -1,9 +1,7 @@
 package view.sessionView;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
+import javafx.scene.control.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -16,7 +14,23 @@ import java.util.Random;
  * Class used to manage the view for the music elements during the session
  */
 public class SessionMusicView {
+    @FXML
+    public Label volume;
+
+    @FXML
+    public Slider volumeSlider;
+
+    @FXML
+    public Button changeMusicButton;
+
+    @FXML
+    public Button playPauseButton;
+
+    private SessionViewController sessionViewController;
     private String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
+    }
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
@@ -29,13 +43,25 @@ public class SessionMusicView {
         stopMusic();
         playRandomMusic();
     }
+    /**
+     * Handles the play/pause button for the music.
+     */
+    public void handlePlayPause() {
+        boolean play = handlePlayPausee();
+        if(play){
+            playPauseButton.setText("Pause");
+        }
+        else{
+            playPauseButton.setText("Play");
+        }
+    }
 
     /**
      * Linked to the button to pause the music
      * @return A boolean for the state of the music
      */
     @FXML
-    boolean handlePlayPause() {
+    boolean handlePlayPausee() {
         if (isMusicPlaying) {
             mediaPlayer.pause();
             isMusicPlaying = false;
