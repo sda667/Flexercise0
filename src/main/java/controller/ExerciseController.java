@@ -16,6 +16,7 @@ import java.util.List;
  * Class used to control the exercise part
  */
 public class ExerciseController {
+    private String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";
 
     /**
      * Default empty constructor to allow the class to throws database exceptions
@@ -77,7 +78,7 @@ public class ExerciseController {
                 "Tibialis anterior"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         try {
-            byte[] image = Files.readAllBytes(Path.of("src/main/resources/images/default.png"));
+            byte[] image = Files.readAllBytes(Path.of(DEFAULT_IMAGE_PATH));
             exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (IOException e) {
             DatabaseAlertsBoxes.exerciseDefaultImageMissing();

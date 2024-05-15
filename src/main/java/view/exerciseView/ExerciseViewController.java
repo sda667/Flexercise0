@@ -71,6 +71,7 @@ public class ExerciseViewController {
     protected StatisticsViewController statisticsViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
+    private String IMAGE_PATH = "jdbc:sqlite:src/main/resources/images/default.png";
 
     /**
      * Set the program view controller
@@ -264,7 +265,7 @@ public class ExerciseViewController {
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
         exerciseModifyButton.setVisible(false);
-        imagePath = "src/main/resources/images/default.png";
+        imagePath = IMAGE_PATH;
     }
 
     /**
@@ -288,7 +289,7 @@ public class ExerciseViewController {
         );
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile == null){
-            imagePath = "src/main/resources/images/default.png";
+            imagePath = IMAGE_PATH;
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }

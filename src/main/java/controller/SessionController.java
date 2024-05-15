@@ -40,4 +40,5 @@ public class SessionController {
     public void updateStatistics(String name, int sets, int reps, int time) throws DatabaseException {
         statisticDatabase.updateStatistics(name, sets, reps, time);
     }
+
 }
