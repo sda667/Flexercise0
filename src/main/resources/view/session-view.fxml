@@ -44,10 +44,6 @@
             <Region VBox.vgrow="ALWAYS" />
             <Region VBox.vgrow="ALWAYS" />
 
-<!--            <HBox alignment="BASELINE_RIGHT">-->
-<!--                <Label fx:id="volume" visible="false"/>-->
-<!--                <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>-->
-<!--            </HBox>-->
 
             <HBox spacing="50">
                 <Button styleClass="session-button" fx:id="sessionNextButton" text="End" onAction="#handleStop">

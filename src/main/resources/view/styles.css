@@ -9,17 +9,19 @@
 
 .right-menu-button {
     -fx-background-color: #a8b6d1;
+    -fx-background-insets: 3px;
     -fx-text-fill: #1e2433;
     -fx-min-width: 150px;
     -fx-min-height: 100px;
     -fx-border-color: #313e5b;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
-    -fx-transition: font-size 1s;
+    -fx-padding: 0;
     -fx-font-family: 'Inter Regular', sans-serif;
     -fx-font-size: 16px;
-
+    -fx-transition: font-size 1s;
 }
+
 
 .right-menu-button:hover {
     -fx-background-color: #87cefa;
@@ -45,6 +47,7 @@
 .side-pane-label {
     -fx-text-fill: #1e2433;
     -fx-font-family: "Roboto Light";
+    -fx-font-weight: bold;
 }
 
 .side-pane .text-field, .side-pane .text-area, .side-pane .combo-box, .side-pane .save-button {
@@ -110,8 +113,10 @@
     -fx-background-color: #87cefa;
 }
 
-.session-button{
+.session-button {
     -fx-background-color: #a8b6d1;
+    -fx-background-insets: 3px;
+    -fx-background-radius: 9px;
     -fx-text-fill: #1e2433;
     -fx-font-size: 16px;
     -fx-min-width: 200px;
@@ -119,8 +124,10 @@
     -fx-border-color: #313e5b;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
+    -fx-padding: 0;
     -fx-transition: font-size 1s;
 }
+
 
 .session-button:hover {
     -fx-background-color: #87cefa;
@@ -181,4 +188,5 @@
 .statistics-display .content {
     -fx-background-color: #a8b6d1;
 }
+
 
