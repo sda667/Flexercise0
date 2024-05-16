@@ -4,6 +4,7 @@ import model.Exercise;
 import model.ExerciseDetails;
 import model.database.ExerciseDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
+import view.exerciseView.ExerciseViewController.ExerciseViewListener;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,8 +16,9 @@ import java.util.List;
 /**
  * Class used to control the exercise part
  */
-public class ExerciseController {
+public class ExerciseController implements ExerciseViewListener {
     private String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";
+    private Exercise lastExerciseSelected;
 
     /**
      * Default empty constructor to allow the class to throws database exceptions
@@ -141,5 +143,13 @@ public class ExerciseController {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
         return Collections.emptyList();
+    }
+
+    public Exercise getLastExerciseSelected() {
+        return lastExerciseSelected;
+    }
+
+    public void setLastExerciseSelected(Exercise lastExerciseSelected) {
+        this.lastExerciseSelected = lastExerciseSelected;
     }
 }

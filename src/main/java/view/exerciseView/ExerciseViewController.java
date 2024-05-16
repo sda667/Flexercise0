@@ -59,13 +59,12 @@ public class ExerciseViewController {
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
     private String imagePath;
-    protected   Exercise lastExerciseSelected;
     protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
-    private ExerciseController listener;
+    private ExerciseViewListener listener;
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
@@ -118,7 +117,7 @@ public class ExerciseViewController {
      */
     @FXML
     public void postInitialize() {
-        ExerciseViewGridManager.setListener(this);
+        ExerciseViewGridManager.setListener(listener);
         setupMusclesSuggestions();
         timerCheck();
         initializeExercisesFromDatabaseToGrid();
@@ -239,6 +238,7 @@ public class ExerciseViewController {
      * with prefilled fields from the previous one
      */
     public void modifyExercise() {
+        Exercise lastExerciseSelected = listener.getLastExerciseSelected();
         exerciseNameTextField.setText(lastExerciseSelected.getName());
         exerciseDescriptionTextArea.setText(lastExerciseSelected.getDescription());
         exerciseDifficultyComboBox.setValue(lastExerciseSelected.getDifficulty());
@@ -294,5 +294,19 @@ public class ExerciseViewController {
             imagePath = chosenFile.getAbsolutePath();
         }
         imagePathLabel.setText(imagePath);
+    }
+
+    public interface ExerciseViewListener{
+        void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath);
+        void addFirstExercise();
+        String[] getAllMuscles();
+        void deleteExerciseInDatabase(String exerciseName);
+        List<Exercise> getExercises();
+        String[] getExerciseNames();
+        Exercise getExerciseByName(String exerciseName);
+        Exercise getLastExerciseSelected();
+        void setLastExerciseSelected(Exercise lastExerciseSelected);
+
+
     }
 }
