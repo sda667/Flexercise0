@@ -11,15 +11,22 @@ import view.sessionView.SessionViewController.SessionViewListener;
  * Class used to control the session part
  */
 public class SessionController implements SessionViewListener {
+    private ExerciseDatabase exerciseDatabase = null;
+    private StatisticDatabase statisticDatabase = null;
+
     /**
-     * Default empty constructor to allow the class to throws database exceptions
-     * @throws DatabaseException Exception in case of incorrect database access
+     * Controller to handle DatabaseException
      */
-    public SessionController() throws DatabaseException {
-        //Public default constructor
+    public SessionController() {
+        try {
+            exerciseDatabase = new ExerciseDatabase();
+            statisticDatabase = new StatisticDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+
     }
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
-    private final StatisticDatabase statisticDatabase = new StatisticDatabase();
+
 
     /**
      * Retrieves an exercise from the database based on its name.

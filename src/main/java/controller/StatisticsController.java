@@ -10,16 +10,23 @@ import view.statisticsView.StatisticsViewController.StatisticsViewListener;
  * Class used to control the statistics part
  */
 public class StatisticsController implements StatisticsViewListener{
-    /**
-     * Default empty constructor to allow the class to throws database exceptions
-     * @throws DatabaseException Exception in case of incorrect database access
-     */
-    public StatisticsController() throws DatabaseException {
-        //Public default constructor
-    }
-    private final StatisticDatabase statisticDatabase = new StatisticDatabase();
 
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private StatisticDatabase statisticDatabase = null;
+
+    private ExerciseDatabase exerciseDatabase = null;
+
+    /**
+     * Constructor handle DatabaseException
+     */
+    public StatisticsController() {
+        try {
+            statisticDatabase = new StatisticDatabase();
+            exerciseDatabase = new ExerciseDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+
+    }
 
     /**
      * Get all the exercises present in the table

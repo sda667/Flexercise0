@@ -220,9 +220,8 @@ public class SessionViewController {
      * index, pauses the routine, hides the pause display, and starts the next exercise.
      * If there are no more exercises remaining, it stops the timeline.
      * @param exerciseList the list of exercises in the exercise routine
-     * @throws DatabaseException if there is an issue with the exercise database
      */
-    void handleExerciseEnd(@NotNull List<Exercise> exerciseList) throws DatabaseException {
+    void handleExerciseEnd(@NotNull List<Exercise> exerciseList) {
         if (currentExerciseIndex <  exerciseList.size()-1) {
             currentExerciseIndex++;
             principalDisplay.getChildren().remove(imageViewExercise);
@@ -271,7 +270,6 @@ public class SessionViewController {
      * If there are more exercises, it removes the image of the current exercise and starts the next one.
      * If there are no more exercises, it displays an alert indicating that the program has been completed
      * and hides relevant UI elements.
-     * @throws RuntimeException if there is an error accessing the database.
      */
     public void handleNextExercise() {
         currentExerciseIndex++;

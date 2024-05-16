@@ -23,7 +23,7 @@ public class ExerciseController implements ExerciseViewListener {
     private ExerciseDatabase exerciseDatabase = null;
 
     /**
-     * Default empty constructor to allow the class to throws database exceptions
+     * Constructor to handle DatabaseException
      */
     public ExerciseController()  {
         try{
