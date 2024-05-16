@@ -19,6 +19,7 @@ import java.util.List;
 
 import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
+import view.errorMessages.DatabaseAlertsBoxes;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
@@ -125,7 +126,7 @@ public class SessionViewController {
             musicControlsController.setSessionViewController(this);
             musicControlsContainer.getChildren().add(musicControls);
         } catch (IOException e) {
-            e.printStackTrace();
+            DatabaseAlertsBoxes.customDatabaseAccessError("Error while loading FXML for music player", true);
         }
     }
     public void showMusicControls(boolean show) {
