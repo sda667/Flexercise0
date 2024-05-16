@@ -36,7 +36,7 @@ public class ProgramController implements ProgramViewListener {
             ProgramDatabase programDB = new ProgramDatabase();
             programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.programSaveError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the program to the database.", false);
         }
 
         return program;
@@ -50,7 +50,7 @@ public class ProgramController implements ProgramViewListener {
         try {
             return programDatabase.getAllProgramNames();
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.programNamesError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the names of the programs saved in the database.", true);
             return new String[0];
         }
 
@@ -64,7 +64,7 @@ public class ProgramController implements ProgramViewListener {
         try {
             return exerciseDatabase.getExerciseNames();
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.exerciseNamesError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the list of the names of all saved exercises from the database.", true);
             return new String[0];
         }
     }
@@ -77,7 +77,7 @@ public class ProgramController implements ProgramViewListener {
         try {
             programDatabase.deleteProgram(programName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.programDeleteError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to delete the program from the database.", false);
         }
 
     }
@@ -91,7 +91,7 @@ public class ProgramController implements ProgramViewListener {
         try {
             return programDatabase.getProgramByName(programName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.programByNameError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the program from the database.", true);
             return null;
         }
     }
@@ -105,7 +105,7 @@ public class ProgramController implements ProgramViewListener {
         try {
             return exerciseDatabase.getExerciseByName(exerciseName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.exerciseByNameError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the exercise from the database.", true);
             return null;
         }
 

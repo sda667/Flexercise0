@@ -44,14 +44,14 @@ public class ExerciseController implements ExerciseViewListener {
         try {
             image = Files.readAllBytes(Path.of(imagePath));
         } catch (IOException e) {
-            DatabaseAlertsBoxes.exerciseImageMissing();
+            DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load exercise image path.", false);
         }
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         try {
             ExerciseDatabase exerciseDB = new ExerciseDatabase();
             exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
         } catch (DatabaseException e){
-            DatabaseAlertsBoxes.exerciseSaveError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
         }
     }
 
@@ -83,14 +83,14 @@ public class ExerciseController implements ExerciseViewListener {
             byte[] image = Files.readAllBytes(Path.of(DEFAULT_IMAGE_PATH));
             exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (IOException e) {
-            DatabaseAlertsBoxes.exerciseDefaultImageMissing();
+            DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load path to default exercise image.", false);
             try {
                 exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, new byte[0]);
             } catch (DatabaseException ex) {
-                DatabaseAlertsBoxes.muscleListError();
+                DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the muscle list for exercise creation.", true);
             }
         } catch (DatabaseException ex) {
-            DatabaseAlertsBoxes.muscleListError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the muscle list for exercise creation.", true);
         }
     }
 
@@ -115,7 +115,7 @@ public class ExerciseController implements ExerciseViewListener {
         try {
             return exerciseDatabase.getExerciseNames();
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.exerciseNamesError();
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the list of the names of all saved exercises from the database.", true);
             return new String[0];
         }
     }
@@ -128,7 +128,7 @@ public class ExerciseController implements ExerciseViewListener {
         try {
             exerciseDatabase.deleteExercise(exerciseName);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the exercise from the database.");
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the exercise from the database.", false);
         }
     }
 

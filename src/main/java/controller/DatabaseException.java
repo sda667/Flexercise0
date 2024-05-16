@@ -20,7 +20,7 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(String message){
         super(message);
-        DatabaseAlertsBoxes.customDatabaseAccessError(message);
+        DatabaseAlertsBoxes.customDatabaseAccessError(message, true);
     }
 
     /**
@@ -29,7 +29,7 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(Throwable cause){
         super(cause);
-        DatabaseAlertsBoxes.customDatabaseAccessError(cause.getMessage());
+        DatabaseAlertsBoxes.customDatabaseAccessError(cause.getMessage(), true);
     }
 
     /**
@@ -39,6 +39,6 @@ public class DatabaseException extends Exception {
      */
     public DatabaseException(String message, Throwable cause){
         super(message, cause);
-        DatabaseAlertsBoxes.customDatabaseAccessError(message + cause.getMessage());
+        DatabaseAlertsBoxes.customDatabaseAccessError(message + cause.getMessage(), true);
     }
 }
