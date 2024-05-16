@@ -164,6 +164,8 @@ public class SessionViewController {
         sessionTimerView.stopAndHidePreTimer();
         sessionTimerView.displayTimerLabel();
         hideExerciseFinishedButton();
+        currentExerciseNameLabel.setVisible(true);
+        currentExerciseNameDescription.setVisible(true);
 
 
         if (programViewController.lastProgramSelected == null) {

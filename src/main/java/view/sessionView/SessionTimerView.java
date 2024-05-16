@@ -19,9 +19,9 @@ import java.util.List;
  * It contains methods to handle the timers functionalities during a session.
  */
 public class SessionTimerView {
+    protected static SessionViewController sessionViewController;
     @FXML
     Integer timeSeconds = 0;
-
 
     /**
      * Constructor for the SessionTimerView class.
@@ -31,16 +31,18 @@ public class SessionTimerView {
         setController(sessionViewController);
 
     }
-    protected static SessionViewController sessionViewController;
 
     /**
+     * Sets the session view controller for the session timer view.
      * @param sessionViewController SessionViewController
      */
     public static void setController(SessionViewController sessionViewController) { SessionTimerView.sessionViewController = sessionViewController; }
+
     /**
      * Displays the timer label.
      */
     public void displayTimerLabel() { sessionViewController.timerLabel.setVisible(true); }
+
     /**
      * Stops the listener.timeline if it is running.
      */
@@ -49,6 +51,7 @@ public class SessionTimerView {
             sessionViewController.timeline.stop();
         }
     }
+
     /**
      * Handles the routine exercise with a timer.
      * This method sets up a countdown timer for the current exercise.
@@ -110,6 +113,10 @@ public class SessionTimerView {
         startPreTimer();
     }
 
+    /**
+     * Adjusts the music volume based on the volume slider's value. This method adds a listener to the volume slider
+     * which updates the media player's volume whenever the slider value changes.
+     */
     private void adjustMusicVolume() {
         sessionViewController.musicControlsController.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             if (sessionViewController.musicControlsController.mediaPlayer != null) {
@@ -118,15 +125,21 @@ public class SessionTimerView {
         });
     }
 
+    /**
+     * Displays the music control elements based on user confirmation. This method shows a confirmation dialog,
+     * and if the user confirms, it makes the music controls visible and sets the volume label text.
+     */
     private void displayMusicElements() {
         boolean visible = sessionViewController.musicControlsController.showMusicConfirmationDialog();
         if(visible){
             sessionViewController.showMusicControls(true);
             sessionViewController.musicControlsController.volume.setText("Volume :");
-
         }
     }
 
+    /**
+     * Starts the pre-timer for the exercise session.
+     */
     private void startPreTimer() {
         sessionViewController.principalDisplay.setVisible(true);
         sessionViewController.pretimer.setText("Pre-timer : 5");
@@ -171,6 +184,10 @@ public class SessionTimerView {
         sessionViewController.pretimer.setVisible(false);
     }
 
+    /**
+     * Handles the end of the pause timer during an exercise session. This method determines the next action
+     * based on the current state of the session, either continuing to the next exercise or handling program completion.
+     */
     private void handePauseTimerEnd() {
         if (timeSeconds <= 0) {
             if(sessionViewController.currentExerciseIndex < sessionViewController.programViewController.lastProgramSelected.getExerciseListNames().length - 1){
@@ -189,6 +206,7 @@ public class SessionTimerView {
             }
         }
     }
+
     /**
      * Handles the pause between exercises without using a timer.
      * This method displays the pause timer, updates it every second, and when the pause time is over,
@@ -233,6 +251,10 @@ public class SessionTimerView {
         sessionViewController.pauseTimeline.playFromStart();
     }
 
+    /**
+     * Handles the end of an exercise session. This method stops the timer, updates the view.
+     * @param exerciseList the list of exercises in the current session.
+     */
     private void handleExerciseEnd(List<Exercise> exerciseList) {
         if (timeSeconds <= 0) {
             sessionViewController.pauseTimeline.stop();
