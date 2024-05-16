@@ -153,9 +153,8 @@ public class SessionViewController {
     /**
      * Handles the start of the exercises routine. It initializes the list of exercises
      * for the program selected, start the timer and show details for the ongoing exercise.
-     * @throws DatabaseException if there is an issue with the exercise database
      */
-    void handleStart() throws DatabaseException {
+    void handleStart() {
         if (currentExerciseIndex==0){
             programCompletionHandled = false;
         }
@@ -195,10 +194,9 @@ public class SessionViewController {
     /**
      * Creates a list of exercises from the selected program.
      * @return List of exercises from the selected program
-     * @throws DatabaseException if there is an issue with the exercise database
      */
     @NotNull
-    private List<Exercise> createExerciseListFromSelectedProgram() throws DatabaseException {
+    private List<Exercise> createExerciseListFromSelectedProgram() {
         List<Exercise> exerciseList = new ArrayList<>();
         for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
@@ -276,24 +274,20 @@ public class SessionViewController {
      * @throws RuntimeException if there is an error accessing the database.
      */
     public void handleNextExercise() {
-        try {
-            currentExerciseIndex++;
-            int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
-            if (currentExerciseIndex < exerciseListLength) {
-                principalDisplay.getChildren().remove(imageViewExercise);
-                handleStart();
-            } else {
-                programCompletionHandled = true;
-                showProgramCompletionAlert();
-                exerciseFinishedButton.setVisible(false);
-                currentExerciseNameLabel.setVisible(false);
-                currentExerciseNameDescription.setVisible(false);
-                sets.setVisible(false);
-                reps.setVisible(false);
-                principalDisplay.getChildren().remove(imageViewExercise);
-            }
-        } catch (DatabaseException e) {
-            throw new RuntimeException(e);
+        currentExerciseIndex++;
+        int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
+        if (currentExerciseIndex < exerciseListLength) {
+            principalDisplay.getChildren().remove(imageViewExercise);
+            handleStart();
+        } else {
+            programCompletionHandled = true;
+            showProgramCompletionAlert();
+            exerciseFinishedButton.setVisible(false);
+            currentExerciseNameLabel.setVisible(false);
+            currentExerciseNameDescription.setVisible(false);
+            sets.setVisible(false);
+            reps.setVisible(false);
+            principalDisplay.getChildren().remove(imageViewExercise);
         }
     }
 
@@ -345,7 +339,7 @@ public class SessionViewController {
     }
 
     public interface SessionViewListener {
-        Exercise getExerciseByName(String exerciseName) throws DatabaseException;
-        void updateStatistics(String name, int sets, int reps, int time) throws DatabaseException;
+        Exercise getExerciseByName(String exerciseName);
+        void updateStatistics(String name, int sets, int reps, int time);
     }
 }

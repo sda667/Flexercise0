@@ -3,6 +3,7 @@ package controller;
 import model.Exercise;
 import model.database.ExerciseDatabase;
 import model.database.StatisticDatabase;
+import view.errorMessages.DatabaseAlertsBoxes;
 import view.sessionView.SessionViewController.SessionViewListener;
 
 
@@ -24,10 +25,14 @@ public class SessionController implements SessionViewListener {
      * Retrieves an exercise from the database based on its name.
      * @param exerciseName The name of the exercise to retrieve.
      * @return The Exercise object representing the exercise with the specified name.
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public Exercise getExerciseByName(String exerciseName) throws DatabaseException {
-        return exerciseDatabase.getExerciseByName(exerciseName);
+    public Exercise getExerciseByName(String exerciseName) {
+        try {
+            return exerciseDatabase.getExerciseByName(exerciseName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("Error when trying to load exercise for session.", true);
+            return null;
+        }
     }
 
     /**
@@ -36,10 +41,14 @@ public class SessionController implements SessionViewListener {
      * @param sets Number of sets in the exercise being updated
      * @param reps Number of repetitions in the exercise being updated
      * @param time Given time to perform exercise
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public void updateStatistics(String name, int sets, int reps, int time) throws DatabaseException {
-        statisticDatabase.updateStatistics(name, sets, reps, time);
+    public void updateStatistics(String name, int sets, int reps, int time) {
+        try{
+            statisticDatabase.updateStatistics(name, sets, reps, time);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("Error when trying to update statistics", false);
+        }
+
     }
 
 }

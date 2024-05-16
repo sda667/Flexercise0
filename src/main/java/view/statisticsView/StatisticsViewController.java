@@ -39,7 +39,7 @@ public class StatisticsViewController {
     /**
      * Change view to session menu
      */
-    public void showStatisticsMenu() throws DatabaseException {
+    public void showStatisticsMenu() {
         statisticsRoot.toFront();
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
@@ -57,9 +57,8 @@ public class StatisticsViewController {
      * Generates statistics for exercises done in the sport session.
      * This method retrieves the list of exercise names, total repetitions, total sets,
      * and total time from the statistics DB.
-     * @throws DatabaseException if there is an issue accessing the database
      */
-    public void generateStatistics() throws DatabaseException {
+    public void generateStatistics() {
         StringBuilder statisticsListInfo = new StringBuilder();
         String[] list = listener.getExerciseNames();
         for (String exerciseName : list) {
@@ -113,10 +112,10 @@ public class StatisticsViewController {
     }
 
     public interface StatisticsViewListener {
-        String[] getExerciseNames() throws DatabaseException;
-        int getTotalRepetitions(String exerciseName) throws DatabaseException;
-        int getTotalSets(String exerciseName) throws DatabaseException;
-        int getTotalTime(String exerciseName) throws DatabaseException;
+        String[] getExerciseNames();
+        int getTotalRepetitions(String exerciseName);
+        int getTotalSets(String exerciseName);
+        int getTotalTime(String exerciseName);
     }
 
 
