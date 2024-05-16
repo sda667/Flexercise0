@@ -12,7 +12,7 @@ import java.util.Arrays;
  * Class used to manage the grid of programs in the program view
  */
 public class ProgramViewGridManager {
-    private static ProgramViewController programViewListener;
+    private static ProgramViewController programViewController;
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
     // CONSTANTS
@@ -21,10 +21,10 @@ public class ProgramViewGridManager {
     private static final int BUTTON_PREF_HEIGHT = 100;
 
     /**
-     * Set the listener for the program view controller
-     * @param listener ProgramViewController
+     * Set the controller for the program view grid manager
+     * @param controller ProgramViewController
      */
-    public static void setListener(ProgramViewController listener) { ProgramViewGridManager.programViewListener = listener; }
+    public static void setController(ProgramViewController controller) { ProgramViewGridManager.programViewController = controller; }
 
     /**
      * Creates a new Button with the specified program name as its label.
@@ -42,7 +42,7 @@ public class ProgramViewGridManager {
         // Set the action for the button to show exercise details
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
-            selectedProgram = programViewListener.listener.getProgramByName(programName);
+            selectedProgram = programViewController.listener.getProgramByName(programName);
             showProgramDetails(selectedProgram);
         });
         return newProgramButton;
@@ -62,7 +62,7 @@ public class ProgramViewGridManager {
         // Add the new button to the GridPane at the current column and row indices
         GridPane.setColumnIndex(newProgramButton, programCurrentColumnIndex);
         GridPane.setRowIndex(newProgramButton, programCurrentRowIndex);
-        programViewListener.programGrid.getChildren().add(newProgramButton);
+        programViewController.programGrid.getChildren().add(newProgramButton);
 
         // Update the column and row indices for the next button
         updateGridIndex();
@@ -74,7 +74,7 @@ public class ProgramViewGridManager {
     void updateProgramGrid() {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
-        programViewListener.programGrid.getChildren().clear();
+        programViewController.programGrid.getChildren().clear();
         initializeProgramsFromDatabase();
     }
 
@@ -82,14 +82,14 @@ public class ProgramViewGridManager {
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
     void initializeProgramsFromDatabase() {
-        String[] allProgramNames = programViewListener.listener.getAllProgramNames();
+        String[] allProgramNames = programViewController.listener.getAllProgramNames();
 
         for (String programName : allProgramNames) {
             Button newProgramButton = createNewButton(programName);
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
             GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-            programViewListener.programGrid.getChildren().add(newProgramButton);
+            programViewController.programGrid.getChildren().add(newProgramButton);
 
             // Update the column and row indices for the next button
             updateGridIndex();
@@ -102,14 +102,14 @@ public class ProgramViewGridManager {
      */
     public void showProgramDetails(Program selectedProgram) {
         String listExercises = Arrays.toString(selectedProgram.getExerciseListNames()).replace("[", "").replace("]", "");
-        programViewListener.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
+        programViewController.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + listExercises + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
-        programViewListener.programModifyButton.setVisible(true);
-        programViewListener.programStartButton.setVisible(true);
-        programViewListener.lastProgramSelected = selectedProgram;
+        programViewController.programModifyButton.setVisible(true);
+        programViewController.programStartButton.setVisible(true);
+        programViewController.lastProgramSelected = selectedProgram;
     }
     private void updateGridIndex() {
         programCurrentColumnIndex++;

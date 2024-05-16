@@ -65,7 +65,7 @@ public class ProgramViewController {
      */
     @FXML
     public void postInitialize() {
-        ProgramViewGridManager.setListener(this);
+        ProgramViewGridManager.setController(this);
         programViewGridManager.initializeProgramsFromDatabase();
         initializeComboBox();
     }
