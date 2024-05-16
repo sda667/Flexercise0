@@ -24,7 +24,7 @@ public class StatisticsViewController {
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
     protected Parent statisticsRoot;
-    protected StatisticsController listener;
+    protected StatisticsViewListener listener;
 
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
@@ -110,6 +110,13 @@ public class StatisticsViewController {
         catch(ArithmeticException e){
             System.out.println("Division by zero is not allowed.");
         }
+    }
+
+    public interface StatisticsViewListener {
+        String[] getExerciseNames() throws DatabaseException;
+        int getTotalRepetitions(String exerciseName) throws DatabaseException;
+        int getTotalSets(String exerciseName) throws DatabaseException;
+        int getTotalTime(String exerciseName) throws DatabaseException;
     }
 
 

@@ -1,12 +1,14 @@
 package controller;
+
 import model.database.ExerciseDatabase;
 import model.database.StatisticDatabase;
+import view.statisticsView.StatisticsViewController.StatisticsViewListener;
 
 
 /**
  * Class used to control the statistics part
  */
-public class StatisticsController {
+public class StatisticsController implements StatisticsViewListener{
     /**
      * Default empty constructor to allow the class to throws database exceptions
      * @throws DatabaseException Exception in case of incorrect database access
