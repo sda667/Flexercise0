@@ -11,15 +11,20 @@ import view.programView.ProgramViewController.ProgramViewListener;
  * Class used to control the program part
  */
 public class ProgramController implements ProgramViewListener {
+
     /**
-     * Default empty constructor to allow the class to throws database exceptions
-     * @throws DatabaseException Exception in case of incorrect database access
+     * Constructor to manage DatabaseException
      */
-    public ProgramController() throws DatabaseException {
-        //Public default constructor
+    public ProgramController() {
+        try {
+            programDatabase = new ProgramDatabase();
+            exerciseDatabase = new ExerciseDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
     }
-    private final ProgramDatabase programDatabase = new ProgramDatabase();
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
+    private ProgramDatabase programDatabase = null;
+    private ExerciseDatabase exerciseDatabase = null;
 
     /**
      * Function to save a program in database

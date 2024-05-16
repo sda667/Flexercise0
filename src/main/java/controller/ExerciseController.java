@@ -20,15 +20,19 @@ public class ExerciseController implements ExerciseViewListener {
     private String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";
     private Exercise lastExerciseSelected;
 
+    private ExerciseDatabase exerciseDatabase = null;
+
     /**
      * Default empty constructor to allow the class to throws database exceptions
-     * @throws DatabaseException Exception in case of incorrect database access
      */
-    public ExerciseController() throws DatabaseException {
-        //Public default constructor
+    public ExerciseController()  {
+        try{
+            exerciseDatabase = new ExerciseDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
     }
 
-    private final ExerciseDatabase exerciseDatabase = new ExerciseDatabase();
 
     /**
      * Function to save an exercise in database
