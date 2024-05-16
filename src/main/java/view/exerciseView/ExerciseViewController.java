@@ -1,6 +1,6 @@
 package view.exerciseView;
 
-import controller.ExerciseController;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -70,7 +70,7 @@ public class ExerciseViewController {
     protected StatisticsViewController statisticsViewController;
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
-    private String IMAGE_PATH = "jdbc:sqlite:src/main/resources/images/default.png";
+    private String IMAGE_PATH = "src/main/resources/images/default.png";
 
     /**
      * Set the program view controller
@@ -93,7 +93,7 @@ public class ExerciseViewController {
      * Set the listener for the controller
      * @param listener The listener to set
      */
-    public void setListener(ExerciseController listener) {
+    public void setListener(ExerciseViewListener listener) {
         this.listener = listener;
     }
 
@@ -144,7 +144,7 @@ public class ExerciseViewController {
                 reps = Integer.parseInt(repsTextField.getText());
             }
             ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
-            listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails,imagePath);
+            listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails, imagePath);
             exerciseResetDefaultMenu();
         }
     }
@@ -296,7 +296,7 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 
-    public interface ExerciseViewListener{
+    public interface ExerciseViewListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath);
         void addFirstExercise();
         String[] getAllMuscles();

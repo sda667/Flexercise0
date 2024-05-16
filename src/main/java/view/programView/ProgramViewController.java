@@ -1,6 +1,5 @@
 package view.programView;
 
-import controller.ProgramController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -44,7 +43,7 @@ public class ProgramViewController {
     public Program lastProgramSelected;
     protected Parent programRoot;
     //LISTENER
-    protected ProgramController listener;
+    protected ProgramViewListener listener;
     //CONTROLLER ELEMENTS
     @FXML
     protected ExerciseViewController exerciseViewController;
@@ -101,7 +100,7 @@ public class ProgramViewController {
      * Set the listener of the program view controller
      * @param listener The listener of the program view controller
      */
-    public void setListener(ProgramController listener) { this.listener = listener; }
+    public void setListener(ProgramViewListener listener) { this.listener = listener; }
 
 
     /**
@@ -218,5 +217,15 @@ public class ProgramViewController {
         sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
         sessionViewController.sessionDetailsScrollPane.setVisible(true);
         sessionViewController.showSessionMenu();
+    }
+
+    public interface ProgramViewListener{
+        Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);
+        String[] getAllProgramNames();
+        String[] getExerciseNames();
+        void deleteProgramInDatabase(String programName);
+        Program getProgramByName(String programName);
+        Exercise getExerciseByName(String exerciseName);
+
     }
 }

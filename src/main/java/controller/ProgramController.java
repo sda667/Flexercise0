@@ -4,12 +4,13 @@ import model.*;
 import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
+import view.programView.ProgramViewController.ProgramViewListener;
 
 
 /**
  * Class used to control the program part
  */
-public class ProgramController {
+public class ProgramController implements ProgramViewListener {
     /**
      * Default empty constructor to allow the class to throws database exceptions
      * @throws DatabaseException Exception in case of incorrect database access
