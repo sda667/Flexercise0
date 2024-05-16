@@ -3,12 +3,13 @@ package controller;
 import model.Exercise;
 import model.database.ExerciseDatabase;
 import model.database.StatisticDatabase;
+import view.sessionView.SessionViewController.SessionViewListener;
 
 
 /**
  * Class used to control the session part
  */
-public class SessionController {
+public class SessionController implements SessionViewListener {
     /**
      * Default empty constructor to allow the class to throws database exceptions
      * @throws DatabaseException Exception in case of incorrect database access

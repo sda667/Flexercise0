@@ -73,7 +73,7 @@ public class SessionViewController {
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
     protected Parent sessionRoot;
-    protected SessionController listener;
+    protected SessionViewListener listener;
     ImageView imageViewExercise;
     final SessionTimerView sessionTimerView;
     final SessionExerciseView sessionExerciseView;
@@ -110,7 +110,7 @@ public class SessionViewController {
      * Set the listener for the session view controller
      * @param listener SessionController
      */
-    public void setListener(SessionController listener) { this.listener = listener; }
+    public void setListener(SessionViewListener listener) { this.listener = listener; }
 
     public SessionViewController() {
         sessionTimerView = new SessionTimerView(this);
@@ -342,5 +342,10 @@ public class SessionViewController {
         sets.setText("");
         reps.setText("");
         timerPause.setText("");
+    }
+
+    public interface SessionViewListener {
+        Exercise getExerciseByName(String exerciseName) throws DatabaseException;
+        void updateStatistics(String name, int sets, int reps, int time) throws DatabaseException;
     }
 }
