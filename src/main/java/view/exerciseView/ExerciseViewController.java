@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
+import view.ViewUtils;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
@@ -129,7 +130,7 @@ public class ExerciseViewController {
      */
     @FXML
     protected void saveExercise() {
-        if (!ExerciseViewFieldsUtils.isAnyExerciseFieldEmpty(exerciseNameTextField, exerciseDescriptionTextArea, exerciseDifficultyComboBox, timerCheckbox, timeTextField, setsTextField, repsTextField)) {
+        if (!isAnyExerciseFieldEmpty()) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
@@ -251,13 +252,48 @@ public class ExerciseViewController {
     }
 
     /**
+     * Checks if all fields for new exercise creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
+     * @return true if all fields are filled
+     */
+    public boolean isAnyExerciseFieldEmpty() {
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(exerciseNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(exerciseDescriptionTextArea);
+        isAnyFieldEmpty |= ViewUtils.isComboEmpty(exerciseDifficultyComboBox);
+        if (timerCheckbox.isSelected()) {
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(timeTextField);
+        } else {
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(setsTextField);
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(repsTextField);
+        }
+        return isAnyFieldEmpty;
+    }
+
+    /**
+     * Reset all previous inputs for a clean interface in the exercise menu
+     */
+    public void resetExerciseFields() {
+        timerCheckbox.setSelected(false);
+        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
+        exerciseDifficultyComboBox.setStyle("");
+        exerciseMusclesSelectedLabel.setText("");
+        ViewUtils.resetField(exerciseNameTextField);
+        ViewUtils.resetField(exerciseWorkedMusclesTextField);
+        ViewUtils.resetField(exerciseDescriptionTextArea);
+        ViewUtils.resetField(repsTextField);
+        ViewUtils.resetField(setsTextField);
+        ViewUtils.resetField(timeTextField);
+        timeTextField.setDisable(true);
+    }
+
+    /**
      * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
-        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField);
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
+        resetExerciseFields();
         imagePath = "";
         exerciseModifyButton.setVisible(false);
         exerciseDeleteButton.setVisible(false);
@@ -279,6 +315,10 @@ public class ExerciseViewController {
         this.exerciseResetDefaultMenu();
     }
 
+    /**
+     * Opens a new file browser window to select an image.
+     * This image is used for the exercise icon. If no image is selected then a default one is used.
+     */
     public void loadImagePath() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose exercise image");
@@ -294,6 +334,10 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.ExerciseController}
+     */
     public interface ExerciseViewListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath);
         void addFirstExercise();

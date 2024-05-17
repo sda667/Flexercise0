@@ -8,6 +8,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import model.Exercise;
 import model.Program;
+import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
@@ -112,7 +113,7 @@ public class ProgramViewController {
     @FXML
     protected void saveProgram() {
         // Check if any field is empty and if not, add the program to the list
-        if (!ProgramViewFieldsUtils.isAnyProgramFieldEmpty(programNameTextField, programPauseTextField, programDescriptionTextArea, programExerciseListLabel, programDifficultyComboBox, programExerciseListComboBox)) {
+        if (!isAnyProgramFieldEmpty()) {
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
@@ -178,6 +179,7 @@ public class ProgramViewController {
 
 
     }
+
     /**
      * initialize the add ExerciseListComboBox from the database
      */
@@ -187,10 +189,42 @@ public class ProgramViewController {
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
     }
 
+    /**
+     * Checks if all fields for new program creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
+     * @return true if all fields are filled
+     */
+    public boolean isAnyProgramFieldEmpty() {
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(programNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(programPauseTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(programDescriptionTextArea);
+        isAnyFieldEmpty |= ViewUtils.isLabelEmpty(programExerciseListLabel, programExerciseListComboBox);
+        isAnyFieldEmpty |= ViewUtils.isComboEmpty(programDifficultyComboBox);
+        return isAnyFieldEmpty;
+    }
+
+    /**
+     * Reset all previous inputs for a clean interface in the program menu
+     */
+    public void resetProgramFields() {
+        ViewUtils.resetField(programNameTextField);
+        ViewUtils.resetField(programDescriptionTextArea);
+        programDifficultyComboBox.getSelectionModel().clearSelection();
+        programDifficultyComboBox.setStyle("");
+        programExerciseListComboBox.setStyle("");
+        programExerciseListComboBox.setValue("");
+        programExerciseListLabel.setText("");
+        ViewUtils.resetField(programPauseTextField);
+    }
+
+    /**
+     * Resets the menu to its default appearance and settings
+     */
     public void programResetDefaultMenu() {
         this.resetDetailsLabels();
         programViewGridManager.updateProgramGrid();
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
+        resetProgramFields();
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
     }
@@ -219,6 +253,10 @@ public class ProgramViewController {
     }
 
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.ProgramController}
+     */
     public interface ProgramViewListener{
         void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);
         String[] getAllProgramNames();
