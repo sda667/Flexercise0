@@ -40,10 +40,17 @@ public class ProgramViewGridManager {
         newProgramButton.setPrefHeight(100);
         newProgramButton.getStyleClass().add("colored-program-button");
         // Set the action for the button to show exercise details
+        newProgramButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
             selectedProgram = programViewController.listener.getProgramByName(programName);
             showProgramDetails(selectedProgram);
+        });
+        newProgramButton.setOnMouseEntered(e -> {
+            newProgramButton.setStyle("-fx-background-color: #504099");
+        });
+        newProgramButton.setOnMouseExited(e -> {
+            newProgramButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
         });
         return newProgramButton;
     }
