@@ -32,7 +32,7 @@
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameDescription" alignment="CENTER" />
                 <Label  styleClass="session-display-label" fx:id="sets" alignment="CENTER"/>
-                <Label  styleClass="session-display-label" fx:id="repetitions" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="reps" alignment="CENTER"/>
                 <Label  styleClass="session-display-timer" fx:id="timerPause" alignment="CENTER" visible="false"/>
             </VBox>
             <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#finishExercise" >
