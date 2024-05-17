@@ -14,6 +14,7 @@ import model.Exercise;
 import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
 import view.ViewUtils;
+import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
@@ -70,6 +71,8 @@ public class ExerciseViewController {
     protected ProgramViewController programViewController;
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
+    protected MusicViewController musicViewController;
+
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
     private String IMAGE_PATH = "src/main/resources/images/default.png";
@@ -91,6 +94,13 @@ public class ExerciseViewController {
      * @param statisticsViewController The statistics view controller to set
      */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the music view controller
+     * @param musicViewController The music view controller to set
+     */
+    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
+
     /**
      * Set the listener for the controller
      * @param listener The listener to set
@@ -312,6 +322,7 @@ public class ExerciseViewController {
         programViewController.programMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
+        musicViewController.musicMenu.setVisible(false);
         this.exerciseResetDefaultMenu();
     }
 

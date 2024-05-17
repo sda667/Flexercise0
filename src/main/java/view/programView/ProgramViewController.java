@@ -1,6 +1,5 @@
 package view.programView;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -10,6 +9,7 @@ import model.Exercise;
 import model.Program;
 import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
+import view.musicView.MusicViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
@@ -55,6 +55,9 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
     @FXML
     protected StatisticsViewController statisticsViewController;
+    @FXML
+    protected MusicViewController musicViewController;
+
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
 
     /**
@@ -99,6 +102,12 @@ public class ProgramViewController {
      * @param statisticsViewController The statistics view controller
      */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the listener of the program view controller
+     * @param musicViewController The music view controller
+     */
+    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the listener of the program view controller
@@ -164,6 +173,7 @@ public class ProgramViewController {
         statisticsViewController.statisticsMenu.setVisible(false);
         statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
+        musicViewController.musicMenu.setVisible(false);
     }
 
     /**
