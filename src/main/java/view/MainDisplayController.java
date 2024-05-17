@@ -5,7 +5,7 @@ import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
-
+import view.musicView.MusicViewController;
 
 public class MainDisplayController extends DisplayBase {
 
@@ -44,6 +44,15 @@ public class MainDisplayController extends DisplayBase {
 
 
     /**
+     * Set the music view controller
+     * @param musicViewController MusicViewController
+     */
+    public void setMusicViewController(MusicViewController musicViewController) {
+        this.musicViewController = musicViewController;
+    }
+
+
+    /**
      * Change view to session menu
      */
     public void showSessionMenu() {
@@ -69,4 +78,9 @@ public class MainDisplayController extends DisplayBase {
      * Change view to statistics menu
      */
     public void showStatisticsMenu() throws DatabaseException { statisticsViewController.showStatisticsMenu();}
+
+    /**
+     * Change view to statistics menu
+     */
+    public void showMusicMenu() throws DatabaseException { musicViewController.showMusicMenu();}
 }

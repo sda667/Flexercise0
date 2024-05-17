@@ -1,6 +1,5 @@
 package view.exerciseView;
 
-import controller.ExerciseController;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
@@ -50,6 +49,7 @@ public class ExerciseViewGridManager {
         newExerciseButton.getStyleClass().add("colored-button");
 
         return newExerciseButton;
+
     }
 
 

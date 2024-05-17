@@ -12,6 +12,7 @@
             <Button onAction="#showProgramMenu" styleClass="right-menu-button" text="Programs" />
             <Button onAction="#showSessionMenu" styleClass="right-menu-button" text="Session" />
             <Button onAction="#showStatisticsMenu" styleClass="right-menu-button" text="Statistics" />
+            <Button onAction="#showMusicMenu" styleClass="right-menu-button" text="Music" />
         </VBox>
     </right>
 

@@ -31,5 +31,7 @@ module infof307 {
     opens model to javafx.fxml;
     exports view.errorMessages;
     opens view.errorMessages to javafx.fxml;
+    exports view.musicView;
+    opens view.musicView to javafx.fxml;
 
 }

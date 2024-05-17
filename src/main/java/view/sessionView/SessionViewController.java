@@ -1,7 +1,5 @@
 package view.sessionView;
 
-import controller.DatabaseException;
-import controller.SessionController;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +19,7 @@ import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.exerciseView.ExerciseViewController;
+import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 import view.statisticsView.StatisticsViewController;
 
@@ -73,6 +72,7 @@ public class SessionViewController {
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected StatisticsViewController statisticsViewController;
+    protected MusicViewController musicViewController;
     protected Parent sessionRoot;
     protected SessionViewListener listener;
     ImageView imageViewExercise;
@@ -100,6 +100,12 @@ public class SessionViewController {
      * @param statisticsViewController StatisticsViewController
      */
     public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
+
+    /**
+     * Set the listener for the music view controller
+     * @param musicViewController StatisticsViewController
+     */
+    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the parent for the session view controller
@@ -146,6 +152,7 @@ public class SessionViewController {
         exerciseViewController.exerciseMenu.setVisible(false);
         programViewController.programMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
+        musicViewController.musicMenu.setVisible(false);
         sessionMenu.setVisible(true);
         sessionMenu.setVisible(true);
         programViewController.resetDetailsLabels();
