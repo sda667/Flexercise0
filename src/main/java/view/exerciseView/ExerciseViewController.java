@@ -59,7 +59,6 @@ public class ExerciseViewController {
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
     private String imagePath;
-    protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
@@ -234,8 +233,8 @@ public class ExerciseViewController {
     }
 
     /**
-     * Modify an already existing exercise by deleting it and creating a new one
-     * with prefilled fields from the previous one
+     * Modify an already existing exercise by prefilling the exercise creation fields with the information of
+     * the last selected exercise. The exercise will be modified when saving it again with the same name.
      */
     public void modifyExercise() {
         Exercise lastExerciseSelected = listener.getLastExerciseSelected();
@@ -245,11 +244,6 @@ public class ExerciseViewController {
         timerCheckbox.setSelected(lastExerciseSelected.getExerciseTimer());
         setsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseSets()));
         repsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseReps()));
-        exercises.remove(lastExerciseSelected);
-        listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
-        exerciseDetailsLabel.setText("");
-        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        exerciseModifyButton.setVisible(false);
     }
 
     /**
