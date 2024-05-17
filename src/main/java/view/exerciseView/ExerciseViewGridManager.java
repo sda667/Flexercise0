@@ -147,7 +147,7 @@ public class ExerciseViewGridManager {
                 "Muscles : " + muscles + "\n" +
                 "Difficulty : " + selectedExercise.getDifficulty()+ "\n" +
                 "Sets : " + selectedExercise.getExerciseSets()+ "\n" +
-                "Reps : " + selectedExercise.getExerciseReps());
+                "Repetitions : " + selectedExercise.getExerciseReps());
     }
 
     /**
