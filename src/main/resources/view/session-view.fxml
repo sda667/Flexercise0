@@ -19,6 +19,10 @@
     <center>
         <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
             <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label style="-fx-font-size: 50px" text="Session" styleClass="label-color" />
+            <padding>
                 <Insets top="10" right="10" bottom="30" left="10"/>
             </padding>
             <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#startSession"> <!-- onAction="#handlepreTimer" -->

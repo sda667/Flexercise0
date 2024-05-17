@@ -3,10 +3,39 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.musicView.MusicViewController">
-    <center>
-        <VBox fx:id="musicMenu" alignment="TOP_CENTER" visible="false" >
-            <Button text="Test Button"/>
-        </VBox>
-    </center>
-</BorderPane>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<HBox fx:id="musicMenu" prefWidth="200" spacing="10"  fx:controller="view.musicView.MusicViewController" xmlns:fx="http://javafx.com/fxml/1" styleClass="background-color">
+    <VBox prefWidth="200" spacing="10" styleClass="side-pane" >
+        <Label styleClass="side-pane-label" text="Music name" />
+        <TextField  styleClass="text-field" fx:id="musicNameTextField" promptText="Music name" />
+        <Label styleClass="side-pane-label" text="Artist name" />
+        <TextField  styleClass="text-field" fx:id="artistNameTextField" promptText="Artist name" />
+        <Label styleClass="side-pane-label" text="upload musics" />
+        <HBox>
+            <Button text="Upload music" styleClass="save-button" onAction="#uploadMusic"/>
+        </HBox>
+        <HBox alignment="CENTER" spacing="10">
+            <Button onAction="#savePlaylist" text="Save" styleClass="save-button" />
+        </HBox>
+        <Label styleClass="side-pane-label" text="Add to playlist" />
+        <HBox>
+            <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong">
+            <items>
+                <FXCollections fx:factory="observableArrayList" >
+                    <String fx:value="Pause" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+        </HBox>
+
+
+    </VBox>
+    <VBox alignment="TOP_CENTER">
+    <padding>
+        <Insets left="600"/>
+    </padding>
+    <Label style="-fx-font-size: 50px" text="Music" styleClass="label-color" />
+    </VBox>
+</HBox>

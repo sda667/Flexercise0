@@ -1,14 +1,27 @@
 package view.musicView;
 
+import controller.DatabaseException;
+import javafx.event.ActionEvent;
 import javafx.scene.Parent;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 public class MusicViewController {
-    public VBox musicMenu;
+    public HBox musicMenu;
+    public TextField musicTextField;
+    public TextArea musicDescriptionTextArea;
+    public TextField programPauseTextField;
+    public ComboBox musicListComboBox;
+    public ComboBox playlistListComboBox;
+    public TextField musicNameTextField;
+    public TextField artistNameTextField;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -42,6 +55,21 @@ public class MusicViewController {
         musicMenu.setVisible(true);
     }
 
-    public interface MusicViewListener {
+    public void savePlaylist(ActionEvent actionEvent) { //TODO
     }
+
+    public void uploadMusic(ActionEvent actionEvent) {//TODO
+    }
+
+    public void updateSelectedSong(MouseEvent mouseEvent) {//TODO
+    }
+
+
+    public interface MusicViewListener {
+        void saveMusic(String musicName, String artistName, byte[] image, byte[] music ) throws DatabaseException;
+
+        //void uploadMusic() {//TODO
+
+        // void deleteMusicInDatabase() { //TODO
+        }
 }
