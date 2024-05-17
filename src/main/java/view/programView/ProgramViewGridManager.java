@@ -69,7 +69,7 @@ public class ProgramViewGridManager {
     }
 
     /**
-     * Reload program grid with all existing exercises
+     * Reload program grid with all existing programs
      */
     void updateProgramGrid() {
         programCurrentColumnIndex = 0;

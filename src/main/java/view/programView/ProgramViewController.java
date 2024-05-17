@@ -114,11 +114,8 @@ public class ProgramViewController {
             String programDescription = programDescriptionTextArea.getText();
             int programDifficulty = Integer.parseInt(programDifficultyComboBox.getValue());
             int pause = Integer.parseInt(programPauseTextField.getText());
-            Program program;
-            program = listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
-            if (program != null){
-                addProgram(program);
-            }
+            listener.saveProgram(programName, programDescription, programDifficulty, pause, programExerciseListLabel.getText().split("\n"));
+            this.programResetDefaultMenu();
         }
     }
 
@@ -147,27 +144,13 @@ public class ProgramViewController {
     public void showProgramMenu() {
         this.initializeComboBox();
         programRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
         programMenu.setVisible(true);
+        this.programResetDefaultMenu();
+        exerciseViewController.exerciseMenu.setVisible(false);
         sessionViewController.sessionMenu.setVisible(false);
         statisticsViewController.statisticsMenu.setVisible(false);
         statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
-        programModifyButton.setVisible(false);
-        programStartButton.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        this.resetDetailsLabels();
-    }
-
-
-    /**
-     * Adds a new program to the list of programs and updates the UI grid accordingly
-     * and also resets the program fields of the menu after adding the program.
-     * @param currentProgram The program to be added.
-     */
-    @FXML
-    public void addProgram(Program currentProgram) {
-        programViewGridManager.addProgramToGrid(currentProgram);
-        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
     }
 
     /**
@@ -190,6 +173,14 @@ public class ProgramViewController {
         programExerciseListComboBox.getItems().clear();
         String[] exerciseListDB = listener.getExerciseNames();
         programExerciseListComboBox.getItems().addAll(exerciseListDB);
+    }
+
+    public void programResetDefaultMenu() {
+        this.resetDetailsLabels();
+        programViewGridManager.updateProgramGrid();
+        ProgramViewFieldsUtils.resetProgramFields(programNameTextField, programDescriptionTextArea, programDifficultyComboBox, programExerciseListComboBox, programExerciseListLabel, programPauseTextField);
+        programModifyButton.setVisible(false);
+        programStartButton.setVisible(false);
     }
 
 
@@ -216,7 +207,7 @@ public class ProgramViewController {
     }
 
     public interface ProgramViewListener{
-        Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);
+        void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);
         String[] getAllProgramNames();
         String[] getExerciseNames();
         void deleteProgramInDatabase(String programName);

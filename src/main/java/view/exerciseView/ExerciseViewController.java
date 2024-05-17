@@ -121,7 +121,7 @@ public class ExerciseViewController {
         ExerciseViewGridManager.setListener(listener);
         setupMusclesSuggestions();
         timerCheck();
-        initializeExercisesFromDatabaseToGrid();
+        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
     }
 
     /**
@@ -146,7 +146,7 @@ public class ExerciseViewController {
             }
             ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
             listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails, imagePath);
-            exerciseResetDefaultMenu();
+            this.exerciseResetDefaultMenu();
         }
     }
 
@@ -224,14 +224,6 @@ public class ExerciseViewController {
                 repsTextField.setDisable(false);
             }
         });
-    }
-
-
-    /**
-     * Initializes the exercises from the database and display in the GridPane for each exercise.
-     */
-    private void initializeExercisesFromDatabaseToGrid() {
-        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
     }
 
     /**
