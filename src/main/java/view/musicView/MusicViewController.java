@@ -20,6 +20,8 @@ public class MusicViewController {
     public TextField programPauseTextField;
     public ComboBox musicListComboBox;
     public ComboBox playlistListComboBox;
+    public TextField musicNameTextField;
+    public TextField artistNameTextField;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -57,6 +59,9 @@ public class MusicViewController {
     }
 
     public void updateSelectedSong(MouseEvent mouseEvent) {
+    }
+
+    public void loadMusic(ActionEvent actionEvent) {
     }
 
     public interface MusicViewListener {

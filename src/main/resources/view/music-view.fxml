@@ -8,20 +8,26 @@
 <?import java.lang.String?>
 <HBox fx:id="musicMenu" prefWidth="200" spacing="10"  fx:controller="view.musicView.MusicViewController" xmlns:fx="http://javafx.com/fxml/1" styleClass="background-color">
     <VBox prefWidth="200" spacing="10" styleClass="side-pane" >
-
-        <Label styleClass="side-pane-label" text="Add musics to playlist" />
+        <Label styleClass="side-pane-label" text="Music name" />
+        <TextField  styleClass="text-field" fx:id="musicNameTextField" promptText="Music name" />
+        <Label styleClass="side-pane-label" text="Artist name" />
+        <TextField  styleClass="text-field" fx:id="artistNameTextField" promptText="Artist name" />
+        <Label styleClass="side-pane-label" text="upload musics" />
         <HBox>
-            <ComboBox fx:id="musicListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong">
-                <items>
-                    <FXCollections fx:factory="observableArrayList" >
-                        <String fx:value="Pause" />
-                    </FXCollections>
-                </items>
-            </ComboBox>
+            <Button text="Upload music" styleClass="save-button" onAction="#loadMusic"/>
         </HBox>
-
+        <Label styleClass="side-pane-label" text="Add to playlist" />
+        <HBox>
+            <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong">
+            <items>
+                <FXCollections fx:factory="observableArrayList" >
+                    <String fx:value="Pause" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+        </HBox>
         <HBox alignment="CENTER" spacing="10">
-            <Button onAction="#savePlaylist" text="Save" />
+            <Button onAction="#savePlaylist" text="Save" styleClass="save-button" />
         </HBox>
 
     </VBox>
