@@ -34,17 +34,19 @@ public class ProgramController implements ProgramViewListener {
      * @param pause Pause time between 2 exercises in the program
      * @param programExerciseList List of exercises in the program
      */
-    public Program saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) {
+    public void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList) {
         Program program = new Program(programName, description, difficulty, pause);
         program.setExerciseListNames(programExerciseList);
         try {
             ProgramDatabase programDB = new ProgramDatabase();
-            programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+            if (programDB.getProgramByName(program.getTitle()) != null){
+                programDB.updateProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), program.getDifficulty(), program.getPause());
+            } else{
+                programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), program.getDifficulty(), program.getPause());
+            }
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the program to the database.", false);
         }
-
-        return program;
     }
 
     /**

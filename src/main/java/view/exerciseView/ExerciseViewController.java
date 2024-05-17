@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 import model.Exercise;
 import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
+import view.ViewUtils;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
@@ -35,6 +36,8 @@ public class ExerciseViewController {
     public TextField timeTextField;
     @FXML
     public TextField repsTextField;
+    @FXML
+    public Button exerciseDeleteButton;
     @FXML
     private HBox details;
     @FXML
@@ -59,7 +62,6 @@ public class ExerciseViewController {
     protected ComboBox<String> exerciseDifficultyComboBox;
     // VARIABLES
     private String imagePath;
-    protected final List<Exercise> exercises = new ArrayList<>();
     protected String autoCompleteVariable = "";
     protected String musclesUsed = "";
     protected List<String> muscles = new ArrayList<>();
@@ -120,7 +122,7 @@ public class ExerciseViewController {
         ExerciseViewGridManager.setListener(listener);
         setupMusclesSuggestions();
         timerCheck();
-        initializeExercisesFromDatabaseToGrid();
+        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
     }
 
     /**
@@ -128,7 +130,7 @@ public class ExerciseViewController {
      */
     @FXML
     protected void saveExercise() {
-        if (!ExerciseViewFieldsUtils.isAnyExerciseFieldEmpty(exerciseNameTextField, exerciseDescriptionTextArea, exerciseDifficultyComboBox, timerCheckbox, timeTextField, setsTextField, repsTextField)) {
+        if (!isAnyExerciseFieldEmpty()) {
             String exerciseName = exerciseNameTextField.getText();
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
@@ -145,7 +147,7 @@ public class ExerciseViewController {
             }
             ExerciseDetails exerciseDetails = new ExerciseDetails(hasTimer, time, sets, reps);
             listener.saveExercise(exerciseName, description, difficulty, muscles, exerciseDetails, imagePath);
-            exerciseResetDefaultMenu();
+            this.exerciseResetDefaultMenu();
         }
     }
 
@@ -225,17 +227,9 @@ public class ExerciseViewController {
         });
     }
 
-
     /**
-     * Initializes the exercises from the database and display in the GridPane for each exercise.
-     */
-    private void initializeExercisesFromDatabaseToGrid() {
-        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
-    }
-
-    /**
-     * Modify an already existing exercise by deleting it and creating a new one
-     * with prefilled fields from the previous one
+     * Modify an already existing exercise by prefilling the exercise creation fields with the information of
+     * the last selected exercise. The exercise will be modified when saving it again with the same name.
      */
     public void modifyExercise() {
         Exercise lastExerciseSelected = listener.getLastExerciseSelected();
@@ -245,11 +239,52 @@ public class ExerciseViewController {
         timerCheckbox.setSelected(lastExerciseSelected.getExerciseTimer());
         setsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseSets()));
         repsTextField.setText(String.valueOf(lastExerciseSelected.getExerciseReps()));
-        exercises.remove(lastExerciseSelected);
+    }
+
+    /**
+     * Delete the selected exercise and reload display
+     */
+    public void deleteExercise() {
+        Exercise lastExerciseSelected = listener.getLastExerciseSelected();
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
-        exerciseDetailsLabel.setText("");
-        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        exerciseModifyButton.setVisible(false);
+        this.exerciseResetDefaultMenu();
+
+    }
+
+    /**
+     * Checks if all fields for new exercise creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
+     * @return true if all fields are filled
+     */
+    public boolean isAnyExerciseFieldEmpty() {
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(exerciseNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(exerciseDescriptionTextArea);
+        isAnyFieldEmpty |= ViewUtils.isComboEmpty(exerciseDifficultyComboBox);
+        if (timerCheckbox.isSelected()) {
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(timeTextField);
+        } else {
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(setsTextField);
+            isAnyFieldEmpty |= ViewUtils.isFieldEmpty(repsTextField);
+        }
+        return isAnyFieldEmpty;
+    }
+
+    /**
+     * Reset all previous inputs for a clean interface in the exercise menu
+     */
+    public void resetExerciseFields() {
+        timerCheckbox.setSelected(false);
+        exerciseDifficultyComboBox.getSelectionModel().clearSelection();
+        exerciseDifficultyComboBox.setStyle("");
+        exerciseMusclesSelectedLabel.setText("");
+        ViewUtils.resetField(exerciseNameTextField);
+        ViewUtils.resetField(exerciseWorkedMusclesTextField);
+        ViewUtils.resetField(exerciseDescriptionTextArea);
+        ViewUtils.resetField(repsTextField);
+        ViewUtils.resetField(setsTextField);
+        ViewUtils.resetField(timeTextField);
+        timeTextField.setDisable(true);
     }
 
     /**
@@ -257,14 +292,13 @@ public class ExerciseViewController {
      */
     @FXML
     public void exerciseResetDefaultMenu() {
-        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
-        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
-        ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
+        resetExerciseFields();
         imagePath = "";
         exerciseModifyButton.setVisible(false);
+        exerciseDeleteButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
-        exerciseModifyButton.setVisible(false);
         imagePath = IMAGE_PATH;
     }
 
@@ -281,6 +315,10 @@ public class ExerciseViewController {
         this.exerciseResetDefaultMenu();
     }
 
+    /**
+     * Opens a new file browser window to select an image.
+     * This image is used for the exercise icon. If no image is selected then a default one is used.
+     */
     public void loadImagePath() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose exercise image");
@@ -296,6 +334,10 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.ExerciseController}
+     */
     public interface ExerciseViewListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath);
         void addFirstExercise();

@@ -53,7 +53,12 @@ public class ExerciseController implements ExerciseViewListener {
         Exercise exercise = new Exercise(exerciseName, description, difficulty, muscles, exerciseDetails, image);
         try {
             ExerciseDatabase exerciseDB = new ExerciseDatabase();
-            exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+            //Modify existing exercise or add new one
+            if (exerciseDB.getExerciseByName(exercise.getName()) != null){
+                exerciseDB.updateExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+            } else {
+                exerciseDB.addNewExercise(exercise.getName(), new String[]{String.valueOf(exercise.getMuscles())},exercise.getDescription() ,exercise.getDifficulty(),exerciseDetails, exercise.getImage());
+            }
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
         }
@@ -149,10 +154,18 @@ public class ExerciseController implements ExerciseViewListener {
         return Collections.emptyList();
     }
 
+    /**
+     * Getter for lastExerciseSelected
+     * @return Last exercise selected in the grid
+     */
     public Exercise getLastExerciseSelected() {
         return lastExerciseSelected;
     }
 
+    /**
+     * Setter for lastExerciseSelected
+     * @param lastExerciseSelected Last exercise selected in the grid
+     */
     public void setLastExerciseSelected(Exercise lastExerciseSelected) {
         this.lastExerciseSelected = lastExerciseSelected;
     }

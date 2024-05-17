@@ -56,27 +56,7 @@ public class ProgramViewGridManager {
     }
 
     /**
-     * Add a program to the grid in the program menu
-     * @param newProgram Program being added
-     */
-    void addProgramToGrid(Program newProgram) {
-        Button newProgramButton = new Button(newProgram.getTitle());
-        newProgramButton.setPrefWidth(BUTTON_PREF_HEIGHT);
-        newProgramButton.setPrefHeight(BUTTON_PREF_WIDTH);
-        newProgramButton.getStyleClass().add("colored-program-button");
-        newProgramButton.setOnAction(e -> showProgramDetails(newProgram));
-
-        // Add the new button to the GridPane at the current column and row indices
-        GridPane.setColumnIndex(newProgramButton, programCurrentColumnIndex);
-        GridPane.setRowIndex(newProgramButton, programCurrentRowIndex);
-        programViewController.programGrid.getChildren().add(newProgramButton);
-
-        // Update the column and row indices for the next button
-        updateGridIndex();
-    }
-
-    /**
-     * Reload program grid with all existing exercises
+     * Reload program grid with all existing programs
      */
     void updateProgramGrid() {
         programCurrentColumnIndex = 0;
@@ -116,6 +96,7 @@ public class ProgramViewGridManager {
                 "Pause time : " + selectedProgram.getPause());
         programViewController.programModifyButton.setVisible(true);
         programViewController.programStartButton.setVisible(true);
+        programViewController.programDeleteButton.setVisible(true);
         programViewController.lastProgramSelected = selectedProgram;
     }
     private void updateGridIndex() {

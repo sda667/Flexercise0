@@ -59,8 +59,11 @@
             <HBox styleClass="details-view" fx:id="details" >
                 <Label styleClass="details-view-label" fx:id="programDetailsLabel" alignment="BOTTOM_CENTER" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button styleClass="modify-button" fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" text="Modify" visible="false" />
-                <Button styleClass="modify-button" fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#generateSession" text="Start" textAlignment="CENTER" />
+                <VBox >
+                    <Button styleClass="modify-button" fx:id="programStartButton" alignment="CENTER_RIGHT" onAction="#generateSession" text="Start" textAlignment="CENTER" />
+                    <Button styleClass="modify-button" fx:id="programModifyButton" alignment="CENTER_RIGHT" onAction="#modifyProgram" text="Modify" visible="false" />
+                    <Button styleClass="modify-button" fx:id="programDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteProgram" text="Delete" visible="false" />
+                </VBox>
             </HBox>
         </VBox>
 

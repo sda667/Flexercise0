@@ -56,7 +56,10 @@
             <HBox styleClass="details-view" fx:id="details" >
                 <Label styleClass="details-view-label" fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button styleClass="modify-button" fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" text="Modify" visible="false" />
+                <VBox>
+                    <Button styleClass="modify-button" fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" text="Modify" visible="false" />
+                    <Button styleClass="modify-button" fx:id="exerciseDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteExercise" text="Delete" visible="false" />
+                </VBox>
             </HBox>
         </VBox>
 

@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Utility class for the view
  */
-public class ViewUtils {
+public final class ViewUtils {
 
     public static final String BORDER_COLOR_RED = "-fx-border-color: red;";
     public static final String BORDER_COLOR_LIGHTGREEN = "-fx-border-color: lightgreen;";

@@ -38,30 +38,20 @@ public class ExerciseViewGridManager {
     /**
      * Create a button for an exercise
      * @param exerciseName Name of the exercise
-     * @param listener ExerciseViewListener
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
      * @return Button
      */
     @NotNull
-    private static Button createExerciseButton(String exerciseName, ExerciseViewListener listener, Label exerciseDetailsLabel, Button exerciseModifyButton) {
-        Exercise selectedExercise = getSelectedExercise(exerciseName, listener);
+    private static Button createExerciseButton(String exerciseName, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton) {
+        Exercise selectedExercise = listener.getExerciseByName(exerciseName);
         Button newExerciseButton = setupButton(selectedExercise.getName(), selectedExercise.getImage());
-        setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton);
+        setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
         newExerciseButton.getStyleClass().add("colored-button");
 
         return newExerciseButton;
     }
 
-    /**
-     * Get the exercise with the name
-     * @param exerciseName Name of the exercise
-     * @param listener ExerciseViewListener
-     * @return Exercise with the name
-     */
-    private static Exercise getSelectedExercise(String exerciseName, @NotNull ExerciseViewListener listener) {
-        return listener.getExerciseByName(exerciseName);
-    }
 
     /**
      * Set up a button with the exercise image and name
@@ -112,21 +102,22 @@ public class ExerciseViewGridManager {
      * @param exerciseDetailsLabel Label to display the details of the exercise
      * @param exerciseModifyButton Button to modify the exercise
      */
-    private static void setButtonAction(@NotNull Button button, Exercise selectedExercise, Label exerciseDetailsLabel, Button exerciseModifyButton) {
-        button.setOnAction(e -> showExerciseDetails(selectedExercise, exerciseDetailsLabel, exerciseModifyButton));
+    private static void setButtonAction(@NotNull Button button, Exercise selectedExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton) {
+        button.setOnAction(e -> showExerciseDetails(selectedExercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton));
     }
 
     /**
      * Show details of an exercise on the app
      * @param selectedExercise Exercise with the details to be shown
      */
-    public static void showExerciseDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel, @NotNull Button exerciseModifyButton) {
+    public static void showExerciseDetails(@NotNull Exercise selectedExercise, @NotNull Label exerciseDetailsLabel, @NotNull Button exerciseModifyButton, @NotNull Button exerciseDeleteButton) {
         if (selectedExercise.getExerciseTime() == 0) {
             setExerciseNoTimerDetails(selectedExercise, exerciseDetailsLabel);
         } else {
             setExerciseTimerDetails(selectedExercise, exerciseDetailsLabel);
         }
         exerciseModifyButton.setVisible(true);
+        exerciseDeleteButton.setVisible(true);
         listener.setLastExerciseSelected(selectedExercise);
     }
 
@@ -163,9 +154,9 @@ public class ExerciseViewGridManager {
      * Add an exercise to the grid in the exercise menu
      * @param newExercise Exercise being added
      */
-    protected static synchronized void addExerciseToGrid(ExerciseViewListener listener, @NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    protected static synchronized void addExerciseToGrid(@NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
-            Button newExerciseButton = createExerciseButton(newExercise.getName(),listener, exerciseDetailsLabel, exerciseModifyButton);
+            Button newExerciseButton = createExerciseButton(newExercise.getName(), exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
 
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
@@ -184,14 +175,14 @@ public class ExerciseViewGridManager {
      * @param exerciseDetailsLabel Label
      * @param exerciseModifyButton Button
      */
-    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseViewListener listener, Label exerciseDetailsLabel, Button exerciseModifyButton) {
+    protected static synchronized void updateExerciseGrid(@NotNull GridPane exerciseGrid, @NotNull ExerciseViewListener listener, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton) {
         exerciseCurrentColumnIndex = 0;
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         List<Exercise> allExercises = listener.getExercises();
 
         for (Exercise exercise : allExercises) {
-            addExerciseToGrid(listener, exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
+            addExerciseToGrid(exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
         }
     }
 
@@ -202,11 +193,11 @@ public class ExerciseViewGridManager {
      * @param exerciseModifyButton Button
      * @param exerciseGrid GridPane
      */
-    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseViewListener listener, Label exerciseDetailsLabel, Button exerciseModifyButton, GridPane exerciseGrid) {
+    public static void initializeExercisesFromDatabaseToGrid(@NotNull ExerciseViewListener listener, Label exerciseDetailsLabel, Button exerciseModifyButton, Button exerciseDeleteButton, GridPane exerciseGrid) {
         String[] exerciseNames = listener.getExerciseNames();
         for (String exercise : exerciseNames) {
             if (!Objects.equals(exercise, "FirstTest")) {
-                Button newExerciseButton = createExerciseButton(exercise, listener, exerciseDetailsLabel, exerciseModifyButton);
+                Button newExerciseButton = createExerciseButton(exercise,exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
                 GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
                 GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
                 exerciseGrid.getChildren().add(newExerciseButton);
