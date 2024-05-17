@@ -1,5 +1,6 @@
 package view.programView;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -15,6 +16,8 @@ import view.statisticsView.StatisticsViewController;
  * Class used to manage the program view
  */
 public class ProgramViewController {
+    @FXML
+    public Button programDeleteButton;
     //JavaFX ELEMENTS
     @FXML
     private HBox details;
@@ -130,6 +133,15 @@ public class ProgramViewController {
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
     }
 
+
+    /**
+     * Delete the selected program and reload display
+     */
+    public void deleteProgram() {
+        listener.deleteProgramInDatabase(lastProgramSelected.getTitle());
+        this.programResetDefaultMenu();
+    }
+
     /**
      * Remove exercise and program details from interface
      */
@@ -205,6 +217,7 @@ public class ProgramViewController {
         sessionViewController.sessionDetailsScrollPane.setVisible(true);
         sessionViewController.showSessionMenu();
     }
+
 
     public interface ProgramViewListener{
         void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);

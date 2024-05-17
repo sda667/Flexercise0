@@ -81,6 +81,8 @@
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
     -fx-transition: font-size 1s;
+    -fx-pref-width: 80px;
+    -fx-alignment: CENTER;
 }
 
 .modify-button:hover {

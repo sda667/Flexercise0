@@ -246,10 +246,7 @@ public class ExerciseViewController {
     public void deleteExercise() {
         Exercise lastExerciseSelected = listener.getLastExerciseSelected();
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
-        exerciseDetailsLabel.setText("");
-        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
-        exerciseModifyButton.setVisible(false);
-        exerciseDeleteButton.setVisible(false);
+        this.exerciseResetDefaultMenu();
 
     }
 
