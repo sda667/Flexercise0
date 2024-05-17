@@ -36,6 +36,8 @@ public class ExerciseViewController {
     @FXML
     public TextField repsTextField;
     @FXML
+    public Button exerciseDeleteButton;
+    @FXML
     private HBox details;
     @FXML
     protected TextField exerciseNameTextField;
@@ -229,7 +231,7 @@ public class ExerciseViewController {
      * Initializes the exercises from the database and display in the GridPane for each exercise.
      */
     private void initializeExercisesFromDatabaseToGrid() {
-        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseGrid);
+        ExerciseViewGridManager.initializeExercisesFromDatabaseToGrid(listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
     }
 
     /**
@@ -247,18 +249,31 @@ public class ExerciseViewController {
     }
 
     /**
+     * Delete the selected exercise and reload display
+     */
+    public void deleteExercise() {
+        Exercise lastExerciseSelected = listener.getLastExerciseSelected();
+        listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
+        exerciseDetailsLabel.setText("");
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
+        exerciseModifyButton.setVisible(false);
+        exerciseDeleteButton.setVisible(false);
+
+    }
+
+    /**
      * Resets the menu to its default appearance and settings
      */
     @FXML
     public void exerciseResetDefaultMenu() {
-        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton);
+        ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
         ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
         imagePath = "";
         exerciseModifyButton.setVisible(false);
+        exerciseDeleteButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
-        exerciseModifyButton.setVisible(false);
         imagePath = IMAGE_PATH;
     }
 
