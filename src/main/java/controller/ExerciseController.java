@@ -149,10 +149,18 @@ public class ExerciseController implements ExerciseViewListener {
         return Collections.emptyList();
     }
 
+    /**
+     * Getter for lastExerciseSelected
+     * @return Last exercise selected in the grid
+     */
     public Exercise getLastExerciseSelected() {
         return lastExerciseSelected;
     }
 
+    /**
+     * Setter for lastExerciseSelected
+     * @param lastExerciseSelected Last exercise selected in the grid
+     */
     public void setLastExerciseSelected(Exercise lastExerciseSelected) {
         this.lastExerciseSelected = lastExerciseSelected;
     }
