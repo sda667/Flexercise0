@@ -121,20 +121,16 @@ public class ProgramViewController {
             }
         }
     }
+
     /**
-     * Modify an already existing program by deleting it and creating a new one
-     * with prefilled fields from the previous one
+     * Modify an already existing program by prefilling the program creation fields with the information of
+     * the last selected program. The program will be modified when saving it again with the same name.
      */
     public void modifyProgram() {
         programNameTextField.setText(lastProgramSelected.getTitle());
         programDescriptionTextArea.setText(lastProgramSelected.getDescription());
         programPauseTextField.setText(String.valueOf(lastProgramSelected.getPause()));
         programDifficultyComboBox.setValue(String.valueOf(lastProgramSelected.getDifficulty()));
-        listener.deleteProgramInDatabase(lastProgramSelected.getTitle());
-        programStartButton.setVisible(false);
-        programModifyButton.setVisible(false);
-        resetDetailsLabels();
-        programViewGridManager.updateProgramGrid();
     }
 
     /**

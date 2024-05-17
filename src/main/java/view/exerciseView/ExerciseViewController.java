@@ -267,7 +267,7 @@ public class ExerciseViewController {
     @FXML
     public void exerciseResetDefaultMenu() {
         ExerciseViewGridManager.updateExerciseGrid(exerciseGrid, listener, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
-        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField );
+        ExerciseViewRecord exerciseTextFields = new ExerciseViewRecord(exerciseNameTextField, exerciseWorkedMusclesTextField, exerciseDescriptionTextArea, setsTextField, repsTextField, timeTextField);
         ExerciseViewFieldsUtils.resetExerciseFields(exerciseTextFields, muscles, exerciseDifficultyComboBox, exerciseMusclesSelectedLabel, timerCheckbox);
         imagePath = "";
         exerciseModifyButton.setVisible(false);

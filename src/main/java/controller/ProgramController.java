@@ -39,7 +39,11 @@ public class ProgramController implements ProgramViewListener {
         program.setExerciseListNames(programExerciseList);
         try {
             ProgramDatabase programDB = new ProgramDatabase();
-            programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), difficulty, pause);
+            if (programDB.getProgramByName(program.getTitle()) != null){
+                programDB.updateProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), program.getDifficulty(), program.getPause());
+            } else{
+                programDB.addNewProgram(program.getTitle(), program.getExerciseListNames(), program.getDescription(), program.getDifficulty(), program.getPause());
+            }
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the program to the database.", false);
         }
