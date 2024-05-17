@@ -1,6 +1,12 @@
 package view.musicView;
 
+import javafx.event.ActionEvent;
 import javafx.scene.Parent;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
@@ -8,7 +14,12 @@ import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 public class MusicViewController {
-    public VBox musicMenu;
+    public HBox musicMenu;
+    public TextField musicTextField;
+    public TextArea musicDescriptionTextArea;
+    public TextField programPauseTextField;
+    public ComboBox musicListComboBox;
+    public ComboBox playlistListComboBox;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
@@ -40,6 +51,12 @@ public class MusicViewController {
         statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
         sessionViewController.sessionDetailsScrollPane.setVisible(false);
         musicMenu.setVisible(true);
+    }
+
+    public void savePlaylist(ActionEvent actionEvent) {
+    }
+
+    public void updateSelectedSong(MouseEvent mouseEvent) {
     }
 
     public interface MusicViewListener {
