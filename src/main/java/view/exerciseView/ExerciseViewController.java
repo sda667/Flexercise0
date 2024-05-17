@@ -253,6 +253,7 @@ public class ExerciseViewController {
 
     /**
      * Checks if all fields for new exercise creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
      * @return true if all fields are filled
      */
     public boolean isAnyExerciseFieldEmpty() {
@@ -314,6 +315,10 @@ public class ExerciseViewController {
         this.exerciseResetDefaultMenu();
     }
 
+    /**
+     * Opens a new file browser window to select an image.
+     * This image is used for the exercise icon. If no image is selected then a default one is used.
+     */
     public void loadImagePath() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose exercise image");
@@ -329,6 +334,10 @@ public class ExerciseViewController {
         imagePathLabel.setText(imagePath);
     }
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.ExerciseController}
+     */
     public interface ExerciseViewListener {
         void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath);
         void addFirstExercise();

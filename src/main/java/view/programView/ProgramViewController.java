@@ -179,6 +179,7 @@ public class ProgramViewController {
 
 
     }
+
     /**
      * initialize the add ExerciseListComboBox from the database
      */
@@ -190,6 +191,7 @@ public class ProgramViewController {
 
     /**
      * Checks if all fields for new program creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
      * @return true if all fields are filled
      */
     public boolean isAnyProgramFieldEmpty() {
@@ -251,6 +253,10 @@ public class ProgramViewController {
     }
 
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.ProgramController}
+     */
     public interface ProgramViewListener{
         void saveProgram(String programName, String description, int difficulty, int pause, String[] programExerciseList);
         String[] getAllProgramNames();
