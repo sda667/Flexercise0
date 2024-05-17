@@ -72,8 +72,16 @@ public class ExerciseViewGridManager {
     @NotNull
     private static Button setupButton(String exerciseName, byte[] imageData) {
         Label titre = new Label(exerciseName);
+        titre.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold");
         Button newExerciseButton = new Button();
         newExerciseButton.setPrefSize(100, 100);
+        newExerciseButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        newExerciseButton.setOnMouseEntered(e -> {
+            newExerciseButton.setStyle("-fx-background-color: #504099");
+        });
+        newExerciseButton.setOnMouseExited(e -> {
+            newExerciseButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        });
         ImageView imageView = createImageView(imageData);
         VBox vbox = new VBox(10);
         vbox.getChildren().addAll(imageView, titre);

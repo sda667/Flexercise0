@@ -8,11 +8,11 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController">
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController" styleClass="background-color">
     <left>
         <StackPane>
-            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false">
-                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER"/>
+            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false" styleClass="session-left-pane">
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER" styleClass="session-left-pane"/>
             </ScrollPane>
         </StackPane>
     </left>
@@ -32,7 +32,7 @@
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameDescription" alignment="CENTER" />
                 <Label  styleClass="session-display-label" fx:id="sets" alignment="CENTER"/>
-                <Label  styleClass="session-display-label" fx:id="reps" alignment="CENTER"/>
+                <Label  styleClass="session-display-label" fx:id="repetitions" alignment="CENTER"/>
                 <Label  styleClass="session-display-timer" fx:id="timerPause" alignment="CENTER" visible="false"/>
             </VBox>
             <Button styleClass="session-button" fx:id="exerciseFinishedButton" text="Exercise Finished ? If so, take a pause" visible="false" onAction="#finishExercise" >

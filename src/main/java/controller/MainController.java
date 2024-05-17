@@ -6,7 +6,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 import view.MainDisplayController;
@@ -61,6 +60,7 @@ public class MainController extends Application implements MainDisplayController
         StackPane leftPane = new StackPane();
         leftPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot);
         root.setLeft(leftPane);
+
         // GETTING THE CONTROLLERS
         MainDisplayController mainDisplayController = mainFxmlLoader.getController();
         ExerciseViewController exerciseViewController = exerciseFxmlLoader.getController();
@@ -151,7 +151,7 @@ public class MainController extends Application implements MainDisplayController
      */
     private void setScene(@NotNull Stage stage, BorderPane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_2.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();

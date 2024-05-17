@@ -5,7 +5,7 @@
 
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController">
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController" styleClass="background-color">
     <center>
         <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false" >
             <padding>

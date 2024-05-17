@@ -5,9 +5,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" style="-fx-background-color: #eaedf4;">
+<HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" styleClass="background-color">
         <VBox fx:id="sideBox" prefWidth="200" spacing="10" styleClass="side-pane">
-            <Label styleClass="side-pane-label" text="Exercise Name" />
+            <Label styleClass="side-pane-label" text="Name" />
             <TextField  styleClass="text-field" fx:id="exerciseNameTextField" promptText="Exercise name" />
 
             <Label styleClass="side-pane-label" text="Worked Muscles" />
@@ -15,7 +15,7 @@
             <Label styleClass="side-pane-label" fx:id="exerciseMusclesSelectedLabel"/>
 
             <Label styleClass="side-pane-label" text="Description" />
-            <TextArea styleClass="text-area" fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" />
+            <TextArea styleClass="text-field" fx:id="exerciseDescriptionTextArea"  prefHeight="100" promptText="Description" />
 
             <HBox spacing="5">
                 <Label styleClass="side-pane-label" text="Timer" />
@@ -25,7 +25,7 @@
             <TextField styleClass="text-field" fx:id="timeTextField" disable="true" promptText="Time" />
             <Label styleClass="side-pane-label" text="Sets" />
             <TextField styleClass="text-field" fx:id="setsTextField" promptText="Sets" />
-            <Label styleClass="side-pane-label" text="Reps" />
+            <Label styleClass="side-pane-label" text="Repetitions" />
             <TextField styleClass="text-field" fx:id="repsTextField" promptText="Reps" />
             <Label styleClass="side-pane-label" text="Difficulty" />
             <ComboBox styleClass="combo-box" fx:id="exerciseDifficultyComboBox">
@@ -48,9 +48,9 @@
 
         <VBox alignment="TOP_CENTER" >
             <padding>
-                <Insets left="200"/>
+                <Insets left="600"/>
             </padding>
-            <Label style="-fx-font-size: 50px" text="Exercises" />
+            <Label style="-fx-font-size: 50px" text="Exercises" styleClass="label-color" />
             <GridPane fx:id="exerciseGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
             <Region VBox.vgrow="ALWAYS" />
             <HBox styleClass="details-view" fx:id="details" >
