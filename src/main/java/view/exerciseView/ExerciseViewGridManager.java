@@ -33,7 +33,6 @@ public class ExerciseViewGridManager {
      */
     public static void  setListener(ExerciseViewListener listener) { ExerciseViewGridManager.listener = listener; }
 
-
     /**
      * Create a button for an exercise
      * @param exerciseName Name of the exercise
@@ -47,11 +46,8 @@ public class ExerciseViewGridManager {
         Button newExerciseButton = setupButton(selectedExercise.getName(), selectedExercise.getImage());
         setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
         newExerciseButton.getStyleClass().add("colored-button");
-
         return newExerciseButton;
-
     }
-
 
     /**
      * Set up a button with the exercise image and name

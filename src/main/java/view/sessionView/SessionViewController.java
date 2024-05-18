@@ -35,9 +35,6 @@ public class SessionViewController {
     @FXML
     public Button exerciseFinishedButton;
     @FXML
-    public Slider volumeSlider;
-
-    @FXML
     protected Label timerLabel;
     @FXML
     public Label currentExerciseNameDescription;
@@ -66,8 +63,6 @@ public class SessionViewController {
     @FXML
     public Button sessionEndButton;
     @FXML
-    public Button playPauseButton;
-    @FXML
     private VBox musicControlsContainer;
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
@@ -81,8 +76,6 @@ public class SessionViewController {
     int currentExerciseIndex = 0;
     boolean programCompletionHandled = false;
     SessionMusicView musicControlsController;
-    @FXML
-    Label volume;
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController

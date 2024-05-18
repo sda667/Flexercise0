@@ -1,13 +1,11 @@
 package view.musicView;
 
-import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import model.Exercise;
 import model.Music;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController.MusicViewListener;
@@ -20,14 +18,6 @@ import java.util.Objects;
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
-    @FXML
-    public Button musicModifyButton;
-    @FXML
-    protected Label musicMusclesSelectedLabel;
-    @FXML
-    public Label musicDetailsLabel;
-    @FXML
-    protected GridPane musicGrid;
     private MusicViewGridManager(){
         //Non public constructor
     }
@@ -43,9 +33,8 @@ public class MusicViewGridManager {
      */
     public static void  setListener(MusicViewListener listener) { MusicViewGridManager.listener = listener; }
 
-
     /**
-     * Create a button for an music
+     * Create a button for a music
      * @param musicName Name of the music
      * @param musicDetailsLabel Label
      * @param musicModifyButton Button
@@ -57,11 +46,8 @@ public class MusicViewGridManager {
         Button newMusicButton = setupButton(selectedMusic.getName(), selectedMusic.getImage());
         setButtonAction(newMusicButton, selectedMusic, musicDetailsLabel, musicModifyButton, musicDeleteButton);
         newMusicButton.getStyleClass().add("colored-button");
-
         return newMusicButton;
-
     }
-
 
     /**
      * Set up a button with the music image and name
@@ -117,7 +103,7 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Show details of an music on the app
+     * Show details of a music on the app
      * @param selectedMusic Music with the details to be shown
      */
     public static void showMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel, @NotNull Button musicModifyButton, @NotNull Button musicDeleteButton) {
@@ -139,7 +125,7 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Add an music to the grid in the music menu
+     * Add a music to the grid in the music menu
      * @param newMusic Music being added
      */
     protected static synchronized void addMusicToGrid(@NotNull Music newMusic, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton, GridPane musicGrid) {
@@ -168,8 +154,6 @@ public class MusicViewGridManager {
         musicCurrentRowIndex = 0;
         musicGrid.getChildren().clear();
         List<Music> allMusics = listener.getMusics();
-
-
         for (Music music : allMusics) {
             addMusicToGrid(music, musicDetailsLabel, musicModifyButton, musicDeleteButton, musicGrid);
         }
@@ -206,4 +190,3 @@ public class MusicViewGridManager {
         }
     }
 }
-
