@@ -4,14 +4,13 @@ import controller.DatabaseException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.Exercise;
 import model.Music;
 import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
@@ -20,6 +19,7 @@ import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 import java.io.File;
+import java.util.List;
 
 public class MusicViewController {
     public HBox musicMenu;
@@ -31,6 +31,11 @@ public class MusicViewController {
     public TextField musicNameTextField;
     public TextField artistNameTextField;
     public Label musicPathLabel;
+    public Label musicDetailsLabel;
+    public Button musicModifyButton;
+    public Button musicDeleteButton;
+    public GridPane musicGrid;
+    public HBox details;
     private String imagePath;
     private String musicPath;
     private String IMAGE_PATH = "src/main/resources/images/default.png";
@@ -141,11 +146,25 @@ public class MusicViewController {
         imagePathLabel.setText(imagePath);
     }
 
+    /**
+     * Modify an already existing music by prefilling the exercise creation fields with the information of
+     * the last selected music. The music will be modified when saving it again with the same name.
+     */
+    public void modifyMusic() {
+        Music lastMusicSelected = listener.getLastMusicSelected();
+        musicNameTextField.setText(lastMusicSelected.getName());
+        artistNameTextField.setText(lastMusicSelected.getArtist());
+    }
+
+
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String image, String music ) throws DatabaseException;
-        void deleteMusicInDatabase(String exerciseName);
+        void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
+        Music getMusicByName(String musicName);
         //void uploadMusic() {//TODO
-
+        void setLastMusicSelected(Music lastMusicSelected);
+        List<Music> getMusics();
+        String[] getMusicNames();
         }
 }

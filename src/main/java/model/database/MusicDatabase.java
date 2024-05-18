@@ -1,12 +1,19 @@
 package model.database;
 
 import controller.DatabaseException;
+import model.Exercise;
+import model.ExerciseDetails;
+import model.Music;
+//import model.MusicDetails;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class represents a database for storing music information.
@@ -61,5 +68,76 @@ public class MusicDatabase {
         } catch (SQLException e) {
             throw new DatabaseException("Error deleting music: " + e.getMessage(), e);
         }
+    }
+
+    /**
+     * Retrieves an music from the database based on its name.
+     * @param musicName The name of the music to retrieve.
+     * @return The Music object representing the music with the specified name.
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public Music getMusicByName(String musicName) throws DatabaseException {
+        String sqlQuery = "SELECT * FROM Music WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
+            preparedStatement.setString(1, musicName);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    String name = resultSet.getString("name");
+                    String artist = resultSet.getString("artist");
+                    //MusicDetails musicDetails = new MusicDetails(hasTimer,time,sets,reps); //TODO
+                    byte[] image = resultSet.getBytes("image");
+                    byte[] music = resultSet.getBytes("music");
+
+                    return new Music(name, artist,image, music);
+                }
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error getting music by name: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Get a list of the musics in the database
+     * @return An array list of musics
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public List<Music> getMusics() throws DatabaseException {
+        List<Music> musics = new ArrayList<>();
+        String sqlQuery = "SELECT name, artist, image, music FROM Music";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                String musicName = resultSet.getString("name");
+                String artistName = resultSet.getString("artist");
+                byte[] image = resultSet.getBytes("image");
+                byte[] musicFile = resultSet.getBytes("music");
+
+                Music music = new Music(musicName, artistName, image, musicFile);
+                musics.add(music);
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException(e);
+        }
+        return musics;
+    }
+
+    /**
+     * Get all the musics present in the table
+     * @return An array of strings representing every music
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public String[] getMusicNames() throws DatabaseException {
+        String sqlQuery = "SELECT name FROM Music";
+        List<String> musicList = new ArrayList<>();
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                musicList.add(resultSet.getString("name"));
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException(e);
+        }
+        return musicList.toArray(new String[0]);
     }
 }
