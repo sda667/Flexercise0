@@ -180,6 +180,12 @@
     -fx-font-family: "Roboto Light";
 }
 
+.session-display-pretimer {
+    -fx-font-size: 90px;
+    -fx-text-fill: green;
+    -fx-font-family: "Roboto Light";
+}
+
 #volumeSlider {
     -fx-control-inner-background: #a8b6d1;
     -fx-accent: #a8b6d1;

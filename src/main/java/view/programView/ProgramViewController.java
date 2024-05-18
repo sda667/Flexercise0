@@ -246,14 +246,14 @@ public class ProgramViewController {
     public void generateSession() {
         sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
-        exerciseListInfo.append("Program details\n\n\n");
+        exerciseListInfo.append("PROGRAM DETAILS\n\n"+"Pause time: " + lastProgramSelected.getPause() +" sec\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
             if (exercise.getExerciseTime() == 0) {
                 exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseSets(), exercise.getExerciseReps() ));
             } else if (exercise.getExerciseReps() == 0 && exercise.getExerciseSets()== 0) {
-                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nTime: %d%n%n",
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nExercise time: %d sec%n%n",
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }

@@ -4,24 +4,26 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import org.jetbrains.annotations.NotNull;
 import view.exerciseView.ExerciseViewController;
 import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 
 public class StatisticsViewController {
-
     public VBox statisticsMenu;
     public ScrollPane statisticsDetailsScrollPane;
     public Label statisticsDetailsLabel;
     public ScrollPane averageDetailsScrollPane;
     public Label averageDetailsLabel;
+    private record parseAndAccumulate(int totalReps, int totalSets, int totalTime, int exerciseCount) {
+    }
     protected ProgramViewController programViewController;
     protected ExerciseViewController exerciseViewController;
     protected SessionViewController sessionViewController;
     protected MusicViewController musicViewController;
-
     protected Parent statisticsRoot;
+
     protected StatisticsViewListener listener;
 
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
@@ -33,7 +35,6 @@ public class StatisticsViewController {
     public void setListener(StatisticsViewListener listener) { this.listener = listener; }
 
     public StatisticsViewController() {
-        //Public default constructor
     }
 
     /**
@@ -65,23 +66,49 @@ public class StatisticsViewController {
             int reps = listener.getTotalRepetitions(exerciseName);
             int sets = listener.getTotalSets(exerciseName);
             int timer = listener.getTotalTime(exerciseName);
-            statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
-                        reps,sets, timer));
+            statisticsListInfo.append(String.format("Exercise Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time " +
+                    "(seconds) : %d%n%n", exerciseName, reps,sets, timer));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
         generateAverageDetails();
     }
 
+    /**
+     * Generates and displays average details for exercises based on the statistics provided.
+     * The method calculates the average repetitions, sets, and time per exercise and displays
+     * them in the `averageDetailsLabel`.
+     */
     public void generateAverageDetails() {
+        String statisticsInfo = statisticsDetailsLabel.getText();
+        String[] lines = statisticsInfo.split("\n");
+        parseAndAccumulate result = getParseAndAccumulate(lines);
+        try{
+            if (result.exerciseCount() == 0){
+                return;
+            }
+        double averageReps = (double) result.totalReps() / result.exerciseCount();
+        double averageSets = (double) result.totalSets() / result.exerciseCount();
+        double averageTime = (double) result.totalTime() / result.exerciseCount();
+
+        String averageDetails = String.format(" Average Reps: %.2f%n Average Sets: %.2f%n Average Time: %.2f", averageReps, averageSets, averageTime);
+        averageDetailsLabel.setText("AVERAGE STATISTICS :"+"\n" + averageDetails);
+        } catch(ArithmeticException e){
+            System.out.println("Division by zero is not allowed.");
+        }
+    }
+
+    /**
+     * Parses the statistics details from the given lines and accumulates the total
+     * repetitions, sets, and time.
+     * @param lines The array of strings containing the statistics details.
+     */
+    @NotNull
+    private parseAndAccumulate getParseAndAccumulate(String[] lines) {
         int totalReps = 0;
         int totalSets = 0;
         int totalTime = 0;
         int exerciseCount = 0;
-
-        String statisticsInfo = statisticsDetailsLabel.getText();
-        String[] lines = statisticsInfo.split("\n");
-
         for (String line : lines) {
             if (line.startsWith("Total Reps:")) {
                 int reps = Integer.parseInt(line.split(":")[1].trim());
@@ -96,19 +123,8 @@ public class StatisticsViewController {
                 exerciseCount++;
             }
         }
-        try{
-            if (exerciseCount == 0){
-                return;
-            }
-        double averageReps = (double) totalReps / exerciseCount;
-        double averageSets = (double) totalSets / exerciseCount;
-        double averageTime = (double) totalTime / exerciseCount;
-
-        String averageDetails = String.format("Average Reps: %.2f%nAverage Sets: %.2f%nAverage Time: %.2f", averageReps, averageSets, averageTime);
-        averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);}
-        catch(ArithmeticException e){
-            System.out.println("Division by zero is not allowed.");
-        }
+        parseAndAccumulate result = new parseAndAccumulate(totalReps, totalSets, totalTime, exerciseCount);
+        return result;
     }
 
     public interface StatisticsViewListener {
@@ -117,6 +133,4 @@ public class StatisticsViewController {
         int getTotalSets(String exerciseName);
         int getTotalTime(String exerciseName);
     }
-
-
 }

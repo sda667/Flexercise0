@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.*?>
-<?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -31,7 +28,7 @@
                 </font>
             </Button>
             <VBox styleClass="session-display" fx:id="principalDisplay" alignment="CENTER">
-                <Label  styleClass="session-display-timer" fx:id="pretimer" alignment="CENTER" visible="false"/>
+                <Label  styleClass="session-display-pretimer" fx:id="pretimer" alignment="CENTER" visible="false"/>
                 <Label  styleClass="session-display-timer" fx:id="timerLabel" alignment="CENTER" visible="false"/>
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameDescription" alignment="CENTER" />
