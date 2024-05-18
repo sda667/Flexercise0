@@ -55,12 +55,35 @@ public class MusicController implements MusicViewListener {
     }
 
     /**
+     * Retrieves an exercise from the database based on its name.
+     * @param musicName The name of the music to retrieve.
+     * @return The Music object representing the exercise with the specified name.
+     */
+    public Music getMusicByName(String musicName){
+        try {
+            return musicDatabase.getMusicByName(musicName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+            return null;
+        }
+    }
+
+    /**
+     * Setter for lastMusicSelected
+     * @param lastMusicSelected Last music selected in the grid
+     */
+    public void setLastMusicSelected(Music lastMusicSelected) {
+        this.lastMusicSelected = lastMusicSelected;
+    }
+
+    /**
      * Getter for lastMusicSelected
      * @return Last music selected in the grid
      */
     public Music getLastMusicSelected() {
         return lastMusicSelected;
     }
+
 
     //public void uploadMusic(){
     //}

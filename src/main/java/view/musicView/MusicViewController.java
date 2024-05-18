@@ -12,6 +12,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.Exercise;
 import model.Music;
 import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
@@ -141,11 +142,14 @@ public class MusicViewController {
         imagePathLabel.setText(imagePath);
     }
 
+
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String image, String music ) throws DatabaseException;
-        void deleteMusicInDatabase(String exerciseName);
+        void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
+        Music getMusicByName(String musicName);
         //void uploadMusic() {//TODO
+        void setLastMusicSelected(Music lastMusicSelected);
 
         }
 }
