@@ -21,6 +21,7 @@ import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 
 import java.io.File;
+import java.util.List;
 
 public class MusicViewController {
     public HBox musicMenu;
@@ -150,6 +151,7 @@ public class MusicViewController {
         Music getMusicByName(String musicName);
         //void uploadMusic() {//TODO
         void setLastMusicSelected(Music lastMusicSelected);
-
+        List<Music> getMusics();
+        String[] getMusicNames();
         }
 }

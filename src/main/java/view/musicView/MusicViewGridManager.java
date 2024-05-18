@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import model.Exercise;
 import model.Music;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController.MusicViewListener;
@@ -120,13 +121,79 @@ public class MusicViewGridManager {
      * @param selectedMusic Music with the details to be shown
      */
     public static void showMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel, @NotNull Button musicModifyButton, @NotNull Button musicDeleteButton) {
-        //setMusicNoTimerDetails(selectedMusic, musicDetailsLabel);
+        setMusicDetails(selectedMusic, musicDetailsLabel);
 
         musicModifyButton.setVisible(true);
         musicDeleteButton.setVisible(true);
         listener.setLastMusicSelected(selectedMusic);
     }
 
+    /**
+     * Set the details of an music with a timer
+     * @param selectedMusic Music with the details to be shown
+     * @param musicDetailsLabel Label to display the details of the music
+     */
+    private static void setMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel) {
+        musicDetailsLabel.setText("Name : " + selectedMusic.getName() + "\n" +
+                "Description : " + selectedMusic.getArtist() + "\n" );
+    }
+
+    /**
+     * Add an music to the grid in the music menu
+     * @param newMusic Music being added
+     */
+    protected static synchronized void addMusicToGrid(@NotNull Music newMusic, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton, GridPane musicGrid) {
+        if (!Objects.equals(newMusic.getName(), "FirstTest")) {
+            Button newMusicButton = createMusicButton(newMusic.getName(), musicDetailsLabel, musicModifyButton, musicDeleteButton);
+
+            // Add the new button to the GridPane at the current column and row indices
+            GridPane.setColumnIndex(newMusicButton, musicCurrentColumnIndex);
+            GridPane.setRowIndex(newMusicButton, musicCurrentRowIndex);
+            musicGrid.getChildren().add(newMusicButton);
+
+            // Update the column and row indices for the next button
+            updateGridIndex();
+        }
+    }
+
+    /**
+     * Update the music grid with the musics from the database
+     * @param musicGrid GridPane
+     * @param listener MusicViewListener
+     * @param musicDetailsLabel Label
+     * @param musicModifyButton Button
+     */
+    protected static synchronized void updateMusicGrid(@NotNull GridPane musicGrid, @NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
+        musicCurrentColumnIndex = 0;
+        musicCurrentRowIndex = 0;
+        musicGrid.getChildren().clear();
+        List<Music> allMusics = listener.getMusics();
+
+
+        for (Music music : allMusics) {
+            addMusicToGrid(music, musicDetailsLabel, musicModifyButton, musicDeleteButton, musicGrid);
+        }
+    }
+
+    /**
+     * Initialize the musics from the database to the grid
+     * @param listener MusicViewListener
+     * @param musicDetailsLabel Label
+     * @param musicModifyButton Button
+     * @param musicGrid GridPane
+     */
+    public static void initializeMusicsFromDatabaseToGrid(@NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, Button musicDeleteButton, GridPane musicGrid) {
+        String[] musicNames = listener.getMusicNames();
+        for (String music : musicNames) {
+            if (!Objects.equals(music, "FirstTest")) {
+                Button newMusicButton = createMusicButton(music,musicDetailsLabel, musicModifyButton, musicDeleteButton);
+                GridPane.setColumnIndex(newMusicButton, musicCurrentColumnIndex);
+                GridPane.setRowIndex(newMusicButton, musicCurrentRowIndex);
+                musicGrid.getChildren().add(newMusicButton);
+                updateGridIndex();
+            }
+        }
+    }
 
     /**
      * Update the current column and row indices for the grid
