@@ -1,6 +1,7 @@
 package controller;
 
 
+import model.Exercise;
 import model.Music;
 import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
@@ -14,6 +15,7 @@ import java.nio.file.Path;
 
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
+    private Music lastMusicSelected;
 
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath) throws DatabaseException {
         // Read image and music bytes
@@ -38,11 +40,30 @@ public class MusicController implements MusicViewListener {
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
         }
+    }
 
+    /**
+     * Delete the music from the database
+     * @param musicName The name of the exercise to delete
+     */
+    public void deleteMusicInDatabase(String musicName) {
+        try {
+            musicDatabase.deleteMusic(musicName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the music from the database.", false);
+        }
+    }
+
+    /**
+     * Getter for lastMusicSelected
+     * @return Last music selected in the grid
+     */
+    public Music getLastMusicSelected() {
+        return lastMusicSelected;
+    }
 
     //public void uploadMusic(){
     //}
-    //public void deleteMusicInDatabase(){
-    //}
-    }
+
+
 }

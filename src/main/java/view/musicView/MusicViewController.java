@@ -12,6 +12,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.Music;
 import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
@@ -100,6 +101,15 @@ public class MusicViewController {
     }
 
     /**
+     * Delete the selected music and reload display
+     */
+    public void deleteMusic() {
+        Music lastMusicSelected = listener.getLastMusicSelected();
+        listener.deleteMusicInDatabase(lastMusicSelected.getName());
+        //this.exerciseResetDefaultMenu(); //TODO
+    }
+
+    /**
      * Checks if all fields for new music creation are filled
      * If not all fields are filled then a colored border is displayed to show which ones are necessary
      * @return true if all fields are filled
@@ -133,9 +143,9 @@ public class MusicViewController {
 
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String image, String music ) throws DatabaseException;
-
+        void deleteMusicInDatabase(String exerciseName);
+        Music getLastMusicSelected();
         //void uploadMusic() {//TODO
 
-        // void deleteMusicInDatabase() { //TODO
         }
 }

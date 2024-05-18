@@ -258,7 +258,6 @@ public class ExerciseViewController {
         Exercise lastExerciseSelected = listener.getLastExerciseSelected();
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         this.exerciseResetDefaultMenu();
-
     }
 
     /**
