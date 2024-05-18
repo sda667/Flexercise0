@@ -4,31 +4,31 @@
 <?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
-<HBox fx:id="exerciseMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController" styleClass="background-color">
+
+<HBox fx:id="exerciseMenu" styleClass="background-color" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.exerciseView.ExerciseViewController">
         <VBox prefWidth="200" spacing="10" styleClass="side-pane">
             <Label styleClass="side-pane-label" text="Name" />
-            <TextField  styleClass="text-field" fx:id="exerciseNameTextField" promptText="Exercise name" />
+            <TextField fx:id="exerciseNameTextField" promptText="Exercise name" styleClass="text-field" />
 
             <Label styleClass="side-pane-label" text="Worked Muscles" />
-            <TextField styleClass="text-field" fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" />
-            <Label styleClass="side-pane-label" fx:id="exerciseMusclesSelectedLabel"/>
+            <TextField fx:id="exerciseWorkedMusclesTextField" promptText="Worked muscles" styleClass="text-field" />
+            <Label fx:id="exerciseMusclesSelectedLabel" styleClass="side-pane-label" />
 
             <Label styleClass="side-pane-label" text="Description" />
-            <TextArea styleClass="text-field" fx:id="exerciseDescriptionTextArea"  prefHeight="100" promptText="Description" />
+            <TextArea fx:id="exerciseDescriptionTextArea" prefHeight="100" promptText="Description" styleClass="text-field" />
 
             <HBox spacing="5">
                 <Label styleClass="side-pane-label" text="Timer" />
                 <CheckBox fx:id="timerCheckbox" mnemonicParsing="false" />
             </HBox>
 
-            <TextField styleClass="text-field" fx:id="timeTextField" disable="true" promptText="Time" />
+            <TextField fx:id="timeTextField" disable="true" promptText="Time" styleClass="text-field" />
             <Label styleClass="side-pane-label" text="Sets" />
-            <TextField styleClass="text-field" fx:id="setsTextField" promptText="Sets" />
+            <TextField fx:id="setsTextField" promptText="Sets" styleClass="text-field" />
             <Label styleClass="side-pane-label" text="Repetitions" />
-            <TextField styleClass="text-field" fx:id="repsTextField" promptText="Repetitions" />
+            <TextField fx:id="repsTextField" promptText="Repetitions" styleClass="text-field" />
             <Label styleClass="side-pane-label" text="Difficulty" />
-            <ComboBox styleClass="combo-box" fx:id="exerciseDifficultyComboBox">
+            <ComboBox fx:id="exerciseDifficultyComboBox" styleClass="combo-box">
                 <items>
                     <FXCollections fx:factory="observableArrayList">
                         <String fx:value="Easy" />
@@ -38,27 +38,24 @@
                 </items>
             </ComboBox>
 
-            <Button text="Upload image" styleClass="save-button" onAction="#loadImagePath"/>
-            <Label styleClass="side-pane-label" fx:id="imagePathLabel" />
+            <Button onAction="#loadImagePath" styleClass="save-button" text="Upload image" />
+            <Label fx:id="imagePathLabel" styleClass="side-pane-label" />
 
             <HBox alignment="CENTER" spacing="10">
-                <Button styleClass="save-button" text="Save" onAction="#saveExercise"/>
+                <Button onAction="#saveExercise" styleClass="save-button" text="Save" />
             </HBox>
         </VBox>
 
-        <VBox alignment="TOP_CENTER" >
-            <padding>
-                <Insets left="600"/>
-            </padding>
-            <Label style="-fx-font-size: 50px" text="Exercises" styleClass="label-color" />
+        <VBox alignment="TOP_CENTER">
+            <Label style="-fx-font-size: 50px" styleClass="label-color" text="Exercises" />
             <GridPane fx:id="exerciseGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
-            <Region VBox.vgrow="ALWAYS" />
-            <HBox styleClass="details-view" fx:id="details" >
-                <Label styleClass="details-view-label" fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" />
+            <Region prefWidth="1044.0" VBox.vgrow="ALWAYS" />
+            <HBox fx:id="details" styleClass="details-view">
+                <Label fx:id="exerciseDetailsLabel" alignment="BOTTOM_CENTER" styleClass="details-view-label" />
                 <Region HBox.hgrow="ALWAYS" />
                 <VBox>
-                    <Button styleClass="modify-button" fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" text="Modify" visible="false" />
-                    <Button styleClass="modify-button" fx:id="exerciseDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteExercise" text="Delete" visible="false" />
+                    <Button fx:id="exerciseModifyButton" alignment="CENTER_RIGHT" onAction="#modifyExercise" styleClass="modify-button" text="Modify" visible="false" />
+                    <Button fx:id="exerciseDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteExercise" styleClass="modify-button" text="Delete" visible="false" />
                 </VBox>
             </HBox>
         </VBox>

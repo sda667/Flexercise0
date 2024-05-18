@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.collections.FXCollections?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import java.lang.*?>
@@ -50,9 +49,6 @@
         </VBox>
 
         <VBox alignment="TOP_CENTER">
-            <padding>
-                <Insets left="600"/>
-            </padding>
             <Label style="-fx-font-size: 50px" text="Programs" styleClass="label-color" />
             <GridPane fx:id="programGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
             <Region VBox.vgrow="ALWAYS" />

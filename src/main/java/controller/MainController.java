@@ -4,7 +4,9 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
@@ -55,15 +57,19 @@ public class MainController extends Application implements MainDisplayController
         FXMLLoader statisticsFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_STATISTICS));
         FXMLLoader musicFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MUSIC));
         // LOAD THE ROOTS FROM THE FXML FILES
-        BorderPane root = mainFxmlLoader.load();
+        AnchorPane root = mainFxmlLoader.load();
         Parent exerciseRoot = exerciseFxmlLoader.load();
         Parent programRoot = programFxmlLoader.load();
         Parent sessionRoot = sessionFxmlloader.load();
         Parent statisticsRoot = statisticsFxmlloader.load();
         Parent musicRoot = musicFxmlloader.load();
-        StackPane leftPane = new StackPane();
-        leftPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot);
-        root.setLeft(leftPane);
+        StackPane mainPane = new StackPane();
+        mainPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot);
+        AnchorPane.setLeftAnchor(mainPane, 10.0);
+        AnchorPane.setTopAnchor(mainPane, 10.0);
+        AnchorPane.setRightAnchor(mainPane, 210.0);
+        AnchorPane.setBottomAnchor(mainPane, 10.0);
+        root.getChildren().add(mainPane);
         // GETTING THE CONTROLLERS
         MainDisplayController mainDisplayController = mainFxmlLoader.getController();
         ExerciseViewController exerciseViewController = exerciseFxmlLoader.getController();
@@ -244,7 +250,7 @@ public class MainController extends Application implements MainDisplayController
      * @param root BorderPane root
      * @param exerciseViewController ExerciseViewController
      */
-    private void setScene(@NotNull Stage stage, BorderPane root, @NotNull ExerciseViewController exerciseViewController) {
+    private void setScene(@NotNull Stage stage, Pane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_2.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);

@@ -3,7 +3,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
 <HBox fx:id="musicMenu" prefWidth="200" spacing="10"  fx:controller="view.musicView.MusicViewController" xmlns:fx="http://javafx.com/fxml/1" styleClass="background-color">
@@ -36,9 +35,6 @@
 
     </VBox>
     <VBox alignment="TOP_CENTER">
-    <padding>
-        <Insets left="600"/>
-    </padding>
     <Label style="-fx-font-size: 50px" text="Music" styleClass="label-color" />
         <GridPane fx:id="musicGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
         <Region VBox.vgrow="ALWAYS" />

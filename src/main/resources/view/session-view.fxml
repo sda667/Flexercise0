@@ -2,7 +2,6 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController" styleClass="background-color">
@@ -15,13 +14,7 @@
     </left>
     <center>
         <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
-            <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
-            </padding>
             <Label style="-fx-font-size: 50px" text="Session" styleClass="label-color" />
-            <padding>
-                <Insets top="10" right="10" bottom="30" left="10"/>
-            </padding>
             <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#startSession"> <!-- onAction="#handlepreTimer" -->
                 <font>
                     <Font size="16"/>
