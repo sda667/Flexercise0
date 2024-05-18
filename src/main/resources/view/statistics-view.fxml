@@ -16,6 +16,7 @@
             <ScrollPane styleClass="statistics-display"  fx:id="statisticsDetailsScrollPane" visible="false" fitToWidth="true">
                 <content>
                     <VBox styleClass="content" >
+                        <Label styleClass="header" text="EXERCISES COMPLETED: " />
                         <Label styleClass="content" fx:id="statisticsDetailsLabel" />
                     </VBox>
                 </content>

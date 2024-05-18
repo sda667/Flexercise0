@@ -66,8 +66,8 @@ public class StatisticsViewController {
             int reps = listener.getTotalRepetitions(exerciseName);
             int sets = listener.getTotalSets(exerciseName);
             int timer = listener.getTotalTime(exerciseName);
-            statisticsListInfo.append(String.format("Exercises Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time (seconds) : %d%n%n",exerciseName,
-                        reps,sets, timer));
+            statisticsListInfo.append(String.format("Exercise Name: %s%nTotal Reps: %d%nTotal Sets: %d%nTotal Time " +
+                    "(seconds) : %d%n%n", exerciseName, reps,sets, timer));
         }
         this.statisticsDetailsLabel.setText(statisticsListInfo.toString());
         this.statisticsDetailsScrollPane.setVisible(true);
@@ -91,8 +91,8 @@ public class StatisticsViewController {
         double averageSets = (double) result.totalSets() / result.exerciseCount();
         double averageTime = (double) result.totalTime() / result.exerciseCount();
 
-        String averageDetails = String.format("Average Reps: %.2f%nAverage Sets: %.2f%nAverage Time: %.2f", averageReps, averageSets, averageTime);
-        averageDetailsLabel.setText("Average details :"+"\n" + averageDetails);
+        String averageDetails = String.format(" Average Reps: %.2f%n Average Sets: %.2f%n Average Time: %.2f", averageReps, averageSets, averageTime);
+        averageDetailsLabel.setText("AVERAGE STATISTICS :"+"\n" + averageDetails);
         } catch(ArithmeticException e){
             System.out.println("Division by zero is not allowed.");
         }
