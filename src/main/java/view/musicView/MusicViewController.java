@@ -10,7 +10,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import model.Exercise;
 import model.Music;
 import view.ViewUtils;
 import view.exerciseView.ExerciseViewController;
@@ -23,10 +22,6 @@ import java.util.List;
 
 public class MusicViewController {
     public HBox musicMenu;
-    public TextField musicTextField;
-    public TextArea musicDescriptionTextArea;
-    public TextField programPauseTextField;
-    public ComboBox musicListComboBox;
     public ComboBox playlistListComboBox;
     public TextField musicNameTextField;
     public TextField artistNameTextField;
@@ -38,7 +33,6 @@ public class MusicViewController {
     public HBox details;
     private String imagePath;
     private String musicPath;
-    private String IMAGE_PATH = "src/main/resources/images/default.png";
     @FXML
     public Label imagePathLabel;
     protected ProgramViewController programViewController;
@@ -55,10 +49,6 @@ public class MusicViewController {
 
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
     public void setListener(MusicViewListener listener) { this.listener = listener; }
-
-    public MusicViewController() {
-        //Public default constructor
-    }
 
     /**
      * Change view to session menu
@@ -77,7 +67,7 @@ public class MusicViewController {
     public void savePlaylist(ActionEvent actionEvent) { //TODO
     }
 
-    public void loadMusicPath(ActionEvent actionEvent) {
+    public void loadMusicPath() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose Music File");
         fileChooser.getExtensionFilters().addAll(
@@ -139,7 +129,7 @@ public class MusicViewController {
         );
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile == null){
-            imagePath = IMAGE_PATH;
+            imagePath = "src/main/resources/images/default.png";
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }

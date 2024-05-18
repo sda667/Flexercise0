@@ -1,6 +1,5 @@
 package view.exerciseView;
 
-
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -358,7 +357,5 @@ public class ExerciseViewController {
         Exercise getExerciseByName(String exerciseName);
         Exercise getLastExerciseSelected();
         void setLastExerciseSelected(Exercise lastExerciseSelected);
-
-
     }
 }
