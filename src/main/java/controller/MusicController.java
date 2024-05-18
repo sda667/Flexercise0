@@ -1,6 +1,7 @@
 package controller;
 
 
+import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.musicView.MusicViewController.MusicViewListener;
@@ -17,7 +18,6 @@ public class MusicController implements MusicViewListener {
         // Read image and music bytes
         byte[] image = null;
         byte[] music = null;
-
         try {
             image = Files.readAllBytes(Path.of(imagePath));
         } catch (IOException e) {
@@ -28,9 +28,11 @@ public class MusicController implements MusicViewListener {
         } catch (IOException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
         }
+
         musicDatabase.addMusic(musicName, artistName, image, music);
         }
-        //TODO
+
+
     public void uploadMusic(){
     }
     public void deleteMusicInDatabase(){
