@@ -29,7 +29,9 @@ public class MusicViewController {
     public ComboBox playlistListComboBox;
     public TextField musicNameTextField;
     public TextField artistNameTextField;
+    public Label musicPathLabel;
     private String imagePath;
+    private String musicPath;
     private String IMAGE_PATH = "src/main/resources/images/default.png";
     @FXML
     public Label imagePathLabel;
@@ -69,12 +71,45 @@ public class MusicViewController {
     public void savePlaylist(ActionEvent actionEvent) { //TODO
     }
 
-    public void uploadMusic(ActionEvent actionEvent) {//TODO
+    public void loadMusicPath(ActionEvent actionEvent) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose Music File");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Music Files", "*.mp3")
+        );
+        File chosenFile = fileChooser.showOpenDialog(new Stage());
+        if (chosenFile != null) {
+            musicPath = chosenFile.getAbsolutePath();
+            musicPathLabel.setText(musicPath);
+        }
     }
-
     public void updateSelectedSong(MouseEvent mouseEvent) {//TODO
     }
 
+    /**
+     * Gather inputs and save music
+     */
+    @FXML
+    protected void saveMusic() throws DatabaseException {
+        if (!isAnyMusicFieldEmpty()) {
+            String musicName = musicNameTextField.getText();
+            String artistName = artistNameTextField.getText();
+            listener.saveMusic(musicName, artistName, imagePath, musicPath);
+            //this.exerciseResetDefaultMenu();
+        }
+    }
+
+    /**
+     * Checks if all fields for new music creation are filled
+     * If not all fields are filled then a colored border is displayed to show which ones are necessary
+     * @return true if all fields are filled
+     */
+    public boolean isAnyMusicFieldEmpty() {
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(musicNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(artistNameTextField);
+        return isAnyFieldEmpty;
+    }
 
 
     /**
@@ -97,7 +132,7 @@ public class MusicViewController {
     }
 
     public interface MusicViewListener {
-        void saveMusic(String musicName, String artistName, byte[] image, byte[] music ) throws DatabaseException;
+        void saveMusic(String musicName, String artistName, String image, String music ) throws DatabaseException;
 
         //void uploadMusic() {//TODO
 
