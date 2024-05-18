@@ -40,5 +40,15 @@
         <Insets left="600"/>
     </padding>
     <Label style="-fx-font-size: 50px" text="Music" styleClass="label-color" />
+        <GridPane fx:id="musicGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
+        <Region VBox.vgrow="ALWAYS" />
+        <HBox styleClass="details-view" fx:id="details" >
+            <Label styleClass="details-view-label" fx:id="musicDetailsLabel" alignment="BOTTOM_CENTER" />
+            <Region HBox.hgrow="ALWAYS" />
+            <VBox>
+                <Button styleClass="modify-button" fx:id="musicModifyButton" alignment="CENTER_RIGHT" onAction="#modifyMusic" text="Modify" visible="false" />
+                <Button styleClass="modify-button" fx:id="musicDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteMusic" text="Delete" visible="false" />
+            </VBox>
+        </HBox>
     </VBox>
 </HBox>
