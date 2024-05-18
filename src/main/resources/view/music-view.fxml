@@ -12,9 +12,12 @@
         <TextField  styleClass="text-field" fx:id="musicNameTextField" promptText="Music name" />
         <Label styleClass="side-pane-label" text="Artist name" />
         <TextField  styleClass="text-field" fx:id="artistNameTextField" promptText="Artist name" />
-        <Label styleClass="side-pane-label" text="upload musics" />
+        <Button text="Upload image" styleClass="save-button" onAction="#loadImagePath"/>
+        <Label styleClass="side-pane-label" fx:id="imagePathLabel" />
+        <Label styleClass="side-pane-label" text="Upload musics" />
         <HBox>
-            <Button text="Upload music" styleClass="save-button" onAction="#uploadMusic"/>
+            <Button text="Upload music" styleClass="save-button" onAction="#loadMusicPath"/>
+            <Label styleClass="side-pane-label" fx:id="musicPathLabel" />
         </HBox>
         <HBox alignment="CENTER" spacing="10">
             <Button onAction="#savePlaylist" text="Save" styleClass="save-button" />

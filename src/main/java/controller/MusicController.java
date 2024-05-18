@@ -1,20 +1,69 @@
 package controller;
 
 
+import model.Exercise;
+import model.Music;
+import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
+import view.errorMessages.DatabaseAlertsBoxes;
 import view.musicView.MusicViewController.MusicViewListener;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
+    private Music lastMusicSelected;
 
-    @Override
-    public void saveMusic(String musicName, String artistName, byte[] image, byte[] music) throws DatabaseException {
-        musicDatabase.addMusic(musicName, artistName, image, music);
+    public void saveMusic(String musicName, String artistName, String imagePath, String musicPath) throws DatabaseException {
+        // Read image and music bytes
+        byte[] image = null;
+        byte[] music = null;
+        try {
+            image = Files.readAllBytes(Path.of(imagePath));
+        } catch (IOException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load exercise image path.", false);
         }
-        //TODO
-    public void uploadMusic(){
+        try {
+            music = Files.readAllBytes(Path.of(musicPath));
+        } catch (IOException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
+        }
+
+        Music musicObject = new Music(musicName, artistName, image, music);
+
+        try {
+        MusicDatabase musicDB = new MusicDatabase();
+        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
+        } catch (DatabaseException e){
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
+        }
     }
-    public void deleteMusicInDatabase(){
+
+    /**
+     * Delete the music from the database
+     * @param musicName The name of the exercise to delete
+     */
+    public void deleteMusicInDatabase(String musicName) {
+        try {
+            musicDatabase.deleteMusic(musicName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was a problem while trying to delete the music from the database.", false);
+        }
     }
+
+    /**
+     * Getter for lastMusicSelected
+     * @return Last music selected in the grid
+     */
+    public Music getLastMusicSelected() {
+        return lastMusicSelected;
+    }
+
+    //public void uploadMusic(){
+    //}
+
+
 }
