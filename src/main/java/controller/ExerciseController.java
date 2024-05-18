@@ -17,7 +17,6 @@ import java.util.List;
  * Class used to control the exercise part
  */
 public class ExerciseController implements ExerciseViewListener {
-    private String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";
     private Exercise lastExerciseSelected;
 
     private ExerciseDatabase exerciseDatabase = null;
@@ -41,7 +40,7 @@ public class ExerciseController implements ExerciseViewListener {
      * @param description     Description of the exercise
      * @param difficulty      Difficulty of the exercise
      * @param muscles         Muscles used by the exercise
-     * @param exerciseDetails sets reps timer and has timer of an exercise
+     * @param exerciseDetails Sets, reps, timer and hasTimer of an exercise
      */
     public void saveExercise(String exerciseName, String description, String difficulty, List<String> muscles, ExerciseDetails exerciseDetails, String imagePath) {
         byte[] image = null;
@@ -89,6 +88,7 @@ public class ExerciseController implements ExerciseViewListener {
                 "Tibialis anterior"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         try {
+            String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";
             byte[] image = Files.readAllBytes(Path.of(DEFAULT_IMAGE_PATH));
             exerciseDatabase.addFirstExercise("FirstTest", musclesList, "Blank Exercise", "Easy", exerciseDetails, image);
         } catch (IOException e) {

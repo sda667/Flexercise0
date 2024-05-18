@@ -1,14 +1,12 @@
 package controller;
-
 import view.errorMessages.DatabaseAlertsBoxes;
 
 /**
  * Class used for the handling of database exceptions/errors
  */
 public class DatabaseException extends Exception {
-
     /**
-     * Private default constructor to hide the public one
+     * Default constructor
      */
     public DatabaseException(){
         super();
