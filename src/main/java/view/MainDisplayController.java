@@ -1,15 +1,37 @@
 package view;
 
-import controller.DatabaseException;
+import javafx.fxml.FXML;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 import view.musicView.MusicViewController;
 
-public class MainDisplayController extends DisplayBase {
+public class MainDisplayController {
+
+    @FXML
+    protected ExerciseViewController exerciseViewController;
+    @FXML
+    protected ProgramViewController programViewController;
+    @FXML
+    protected SessionViewController sessionViewController;
+    @FXML
+    protected StatisticsViewController statisticsViewController;
+    @FXML
+    protected MusicViewController musicViewController;
+
+    protected MainDisplayController.DisplayListener listener;
 
     public interface DisplayListener {}
+
+    /**
+     * Set the listener for the display
+     * @param listener MainDisplayController.DisplayListener
+     */
+    public void setListener(MainDisplayController.DisplayListener listener) {
+        this.listener = listener;
+    }
+
 
     /**
      * @param exerciseViewController ExerciseViewController
@@ -77,10 +99,10 @@ public class MainDisplayController extends DisplayBase {
     /**
      * Change view to statistics menu
      */
-    public void showStatisticsMenu() throws DatabaseException { statisticsViewController.showStatisticsMenu();}
+    public void showStatisticsMenu() { statisticsViewController.showStatisticsMenu();}
 
     /**
      * Change view to statistics menu
      */
-    public void showMusicMenu() throws DatabaseException { musicViewController.showMusicMenu();}
+    public void showMusicMenu() { musicViewController.showMusicMenu();}
 }
