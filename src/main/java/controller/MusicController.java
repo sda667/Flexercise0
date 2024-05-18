@@ -1,6 +1,7 @@
 package controller;
 
 
+import model.Music;
 import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
@@ -29,12 +30,19 @@ public class MusicController implements MusicViewListener {
             DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
         }
 
-        musicDatabase.addMusic(musicName, artistName, image, music);
+        Music musicObject = new Music(musicName, artistName, image, music);
+
+        try {
+        MusicDatabase musicDB = new MusicDatabase();
+        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
+        } catch (DatabaseException e){
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
         }
 
 
-    public void uploadMusic(){
-    }
-    public void deleteMusicInDatabase(){
+    //public void uploadMusic(){
+    //}
+    //public void deleteMusicInDatabase(){
+    //}
     }
 }
