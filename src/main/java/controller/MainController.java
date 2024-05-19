@@ -5,7 +5,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
@@ -79,7 +78,7 @@ public class MainController extends Application implements MainDisplayController
         MusicViewController musicViewController = musicFxmlloader.getController();
 
         setListeners(mainDisplayController, exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController, musicViewController, musicController);
-        initControllers(programViewController, exerciseViewController, sessionViewController);
+        initControllers(programViewController, exerciseViewController, sessionViewController, musicViewController);
         setDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
         setScene(stage, root, exerciseViewController);
     }
@@ -162,13 +161,16 @@ public class MainController extends Application implements MainDisplayController
 
     /**
      * Initialize the controllers
+     *
      * @param programViewController  ProgramViewController
      * @param exerciseViewController ExerciseViewController
+     * @param musicViewController
      */
-    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController) {
+    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController, MusicViewController musicViewController) {
         programViewController.postInitialize();
         exerciseViewController.postInitialize();
         sessionViewController.postInitialize();
+        musicViewController.postInitialize();
     }
 
     /**

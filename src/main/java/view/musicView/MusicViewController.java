@@ -37,6 +37,7 @@ public class MusicViewController {
     protected Parent musicRoot;
 
     protected MusicViewController.MusicViewListener listener;
+    protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
 
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
     public void setListener(MusicViewListener listener) { this.listener = listener; }
@@ -47,6 +48,12 @@ public class MusicViewController {
     public void showMusicMenu() {
         musicRoot.toFront();
         musicMenu.setVisible(true);
+    }
+
+    public void postInitialize() {
+        MusicViewGridManager.setController(this);
+        //musi.initializeProgramsFromDatabase();
+        initializePlaylistComboBox();
     }
 
     public void saveSong() throws DatabaseException {
@@ -75,7 +82,15 @@ public class MusicViewController {
             musicPathLabel.setText(musicPath);
         }
     }
-    public void updateSelectedSong(MouseEvent mouseEvent) {
+    public void updateSelectedSong() {
+        playlistListComboBox.setOnAction(event -> {
+            String selectedItem = (String) playlistListComboBox.getSelectionModel().getSelectedItem();
+            if (selectedItem != null && !selectedItem.equals("null")){
+                playlistSongsSelected.setText(playlistSongsSelected.getText() + selectedItem + "\n");}
+        });
+    }
+
+    private void initializePlaylistComboBox() {
         playlistListComboBox.getItems().clear();
         String[] musicListDb = listener.getMusicNames();
         playlistListComboBox.getItems().addAll(musicListDb);

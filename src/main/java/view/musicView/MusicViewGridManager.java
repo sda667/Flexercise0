@@ -9,6 +9,8 @@ import javafx.scene.layout.VBox;
 import model.Music;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController.MusicViewListener;
+import view.programView.ProgramViewController;
+import view.programView.ProgramViewGridManager;
 
 import java.io.ByteArrayInputStream;
 import java.util.List;
@@ -18,7 +20,7 @@ import java.util.Objects;
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
-    private MusicViewGridManager(){
+    MusicViewGridManager(){
         //Non public constructor
     }
     // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
@@ -26,12 +28,19 @@ public class MusicViewGridManager {
     protected static int musicCurrentRowIndex = 0;
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
+    private static MusicViewController musicViewController;
 
     /**
      * Set the listener for the music view controller
      * @param listener MusicViewListener
      */
     public static void  setListener(MusicViewListener listener) { MusicViewGridManager.listener = listener; }
+
+    /**
+     * Set the controller for the music view grid manager
+     * @param controller MusicViewController
+     */
+    public static void setController(MusicViewController controller) { MusicViewGridManager.musicViewController = controller; }
 
     /**
      * Create a button for a music

@@ -146,9 +146,6 @@ public class ProgramViewController {
             if (selectedItem != null && !selectedItem.equals("null")){
             programExerciseListLabel.setText(programExerciseListLabel.getText() + selectedItem + "\n");}
         });
-
-
-
     }
 
     /**
