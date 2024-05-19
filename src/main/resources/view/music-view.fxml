@@ -17,6 +17,8 @@
         <Button onAction="#loadMusicPath" styleClass="save-button" text="Download song" />
         <Label fx:id="musicPathLabel" styleClass="side-pane-label" />
         <Button alignment="CENTER" onAction="#saveSong" styleClass="save-button" text="Save" />
+        <Label styleClass="side-pane-label" text="Playlist name" />
+        <TextField fx:id="playlistNameTextField" promptText="Playlist name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Add to playlist" />
         <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong" />
         <Label fx:id="playlistSongsSelected" styleClass="side-pane-label" />

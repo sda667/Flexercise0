@@ -1,7 +1,9 @@
 package controller;
 
 import model.Music;
+import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
+import model.database.PlaylistDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.musicView.MusicViewController.MusicViewListener;
 
@@ -14,7 +16,20 @@ import java.util.List;
 
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
+    private PlaylistDatabase playlistDatabase = null;
     private Music lastMusicSelected;
+
+    /**
+     * Constructor to handle DatabaseException
+     */
+    public MusicController()  {
+        try{
+            musicDatabase = new MusicDatabase();
+            playlistDatabase = new PlaylistDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+    }
 
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
         // Read image and music bytes
@@ -34,9 +49,19 @@ public class MusicController implements MusicViewListener {
         Music musicObject = new Music(musicName, artistName, image, music);
 
         try {
+
         musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
         } catch (DatabaseException e){
-            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
+        }
+    }
+
+    public void savePlaylist(String playlistName, String[] musicList) {
+        try {
+            playlistDatabase = new PlaylistDatabase();
+            playlistDatabase.addPlaylist(playlistName,musicList);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the palylist to the database.", false);
         }
     }
 
