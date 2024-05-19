@@ -88,6 +88,8 @@ public class SessionViewController {
     public SessionMusicView getMusicControlsController() {return musicControlsController;}
     public MediaPlayer getMusicControllerMediaPlayer(){return getMusicControlsController().mediaPlayer;}
     public DoubleProperty getVolumeSliderValue(){return getMusicControlsController().volumeSlider.valueProperty();}
+    public Label getTimerLabel() {return timerLabel;}
+    public Timeline getTimeline() {return timeline;}
 
 
     //Setters
@@ -100,19 +102,26 @@ public class SessionViewController {
     public void setProgramCompletionHandled(boolean programCompletionHandled) {this.programCompletionHandled = programCompletionHandled;}
     public void setCurrentExerciseNameDescription(String text) {getCurrentExerciseNameDescription().setText(text);}
     public void setSessionDetailsLabel(String text) {sessionDetailsLabel.setText(text);}
+    public void setSetsLabel(String text) {sets.setText(text);}
+    public void setRepsLabel(String text) {reps.setText(text);}
     public void setImageViewExercise(Image imageViewExercise) {this.imageViewExercise = new ImageView(imageViewExercise);}
     public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
     public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
     public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
+    public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
+    public void stopTimeLine() {timeline.stop();}
+    public void setTimeLine(Timeline timeLine){timeline=timeLine;}
+
+
+    // Setter for the visibility
+    public void setSetsVisible(boolean visible) {getSets().setVisible(visible);}
+    public void setRepsVisible(boolean visible) {getReps().setVisible(visible);}
+    public void setCurrentExerciseNameDescriptionVisible(boolean visible) {getCurrentExerciseNameDescription().setVisible(visible);}
+    public void setCurrentExerciseNameNameLabelVisible(boolean visible) {getCurrentExerciseNameLabel().setVisible(visible);}
     public void sessionMenuVisibility(boolean show){sessionMenu.setVisible(show);}
     public void setSessionDetailsScrollPaneVisibility(boolean show){sessionDetailsScrollPane.setVisible(show);}
-    public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
-
-
-    // Setter for the visibility of sets and reps
-    public void setSetsVisible(boolean visible) {getSets().setVisible(visible);}
-
-    public void setRepsVisible(boolean visible) {getReps().setVisible(visible);}
+    public void setTimerLabelVisibility(boolean show){timerLabel.setVisible(show);}
+    public void setExerciseFinishedButtonVisibility(boolean show){exerciseFinishedButton.setVisible(show);}
 
     /**
      * Set the parent for the session view controller

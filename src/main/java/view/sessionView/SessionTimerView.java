@@ -40,14 +40,14 @@ public class SessionTimerView {
     /**
      * Displays the timer label.
      */
-    public void displayTimerLabel() { sessionViewController.timerLabel.setVisible(true); }
+    public void displayTimerLabel() { sessionViewController.setTimerLabelVisibility(true); }
 
     /**
      * Stops the listener.timeline if it is running.
      */
      void stopTimelineIfRunning() {
-        if (sessionViewController.timeline != null) {
-            sessionViewController.timeline.stop();
+        if (sessionViewController.getTimeline() != null) {
+            sessionViewController.stopTimeLine();
         }
     }
 
@@ -61,19 +61,19 @@ public class SessionTimerView {
      */
     void handleRoutineExerciseWithTimer(@NotNull Exercise currentExercise, List<Exercise> exerciseList) {
         timeSeconds = currentExercise.getExerciseTime();
-        sessionViewController.timeline = new Timeline();
-        sessionViewController.timeline.setCycleCount(Animation.INDEFINITE);
-        sessionViewController.timeline.getKeyFrames().add(
+        sessionViewController.setTimeLine(new Timeline());
+        sessionViewController.getTimeline().setCycleCount(Animation.INDEFINITE);
+        sessionViewController.getTimeline().getKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
-                    updateTimer(sessionViewController.timerLabel,"");
+                    updateTimer(sessionViewController.getTimerLabel(),"");
                     if (timeSeconds <= 0) {
                         pauseTimerBetweenExercisesWithTimer(exerciseList);
-                        sessionViewController.timeline.stop();
+                        sessionViewController.stopTimeLine();
                     }
                 })
         );
-        sessionViewController.timeline.playFromStart();
+        sessionViewController.getTimeline().playFromStart();
     }
     /**
      * Handles the routine exercise without a timer.
@@ -81,16 +81,16 @@ public class SessionTimerView {
      * @param currentExercise The current exercise without a timer
      */
     void handleRoutineExerciseWithoutTimer(@NotNull Exercise currentExercise) {
-        sessionViewController.timerLabel.setVisible(false);
+        sessionViewController.setTimerLabelVisibility(false);
         sessionViewController.setSetsVisible(true);
         sessionViewController.setRepsVisible(true);
-        sessionViewController.currentExerciseNameLabel.setVisible(true);
-        sessionViewController.currentExerciseNameDescription.setVisible(true);
-        sessionViewController.currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());
-        sessionViewController.currentExerciseNameDescription.setText("Description: " +currentExercise.getDescription());
-        sessionViewController.sets.setText("sets : " +  currentExercise.getExerciseSets());
-        sessionViewController.reps.setText("reps : "+ currentExercise.getExerciseReps());
-        sessionViewController.exerciseFinishedButton.setVisible(true);
+        sessionViewController.setCurrentExerciseNameDescriptionVisible(true);
+        sessionViewController.setCurrentExerciseNameNameLabelVisible(true);
+        sessionViewController.setCurrentExerciseNameLabel("Exercise Name : " + currentExercise.getName());
+        sessionViewController.setCurrentExerciseNameDescription("Description: " +currentExercise.getDescription());
+        sessionViewController.setSetsLabel("sets : " +  currentExercise.getExerciseSets());
+        sessionViewController.setRepsLabel("reps : "+ currentExercise.getExerciseReps());
+        sessionViewController.setExerciseFinishedButtonVisibility(true);
     }
     /**
      * Updates the timer label with the current time.
@@ -117,9 +117,9 @@ public class SessionTimerView {
      * which updates the media player's volume whenever the slider value changes.
      */
     private void adjustMusicVolume() {
-        sessionViewController.musicControlsController.volumeSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            if (sessionViewController.musicControlsController.mediaPlayer != null) {
-                sessionViewController.musicControlsController.mediaPlayer.setVolume(newValue.doubleValue());
+        sessionViewController.getVolumeSliderValue().addListener((observable, oldValue, newValue) -> {
+            if (sessionViewController.getMusicControllerMediaPlayer() != null) {
+                sessionViewController.setMediaVolume(newValue.doubleValue());
             }
         });
     }
