@@ -31,6 +31,9 @@ class PlaylistDatabaseTest {
         try (PreparedStatement stmt = connection.prepareStatement("DELETE FROM Playlists")) {
             stmt.executeUpdate();
         }
+        playlistDb.addPlaylist("Morning Vibes", new String[]{"Sunrise, Morning Coffee"});
+        playlistDb.addPlaylist("Workout Hits", new String[]{"Eye of the Tiger, Pump It"});
+        playlistDb.addPlaylist("Evening Chills", new String[]{"Moonlight Sonata, Clair de Lune"});
     }
 
     @AfterEach
@@ -64,10 +67,7 @@ class PlaylistDatabaseTest {
 
     @Test
     void testDeletePlaylist() throws DatabaseException, SQLException {
-        String playlistName = "PartyHits";
-        String[] songNames = new String[]{"Uptown Funk, 24K Magic"};
-
-        playlistDb.addPlaylist(playlistName, songNames);
+        String playlistName = "Workout Hits";
         playlistDb.deletePlaylist(playlistName);
 
         String sql = "SELECT playlistName FROM Playlists WHERE playlistName = ?";
@@ -80,9 +80,6 @@ class PlaylistDatabaseTest {
     }
     @Test
     void testGetAllPlaylistsAfterDeletion() throws DatabaseException, SQLException {
-        playlistDb.addPlaylist("Morning Vibes", new String[]{"Sunrise, Morning Coffee"});
-        playlistDb.addPlaylist("Workout Hits", new String[]{"Eye of the Tiger, Pump It"});
-        playlistDb.addPlaylist("Evening Chills", new String[]{"Moonlight Sonata, Clair de Lune"});
         playlistDb.deletePlaylist("Workout Hits");
         List<String[]> result = playlistDb.getAllPlaylists();
         assertEquals(2, result.size(), "Should return two playlists after one deletion");
@@ -92,5 +89,21 @@ class PlaylistDatabaseTest {
                 "Evening Chills playlist should still be present");
         assertFalse(result.stream().anyMatch(item -> item[0].equals("Workout Hits")),
                 "Workout Hits playlist should not be found after deletion");
+    }
+
+    @Test
+    void testGetAllPlaylistsNames() throws DatabaseException {
+        List<String> result = List.of(playlistDb.getAllPlayListNames());
+        assertEquals(3, result.size(), "Should return three playlist names");
+        assertTrue(result.contains("Morning Vibes"), "Morning Vibes playlist should be present");
+        assertTrue(result.contains("Workout Hits"), "Workout Hits playlist should be present");
+        assertTrue(result.contains("Evening Chills"), "Evening Chills playlist should be present");
+    }
+
+    @Test
+    void testGetPlaylistByName() throws DatabaseException {
+        String playlistName = "Workout Hits";
+        Playlist result = playlistDb.getPlaylistByName(playlistName);
+        assertEquals(playlistName, result.getTitle(), "Playlist title should match");
     }
 }

@@ -158,4 +158,18 @@ class ExerciseDatabaseTest {
         assertArrayEquals(muscles, exercise.getMuscles().toArray());
         assertArrayEquals(image, exercise.getImage());
     }
+
+    @Test
+    void testGetExerciseDescription() throws DatabaseException {
+        ExerciseDatabase app = new ExerciseDatabase();
+        String[] muscles = {"biceps", "triceps"};
+        ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
+        byte[] image = "image".getBytes();
+        app.addNewExercise("TestExercise", muscles, "Exercise for a test", "Test", exerciseDetails, image);
+
+        String description = app.getExerciseDescription("TestExercise");
+        app.deleteExercise("TestExercise");
+
+        assertEquals("Exercise for a test", description);
+    }
 }

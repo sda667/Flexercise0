@@ -1,19 +1,14 @@
 package model.database;
 
 import controller.DatabaseException;
-import model.Exercise;
-import model.ExerciseDetails;
 import model.Music;
-//import model.MusicDetails;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * This class represents a database for storing music information.
@@ -71,7 +66,7 @@ public class MusicDatabase {
     }
 
     /**
-     * Retrieves an music from the database based on its name.
+     * Retrieves music from the database based on its name.
      * @param musicName The name of the music to retrieve.
      * @return The Music object representing the music with the specified name.
      * @throws DatabaseException Exception in case of incorrect database access
@@ -84,7 +79,6 @@ public class MusicDatabase {
                 if (resultSet.next()) {
                     String name = resultSet.getString("name");
                     String artist = resultSet.getString("artist");
-                    //MusicDetails musicDetails = new MusicDetails(hasTimer,time,sets,reps); //TODO
                     byte[] image = resultSet.getBytes("image");
                     byte[] music = resultSet.getBytes("music");
 

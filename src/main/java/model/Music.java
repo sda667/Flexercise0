@@ -8,18 +8,18 @@ public class Music {
     private String name;
     private String artist;
     private final byte[] image;
-    private final byte[] music;
+    private final byte[] song;
 
     /**
      * Music constructor
      * @param name name of exercise
      * @param artist description of exercise
      */
-    public Music(String name, String artist, byte[] image, byte[] music){
+    public Music(String name, String artist, byte[] image, byte[] song){
         this.name = name;
         this.artist = artist;
         this.image = image;
-        this.music = music;
+        this.song = song;
     }
 
 
@@ -70,7 +70,7 @@ public class Music {
      * Getter for music variable
      * @return the music for the music
      */
-    public byte[] getMusic() {
-        return music;
+    public byte[] getSong() {
+        return song;
     }
 }

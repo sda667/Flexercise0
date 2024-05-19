@@ -3,7 +3,6 @@ package model.database;
 import controller.DatabaseException;
 import model.ArrayUtil;
 import model.Playlist;
-import model.Program;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,6 +20,8 @@ public class PlaylistDatabase {
      * The connection to the database.
      */
     private final Connection connection = DatabaseManager.getInstance().getConnection();
+
+    private static final String PLAYLIST_NAME ="playlistName";
 
     /**
      * Constructs a new PlaylistDatabase.
@@ -78,7 +79,7 @@ public class PlaylistDatabase {
         try (PreparedStatement stmt = connection.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
-                playlists.add(new String[]{rs.getString("playlistName"), rs.getString("songNames")});
+                playlists.add(new String[]{rs.getString(PLAYLIST_NAME), rs.getString("songNames")});
             }
         } catch (SQLException e) {
             throw new DatabaseException("Error retrieving playlists: " + e.getMessage(), e);
@@ -91,13 +92,13 @@ public class PlaylistDatabase {
      * @return An array of strings representing every program name
      * @throws DatabaseException Exception in case of incorrect database access
      */
-    public String[] getAllPlayLiseNames() throws DatabaseException {
+    public String[] getAllPlayListNames() throws DatabaseException {
         String sqlQuery = "SELECT playlistName FROM Playlists;";
         List<String> playList = new ArrayList<>();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                playList.add(resultSet.getString("playlistName"));
+                playList.add(resultSet.getString(PLAYLIST_NAME));
             }
         } catch (SQLException e) {
             throw new DatabaseException(e);
@@ -117,7 +118,7 @@ public class PlaylistDatabase {
             preparedStatement.setString(1, playlistName);
             try (ResultSet rs = preparedStatement.executeQuery()) {
                 if (rs.next()) {
-                    String name = rs.getString("playlistName");
+                    String name = rs.getString(PLAYLIST_NAME);
                     String musicStr = rs.getString("songNames");
                     String[] musicArray = musicStr.split(","); // Split the string into an array
                     // Convert array to String[]

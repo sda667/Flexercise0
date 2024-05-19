@@ -2,7 +2,6 @@ package controller;
 
 import model.Music;
 import model.Playlist;
-import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
 import model.database.PlaylistDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
@@ -51,7 +50,7 @@ public class MusicController implements MusicViewListener {
 
         try {
 
-        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
+        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }
@@ -140,7 +139,7 @@ public class MusicController implements MusicViewListener {
      */
     public String[] getAllPlayListNames() {
         try {
-            return playlistDatabase.getAllPlayLiseNames();
+            return playlistDatabase.getAllPlayListNames();
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the names of the playList saved in the database.", true);
             return new String[0];

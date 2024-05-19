@@ -98,7 +98,7 @@ class MusicDatabaseTest {
             assertNotNull(music.getName());
             assertNotNull(music.getArtist());
             assertNotNull(music.getImage());
-            assertNotNull(music.getMusic());
+            assertNotNull(music.getSong());
         }
     }
 
