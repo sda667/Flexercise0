@@ -1,6 +1,7 @@
 package controller;
 
 import model.Music;
+import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.musicView.MusicViewController.MusicViewListener;
@@ -15,6 +16,17 @@ import java.util.List;
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
     private Music lastMusicSelected;
+
+    /**
+     * Constructor to handle DatabaseException
+     */
+    public MusicController()  {
+        try{
+            musicDatabase = new MusicDatabase();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+    }
 
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
         // Read image and music bytes
@@ -34,10 +46,16 @@ public class MusicController implements MusicViewListener {
         Music musicObject = new Music(musicName, artistName, image, music);
 
         try {
+
         musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
         }
+
+        System.out.println(musicObject.getName());
+        System.out.println(musicObject.getArtist());
+        System.out.println(musicObject.getImage());
+        System.out.println(musicObject.getMusic());
     }
 
     /**

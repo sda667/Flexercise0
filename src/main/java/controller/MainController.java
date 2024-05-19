@@ -179,7 +179,7 @@ public class MainController extends Application implements MainDisplayController
      */
     private void setScene(@NotNull Stage stage, Pane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_2.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_base.css")).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();

@@ -1,7 +1,6 @@
 package view.musicView;
 
 import controller.DatabaseException;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -12,10 +11,6 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Music;
 import view.ViewUtils;
-import view.exerciseView.ExerciseViewController;
-import view.programView.ProgramViewController;
-import view.sessionView.SessionViewController;
-import view.statisticsView.StatisticsViewController;
 
 import java.io.File;
 import java.util.List;
@@ -23,7 +18,7 @@ import java.util.List;
 public class MusicViewController {
     public HBox musicMenu;
     public ComboBox playlistListComboBox;
-    public TextField musicNameTextField;
+    public TextField playlistNameTextField;
     public TextField artistNameTextField;
     @FXML
     public Button musicDeleteButton;
@@ -54,7 +49,17 @@ public class MusicViewController {
         musicMenu.setVisible(true);
     }
 
-    public void saveSong() { //TODO
+    public void saveSong() throws DatabaseException {
+        String playlistName = playlistNameTextField.getText();
+        String artistName = artistNameTextField.getText();
+
+
+        listener.saveMusic(playlistName, artistName, imagePath, musicPath);
+        playlistNameTextField.setText("");
+        artistNameTextField.setText("");
+        imagePathLabel.setText("");
+        //musicPathLabel.setText("");
+
     }
 
     public void loadMusicPath() {
@@ -78,7 +83,7 @@ public class MusicViewController {
     @FXML
     protected void saveMusic() throws DatabaseException {
         if (!isAnyMusicFieldEmpty()) {
-            String musicName = musicNameTextField.getText();
+            String musicName = playlistNameTextField.getText();
             String artistName = artistNameTextField.getText();
             listener.saveMusic(musicName, artistName, imagePath, musicPath);
             //this.exerciseResetDefaultMenu();
@@ -101,7 +106,7 @@ public class MusicViewController {
      */
     public boolean isAnyMusicFieldEmpty() {
         boolean isAnyFieldEmpty = false;
-        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(musicNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(playlistNameTextField);
         isAnyFieldEmpty |= ViewUtils.isFieldEmpty(artistNameTextField);
         return isAnyFieldEmpty;
     }
@@ -132,7 +137,7 @@ public class MusicViewController {
      */
     public void modifyMusic() {
         Music lastMusicSelected = listener.getLastMusicSelected();
-        musicNameTextField.setText(lastMusicSelected.getName());
+        playlistNameTextField.setText(lastMusicSelected.getName());
         artistNameTextField.setText(lastMusicSelected.getArtist());
     }
 
