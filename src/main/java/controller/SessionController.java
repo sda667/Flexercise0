@@ -24,7 +24,6 @@ public class SessionController implements SessionViewListener {
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
-
     }
 
 
@@ -55,7 +54,5 @@ public class SessionController implements SessionViewListener {
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Error when trying to update statistics", false);
         }
-
     }
-
 }

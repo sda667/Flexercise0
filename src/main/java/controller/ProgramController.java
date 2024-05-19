@@ -23,6 +23,7 @@ public class ProgramController implements ProgramViewListener {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
     }
+
     private ProgramDatabase programDatabase = null;
     private ExerciseDatabase exerciseDatabase = null;
 
