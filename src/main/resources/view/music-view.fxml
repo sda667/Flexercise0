@@ -19,7 +19,7 @@
         <Button alignment="CENTER" onAction="#saveSong" styleClass="save-button" text="Save" />
         <Label styleClass="side-pane-label" text="Playlist name" />
         <TextField fx:id="playlistNameTextField" promptText="Playlist name" styleClass="text-field" />
-        <Label styleClass="side-pane-label" text="Add to playlist" />
+        <Label styleClass="side-pane-label" text="Add musics to playlist" />
         <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong" />
         <Label fx:id="playlistSongsSelected" styleClass="side-pane-label" />
 
@@ -37,7 +37,7 @@
             <Region HBox.hgrow="ALWAYS" />
             <VBox>
                 <Button fx:id="musicModifyButton" alignment="CENTER_RIGHT" onAction="#modifyMusic" styleClass="modify-button" text="Modify" visible="false" />
-                <Button fx:id="musicDeleteButton" alignment="CENTER_RIGHT" onAction="#deleteMusic" styleClass="modify-button" text="Delete" visible="false" />
+                <Button fx:id="musicDeleteButton" alignment="CENTER_RIGHT" onAction="#deletePlaylist" styleClass="modify-button" text="Delete" visible="false" />
             </VBox>
         </HBox>
     </VBox>

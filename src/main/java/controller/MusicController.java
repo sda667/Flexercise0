@@ -168,4 +168,16 @@ public class MusicController implements MusicViewListener {
             return null;
         }
     }
+
+    /**
+     * Delete the program from the database
+     * @param playlistName The name of the program to delete
+     */
+    public void deletePlaylistInDatabase(String playlistName) {
+        try {
+            playlistDatabase.deletePlaylist(playlistName);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to delete the playlist from the database.", false);
+        }
+    }
 }

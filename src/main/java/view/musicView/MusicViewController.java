@@ -228,6 +228,13 @@ public class MusicViewController {
         musicModifyButton.setVisible(false);
     }
 
+    /**
+     * Delete the selected playlist and reload display
+     */
+    public void deletePlaylist() {
+        listener.deletePlaylistInDatabase(lastPlaylistSelected.getTitle());
+        this.playlistResetDefaultMenu();
+    }
 
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String image, String music );
@@ -239,5 +246,6 @@ public class MusicViewController {
         String[] getMusicNames();
         String[] getAllPlayListNames();
         Playlist getPlayListByName(String playListName);
-        }
+        void deletePlaylistInDatabase(String playlistName);
+    }
 }
