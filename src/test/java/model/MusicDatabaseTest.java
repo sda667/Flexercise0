@@ -13,31 +13,20 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  * This class contains tests for the MusicDatabase class.
  * It tests the functionality of adding and deleting music from the database.
  */
 class MusicDatabaseTest {
-    /**
-     * The MusicDatabase instance to be tested.
-     */
+
     private MusicDatabase musicDb;
-    /**
-     * The connection to the database.
-     */
+
     private Connection connection;
-    /**
-     * The URL of the database.
-     */
+
     private final String url = "jdbc:sqlite:src/main/resources/database.db";
-    /**
-     * Sets up the test environment before each test.
-     * It establishes a connection to the database and creates a new MusicDatabase instance.
-     *
-     * @throws SQLException if a database access error occurs.
-     * @throws DatabaseException if a database access error occurs.
-     */
+
     @BeforeEach
     void setUp() throws SQLException, DatabaseException {
         connection = DriverManager.getConnection(url);
@@ -45,32 +34,22 @@ class MusicDatabaseTest {
         try (PreparedStatement stmt = connection.prepareStatement("DELETE FROM Music")) {
             stmt.executeUpdate();
         }
+        musicDb.addMusic("TestSong", "TestArtist", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic("TestSong2", "TestArtist2", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic("TestSong3", "TestArtist3", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
     }
-    /**
-     * Cleans up the test environment after each test.
-     * It closes the connection to the database.
-     *
-     * @throws SQLException if a database access error occurs.
-     */
+
     @AfterEach
     void tearDown() throws SQLException {
         connection.close();
     }
-    /**
-     * Tests the addMusic method of the MusicDatabase class.
-     * It adds a music to the database and then checks if the music is correctly added.
-     *
-     * @throws DatabaseException if a database access error occurs.
-     * @throws SQLException if a database access error occurs.
-     */
+
     @Test
     void testAddMusic() throws DatabaseException, SQLException {
-        String name = "TestSong";
-        String artist = "TestArtist";
-        byte[] image = {1, 2, 3, 4, 5}; // Example image data
-        byte[] music = {1, 2, 3, 4, 5}; // Example music data
+        String name = " NewSong";
+        String artist = "NewArtist";
 
-        musicDb.addMusic(name, artist, image, music);
+        musicDb.addMusic(name, artist, new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
 
         String sql = "SELECT name, artist FROM Music WHERE name = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -83,21 +62,11 @@ class MusicDatabaseTest {
             }
         }
     }
-    /**
-     * Tests the deleteMusic method of the MusicDatabase class.
-     * It adds a music to the database, deletes it, and then checks if the music is correctly deleted.
-     *
-     * @throws DatabaseException if a database access error occurs.
-     * @throws SQLException if a database access error occurs.
-     */
+
     @Test
     void testDeleteMusic() throws DatabaseException, SQLException {
-        String name = "DeleteSong";
-        String artist = "DeleteArtist";
-        byte[] image = {6, 7, 8, 9, 0};
-        byte[] music = {6, 7, 8, 9, 0};
+        String name = "TestSong";
 
-        musicDb.addMusic(name, artist, image, music);
         musicDb.deleteMusic(name);
 
         String sql = "SELECT name FROM Music WHERE name = ?";
@@ -107,5 +76,36 @@ class MusicDatabaseTest {
                 assertFalse(rs.next(), "Music should not be found after deletion");
             }
         }
+    }
+
+    @Test
+    void testGetMusicByName() throws DatabaseException, SQLException {
+        String name = "TestSong";
+        String artist = "TestArtist";
+
+        Music musicObj = musicDb.getMusicByName(name);
+        assertEquals(name, musicObj.getName());
+        assertEquals(artist, musicObj.getArtist());
+        // We assume there is image and music data, but it's hard to assert byte arrays directly here
+    }
+
+    @Test
+    void testGetMusics() throws DatabaseException {
+        List<Music> musics = musicDb.getMusics();
+        assertEquals(3, musics.size());
+        while (!musics.isEmpty()) {
+            Music music = musics.remove(0);
+            assertNotNull(music.getName());
+            assertNotNull(music.getArtist());
+            assertNotNull(music.getImage());
+            assertNotNull(music.getMusic());
+        }
+    }
+
+    @Test
+    void testGetMusicNames() throws DatabaseException {
+        String[] musicNames = musicDb.getMusicNames();
+        String[] expectedNames = {"TestSong", "TestSong2", "TestSong3"};
+        assertArrayEquals(expectedNames, musicNames);
     }
 }
