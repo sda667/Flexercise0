@@ -9,6 +9,7 @@ import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Music;
+import model.Playlist;
 import view.ViewUtils;
 
 import java.io.File;
@@ -30,11 +31,14 @@ public class MusicViewController {
     @FXML
     public Label musicPathLabel;
     public TextField playlistNameTextField;
+    public Label playlistDetailsLabel;
+    public Button musicModifyButton;
     private String imagePath;
     private String musicPath;
     @FXML
     public Label imagePathLabel;
     protected Parent musicRoot;
+    public Playlist lastPlaylistSelected;
 
     protected MusicViewController.MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
@@ -52,7 +56,7 @@ public class MusicViewController {
 
     public void postInitialize() {
         MusicViewGridManager.setController(this);
-        //musi.initializeProgramsFromDatabase();
+        musicViewGridManager.initializePalylistFromDatabase();
         initializePlaylistComboBox();
     }
 
@@ -165,7 +169,8 @@ public class MusicViewController {
         playlistNameTextField.setText("");
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");
-        //musicViewGridManager.updateMusicGrid();
+        musicViewGridManager.updatePlaylistGrid();
+        musicModifyButton.setVisible(false);
     }
 
 
@@ -175,9 +180,10 @@ public class MusicViewController {
         void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
         Music getMusicByName(String musicName);
-        //void uploadMusic() {//TODO
         void setLastMusicSelected(Music lastMusicSelected);
         List<Music> getMusics();
         String[] getMusicNames();
+        String[] getAllPlayListNames();
+        Playlist getPlayListByName(String playListName);
         }
 }
