@@ -37,6 +37,7 @@ public class MainController extends Application implements MainDisplayController
     private static final String LIGHT_STYLE = "/view/style_light.css";
     private static final String DARK_STYLE = "/view/style_dark.css";
     private boolean isDarkMode = false;
+    private Stage currentStage;
 
     /**
      * Loads application from FXML and setting all controllers dependencies
@@ -45,6 +46,7 @@ public class MainController extends Application implements MainDisplayController
      */
     @Override
     public void start(Stage stage) throws IOException, DatabaseException {
+        this.currentStage = stage;
         // CREATE THE CONTROLLERS
         ProgramController programController = new ProgramController();
         ExerciseController exerciseController = new ExerciseController();
@@ -189,6 +191,25 @@ public class MainController extends Application implements MainDisplayController
         stage.setScene(scene);
         stage.show();
         exerciseViewController.showExerciseMenu();
+    }
+
+    /**
+     * Toggles the style of the application
+     */
+    @Override
+    public void toggleStyle() {
+        if (isDarkMode) {
+            // Basculer vers le mode clair
+            currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
+            currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
+            isDarkMode = false;
+        } else {
+            // Basculer vers le mode sombre
+            currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
+            currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
+            isDarkMode = true;
+        }
+
     }
 
     /**
