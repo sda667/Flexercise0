@@ -220,22 +220,6 @@ public class ExerciseDatabase {
     }
 
     /**
-     * Get the muscles used in the exercise
-     * @param name The name of the target exercise
-     * @return An array of strings representing the muscles
-     * @throws DatabaseException Exception in case of incorrect database access
-     */
-    public String[] getExerciseMuscles(String name) throws DatabaseException {
-        String sqlQuery = "SELECT muscles FROM Exercises WHERE name = ?";
-        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
-            preparedStatement.setString(1, name);
-            return preparedStatement.executeQuery().getString(1).split(",");
-        } catch (SQLException e) {
-            throw new DatabaseException(e);
-        }
-    }
-
-    /**
      * Get the description of the exercise
      * @param name The name of the target exercise
      * @return A string containing the description

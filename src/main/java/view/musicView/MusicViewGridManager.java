@@ -1,17 +1,11 @@
 package view.musicView;
 
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import model.Music;
 import model.Playlist;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController.MusicViewListener;
 
-import java.io.ByteArrayInputStream;
 import java.util.Arrays;
 
 /**
@@ -40,80 +34,7 @@ public class MusicViewGridManager {
      */
     public static void setController(MusicViewController controller) { MusicViewGridManager.musicViewController = controller; }
 
-    /**
-     * Set up a button with the music image and name
-     * @param musicName Name of the music
-     * @param imageData Image data of the music
-     * @return Button with the music image and name
-     */
-    @NotNull
-    private static Button setupButton(String musicName, byte[] imageData) {
-        Label titre = new Label(musicName);
-        titre.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold");
-        Button newMusicButton = new Button();
-        newMusicButton.setPrefSize(100, 100);
-        newMusicButton.setStyle(STYLE_1);
-        newMusicButton.setOnMouseEntered(e -> {
-            newMusicButton.setStyle(STYLE_2);
-        });
-        newMusicButton.setOnMouseExited(e -> {
-            newMusicButton.setStyle(STYLE_1);
-        });
-        ImageView imageView = createImageView(imageData);
-        VBox vbox = new VBox(10);
-        vbox.getChildren().addAll(imageView, titre);
-        vbox.setAlignment(Pos.CENTER);
-        vbox.setSpacing(0);
-        newMusicButton.setGraphic(vbox);
-        return newMusicButton;
-    }
 
-    /**
-     * Create an ImageView from image data
-     * @param imageData Image data to create the ImageView
-     * @return ImageView created from the image data
-     */
-    @NotNull
-    private static ImageView createImageView(byte[] imageData) {
-        Image image = new Image(new ByteArrayInputStream(imageData));
-        ImageView imageView = new ImageView(image);
-        imageView.setFitWidth(70);
-        imageView.setFitHeight(70);
-        return imageView;
-    }
-
-    /**
-     * Set the action of a button to show the details of a music
-     * @param button Button to set the action on
-     * @param selectedMusic Music to show the details of
-     * @param musicDetailsLabel Label to display the details of the music
-     * @param musicModifyButton Button to modify the music
-     */
-    private static void setButtonAction(@NotNull Button button, Music selectedMusic, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
-        button.setOnAction(e -> showMusicDetails(selectedMusic, musicDetailsLabel, musicModifyButton, musicDeleteButton));
-    }
-
-    /**
-     * Show details of a song on the app
-     * @param selectedMusic Music with the details to be shown
-     */
-    public static void showMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel, @NotNull Button musicModifyButton, @NotNull Button musicDeleteButton) {
-        setMusicDetails(selectedMusic, musicDetailsLabel);
-
-        musicModifyButton.setVisible(true);
-        musicDeleteButton.setVisible(true);
-        listener.setLastMusicSelected(selectedMusic);
-    }
-
-    /**
-     * Set the details of a song with a timer
-     * @param selectedMusic Music with the details to be shown
-     * @param musicDetailsLabel Label to display the details of the music
-     */
-    private static void setMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel) {
-        musicDetailsLabel.setText("Name : " + selectedMusic.getName() + "\n" +
-                "Description : " + selectedMusic.getArtist() + "\n" );
-    }
 
     /**
      * Reload playlist grid with all existing music
@@ -134,8 +55,8 @@ public class MusicViewGridManager {
         for (String playListName : allPlaylistsName) {
             Button newPlaylistButton = createNewButton(playListName);
             // Add the new button to the GridPane at the current column and row indices
-            GridPane.setColumnIndex(newPlaylistButton, this.musicCurrentColumnIndex);
-            GridPane.setRowIndex(newPlaylistButton, this.musicCurrentRowIndex);
+            GridPane.setColumnIndex(newPlaylistButton, musicCurrentColumnIndex);
+            GridPane.setRowIndex(newPlaylistButton, musicCurrentRowIndex);
             musicViewController.addMusicGridChildren(newPlaylistButton);
 
             // Update the column and row indices for the next button
@@ -162,12 +83,8 @@ public class MusicViewGridManager {
             selectedPlaylist = musicViewController.getPlaylistByName(playlistName);
             showPlaylistDetails(selectedPlaylist);
         });
-        newPlaylistButton.setOnMouseEntered(e -> {
-            newPlaylistButton.setStyle(STYLE_2);
-        });
-        newPlaylistButton.setOnMouseExited(e -> {
-            newPlaylistButton.setStyle(STYLE_1);
-        });
+        newPlaylistButton.setOnMouseEntered(e -> newPlaylistButton.setStyle(STYLE_2));
+        newPlaylistButton.setOnMouseExited(e -> newPlaylistButton.setStyle(STYLE_1));
         return newPlaylistButton;
     }
 

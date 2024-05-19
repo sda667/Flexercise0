@@ -37,7 +37,6 @@ public class SessionExerciseView {
         listener.setRepsVisible(false);
     }
 
-
     /**
      * Displays the image of the given exercise.
      * @param currentExercise The exercise containing the image data to display.

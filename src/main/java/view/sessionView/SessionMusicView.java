@@ -16,13 +16,10 @@ import java.util.Random;
 public class SessionMusicView {
     @FXML
     public Label volume;
-
     @FXML
     public Slider volumeSlider;
-
     @FXML
     public Button changeMusicButton;
-
     @FXML
     public Button playPauseButton;
     //Getters
@@ -47,7 +44,7 @@ public class SessionMusicView {
 
 
     private SessionViewController sessionViewController;
-    private String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
     }
@@ -141,6 +138,7 @@ public class SessionMusicView {
      * @return The new music file
      */
     private File getRandomMusicFile() {
+        String MUSIC_FOLDER_PATH = "src/main/resources/Music";
         File musicFolder = new File(MUSIC_FOLDER_PATH);
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
 

@@ -10,8 +10,6 @@ import view.musicView.MusicViewController.MusicViewListener;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collections;
-import java.util.List;
 
 
 public class MusicController implements MusicViewListener {
@@ -113,19 +111,6 @@ public class MusicController implements MusicViewListener {
      */
     public Music getLastMusicSelected() {
         return lastMusicSelected;
-    }
-
-    /**
-     * Get a list of the musics in the database
-     * @return An array list of musics
-     */
-    public List<Music> getMusics() {
-        try {
-            return musicDatabase.getMusics();
-        } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.defaultDatabaseAccessError();
-        }
-        return Collections.emptyList();
     }
 
     /**

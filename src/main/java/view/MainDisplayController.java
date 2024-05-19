@@ -1,6 +1,5 @@
 package view;
 
-import controller.MainController;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import view.exerciseView.ExerciseViewController;
@@ -37,7 +36,6 @@ public class MainDisplayController {
     public void setListener(MainDisplayController.DisplayListener listener) {
         this.listener = listener;
     }
-
 
     /**
      * @param exerciseViewController ExerciseViewController
@@ -84,7 +82,6 @@ public class MainDisplayController {
         this.noMenus();
         sessionViewController.showSessionMenu();
     }
-
 
     /**
      * Change view to program menu
