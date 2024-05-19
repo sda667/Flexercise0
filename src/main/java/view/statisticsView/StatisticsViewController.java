@@ -43,15 +43,9 @@ public class StatisticsViewController {
      */
     public void showStatisticsMenu() {
         statisticsRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        sessionViewController.sessionMenu.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        statisticsDetailsScrollPane.setVisible(true);
-        musicViewController.musicMenu.setVisible(false);
-        averageDetailsScrollPane.setVisible(true);
         statisticsMenu.setVisible(true);
-        programViewController.resetDetailsLabels();
+        statisticsDetailsScrollPane.setVisible(true);
+        averageDetailsScrollPane.setVisible(true);
         generateStatistics();
     }
 

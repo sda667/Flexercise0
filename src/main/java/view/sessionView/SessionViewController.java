@@ -141,15 +141,9 @@ public class SessionViewController {
      * Change view to session menu
      */
     public void showSessionMenu() {
-        principalDisplay.setVisible(false);
         sessionRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
         sessionMenu.setVisible(true);
-        sessionMenu.setVisible(true);
-        programViewController.resetDetailsLabels();
+        principalDisplay.setVisible(false);
     }
 
     /**

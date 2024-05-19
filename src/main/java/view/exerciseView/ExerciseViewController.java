@@ -316,11 +316,6 @@ public class ExerciseViewController {
     public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
-        sessionViewController.sessionMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
         this.exerciseResetDefaultMenu();
     }
 

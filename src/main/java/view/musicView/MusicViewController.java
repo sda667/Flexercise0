@@ -59,12 +59,6 @@ public class MusicViewController {
      */
     public void showMusicMenu() {
         musicRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        sessionViewController.sessionMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
         musicMenu.setVisible(true);
     }
 

@@ -164,16 +164,9 @@ public class ProgramViewController {
      * Change view to program menu
      */
     public void showProgramMenu() {
-        this.initializeComboBox();
         programRoot.toFront();
         programMenu.setVisible(true);
         this.programResetDefaultMenu();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        sessionViewController.sessionMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
     }
 
     /**
@@ -232,9 +225,10 @@ public class ProgramViewController {
      * Resets the menu to its default appearance and settings
      */
     public void programResetDefaultMenu() {
+        this.resetProgramFields();
         this.resetDetailsLabels();
+        this.initializeComboBox();
         programViewGridManager.updateProgramGrid();
-        resetProgramFields();
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
     }
