@@ -56,7 +56,7 @@ public class MusicViewController {
 
     public void postInitialize() {
         MusicViewGridManager.setController(this);
-        //musi.initializeProgramsFromDatabase();
+        musicViewGridManager.initializePalylistFromDatabase();
         initializePlaylistComboBox();
     }
 
