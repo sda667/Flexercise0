@@ -25,12 +25,16 @@ public class MusicViewController {
     public ComboBox playlistListComboBox;
     public TextField musicNameTextField;
     public TextField artistNameTextField;
-    public Label musicPathLabel;
-    public Label musicDetailsLabel;
-    public Button musicModifyButton;
+    @FXML
     public Button musicDeleteButton;
+    @FXML
     public GridPane musicGrid;
+    @FXML
     public HBox details;
+    @FXML
+    public Label playlistSongsSelected;
+    @FXML
+    public Label musicPathLabel;
     private String imagePath;
     private String musicPath;
     @FXML
@@ -64,7 +68,7 @@ public class MusicViewController {
         musicMenu.setVisible(true);
     }
 
-    public void savePlaylist(ActionEvent actionEvent) { //TODO
+    public void saveSong() { //TODO
     }
 
     public void loadMusicPath() {
@@ -144,6 +148,9 @@ public class MusicViewController {
         Music lastMusicSelected = listener.getLastMusicSelected();
         musicNameTextField.setText(lastMusicSelected.getName());
         artistNameTextField.setText(lastMusicSelected.getArtist());
+    }
+
+    public void savePlaylist() {//TODO
     }
 
 

@@ -1,6 +1,7 @@
 package view;
 
 import javafx.fxml.FXML;
+import javafx.scene.layout.AnchorPane;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -9,6 +10,8 @@ import view.musicView.MusicViewController;
 
 public class MainDisplayController {
 
+    @FXML
+    public AnchorPane mainAnchorPane;
     @FXML
     protected ExerciseViewController exerciseViewController;
     @FXML

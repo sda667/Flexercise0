@@ -3,31 +3,25 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController" styleClass="background-color">
     <center>
         <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false" >
-            <padding>
-                <Insets top="10" right="10" bottom="10" left="10"/>
-            </padding>
             <Label style="-fx-font-size: 50px" text="Statistics" styleClass="label-color" />
 
-            <ScrollPane styleClass="statistics-display"  fx:id="statisticsDetailsScrollPane" visible="false" fitToWidth="true">
-                <content>
-                    <VBox styleClass="content" >
-                        <Label styleClass="header" text="EXERCISES COMPLETED: " />
-                        <Label styleClass="content" fx:id="statisticsDetailsLabel" />
-                    </VBox>
-                </content>
+            <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false"
+                        fitToWidth="true">
+                <VBox styleClass="content">
+                    <Label styleClass="header" text="EXERCISES COMPLETED: "/>
+                    <Label styleClass="content" fx:id="statisticsDetailsLabel"/>
+                </VBox>
             </ScrollPane>
-                <ScrollPane styleClass="statistics-display" fx:id="averageDetailsScrollPane" visible="false" fitToWidth="true">
-                    <content>
-                        <VBox styleClass="content" >
-                            <Label styleClass="content" fx:id="averageDetailsLabel" text="Average :" prefWidth="200"/>
-                        </VBox>
-                    </content>
-                </ScrollPane>
+            <ScrollPane styleClass="statistics-display" fx:id="averageDetailsScrollPane" visible="false"
+                        fitToWidth="true">
+                <VBox styleClass="content">
+                    <Label styleClass="content" fx:id="averageDetailsLabel" text="Average :" prefWidth="200"/>
+                </VBox>
+            </ScrollPane>
         </VBox>
     </center>
 </BorderPane>

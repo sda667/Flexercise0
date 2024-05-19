@@ -3,10 +3,10 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="443.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController" styleClass="background-color">
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.MainDisplayController" styleClass="background-color">
 
-    <right>
-        <VBox alignment="TOP_RIGHT" prefHeight="371.0" prefWidth="0.0" spacing="10" styleClass="background-color-right-menu" xmlns:fx="http://javafx.com/fxml">
+
+        <VBox spacing="10" styleClass="background-color-right-menu" AnchorPane.rightAnchor="5" AnchorPane.topAnchor="5" xmlns:fx="http://javafx.com/fxml">
             <!-- Right pane buttons -->
             <Button onAction="#showExerciseMenu" styleClass="right-menu-button" text="Exercises" />
             <Button onAction="#showProgramMenu" styleClass="right-menu-button" text="Programs" />
@@ -14,6 +14,6 @@
             <Button onAction="#showStatisticsMenu" styleClass="right-menu-button" text="Statistics" />
             <Button onAction="#showMusicMenu" styleClass="right-menu-button" text="Music" />
         </VBox>
-    </right>
 
-</BorderPane>
+
+</AnchorPane>

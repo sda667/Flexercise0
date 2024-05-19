@@ -27,7 +27,6 @@
 }
 .right-menu-button {
     -fx-background-color: #313865;
-    -fx-border-color: #504099;
     -fx-background-insets: 3px;
     -fx-text-fill: #eff1f2;
     -fx-min-width: 150px;
