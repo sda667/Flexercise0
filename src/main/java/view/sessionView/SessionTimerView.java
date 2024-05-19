@@ -73,7 +73,7 @@ public class SessionTimerView {
                     }
                 })
         );
-        sessionViewController.getTimeline().playFromStart();
+        sessionViewController.playTimeLineFromStart();
     }
     /**
      * Handles the routine exercise without a timer.
@@ -222,7 +222,7 @@ public class SessionTimerView {
                     handePauseTimerEnd();
                 })
         );
-        sessionViewController.getTimeline().playFromStart();
+        sessionViewController.playTimeLineFromStart();
     }
 
     /**
@@ -231,20 +231,20 @@ public class SessionTimerView {
      * @param exerciseList The list of exercises in the program
      */
     void pauseTimerBetweenExercisesWithTimer(List<Exercise> exerciseList) {
-        int time = sessionViewController.programViewController.lastProgramSelected.getPause();
-        sessionViewController.timerLabel.setVisible(false);
-        sessionViewController.timerPause.setVisible(true);
+        int time = sessionViewController.getLastProgramSelectedPause();
+        sessionViewController.setTimerLabelVisibility(false);
+        sessionViewController.setTimerPauseVisibility(true);
         timeSeconds = time;
-        sessionViewController.pauseTimeline = new Timeline();
+        sessionViewController.setPauseTimeLine( new Timeline());
         sessionViewController.setPauseTimeLineCycleCount(Animation.INDEFINITE);
         sessionViewController.getPauseTimeLineKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
-                    sessionViewController.sessionTimerView.updateTimer(sessionViewController.timerPause, "Pause: ");
+                    sessionViewController.updateSessionTimer(sessionViewController.getTimerPause());
                     handleExerciseEnd(exerciseList);
                 })
         );
-        sessionViewController.pauseTimeline.playFromStart();
+        sessionViewController.playPauseTimeLineFromStart();
     }
 
     /**
@@ -253,14 +253,14 @@ public class SessionTimerView {
      */
     private void handleExerciseEnd(List<Exercise> exerciseList) {
         if (timeSeconds <= 0) {
-            sessionViewController.pauseTimeline.stop();
-            sessionViewController.timerPause.setVisible(false);
-            if (sessionViewController.programCompletionHandled){
+            sessionViewController.stopPauseTimeLine();
+            sessionViewController.setTimerPauseVisibility(false);
+            if (sessionViewController.isProgramCompletionHandled()){
                 return;
             }
             sessionViewController.handleExerciseEnd(exerciseList);
-            if (sessionViewController.programCompletionHandled){
-                sessionViewController.currentExerciseIndex = 0;
+            if (sessionViewController.isProgramCompletionHandled()){
+                sessionViewController.setCurrentExerciseIndex(0);
             }
         }
     }

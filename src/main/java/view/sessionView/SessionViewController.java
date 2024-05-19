@@ -1,6 +1,5 @@
 package view.sessionView;
 
-import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
@@ -23,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.animation.Timeline;
-import model.Program;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.programView.ProgramViewController;
@@ -121,14 +119,17 @@ public class SessionViewController {
     public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
     public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
     public void stopTimeLine() {timeline.stop();}
+    public void stopPauseTimeLine() {pauseTimeline.stop();}
     public void setTimeLine(Timeline timeLine){timeline=timeLine;}
+    public void setPauseTimeLine(Timeline timeLine){pauseTimeline=timeLine;}
     public void setMusicControllerVolume(String volume) {musicControlsController.setVolumeLabel(volume);}
     public void setPreTimerLabel(String text) {preTimer.setText(text);}
     public void setCurrentExerciseIndex(int index) {currentExerciseIndex = index;}
     public void setTimeLineCycleCount(int animation){timeline.setCycleCount(animation);}
     public void setPauseTimeLineCycleCount(int animation){pauseTimeline.setCycleCount(animation);}
     public void updateSessionTimer(Label timerPause){sessionTimerView.updateTimer(timerPause,"Pause: ");}
-
+    public void playTimeLineFromStart(){timeline.playFromStart();}
+    public void playPauseTimeLineFromStart(){pauseTimeline.playFromStart();}
 
     // Setter for the visibility
     public void setSetsVisible(boolean visible) {getSets().setVisible(visible);}
