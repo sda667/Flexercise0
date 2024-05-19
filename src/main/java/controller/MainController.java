@@ -199,12 +199,12 @@ public class MainController extends Application implements MainDisplayController
     @Override
     public void toggleStyle() {
         if (isDarkMode) {
-            mainDisplayController.setTextToggleButton("Light Mode");
+            mainDisplayController.setTextToggleButton("Dark Mode");
             currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
             currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
             isDarkMode = false;
         } else {
-            mainDisplayController.setTextToggleButton("Dark Mode");
+            mainDisplayController.setTextToggleButton("Light Mode");
             currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
             currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
             isDarkMode = true;
