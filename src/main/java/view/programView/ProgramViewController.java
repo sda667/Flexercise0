@@ -8,10 +8,7 @@ import javafx.scene.layout.HBox;
 import model.Exercise;
 import model.Program;
 import view.ViewUtils;
-import view.exerciseView.ExerciseViewController;
-import view.musicView.MusicViewController;
 import view.sessionView.SessionViewController;
-import view.statisticsView.StatisticsViewController;
 
 /**
  * Class used to manage the program view
@@ -47,6 +44,9 @@ public class ProgramViewController {
     public Button programModifyButton;
     @FXML
     public Button programStartButton;
+
+
+
     public Program lastProgramSelected;
     protected Parent programRoot;
     //LISTENER
@@ -57,9 +57,9 @@ public class ProgramViewController {
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
 
-    public GridPane getProgramGrid() {
-        return programGrid;
-    }
+    public GridPane getProgramGrid() {return programGrid;}
+    public Program getLastProgramSelected() {return lastProgramSelected;}
+    public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
 
     /**
      * Initialize the program view controller

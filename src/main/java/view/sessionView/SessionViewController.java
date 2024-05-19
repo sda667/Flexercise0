@@ -129,10 +129,6 @@ public class SessionViewController {
         sessionExerciseView = new SessionExerciseView(this);
     }
 
-
-
-
-
     @FXML
     private void initialize() {
         try {
@@ -145,11 +141,11 @@ public class SessionViewController {
             DatabaseAlertsBoxes.customDatabaseAccessError("Error while loading FXML for music player", true);
         }
     }
-    public void showMusicControls(boolean show) {//TODO
-        musicControlsController.changeMusicButton.setVisible(show);
-        musicControlsController.playPauseButton.setVisible(show);
-        musicControlsController.volume.setVisible(show);
-        musicControlsController.volumeSlider.setVisible(show);
+    public void showMusicControls(boolean show) {
+        musicControlsController.setChangeMusicButtonVisible(show);
+        musicControlsController.setPlayPauseButtonVisible(show);
+        musicControlsController.setVolumeVisible(show);
+        musicControlsController.setVolumeSliderVisible(show);
     }
     public void postInitialize(){}
 
@@ -212,7 +208,7 @@ public class SessionViewController {
     @NotNull
     private List<Exercise> createExerciseListFromSelectedProgram() {
         List<Exercise> exerciseList = new ArrayList<>();
-        for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {//TODO
+        for (String exerciseName : programViewController.getLastProgramExerciseList()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
             exerciseList.add(exercise);
         }
@@ -287,7 +283,7 @@ public class SessionViewController {
      */
     public void handleNextExercise() {
         currentExerciseIndex++;
-        int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
+        int exerciseListLength = programViewController.getLastProgramExerciseList().length;
         if (currentExerciseIndex < exerciseListLength) {
             principalDisplayChildrenRemove(imageViewExercise);
             handleStart();
