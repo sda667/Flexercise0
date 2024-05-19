@@ -24,6 +24,8 @@ public class MusicViewGridManager {
 
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
+    private static final String STYLE_1 = "-fx-background-color: #313865; -fx-border-color: #504099";
+    private static final String STYLE_2 = "-fx-background-color: #504099";
     private static MusicViewController musicViewController;
 
     /**
@@ -39,22 +41,6 @@ public class MusicViewGridManager {
     public static void setController(MusicViewController controller) { MusicViewGridManager.musicViewController = controller; }
 
     /**
-     * Create a button for a music
-     * @param musicName Name of the music
-     * @param musicDetailsLabel Label
-     * @param musicModifyButton Button
-     * @return Button
-     */
-    @NotNull
-    private static Button createMusicButton(String musicName, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
-        Music selectedMusic = listener.getMusicByName(musicName);
-        Button newMusicButton = setupButton(selectedMusic.getName(), selectedMusic.getImage());
-        setButtonAction(newMusicButton, selectedMusic, musicDetailsLabel, musicModifyButton, musicDeleteButton);
-        newMusicButton.getStyleClass().add("colored-button");
-        return newMusicButton;
-    }
-
-    /**
      * Set up a button with the music image and name
      * @param musicName Name of the music
      * @param imageData Image data of the music
@@ -66,12 +52,12 @@ public class MusicViewGridManager {
         titre.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold");
         Button newMusicButton = new Button();
         newMusicButton.setPrefSize(100, 100);
-        newMusicButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        newMusicButton.setStyle(STYLE_1);
         newMusicButton.setOnMouseEntered(e -> {
-            newMusicButton.setStyle("-fx-background-color: #504099");
+            newMusicButton.setStyle(STYLE_2);
         });
         newMusicButton.setOnMouseExited(e -> {
-            newMusicButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+            newMusicButton.setStyle(STYLE_1);
         });
         ImageView imageView = createImageView(imageData);
         VBox vbox = new VBox(10);
@@ -135,22 +121,24 @@ public class MusicViewGridManager {
     void updatePlaylistGrid() {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
-        musicViewController.musicGrid.getChildren().clear();
-        initializePlaylistFromDatabase();
+        musicViewController.clearMusicGridChildren();
+        initializePalylistFromDatabase();
     }
 
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    void initializePlaylistFromDatabase() {
-        String[] allPlaylistsName = musicViewController.listener.getAllPlayListNames();
+    void initializePalylistFromDatabase() {
+        String[] allPlaylistsName = musicViewController.getPlayListsNames();
 
         for (String playListName : allPlaylistsName) {
             Button newPlaylistButton = createNewButton(playListName);
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newPlaylistButton, this.musicCurrentColumnIndex);
             GridPane.setRowIndex(newPlaylistButton, this.musicCurrentRowIndex);
-            musicViewController.musicGrid.getChildren().add(newPlaylistButton);
+            musicViewController.addMusicGridChildren(newPlaylistButton);
+
+            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }
@@ -168,17 +156,17 @@ public class MusicViewGridManager {
         newPlaylistButton.setPrefWidth(100);
         newPlaylistButton.setPrefHeight(100);
         newPlaylistButton.getStyleClass().add("colored-program-button");
-        newPlaylistButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        newPlaylistButton.setStyle(STYLE_1);
         newPlaylistButton.setOnAction(e -> {
             Playlist selectedPlaylist;
-            selectedPlaylist = musicViewController.listener.getPlayListByName(playlistName);
+            selectedPlaylist = musicViewController.getPlaylistByName(playlistName);
             showPlaylistDetails(selectedPlaylist);
         });
         newPlaylistButton.setOnMouseEntered(e -> {
-            newPlaylistButton.setStyle("-fx-background-color: #504099");
+            newPlaylistButton.setStyle(STYLE_2);
         });
         newPlaylistButton.setOnMouseExited(e -> {
-            newPlaylistButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+            newPlaylistButton.setStyle(STYLE_1);
         });
         return newPlaylistButton;
     }
@@ -188,12 +176,12 @@ public class MusicViewGridManager {
      * @param selectedPlaylist Playlist with the details to be shown
      */
     public void showPlaylistDetails(Playlist selectedPlaylist) {
-        String musicsList = Arrays.toString(selectedPlaylist.getMusics()).replace("[", "").replace("]", "");
-        musicViewController.playlistDetailsLabel.setText("Name : " + selectedPlaylist.getTitle() + "\n" +
-                "Music list : " + musicsList + "\n");
-        musicViewController.musicModifyButton.setVisible(true);
-        musicViewController.musicDeleteButton.setVisible(true);
-        musicViewController.lastPlaylistSelected = selectedPlaylist;
+        String listMusic = Arrays.toString(selectedPlaylist.getMusicList()).replace("[", "").replace("]", "");
+        musicViewController.setPlaylistDetailsLabel("Name : " + selectedPlaylist.getTitle() + "\n" +
+                "Music list : " + listMusic + "\n");
+        musicViewController.setMusicModifyButtonVisible(true);
+        musicViewController.setMusicDeleteButtonVisible(true);
+        musicViewController.setLastPlaylistSelected(selectedPlaylist);
     }
 
     /**
