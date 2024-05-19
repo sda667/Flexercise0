@@ -32,4 +32,15 @@ class MusicTest {
             assertEquals("TestArtist", music.getArtist());
         }
 
+        @Test
+        void testGetMusic() {
+            Music music = new Music("TestMusic", "TestArtist", "image".getBytes(), "music".getBytes());
+            assertArrayEquals("music".getBytes(), music.getMusic());
+        }
+
+        @Test
+        void testGetImage() {
+            Music music = new Music("TestMusic", "TestArtist", "image".getBytes(), "music".getBytes());
+            assertArrayEquals("image".getBytes(), music.getImage());
+        }
 }
