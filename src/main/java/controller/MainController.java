@@ -65,10 +65,10 @@ public class MainController extends Application implements MainDisplayController
         Parent musicRoot = musicFxmlloader.load();
         StackPane mainPane = new StackPane();
         mainPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot);
-        AnchorPane.setLeftAnchor(mainPane, 10.0);
-        AnchorPane.setTopAnchor(mainPane, 10.0);
-        AnchorPane.setRightAnchor(mainPane, 210.0);
-        AnchorPane.setBottomAnchor(mainPane, 10.0);
+        AnchorPane.setLeftAnchor(mainPane, 5.0);
+        AnchorPane.setTopAnchor(mainPane, 5.0);
+        AnchorPane.setRightAnchor(mainPane, 170.0);
+        AnchorPane.setBottomAnchor(mainPane, 5.0);
         root.getChildren().add(mainPane);
         // GETTING THE CONTROLLERS
         MainDisplayController mainDisplayController = mainFxmlLoader.getController();
