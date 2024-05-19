@@ -31,6 +31,13 @@ public class MusicController implements MusicViewListener {
         }
     }
 
+    /**
+     * Saves music data to the database.
+     * @param musicName The name of the music.
+     * @param artistName The name of the artist.
+     * @param imagePath The path to the image associated with the music.
+     * @param musicPath The path to the music file.
+     */
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
         // Read image and music bytes
         byte[] image = null;
@@ -45,17 +52,19 @@ public class MusicController implements MusicViewListener {
         } catch (IOException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
         }
-
         Music musicObject = new Music(musicName, artistName, image, music);
-
         try {
-
         musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }
     }
 
+    /**
+     * Saves a playlist with the given name and list of music to the database.
+     * @param playlistName The name of the playlist to save.
+     * @param musicList An array of music names to include in the playlist.
+     */
     public void savePlaylist(String playlistName, String[] musicList) {
         try {
             playlistDatabase = new PlaylistDatabase();
@@ -146,9 +155,14 @@ public class MusicController implements MusicViewListener {
         }
     }
 
-    public Playlist getPlayListByName(String playListName) {
+    /**
+     * Retrieves a playlist from the database by its name.
+     * @param playlistName The name of the playlist to retrieve.
+     * @return The playlist with the specified name, or {@code null} if an error occurs or the playlist does not exist.
+     */
+    public Playlist getPlayListByName(String playlistName) {
         try {
-            return playlistDatabase.getPlaylistByName(playListName);
+            return playlistDatabase.getPlaylistByName(playlistName);
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the playlist from the database.", true);
             return null;

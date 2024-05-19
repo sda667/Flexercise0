@@ -18,12 +18,10 @@ import java.util.Arrays;
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
-    MusicViewGridManager(){
-        //Non public constructor
-    }
-    // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
+    MusicViewGridManager(){}
     protected static int musicCurrentColumnIndex = 0;
     protected static int musicCurrentRowIndex = 0;
+
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
     private static MusicViewController musicViewController;
@@ -153,8 +151,6 @@ public class MusicViewGridManager {
             GridPane.setColumnIndex(newPlaylistButton, this.musicCurrentColumnIndex);
             GridPane.setRowIndex(newPlaylistButton, this.musicCurrentRowIndex);
             musicViewController.musicGrid.getChildren().add(newPlaylistButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }
