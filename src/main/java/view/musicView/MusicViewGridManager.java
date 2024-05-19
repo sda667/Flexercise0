@@ -14,18 +14,14 @@ import view.musicView.MusicViewController.MusicViewListener;
 import java.io.ByteArrayInputStream;
 import java.util.Arrays;
 
-
-
 /**
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
-    MusicViewGridManager(){
-        //Non public constructor
-    }
-    // STATIC VARIABLES TO KEEP TRACK OF THE CURRENT COLUMN AND ROW INDICES
+    MusicViewGridManager(){}
     protected static int musicCurrentColumnIndex = 0;
     protected static int musicCurrentRowIndex = 0;
+
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
     private static final String STYLE_1 = "-fx-background-color: #313865; -fx-border-color: #504099";
@@ -126,13 +122,13 @@ public class MusicViewGridManager {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
         musicViewController.clearMusicGridChildren();
-        initializePalylistFromDatabase();
+        initializePlaylistFromDatabase();
     }
 
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    void initializePalylistFromDatabase() {
+    void initializePlaylistFromDatabase() {
         String[] allPlaylistsName = musicViewController.getPlayListsNames();
 
         for (String playListName : allPlaylistsName) {
@@ -180,7 +176,7 @@ public class MusicViewGridManager {
      * @param selectedPlaylist Playlist with the details to be shown
      */
     public void showPlaylistDetails(Playlist selectedPlaylist) {
-        String listMusic = Arrays.toString(selectedPlaylist.getMusicList()).replace("[", "").replace("]", "");
+        String listMusic = Arrays.toString(selectedPlaylist.getMusics()).replace("[", "").replace("]", "");
         musicViewController.setPlaylistDetailsLabel("Name : " + selectedPlaylist.getTitle() + "\n" +
                 "Music list : " + listMusic + "\n");
         musicViewController.setMusicModifyButtonVisible(true);

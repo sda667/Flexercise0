@@ -10,11 +10,10 @@ import view.musicView.MusicViewController.MusicViewListener;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
+import java.util.List;
 
 
-/**
- * Class used to control the exercise part
- */
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
     private PlaylistDatabase playlistDatabase = null;
@@ -33,11 +32,11 @@ public class MusicController implements MusicViewListener {
     }
 
     /**
-     * Add a music and its information to the database
-     * @param musicName The name of the music
-     * @param artistName The name of the artist
-     * @param imagePath The local path to access the image
-     * @param musicPath The local path to access the music file
+     * Saves music data to the database.
+     * @param musicName The name of the music.
+     * @param artistName The name of the artist.
+     * @param imagePath The path to the image associated with the music.
+     * @param musicPath The path to the music file.
      */
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
         // Read image and music bytes
@@ -55,16 +54,16 @@ public class MusicController implements MusicViewListener {
         }
         Music musicObject = new Music(musicName, artistName, image, music);
         try {
-            musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
+        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }
     }
 
     /**
-     * Add a playlist of musics to the database
-     * @param playlistName The name of the playlist
-     * @param musicList A list containing the name of each music in the playlist
+     * Saves a playlist with the given name and list of music to the database.
+     * @param playlistName The name of the playlist to save.
+     * @param musicList An array of music names to include in the playlist.
      */
     public void savePlaylist(String playlistName, String[] musicList) {
         try {
@@ -118,6 +117,19 @@ public class MusicController implements MusicViewListener {
     }
 
     /**
+     * Get a list of the musics in the database
+     * @return An array list of musics
+     */
+    public List<Music> getMusics() {
+        try {
+            return musicDatabase.getMusics();
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.defaultDatabaseAccessError();
+        }
+        return Collections.emptyList();
+    }
+
+    /**
      * Get all the musics present in the table
      * @return An array of strings representing every music
      */
@@ -144,13 +156,13 @@ public class MusicController implements MusicViewListener {
     }
 
     /**
-     * Retrieves a playlist from the database based on its name.
-     * @param playListName The name of the playlist to get
-     * @return The Playlist object representing the playlist with the specified name.
+     * Retrieves a playlist from the database by its name.
+     * @param playlistName The name of the playlist to retrieve.
+     * @return The playlist with the specified name, or {@code null} if an error occurs or the playlist does not exist.
      */
-    public Playlist getPlayListByName(String playListName) {
+    public Playlist getPlayListByName(String playlistName) {
         try {
-            return playlistDatabase.getPlaylistByName(playListName);
+            return playlistDatabase.getPlaylistByName(playlistName);
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the playlist from the database.", true);
             return null;
