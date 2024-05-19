@@ -39,7 +39,6 @@ public class MusicController implements MusicViewListener {
      * @param musicPath The path to the music file.
      */
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
-        // Read image and music bytes
         byte[] image = null;
         byte[] music = null;
         try {

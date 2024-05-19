@@ -1,6 +1,5 @@
 package view.musicView;
 
-import controller.DatabaseException;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -91,11 +90,9 @@ public class MusicViewController {
 
     /**
      * Saves the current song to the database and copies the music file to the specified music folder.
-     * @throws DatabaseException if there is an error saving the music information to the database.
      * @throws IOException if an I/O error occurs during the file copying process.
-     * @throws IllegalArgumentException if the music file does not exist at the specified path.
      */
-    public void saveSong() throws DatabaseException, IOException {
+    public void saveSong() throws IOException {
         if (!isAnyMusicFieldEmpty()) {
             String playlistName = musicNameTextField.getText();
             String artistName = artistNameTextField.getText();
@@ -105,7 +102,6 @@ public class MusicViewController {
             if (!sourceFile.exists()) {
                 throw new IllegalArgumentException("Music file does not exist: " + musicPath);
             }
-
             Path destinationPath = Paths.get(MUSIC_FOLDER_PATH, sourceFile.getName());
             Files.copy(sourcePath, destinationPath);
 
