@@ -2,6 +2,7 @@ package view.musicView;
 
 import controller.DatabaseException;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -47,8 +48,14 @@ public class MusicViewController {
     protected MusicViewController.MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
 
+    public List<Node> getGridChildren(){return musicGrid.getChildren();}
+    public String[] getPlayListsNames(){return listener.getAllPlayListNames();}
+    public Playlist getPlaylistByName(String name){return listener.getPlayListByName(name);}
+
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
     public void setListener(MusicViewListener listener) { this.listener = listener; }
+    public void clearMusicGridChildren(){getGridChildren().clear();}
+    public void addMusicGridChildren(Button button){getGridChildren().add(button);}
 
     /**
      * Change view to session menu

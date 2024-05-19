@@ -137,7 +137,7 @@ public class MusicViewGridManager {
     void updatePlaylistGrid() {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
-        musicViewController.musicGrid.getChildren().clear();
+        musicViewController.clearMusicGridChildren();
         initializePalylistFromDatabase();
     }
 
@@ -145,14 +145,14 @@ public class MusicViewGridManager {
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
     void initializePalylistFromDatabase() {
-        String[] allPlaylistsName = musicViewController.listener.getAllPlayListNames();
+        String[] allPlaylistsName = musicViewController.getPlayListsNames();
 
         for (String playListName : allPlaylistsName) {
             Button newPlaylistButton = createNewButton(playListName);
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newPlaylistButton, this.musicCurrentColumnIndex);
             GridPane.setRowIndex(newPlaylistButton, this.musicCurrentRowIndex);
-            musicViewController.musicGrid.getChildren().add(newPlaylistButton);
+            musicViewController.addMusicGridChildren(newPlaylistButton);
 
             // Update the column and row indices for the next button
             updateGridIndex();
@@ -175,7 +175,7 @@ public class MusicViewGridManager {
         newPlaylistButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
         newPlaylistButton.setOnAction(e -> {
             Playlist selectedPlaylist;
-            selectedPlaylist = musicViewController.listener.getPlayListByName(playlistName);
+            selectedPlaylist = musicViewController.getPlaylistByName(playlistName);
             showPlaylistDetails(selectedPlaylist);
         });
         newPlaylistButton.setOnMouseEntered(e -> {
