@@ -25,6 +25,26 @@ public class SessionMusicView {
 
     @FXML
     public Button playPauseButton;
+    //Getters
+    public Button getChangeMusicButton() {return changeMusicButton;}
+
+    public Button getPlayPauseButton() {return playPauseButton;}
+
+    public Label getVolume() {return volume;}
+
+    public Slider getVolumeSlider() {return volumeSlider;}
+
+    // Setters
+    public void setChangeMusicButtonVisible(boolean visible) {getChangeMusicButton().setVisible(visible);}
+
+    public void setPlayPauseButtonVisible(boolean visible) {getPlayPauseButton().setVisible(visible);}
+
+    public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
+
+    public void setVolumeSliderVisible(boolean visible) {getVolumeSlider().setVisible(visible);}
+
+    public void setVolumeLabel(String text){volume.setText(text);}
+
 
     private SessionViewController sessionViewController;
     private String MUSIC_FOLDER_PATH = "src/main/resources/Music";

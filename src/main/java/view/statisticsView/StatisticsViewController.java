@@ -4,12 +4,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import org.jetbrains.annotations.NotNull;
-import view.exerciseView.ExerciseViewController;
-import view.musicView.MusicViewController;
-import view.programView.ProgramViewController;
-import view.sessionView.SessionViewController;
+
 
 public class StatisticsViewController {
     public BorderPane statisticsMenu;
@@ -25,6 +21,7 @@ public class StatisticsViewController {
 
     public void setParent(Parent statisticsRoot) { this.statisticsRoot = statisticsRoot; }
     public void setListener(StatisticsViewListener listener) { this.listener = listener; }
+    public void statisticsMenuVisibility(boolean show){statisticsMenu.setVisible(show);}
 
     public StatisticsViewController() {
     }
@@ -34,7 +31,7 @@ public class StatisticsViewController {
      */
     public void showStatisticsMenu() {
         statisticsRoot.toFront();
-        statisticsMenu.setVisible(true);
+        statisticsMenuVisibility(true);
         statisticsDetailsScrollPane.setVisible(true);
         averageDetailsScrollPane.setVisible(true);
         generateStatistics();
@@ -109,8 +106,7 @@ public class StatisticsViewController {
                 exerciseCount++;
             }
         }
-        parseAndAccumulate result = new parseAndAccumulate(totalReps, totalSets, totalTime, exerciseCount);
-        return result;
+        return new parseAndAccumulate(totalReps, totalSets, totalTime, exerciseCount);
     }
 
     public interface StatisticsViewListener {

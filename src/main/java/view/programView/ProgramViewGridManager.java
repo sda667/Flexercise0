@@ -1,5 +1,6 @@
 package view.programView;
 
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
@@ -7,11 +8,14 @@ import model.Program;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Class used to manage the grid of programs in the program view
  */
 public class ProgramViewGridManager {
+
+
     private static ProgramViewController programViewController;
     protected int programCurrentColumnIndex = 0;
     protected int programCurrentRowIndex = 0;
@@ -20,11 +24,39 @@ public class ProgramViewGridManager {
     private static final int BUTTON_PREF_WIDTH = 100;
     private static final int BUTTON_PREF_HEIGHT = 100;
 
+    public static ProgramViewController getProgramViewController() {
+        return programViewController;
+    }
+
+    public static void setProgramViewController(ProgramViewController programViewController) {
+        ProgramViewGridManager.programViewController = programViewController;
+    }
+
+    public int getProgramCurrentColumnIndex() {
+        return programCurrentColumnIndex;
+    }
+
+    public void setProgramCurrentColumnIndex(int programCurrentColumnIndex) {
+        this.programCurrentColumnIndex = programCurrentColumnIndex;
+    }
+
+    public int getProgramCurrentRowIndex() {
+        return programCurrentRowIndex;
+    }
+
+    public void setProgramCurrentRowIndex(int programCurrentRowIndex) {
+        this.programCurrentRowIndex = programCurrentRowIndex;
+    }
+
+    public GridPane getProgramViewControllerGrid() { return programViewController.getProgramGrid();}
+
+    public List<Node> getProgramViewControllerGridChildren() {return getProgramViewControllerGrid().getChildren();}
+
     /**
      * Set the controller for the program view grid manager
      * @param controller ProgramViewController
      */
-    public static void setController(ProgramViewController controller) { ProgramViewGridManager.programViewController = controller; }
+    public static void setController(ProgramViewController controller) { setProgramViewController(controller); }
 
     /**
      * Creates a new Button with the specified program name as its label.
@@ -61,7 +93,7 @@ public class ProgramViewGridManager {
     void updateProgramGrid() {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
-        programViewController.programGrid.getChildren().clear();
+        getProgramViewControllerGridChildren().clear();
         initializeProgramsFromDatabase();
     }
 
@@ -76,7 +108,7 @@ public class ProgramViewGridManager {
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
             GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-            programViewController.programGrid.getChildren().add(newProgramButton);
+            getProgramViewControllerGridChildren().add(newProgramButton);
 
             // Update the column and row indices for the next button
             updateGridIndex();
