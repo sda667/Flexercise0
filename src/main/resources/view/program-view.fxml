@@ -16,19 +16,8 @@
         <TextField fx:id="programPauseTextField" promptText="Pause time" />
 
         <Label styleClass="side-pane-label" text="List of Exercises" />
-        <HBox>
-            <ComboBox fx:id="programExerciseListComboBox" maxWidth="150" onMouseClicked="#updateSelectedExercisesList">
-                <items>
-                    <FXCollections fx:factory="observableArrayList">
-                        <String fx:value="Pause" />
-                    </FXCollections>
-                </items>
-            </ComboBox>
-
-        </HBox>
+        <ComboBox fx:id="programExerciseListComboBox" maxWidth="150" onMouseClicked="#updateSelectedExercisesList" />
         <Label fx:id="programExerciseListLabel" styleClass="side-pane-label" />
-
-        <Label />
 
         <Label styleClass="side-pane-label" text="Difficulty" />
         <ComboBox fx:id="programDifficultyComboBox">
