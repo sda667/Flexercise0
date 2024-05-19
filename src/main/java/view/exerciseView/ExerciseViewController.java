@@ -84,9 +84,9 @@ public class ExerciseViewController {
      * Set the parent of the controller ( the root element of the view)
      * @param exerciseRoot The parent to set
      */
-    public void setParent(Parent exerciseRoot) {
-        this.exerciseRoot = exerciseRoot;
-    }
+    public void setParent(Parent exerciseRoot) {this.exerciseRoot = exerciseRoot;}
+
+    public void exerciseMenuVisibility(boolean show){exerciseMenu.setVisible(show);}
 
     /**
      * Initialize the controller after its root element has been completely processed
@@ -287,7 +287,7 @@ public class ExerciseViewController {
      */
     public void showExerciseMenu() {
         exerciseRoot.toFront();
-        exerciseMenu.setVisible(true);
+        exerciseMenuVisibility(true);
         this.exerciseResetDefaultMenu();
     }
 

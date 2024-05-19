@@ -55,8 +55,9 @@ public class MusicViewController {
      */
     public void showMusicMenu() {
         musicRoot.toFront();
-        musicMenu.setVisible(true);
+        musicMenuVisibility(true);
     }
+    public void musicMenuVisibility(boolean show){musicMenu.setVisible(show);}
 
     public void postInitialize() {
         MusicViewGridManager.setController(this);

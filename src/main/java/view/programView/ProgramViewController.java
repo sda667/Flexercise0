@@ -8,10 +8,7 @@ import javafx.scene.layout.HBox;
 import model.Exercise;
 import model.Program;
 import view.ViewUtils;
-import view.exerciseView.ExerciseViewController;
-import view.musicView.MusicViewController;
 import view.sessionView.SessionViewController;
-import view.statisticsView.StatisticsViewController;
 
 /**
  * Class used to manage the program view
@@ -34,6 +31,9 @@ public class ProgramViewController {
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
     public HBox programMenu;
+
+
+
     @FXML
     protected GridPane programGrid;
     @FXML
@@ -44,6 +44,9 @@ public class ProgramViewController {
     public Button programModifyButton;
     @FXML
     public Button programStartButton;
+
+
+
     public Program lastProgramSelected;
     protected Parent programRoot;
     //LISTENER
@@ -53,6 +56,12 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
+
+    public GridPane getProgramGrid() {return programGrid;}
+    public Program getLastProgramSelected() {return lastProgramSelected;}
+    public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
+    public void programMenuVisibility(boolean show){programMenu.setVisible(show);}
 
     /**
      * Initialize the program view controller
@@ -133,7 +142,7 @@ public class ProgramViewController {
      */
     public void showProgramMenu() {
         programRoot.toFront();
-        programMenu.setVisible(true);
+        programMenuVisibility(true);
         this.programResetDefaultMenu();
     }
 
@@ -205,7 +214,7 @@ public class ProgramViewController {
     public void generateSession() {
         sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
-        exerciseListInfo.append("PROGRAM DETAILS\n\n"+"Pause time: " + lastProgramSelected.getPause() +" sec\n\n");
+        exerciseListInfo.append("PROGRAM DETAILS\n\n" + "Pause time: ").append(lastProgramSelected.getPause()).append(" sec\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
             if (exercise.getExerciseTime() == 0) {
@@ -216,8 +225,8 @@ public class ProgramViewController {
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }
-        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
-        sessionViewController.sessionDetailsScrollPane.setVisible(true);
+        sessionViewController.setSessionDetailsLabel(exerciseListInfo.toString());
+        sessionViewController.setSessionDetailsScrollPaneVisibility(true);
         sessionViewController.showSessionMenu();
     }
 
