@@ -30,22 +30,11 @@ public class ProgramViewGridManager {
         ProgramViewGridManager.programViewController = programViewController;
     }
 
-
-    public void setProgramCurrentColumnIndex(int programCurrentColumnIndex) {
-        this.programCurrentColumnIndex = programCurrentColumnIndex;
-    }
-
-    public int getProgramCurrentRowIndex() {
-        return programCurrentRowIndex;
-    }
-
-    public void setProgramCurrentRowIndex(int programCurrentRowIndex) {
-        this.programCurrentRowIndex = programCurrentRowIndex;
-    }
-
     public GridPane getProgramViewControllerGrid() { return programViewController.getProgramGrid();}
 
-    public List<Node> getProgramViewControllerGridChildren() {return getProgramViewControllerGrid().getChildren();}
+    public List<Node> getProgramViewControllerGridChildren() {
+        GridPane programGrid = getProgramViewControllerGrid();
+        return programGrid.getChildren();}
 
     /**
      * Set the controller for the program view grid manager
@@ -73,12 +62,8 @@ public class ProgramViewGridManager {
             selectedProgram = programViewController.listener.getProgramByName(programName);
             showProgramDetails(selectedProgram);
         });
-        newProgramButton.setOnMouseEntered(e -> {
-            newProgramButton.setStyle("-fx-background-color: #504099");
-        });
-        newProgramButton.setOnMouseExited(e -> {
-            newProgramButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
-        });
+        newProgramButton.setOnMouseEntered(e -> newProgramButton.setStyle("-fx-background-color: #504099"));
+        newProgramButton.setOnMouseExited(e -> newProgramButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099"));
         return newProgramButton;
     }
 
@@ -97,7 +82,6 @@ public class ProgramViewGridManager {
      */
     void initializeProgramsFromDatabase() {
         String[] allProgramNames = programViewController.getAllProgramsNames();
-
         for (String programName : allProgramNames) {
             Button newProgramButton = createNewButton(programName);
             // Add the new button to the GridPane at the current column and row indices

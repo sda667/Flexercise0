@@ -156,8 +156,6 @@ public class SessionViewController {
      */
     public void setListener(SessionViewListener listener) { this.listener = listener; }
 
-
-
     public void addToPrincipalDisplay(ImageView image) {getPrincipalDisplayChildren().add(image);}
     public void principalDisplayChildrenRemove(ImageView image) {getPrincipalDisplayChildren().remove(image);}
 
@@ -210,13 +208,9 @@ public class SessionViewController {
         hideExerciseFinishedButton();
         currentExerciseNameLabel.setVisible(true);
         currentExerciseNameDescription.setVisible(true);
-
-
         if (programViewController.lastProgramSelected == null) {
             return;
         }
-
-
         if (currentExerciseIndex < exerciseList.size()) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             sessionExerciseView.displayCurrentExerciseInformation(currentExercise);
@@ -228,7 +222,6 @@ public class SessionViewController {
             }
             listener.updateStatistics(currentExercise.getName(), currentExercise.getExerciseSets(), currentExercise.getExerciseReps(), currentExercise.getExerciseTime());
         }
-
     }
 
     /**
@@ -283,7 +276,6 @@ public class SessionViewController {
             musicControlsController.stopMusic();
             showMusicControls(false);
             currentExerciseIndex=0;
-
         }
     }
 
@@ -348,10 +340,7 @@ public class SessionViewController {
         alert.setHeaderText(null);
         alert.setContentText("You have completed the program");
         alert.show();
-
     }
-
-
 
     /**
      * Handles the completion of the program.
