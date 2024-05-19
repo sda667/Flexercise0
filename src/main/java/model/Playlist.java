@@ -7,16 +7,14 @@ public class Playlist {
     /**
      * Playlist constructor
      * @param title title of program
-     * @param  musicList of program
      */
 
-    public Playlist(String title, String[] musicList) {
+    public Playlist(String title) {
         this.title = title;
-        this.musicList = musicList;
     }
 
     public String[] getMusicList() {
-        return musicList;
+        return this.musicList;
     }
 
     public void setMusicList(String[] musicList) {

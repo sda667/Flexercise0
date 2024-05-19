@@ -112,7 +112,7 @@ public class PlaylistDatabase {
      * @throws DatabaseException Exception in case of incorrect database access
      */
     public Playlist getPlaylistByName(String playlistName) throws DatabaseException {
-        String sqlQuery = "SELECT * FROM Playlists WHERE name = ?";
+        String sqlQuery = "SELECT * FROM Playlists WHERE playlistName = ?";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             preparedStatement.setString(1, playlistName);
             try (ResultSet rs = preparedStatement.executeQuery()) {
@@ -122,13 +122,14 @@ public class PlaylistDatabase {
                     String[] musicArray = musicStr.split(","); // Split the string into an array
                     // Convert array to String[]
                     String[] musicList = musicArray.clone();
-                    Playlist playlist = new Playlist(name, musicList);
+                    Playlist playlist = new Playlist(name);
+                    playlist.setMusicList(musicList);
 
                     return playlist;
                 }
             }
         } catch (SQLException e) {
-            throw new DatabaseException("Error getting program by name: " + e.getMessage());
+            throw new DatabaseException("Error getting playlist by name: " + e.getMessage());
         }
         return null; // If no program found with the given name
     }
