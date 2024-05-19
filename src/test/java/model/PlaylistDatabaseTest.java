@@ -41,7 +41,7 @@ class PlaylistDatabaseTest {
     @Test
     void testAddPlaylist() throws DatabaseException, SQLException {
         String playlistName = "WorkoutHits";
-        String songNames = "Fair Trade, Thriller";
+        String[] songNames = new String[]{"Fair Trade", "Thriller"};
 
         playlistDb.addPlaylist(playlistName, songNames);
 
@@ -50,32 +50,22 @@ class PlaylistDatabaseTest {
             stmt.setString(1, playlistName);
             try (ResultSet rs = stmt.executeQuery()) {
                 assertTrue(rs.next(), "Playlist should be found in the database");
-                assertEquals(songNames, rs.getString("songNames"));
+
+                String storedSongNames = rs.getString("songNames");
+                String[] storedSongNamesArray = storedSongNames.split(",\\s*");
+
+                assertArrayEquals(songNames, storedSongNamesArray, "Song names should match");
             }
         }
     }
-    @Test
-    void testUpdatePlaylist() throws DatabaseException, SQLException {
-        String playlistName = "ChillVibes";
-        String songNames = "Someone Like You, Hello";
-        String updatedSongNames = "Someone Like You, Hello, Rolling in the Deep";
 
-        playlistDb.addPlaylist(playlistName, songNames);
-        playlistDb.updatePlaylist(playlistName, updatedSongNames);
 
-        String sql = "SELECT songNames FROM Playlists WHERE playlistName = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, playlistName);
-            try (ResultSet rs = stmt.executeQuery()) {
-                assertTrue(rs.next(), "Updated playlist should be found in the database");
-                assertEquals(updatedSongNames, rs.getString("songNames"));
-            }
-        }
-    }
+
+
     @Test
     void testDeletePlaylist() throws DatabaseException, SQLException {
         String playlistName = "PartyHits";
-        String songNames = "Uptown Funk, 24K Magic";
+        String[] songNames = new String[]{"Uptown Funk, 24K Magic"};
 
         playlistDb.addPlaylist(playlistName, songNames);
         playlistDb.deletePlaylist(playlistName);
@@ -90,9 +80,9 @@ class PlaylistDatabaseTest {
     }
     @Test
     void testGetAllPlaylistsAfterDeletion() throws DatabaseException, SQLException {
-        playlistDb.addPlaylist("Morning Vibes", "Sunrise, Morning Coffee");
-        playlistDb.addPlaylist("Workout Hits", "Eye of the Tiger, Pump It");
-        playlistDb.addPlaylist("Evening Chills", "Moonlight Sonata, Clair de Lune");
+        playlistDb.addPlaylist("Morning Vibes", new String[]{"Sunrise, Morning Coffee"});
+        playlistDb.addPlaylist("Workout Hits", new String[]{"Eye of the Tiger, Pump It"});
+        playlistDb.addPlaylist("Evening Chills", new String[]{"Moonlight Sonata, Clair de Lune"});
         playlistDb.deletePlaylist("Workout Hits");
         List<String[]> result = playlistDb.getAllPlaylists();
         assertEquals(2, result.size(), "Should return two playlists after one deletion");

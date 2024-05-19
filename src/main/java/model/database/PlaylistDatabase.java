@@ -46,24 +46,7 @@ public class PlaylistDatabase {
             throw new DatabaseException("Error adding playlist: " + e.getMessage(), e);
         }
     }
-    /**
-     * Updates an existing playlist in the database.
-     *
-     * @param playlistName the name of the playlist to update.
-     * @param newSongNames the new comma-separated list of song names.
-     * @throws DatabaseException if a database access error occurs.
-     */
-    public void updatePlaylist(String playlistName, String[] newSongNames) throws DatabaseException {
-        String sql = "UPDATE Playlists SET songNames = ? WHERE playlistName = ?;";
-        ArrayUtil util = new ArrayUtil();
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, playlistName);
-            stmt.setString(2, util.arrayToString(newSongNames));
-            stmt.executeUpdate();
-        } catch (SQLException e) {
-            throw new DatabaseException("Error updating playlist: " + e.getMessage(), e);
-        }
-    }
+
     /**
      * Deletes a playlist from the database.
      *
