@@ -82,8 +82,8 @@ public class SessionTimerView {
      */
     void handleRoutineExerciseWithoutTimer(@NotNull Exercise currentExercise) {
         sessionViewController.timerLabel.setVisible(false);
-        sessionViewController.sets.setVisible(true);
-        sessionViewController.reps.setVisible(true);
+        sessionViewController.setSetsVisible(true);
+        sessionViewController.setRepsVisible(true);
         sessionViewController.currentExerciseNameLabel.setVisible(true);
         sessionViewController.currentExerciseNameDescription.setVisible(true);
         sessionViewController.currentExerciseNameLabel.setText("Exercise Name : " + currentExercise.getName());

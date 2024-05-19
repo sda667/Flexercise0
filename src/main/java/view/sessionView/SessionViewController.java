@@ -74,12 +74,30 @@ public class SessionViewController {
     int currentExerciseIndex = 0;
     boolean programCompletionHandled = false;
     SessionMusicView musicControlsController;
+
+
+    //Getters
+    public Label getCurrentExerciseNameLabel() {return currentExerciseNameLabel;}
+    public Label getCurrentExerciseNameDescription() {return currentExerciseNameDescription;}
+    public Label getSets(){return this.sets;}
+    public Label getReps(){return this.reps;}
+
+    //Setters
     /**
      * Set the listener for the session view controller
      * @param programViewController ProgramViewController
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
+    public void setCurrentExerciseNameLabel(String text) {getCurrentExerciseNameLabel().setText(text);}
 
+    public void setCurrentExerciseNameDescription(String text) {getCurrentExerciseNameDescription().setText(text);}
+
+
+
+    // Setter for the visibility of sets and reps
+    public void setSetsVisible(boolean visible) {getSets().setVisible(visible);}
+
+    public void setRepsVisible(boolean visible) {getReps().setVisible(visible);}
 
     /**
      * Set the parent for the session view controller
@@ -230,8 +248,8 @@ public class SessionViewController {
         timerLabel.setVisible(false);
         currentExerciseNameLabel.setVisible(false);
         currentExerciseNameDescription.setVisible(false);
-        sets.setVisible(false);
-        reps.setVisible(false);
+        setSetsVisible(false);
+        setRepsVisible(false);
         programCompletionHandled = true;
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Session Stopped");
@@ -261,8 +279,8 @@ public class SessionViewController {
             exerciseFinishedButton.setVisible(false);
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
-            sets.setVisible(false);
-            reps.setVisible(false);
+            setSetsVisible(false);
+            setRepsVisible(false);
             principalDisplay.getChildren().remove(imageViewExercise);
         }
     }
@@ -295,8 +313,8 @@ public class SessionViewController {
         exerciseFinishedButton.setVisible(false);
         currentExerciseNameLabel.setVisible(false);
         currentExerciseNameDescription.setVisible(false);
-        sets.setVisible(false);
-        reps.setVisible(false);
+        setSetsVisible(false);
+        setRepsVisible(false);
         principalDisplay.getChildren().remove(imageViewExercise);
     }
     public void finishExercise() { sessionTimerView.pauseTimerBetweenExercisesWithoutTimer(); }

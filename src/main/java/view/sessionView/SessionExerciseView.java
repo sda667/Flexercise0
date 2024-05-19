@@ -12,7 +12,7 @@ import java.io.ByteArrayInputStream;
  * It contains methods to handle the display of exercise information and images during a session.
  */
 public class SessionExerciseView {
-    protected static SessionViewController listener;
+    protected SessionViewController listener;
 
     /**
      * Constructor for the SessionExerciseView class.
@@ -26,17 +26,17 @@ public class SessionExerciseView {
      * Sets the SessionViewController instance.
      * @param listener The SessionViewController instance
      */
-    private void setListener(SessionViewController listener) { SessionExerciseView.listener = listener; }
+    protected void setListener(SessionViewController listener) { this.listener = listener; }
 
     /**
      * Displays the information of the current exercise.
      * @param exercise Exercise
      */
     void displayCurrentExerciseInformation(@NotNull Exercise exercise) {
-        listener.currentExerciseNameLabel.setText("Exercise : " + exercise.getName());
-        listener.currentExerciseNameDescription.setText("Description : " + exercise.getDescription());
-        listener.sets.setVisible(false);
-        listener.reps.setVisible(false);
+        listener.setCurrentExerciseNameLabel("Exercise : " + exercise.getName());
+        listener.setCurrentExerciseNameDescription("Description : " + exercise.getDescription());
+        listener.setSetsVisible(false);
+        listener.setRepsVisible(false);
     }
 
 
