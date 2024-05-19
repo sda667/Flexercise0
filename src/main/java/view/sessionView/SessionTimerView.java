@@ -141,8 +141,8 @@ public class SessionTimerView {
      */
     private void startPreTimer() {
         sessionViewController.principalDisplay.setVisible(true);
-        sessionViewController.pretimer.setText("Pre-timer : 5");
-        sessionViewController.pretimer.setVisible(true);
+        sessionViewController.preTimer.setText("Pre-timer : 5");
+        sessionViewController.preTimer.setVisible(true);
         stopAndHideTimer();
         Timeline preTimer = getTimeline();
         preTimer.play();
@@ -155,11 +155,11 @@ public class SessionTimerView {
     Timeline getTimeline() {
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    int remainingTime = Integer.parseInt(sessionViewController.pretimer.getText().replaceAll("[^0-5]", ""));
+                    int remainingTime = Integer.parseInt(sessionViewController.preTimer.getText().replaceAll("[^0-5]", ""));
                     remainingTime--;
-                    sessionViewController.pretimer.setText("Pre-timer : " + remainingTime);
+                    sessionViewController.preTimer.setText("Pre-timer : " + remainingTime);
                     if (remainingTime == 0) {
-                        sessionViewController.pretimer.setVisible(false);
+                        sessionViewController.preTimer.setVisible(false);
                         sessionViewController.timerLabel.setVisible(true);
                             sessionViewController.handleStart();
                     }
@@ -177,10 +177,10 @@ public class SessionTimerView {
     }
 
     /**
-     * Stops and hides the pretimer label.
+     * Stops and hides the preTimer label.
      */
     void stopAndHidePreTimer() {
-        sessionViewController.pretimer.setVisible(false);
+        sessionViewController.preTimer.setVisible(false);
     }
 
     /**

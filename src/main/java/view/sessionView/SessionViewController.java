@@ -29,7 +29,7 @@ import view.programView.ProgramViewController;
  */
 public class SessionViewController {
     @FXML
-    public Label pretimer;
+    public Label preTimer;
     @FXML
     public VBox principalDisplay;
     @FXML
@@ -343,7 +343,7 @@ public class SessionViewController {
      * Resets the session view.
      */
     public void resetSession(){
-        pretimer.setText("");
+        preTimer.setText("");
         timerLabel.setText("");
         setCurrentExerciseNameLabel("");
         setCurrentExerciseNameDescription("");
