@@ -7,13 +7,12 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import model.Music;
+import model.Playlist;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController.MusicViewListener;
-import view.programView.ProgramViewController;
-import view.programView.ProgramViewGridManager;
 
 import java.io.ByteArrayInputStream;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Objects;
 
 /**
@@ -151,41 +150,90 @@ public class MusicViewGridManager {
         }
     }
 
+//    /**
+//     * Update the music grid with the musics from the database
+//     * @param musicGrid GridPane
+//     * @param listener MusicViewListener
+//     * @param musicDetailsLabel Label
+//     * @param musicModifyButton Button
+//     */
+//    protected static synchronized void updateMusicGrid(@NotNull GridPane musicGrid, @NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
+//        musicCurrentColumnIndex = 0;
+//        musicCurrentRowIndex = 0;
+//        musicGrid.getChildren().clear();
+//        List<Music> allMusics = listener.getMusics();
+//        for (Music music : allMusics) {
+//            addMusicToGrid(music, musicDetailsLabel, musicModifyButton, musicDeleteButton, musicGrid);
+//        }
+//    }
+
     /**
-     * Update the music grid with the musics from the database
-     * @param musicGrid GridPane
-     * @param listener MusicViewListener
-     * @param musicDetailsLabel Label
-     * @param musicModifyButton Button
+     * Reload playlist grid with all existing music
      */
-    protected static synchronized void updateMusicGrid(@NotNull GridPane musicGrid, @NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
+    void updateMusicGrid() {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
-        musicGrid.getChildren().clear();
-        List<Music> allMusics = listener.getMusics();
-        for (Music music : allMusics) {
-            addMusicToGrid(music, musicDetailsLabel, musicModifyButton, musicDeleteButton, musicGrid);
+        musicViewController.musicGrid.getChildren().clear();
+        initializePalylistFromDatabase();
+    }
+
+    /**
+     * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
+     */
+    void initializePalylistFromDatabase() {
+        String[] allPlaylistsName = musicViewController.listener.getAllPlayListNames();
+
+        for (String playListName : allPlaylistsName) {
+            Button newPlaylistButton = createNewButton(playListName);
+            // Add the new button to the GridPane at the current column and row indices
+            GridPane.setColumnIndex(newPlaylistButton, this.musicCurrentColumnIndex);
+            GridPane.setRowIndex(newPlaylistButton, this.musicCurrentRowIndex);
+            musicViewController.musicGrid.getChildren().add(newPlaylistButton);
+
+            // Update the column and row indices for the next button
+            updateGridIndex();
         }
     }
 
     /**
-     * Initialize the musics from the database to the grid
-     * @param listener MusicViewListener
-     * @param musicDetailsLabel Label
-     * @param musicModifyButton Button
-     * @param musicGrid GridPane
+     * Creates a new Button with the specified playlist name as its label.
+     * Sets the preferred width and height for the button.
+     * Sets the action for the button to show the details of the playlist when clicked.
+     * @param playlistName the name of the program associated with the button
+     * @return the newly created Button
      */
-    public static void initializeMusicsFromDatabaseToGrid(@NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, Button musicDeleteButton, GridPane musicGrid) {
-        String[] musicNames = listener.getMusicNames();
-        for (String music : musicNames) {
-            if (!Objects.equals(music, "FirstTest")) {
-                Button newMusicButton = createMusicButton(music,musicDetailsLabel, musicModifyButton, musicDeleteButton);
-                GridPane.setColumnIndex(newMusicButton, musicCurrentColumnIndex);
-                GridPane.setRowIndex(newMusicButton, musicCurrentRowIndex);
-                musicGrid.getChildren().add(newMusicButton);
-                updateGridIndex();
-            }
-        }
+    @NotNull
+    Button createNewButton(String playlistName) {
+        Button newPlaylistButton = new Button(playlistName);
+        newPlaylistButton.setPrefWidth(100);
+        newPlaylistButton.setPrefHeight(100);
+        newPlaylistButton.getStyleClass().add("colored-program-button");
+        newPlaylistButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        newPlaylistButton.setOnAction(e -> {
+            Playlist selectedPlaylist;
+            selectedPlaylist = musicViewController.listener.getPlayListByName(playlistName);
+            showPlaylistDetails(selectedPlaylist);
+        });
+        newPlaylistButton.setOnMouseEntered(e -> {
+            newPlaylistButton.setStyle("-fx-background-color: #504099");
+        });
+        newPlaylistButton.setOnMouseExited(e -> {
+            newPlaylistButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
+        });
+        return newPlaylistButton;
+    }
+
+    /**
+     * Show details of a playlist on the app
+     * @param selectedPlaylist Playlist with the details to be shown
+     */
+    public void showPlaylistDetails(Playlist selectedPlaylist) {
+        String listMusic = Arrays.toString(selectedPlaylist.getMusicList()).replace("[", "").replace("]", "");
+        musicViewController.playlistDetailsLabel.setText("Name : " + selectedPlaylist.getTitle() + "\n" +
+                "Music list : " + listMusic + "\n");
+        musicViewController.musicModifyButton.setVisible(true);
+        musicViewController.musicDeleteButton.setVisible(true);
+        musicViewController.lastPlaylistSelected = selectedPlaylist;
     }
 
     /**

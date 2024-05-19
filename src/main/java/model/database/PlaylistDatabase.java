@@ -2,6 +2,8 @@ package model.database;
 
 import controller.DatabaseException;
 import model.ArrayUtil;
+import model.Playlist;
+import model.Program;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -82,6 +84,53 @@ public class PlaylistDatabase {
             throw new DatabaseException("Error retrieving playlists: " + e.getMessage(), e);
         }
         return playlists;
+    }
+
+    /**
+     * Get all the names of playlist present in the table
+     * @return An array of strings representing every program name
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public String[] getAllPlayLiseNames() throws DatabaseException {
+        String sqlQuery = "SELECT playlistName FROM Playlists;";
+        List<String> playList = new ArrayList<>();
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                playList.add(resultSet.getString("playlistName"));
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException(e);
+        }
+        return playList.toArray(new String[0]);
+    }
+
+    /**
+     * Retrieves a program from the database based on its name.
+     * @param playlistName The name of the program to retrieve.
+     * @return The Playlist object representing the playlist with the specified name.
+     * @throws DatabaseException Exception in case of incorrect database access
+     */
+    public Playlist getPlaylistByName(String playlistName) throws DatabaseException {
+        String sqlQuery = "SELECT * FROM Playlists WHERE name = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
+            preparedStatement.setString(1, playlistName);
+            try (ResultSet rs = preparedStatement.executeQuery()) {
+                if (rs.next()) {
+                    String name = rs.getString("playlistName");
+                    String musicStr = rs.getString("songNames");
+                    String[] musicArray = musicStr.split(","); // Split the string into an array
+                    // Convert array to String[]
+                    String[] musicList = musicArray.clone();
+                    Playlist playlist = new Playlist(name, musicList);
+
+                    return playlist;
+                }
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Error getting program by name: " + e.getMessage());
+        }
+        return null; // If no program found with the given name
     }
 
 }
