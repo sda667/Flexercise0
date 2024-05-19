@@ -47,15 +47,21 @@ public class MusicViewController {
 
     protected MusicViewController.MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
-
+    //Getters
     public List<Node> getGridChildren(){return musicGrid.getChildren();}
     public String[] getPlayListsNames(){return listener.getAllPlayListNames();}
     public Playlist getPlaylistByName(String name){return listener.getPlayListByName(name);}
-
+    //Setters
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
     public void setListener(MusicViewListener listener) { this.listener = listener; }
     public void clearMusicGridChildren(){getGridChildren().clear();}
     public void addMusicGridChildren(Button button){getGridChildren().add(button);}
+    public void setPlaylistDetailsLabel(String text){playlistDetailsLabel.setText(text);}
+    public void setLastPlaylistSelected(Playlist playlist){lastPlaylistSelected = playlist;}
+
+    //Visibility Setters
+    public void setMusicModifyButtonVisible(boolean visible){musicModifyButton.setVisible(visible);}
+    public void setMusicDeleteButtonVisible(boolean visible){musicDeleteButton.setVisible(visible);}
 
     /**
      * Change view to session menu
@@ -203,7 +209,6 @@ public class MusicViewController {
         Music getLastMusicSelected();
         Music getMusicByName(String musicName);
         void setLastMusicSelected(Music lastMusicSelected);
-        List<Music> getMusics();
         String[] getMusicNames();
         String[] getAllPlayListNames();
         Playlist getPlayListByName(String playListName);
