@@ -13,10 +13,6 @@ import model.Exercise;
 import model.ExerciseDetails;
 import org.jetbrains.annotations.NotNull;
 import view.ViewUtils;
-import view.musicView.MusicViewController;
-import view.programView.ProgramViewController;
-import view.sessionView.SessionViewController;
-import view.statisticsView.StatisticsViewController;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -70,7 +66,7 @@ public class ExerciseViewController {
 
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
-    private String IMAGE_PATH = "src/main/resources/images/default.png";
+    private final String defaultImagePath = "src/main/resources/images/default.png";
 
     /**
      * Set the listener for the controller
@@ -279,7 +275,7 @@ public class ExerciseViewController {
         exerciseDeleteButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
-        imagePath = IMAGE_PATH;
+        imagePath = defaultImagePath;
     }
 
     /**
@@ -303,7 +299,7 @@ public class ExerciseViewController {
         );
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile == null){
-            imagePath = IMAGE_PATH;
+            imagePath = defaultImagePath;
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }

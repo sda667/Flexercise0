@@ -21,8 +21,6 @@ public class ProgramViewGridManager {
     protected int programCurrentRowIndex = 0;
     // CONSTANTS
     private static final int MAX_COLUMN_INDEX = 3;
-    private static final int BUTTON_PREF_WIDTH = 100;
-    private static final int BUTTON_PREF_HEIGHT = 100;
 
     public static ProgramViewController getProgramViewController() {
         return programViewController;
@@ -32,9 +30,6 @@ public class ProgramViewGridManager {
         ProgramViewGridManager.programViewController = programViewController;
     }
 
-    public int getProgramCurrentColumnIndex() {
-        return programCurrentColumnIndex;
-    }
 
     public void setProgramCurrentColumnIndex(int programCurrentColumnIndex) {
         this.programCurrentColumnIndex = programCurrentColumnIndex;
@@ -101,7 +96,7 @@ public class ProgramViewGridManager {
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
     void initializeProgramsFromDatabase() {
-        String[] allProgramNames = programViewController.listener.getAllProgramNames();
+        String[] allProgramNames = programViewController.getAllProgramsNames();
 
         for (String programName : allProgramNames) {
             Button newProgramButton = createNewButton(programName);
@@ -121,15 +116,15 @@ public class ProgramViewGridManager {
      */
     public void showProgramDetails(Program selectedProgram) {
         String listExercises = Arrays.toString(selectedProgram.getExerciseListNames()).replace("[", "").replace("]", "");
-        programViewController.programDetailsLabel.setText("Name : " + selectedProgram.getTitle() + "\n" +
+        programViewController.setProgramDetailsLabel("Name : " + selectedProgram.getTitle() + "\n" +
                 "Description : " + selectedProgram.getDescription() + "\n" +
                 "Exercise list : " + listExercises + "\n" +
                 "Difficulty : " + selectedProgram.getDifficulty() + "\n" +
                 "Pause time : " + selectedProgram.getPause());
-        programViewController.programModifyButton.setVisible(true);
-        programViewController.programStartButton.setVisible(true);
-        programViewController.programDeleteButton.setVisible(true);
-        programViewController.lastProgramSelected = selectedProgram;
+        programViewController.programModifyButtonVisibility(true);
+        programViewController.programStartButtonVisibility(true);
+        programViewController.programDeleteButtonVisibility(true);
+        programViewController.setLastProgramSelected(selectedProgram);
     }
     private void updateGridIndex() {
         programCurrentColumnIndex++;
