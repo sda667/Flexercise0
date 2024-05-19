@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
@@ -55,7 +56,7 @@ public class SessionViewController {
     @FXML
     public ScrollPane sessionDetailsScrollPane;
     @FXML
-    public VBox sessionMenu;
+    public BorderPane sessionMenu;
     @FXML
     public Button startSessionButton;
     @FXML

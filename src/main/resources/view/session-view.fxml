@@ -4,7 +4,7 @@
 
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController" styleClass="background-color">
+<BorderPane fx:id="sessionMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController" styleClass="background-color">
     <left>
         <StackPane>
             <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false" styleClass="session-left-pane">
@@ -13,7 +13,7 @@
         </StackPane>
     </left>
     <center>
-        <VBox fx:id="sessionMenu" alignment="TOP_CENTER" visible="false" >
+        <VBox alignment="TOP_CENTER" visible="false" >
             <Label style="-fx-font-size: 50px" text="Session" styleClass="label-color" />
             <Button styleClass="session-button" fx:id="startSessionButton"  text="Start" alignment="CENTER" onAction="#startSession"> <!-- onAction="#handlepreTimer" -->
                 <font>

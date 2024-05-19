@@ -4,9 +4,9 @@
 <?import javafx.scene.layout.*?>
 
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController" styleClass="background-color">
+<BorderPane fx:id="statisticsMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController" styleClass="background-color">
     <center>
-        <VBox fx:id="statisticsMenu" alignment="TOP_CENTER" visible="false" >
+        <VBox alignment="TOP_CENTER" visible="false" >
             <Label style="-fx-font-size: 50px" text="Statistics" styleClass="label-color" />
 
             <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false"

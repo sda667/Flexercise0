@@ -3,6 +3,7 @@ package view.statisticsView;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import org.jetbrains.annotations.NotNull;
 import view.exerciseView.ExerciseViewController;
@@ -11,7 +12,7 @@ import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
 
 public class StatisticsViewController {
-    public VBox statisticsMenu;
+    public BorderPane statisticsMenu;
     public ScrollPane statisticsDetailsScrollPane;
     public Label statisticsDetailsLabel;
     public ScrollPane averageDetailsScrollPane;
