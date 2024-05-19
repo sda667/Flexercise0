@@ -60,7 +60,6 @@ public class ProgramController implements ProgramViewListener {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the names of the programs saved in the database.", true);
             return new String[0];
         }
-
     }
 
     /**
