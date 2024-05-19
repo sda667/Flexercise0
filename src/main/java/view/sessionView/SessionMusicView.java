@@ -43,6 +43,8 @@ public class SessionMusicView {
 
     public void setVolumeSliderVisible(boolean visible) {getVolumeSlider().setVisible(visible);}
 
+    public void setVolumeLabel(String text){volume.setText(text);}
+
 
     private SessionViewController sessionViewController;
     private String MUSIC_FOLDER_PATH = "src/main/resources/Music";

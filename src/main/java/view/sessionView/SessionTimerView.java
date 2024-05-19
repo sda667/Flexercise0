@@ -62,8 +62,8 @@ public class SessionTimerView {
     void handleRoutineExerciseWithTimer(@NotNull Exercise currentExercise, List<Exercise> exerciseList) {
         timeSeconds = currentExercise.getExerciseTime();
         sessionViewController.setTimeLine(new Timeline());
-        sessionViewController.getTimeline().setCycleCount(Animation.INDEFINITE);
-        sessionViewController.getTimeline().getKeyFrames().add(
+        sessionViewController.setTimeLineCycleCount(Animation.INDEFINITE);
+        sessionViewController.getTimeLineKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
                     updateTimer(sessionViewController.getTimerLabel(),"");
@@ -129,10 +129,9 @@ public class SessionTimerView {
      * and if the user confirms, it makes the music controls visible and sets the volume label text.
      */
     private void displayMusicElements() {
-        boolean visible = sessionViewController.musicControlsController.showMusicConfirmationDialog();
-        if(visible){
+        if(sessionViewController.musicConformationDialog()){
             sessionViewController.showMusicControls(true);
-            sessionViewController.musicControlsController.volume.setText("Volume :");
+            sessionViewController.setMusicControllerVolume("Volume :");
         }
     }
 
@@ -140,9 +139,9 @@ public class SessionTimerView {
      * Starts the pre-timer for the exercise session.
      */
     private void startPreTimer() {
-        sessionViewController.principalDisplay.setVisible(true);
-        sessionViewController.preTimer.setText("Pre-timer : 5");
-        sessionViewController.preTimer.setVisible(true);
+        sessionViewController.setPrincipalDisplayVisibility(true);
+        sessionViewController.setPreTimerLabel("Pre-timer : 5");
+        sessionViewController.setPreTimerVisibility(true);
         stopAndHideTimer();
         Timeline preTimer = getTimeline();
         preTimer.play();
@@ -155,12 +154,12 @@ public class SessionTimerView {
     Timeline getTimeline() {
         Timeline preTimer = new Timeline(
                 new KeyFrame(Duration.seconds(1), e -> {
-                    int remainingTime = Integer.parseInt(sessionViewController.preTimer.getText().replaceAll("[^0-5]", ""));
+                    int remainingTime = Integer.parseInt(sessionViewController.getPreTimerText().replaceAll("[^0-5]", ""));
                     remainingTime--;
-                    sessionViewController.preTimer.setText("Pre-timer : " + remainingTime);
+                    sessionViewController.setPreTimerLabel("Pre-timer : " + remainingTime);
                     if (remainingTime == 0) {
-                        sessionViewController.preTimer.setVisible(false);
-                        sessionViewController.timerLabel.setVisible(true);
+                        sessionViewController.setPreTimerVisibility(false);
+                        sessionViewController.setTimerLabelVisibility(true);
                             sessionViewController.handleStart();
                     }
                 })
@@ -173,15 +172,13 @@ public class SessionTimerView {
      * Stops and hides the timer label.
      */
     void stopAndHideTimer(){
-        sessionViewController.timerLabel.setVisible(false);
+        sessionViewController.setTimerLabelVisibility(false);
     }
 
     /**
      * Stops and hides the preTimer label.
      */
-    void stopAndHidePreTimer() {
-        sessionViewController.preTimer.setVisible(false);
-    }
+    void stopAndHidePreTimer() {sessionViewController.setPreTimerVisibility(false);}
 
     /**
      * Handles the end of the pause timer during an exercise session. This method determines the next action
@@ -189,18 +186,18 @@ public class SessionTimerView {
      */
     private void handePauseTimerEnd() {
         if (timeSeconds <= 0) {
-            if(sessionViewController.currentExerciseIndex < sessionViewController.programViewController.lastProgramSelected.getExerciseListNames().length - 1){
-                sessionViewController.timeline.stop();
-                sessionViewController.timerPause.setVisible(false);
+            if(sessionViewController.getCurrentExerciseIndex() < sessionViewController.getViewControllerLastProgramExerciseList().length - 1){
+                sessionViewController.stopTimeLine();
+                sessionViewController.setTimerPauseVisibility(false);
                 showPauseTimeIsOverAlert();
             }
             else{
-                if (sessionViewController.programCompletionHandled){
+                if (sessionViewController.isProgramCompletionHandled()){
                     return;
                 }
                 sessionViewController.handleProgramCompletion();
-                if (sessionViewController.programCompletionHandled){
-                    sessionViewController.currentExerciseIndex= 0;
+                if (sessionViewController.isProgramCompletionHandled()){
+                    sessionViewController.setCurrentExerciseIndex(0);
                 }
             }
         }
@@ -213,12 +210,12 @@ public class SessionTimerView {
      * or handles the completion of the program if the current exercise is the last one.
      */
     public void pauseTimerBetweenExercisesWithoutTimer() {
-        int time = sessionViewController.programViewController.lastProgramSelected.getPause();
-        sessionViewController.timerPause.setVisible(true);
+        int time = sessionViewController.getLastProgramSelectedPause();
+        sessionViewController.setTimerPauseVisibility(true);
         timeSeconds = time;
-        sessionViewController.timeline = new Timeline();
-        sessionViewController.timeline.setCycleCount(Animation.INDEFINITE);
-        sessionViewController.timeline.getKeyFrames().add(
+        sessionViewController.setTimeLine(new Timeline());
+        sessionViewController.setTimeLineCycleCount(Animation.INDEFINITE);
+        sessionViewController.getTimeLineKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
                     sessionViewController.sessionTimerView.updateTimer(sessionViewController.timerPause, "Pause: ");
@@ -239,8 +236,8 @@ public class SessionTimerView {
         sessionViewController.timerPause.setVisible(true);
         timeSeconds = time;
         sessionViewController.pauseTimeline = new Timeline();
-        sessionViewController.pauseTimeline.setCycleCount(Animation.INDEFINITE);
-        sessionViewController.pauseTimeline.getKeyFrames().add(
+        sessionViewController.setPauseTimeLineCycleCount(Animation.INDEFINITE);
+        sessionViewController.getPauseTimeLineKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
                     sessionViewController.sessionTimerView.updateTimer(sessionViewController.timerPause, "Pause: ");

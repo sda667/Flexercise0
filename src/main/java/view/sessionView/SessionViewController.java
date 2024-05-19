@@ -1,5 +1,7 @@
 package view.sessionView;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
 import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
 import javafx.fxml.FXML;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.animation.Timeline;
+import model.Program;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.programView.ProgramViewController;
@@ -90,6 +93,14 @@ public class SessionViewController {
     public DoubleProperty getVolumeSliderValue(){return getMusicControlsController().volumeSlider.valueProperty();}
     public Label getTimerLabel() {return timerLabel;}
     public Timeline getTimeline() {return timeline;}
+    public boolean musicConformationDialog(){return musicControlsController.showMusicConfirmationDialog();}
+    public String getPreTimerText(){return preTimer.getText();}
+    public int getLastProgramSelectedPause(){return programViewController.getLastProgramSelectedPause();}
+    public String[] getViewControllerLastProgramExerciseList(){return programViewController.getLastProgramExerciseList();}
+    public boolean isProgramCompletionHandled() {return programCompletionHandled;}
+    public int getCurrentExerciseIndex() {return currentExerciseIndex;}
+    public List<KeyFrame> getPauseTimeLineKeyFrames(){return pauseTimeline.getKeyFrames();}
+    public List<KeyFrame> getTimeLineKeyFrames(){return timeline.getKeyFrames();}
 
 
     //Setters
@@ -111,6 +122,11 @@ public class SessionViewController {
     public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
     public void stopTimeLine() {timeline.stop();}
     public void setTimeLine(Timeline timeLine){timeline=timeLine;}
+    public void setMusicControllerVolume(String volume) {musicControlsController.setVolumeLabel(volume);}
+    public void setPreTimerLabel(String text) {preTimer.setText(text);}
+    public void setCurrentExerciseIndex(int index) {currentExerciseIndex = index;}
+    public void setTimeLineCycleCount(int animation){timeline.setCycleCount(animation);}
+    public void setPauseTimeLineCycleCount(int animation){pauseTimeline.setCycleCount(animation);}
 
 
     // Setter for the visibility
@@ -122,6 +138,9 @@ public class SessionViewController {
     public void setSessionDetailsScrollPaneVisibility(boolean show){sessionDetailsScrollPane.setVisible(show);}
     public void setTimerLabelVisibility(boolean show){timerLabel.setVisible(show);}
     public void setExerciseFinishedButtonVisibility(boolean show){exerciseFinishedButton.setVisible(show);}
+    public void setPrincipalDisplayVisibility(boolean show){principalDisplay.setVisible(show);}
+    public void setPreTimerVisibility(boolean show){preTimer.setVisible(show);}
+    public void setTimerPauseVisibility(boolean show){timerPause.setVisible(show);}
 
     /**
      * Set the parent for the session view controller

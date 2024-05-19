@@ -60,6 +60,7 @@ public class ProgramViewController {
     public GridPane getProgramGrid() {return programGrid;}
     public Program getLastProgramSelected() {return lastProgramSelected;}
     public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
     public void programMenuVisibility(boolean show){programMenu.setVisible(show);}
 
     /**
