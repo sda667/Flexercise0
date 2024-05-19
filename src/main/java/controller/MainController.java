@@ -98,11 +98,8 @@ public class MainController extends Application implements MainDisplayController
      */
     private static void setDependencies(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot, Parent musicRoot) {
         setMainDisplayControllerDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
-        setExerciseViewControllerDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
-        setProgramViewControllerDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
-        setSessionViewControllerDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
-        setStatisticsViewControllerDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
-        setMusicViewControllerDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
+        programViewController.setSessionViewController(sessionViewController);
+        sessionViewController.setProgramViewController(programViewController);
         setControllersParents(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
     }
     /**
@@ -119,76 +116,6 @@ public class MainController extends Application implements MainDisplayController
         mainDisplayController.setSessionViewController(sessionViewController);
         mainDisplayController.setStatisticsViewController(statisticsViewController);
         mainDisplayController.setMusicViewController(musicViewController);
-    }
-
-    /**
-     * Set the dependencies for exerciseViewController
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     */
-    private static void setExerciseViewControllerDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
-        exerciseViewController.setProgramViewController(programViewController);
-        exerciseViewController.setSessionViewController(sessionViewController);
-        exerciseViewController.setStatisticsViewController(statisticsViewController);
-        exerciseViewController.setMusicViewController(musicViewController);
-    }
-
-    /**
-     * Set the dependencies for programViewController
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     */
-    private static void setProgramViewControllerDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
-        programViewController.setExerciseViewController(exerciseViewController);
-        programViewController.setSessionViewController(sessionViewController);
-        programViewController.setStatisticsViewController(statisticsViewController);
-        programViewController.setMusicViewController(musicViewController);
-    }
-
-    /**
-     * Set the dependencies for sessionViewController
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     */
-    private static void setSessionViewControllerDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
-        sessionViewController.setProgramViewController(programViewController);
-        sessionViewController.setExerciseViewController(exerciseViewController);
-        sessionViewController.setStatisticsViewController(statisticsViewController);
-        sessionViewController.setMusicViewController(musicViewController);
-    }
-
-    /**
-     * Set the dependencies for statisticsViewController
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     */
-    private static void setStatisticsViewControllerDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
-        statisticsViewController.setProgramViewController(programViewController);
-        statisticsViewController.setExerciseViewController(exerciseViewController);
-        statisticsViewController.setSessionViewController(sessionViewController);
-        statisticsViewController.setMusicViewController(musicViewController);
-    }
-
-    /**
-     * Set the dependencies for musicViewController
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     */
-    private static void setMusicViewControllerDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
-        musicViewController.setProgramViewController(programViewController);
-        musicViewController.setExerciseViewController(exerciseViewController);
-        musicViewController.setSessionViewController(sessionViewController);
-        musicViewController.setStatisticsViewController(statisticsViewController);
     }
 
     /**

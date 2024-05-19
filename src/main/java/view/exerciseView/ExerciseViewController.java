@@ -67,38 +67,10 @@ public class ExerciseViewController {
     protected List<String> muscles = new ArrayList<>();
     // CONTROLLERS
     private ExerciseViewListener listener;
-    protected ProgramViewController programViewController;
-    protected SessionViewController sessionViewController;
-    protected StatisticsViewController statisticsViewController;
-    protected MusicViewController musicViewController;
 
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
     private String IMAGE_PATH = "src/main/resources/images/default.png";
-
-    /**
-     * Set the program view controller
-     * @param programViewController The program view controller to set
-     */
-    public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
-
-    /**
-     * Set the session view controller
-     * @param sessionViewController The session view controller to set
-     */
-    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-
-    /**
-     * Set the statistics view controller
-     * @param statisticsViewController The statistics view controller to set
-     */
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-
-    /**
-     * Set the music view controller
-     * @param musicViewController The music view controller to set
-     */
-    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the listener for the controller
@@ -316,11 +288,6 @@ public class ExerciseViewController {
     public void showExerciseMenu() {
         exerciseRoot.toFront();
         exerciseMenu.setVisible(true);
-        sessionViewController.sessionMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
         this.exerciseResetDefaultMenu();
     }
 

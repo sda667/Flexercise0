@@ -76,11 +76,19 @@ public class MainDisplayController {
         this.musicViewController = musicViewController;
     }
 
+    public void noMenus(){
+        exerciseViewController.exerciseMenu.setVisible(false);
+        programViewController.programMenu.setVisible(false);
+        sessionViewController.sessionMenu.setVisible(false);
+        statisticsViewController.statisticsMenu.setVisible(false);
+        musicViewController.musicMenu.setVisible(false);
+    }
 
     /**
      * Change view to session menu
      */
     public void showSessionMenu() {
+        this.noMenus();
         sessionViewController.showSessionMenu();
     }
 
@@ -89,6 +97,7 @@ public class MainDisplayController {
      * Change view to program menu
      */
     public void showProgramMenu() {
+        this.noMenus();
         programViewController.showProgramMenu();
     }
 
@@ -96,16 +105,21 @@ public class MainDisplayController {
      * Change view to exercise menu
      */
     public void showExerciseMenu() {
+        this.noMenus();
         exerciseViewController.showExerciseMenu();
     }
 
     /**
      * Change view to statistics menu
      */
-    public void showStatisticsMenu() { statisticsViewController.showStatisticsMenu();}
+    public void showStatisticsMenu() {
+        this.noMenus();
+        statisticsViewController.showStatisticsMenu();}
 
     /**
      * Change view to statistics menu
      */
-    public void showMusicMenu() { musicViewController.showMusicMenu();}
+    public void showMusicMenu() {
+        this.noMenus();
+        musicViewController.showMusicMenu();}
 }

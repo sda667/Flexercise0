@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
@@ -55,7 +56,7 @@ public class SessionViewController {
     @FXML
     public ScrollPane sessionDetailsScrollPane;
     @FXML
-    public VBox sessionMenu;
+    public BorderPane sessionMenu;
     @FXML
     public Button startSessionButton;
     @FXML
@@ -65,9 +66,6 @@ public class SessionViewController {
     @FXML
     private VBox musicControlsContainer;
     protected ProgramViewController programViewController;
-    protected ExerciseViewController exerciseViewController;
-    protected StatisticsViewController statisticsViewController;
-    protected MusicViewController musicViewController;
     protected Parent sessionRoot;
     protected SessionViewListener listener;
     ImageView imageViewExercise;
@@ -82,23 +80,6 @@ public class SessionViewController {
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
 
-    /**
-     * Set the listener for the session view controller
-     * @param exerciseViewController ExerciseViewController
-     */
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-
-    /**
-     * Set the listener for the session view controller
-     * @param statisticsViewController StatisticsViewController
-     */
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-
-    /**
-     * Set the listener for the music view controller
-     * @param musicViewController StatisticsViewController
-     */
-    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the parent for the session view controller
@@ -140,15 +121,9 @@ public class SessionViewController {
      * Change view to session menu
      */
     public void showSessionMenu() {
-        principalDisplay.setVisible(false);
         sessionRoot.toFront();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        programViewController.programMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
         sessionMenu.setVisible(true);
-        sessionMenu.setVisible(true);
-        programViewController.resetDetailsLabels();
+        principalDisplay.setVisible(false);
     }
 
     /**

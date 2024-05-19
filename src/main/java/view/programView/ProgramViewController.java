@@ -50,13 +50,7 @@ public class ProgramViewController {
     protected ProgramViewListener listener;
     //CONTROLLER ELEMENTS
     @FXML
-    protected ExerciseViewController exerciseViewController;
-    @FXML
     protected SessionViewController sessionViewController;
-    @FXML
-    protected StatisticsViewController statisticsViewController;
-    @FXML
-    protected MusicViewController musicViewController;
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
 
@@ -87,27 +81,9 @@ public class ProgramViewController {
 
     /**
      * Set the listener of the program view controller
-     * @param exerciseViewController The exercise view controller
-     */
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-
-    /**
-     * Set the listener of the program view controller
      * @param sessionViewController The session view controller
      */
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-
-    /**
-     * Set the listener of the program view controller
-     * @param statisticsViewController The statistics view controller
-     */
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-
-    /**
-     * Set the listener of the program view controller
-     * @param musicViewController The music view controller
-     */
-    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the listener of the program view controller
@@ -153,27 +129,12 @@ public class ProgramViewController {
     }
 
     /**
-     * Remove exercise and program details from interface
-     */
-    public void resetDetailsLabels() {
-        programDetailsLabel.setText("");
-        exerciseViewController.exerciseDetailsLabel.setText("");
-    }
-
-    /**
      * Change view to program menu
      */
     public void showProgramMenu() {
-        this.initializeComboBox();
         programRoot.toFront();
         programMenu.setVisible(true);
         this.programResetDefaultMenu();
-        exerciseViewController.exerciseMenu.setVisible(false);
-        sessionViewController.sessionMenu.setVisible(false);
-        statisticsViewController.statisticsMenu.setVisible(false);
-        statisticsViewController.statisticsDetailsScrollPane.setVisible(false);
-        sessionViewController.sessionDetailsScrollPane.setVisible(false);
-        musicViewController.musicMenu.setVisible(false);
     }
 
     /**
@@ -232,9 +193,10 @@ public class ProgramViewController {
      * Resets the menu to its default appearance and settings
      */
     public void programResetDefaultMenu() {
-        this.resetDetailsLabels();
+        this.resetProgramFields();
+        programDetailsLabel.setText("");
+        this.initializeComboBox();
         programViewGridManager.updateProgramGrid();
-        resetProgramFields();
         programModifyButton.setVisible(false);
         programStartButton.setVisible(false);
     }
