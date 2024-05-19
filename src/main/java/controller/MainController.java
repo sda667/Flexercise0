@@ -169,7 +169,7 @@ public class MainController extends Application implements MainDisplayController
      *
      * @param programViewController  ProgramViewController
      * @param exerciseViewController ExerciseViewController
-     * @param musicViewController
+     * @param musicViewController MusicViewController
      */
     private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController, MusicViewController musicViewController) {
         programViewController.postInitialize();
@@ -199,13 +199,11 @@ public class MainController extends Application implements MainDisplayController
     @Override
     public void toggleStyle() {
         if (isDarkMode) {
-            // Basculer vers le mode clair
             mainDisplayController.setTextToggleButton("Light Mode");
             currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
             currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
             isDarkMode = false;
         } else {
-            // Basculer vers le mode sombre
             mainDisplayController.setTextToggleButton("Dark Mode");
             currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
             currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
