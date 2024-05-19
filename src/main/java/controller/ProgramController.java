@@ -86,7 +86,6 @@ public class ProgramController implements ProgramViewListener {
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to delete the program from the database.", false);
         }
-
     }
 
     /**
