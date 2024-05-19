@@ -34,6 +34,9 @@ public class MainController extends Application implements MainDisplayController
     private static final int WINDOW_WIDTH = 1100;
     private static final int WINDOW_HEIGHT = 800;
     private static final String WINDOW_TITLE = "FleXercise";
+    private static final String LIGHT_STYLE = "/view/style_light.css";
+    private static final String DARK_STYLE = "/view/style_dark.css";
+    private boolean isDarkMode = false;
 
     /**
      * Loads application from FXML and setting all controllers dependencies
@@ -181,7 +184,7 @@ public class MainController extends Application implements MainDisplayController
      */
     private void setScene(@NotNull Stage stage, Pane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_base.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();
