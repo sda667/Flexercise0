@@ -50,13 +50,7 @@ public class ProgramViewController {
     protected ProgramViewListener listener;
     //CONTROLLER ELEMENTS
     @FXML
-    protected ExerciseViewController exerciseViewController;
-    @FXML
     protected SessionViewController sessionViewController;
-    @FXML
-    protected StatisticsViewController statisticsViewController;
-    @FXML
-    protected MusicViewController musicViewController;
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
 
@@ -87,27 +81,9 @@ public class ProgramViewController {
 
     /**
      * Set the listener of the program view controller
-     * @param exerciseViewController The exercise view controller
-     */
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-
-    /**
-     * Set the listener of the program view controller
      * @param sessionViewController The session view controller
      */
     public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-
-    /**
-     * Set the listener of the program view controller
-     * @param statisticsViewController The statistics view controller
-     */
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) {this.statisticsViewController = statisticsViewController;}
-
-    /**
-     * Set the listener of the program view controller
-     * @param musicViewController The music view controller
-     */
-    public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
     /**
      * Set the listener of the program view controller
@@ -150,14 +126,6 @@ public class ProgramViewController {
     public void deleteProgram() {
         listener.deleteProgramInDatabase(lastProgramSelected.getTitle());
         this.programResetDefaultMenu();
-    }
-
-    /**
-     * Remove exercise and program details from interface
-     */
-    public void resetDetailsLabels() {
-        programDetailsLabel.setText("");
-        exerciseViewController.exerciseDetailsLabel.setText("");
     }
 
     /**
@@ -226,7 +194,7 @@ public class ProgramViewController {
      */
     public void programResetDefaultMenu() {
         this.resetProgramFields();
-        this.resetDetailsLabels();
+        programDetailsLabel.setText("");
         this.initializeComboBox();
         programViewGridManager.updateProgramGrid();
         programModifyButton.setVisible(false);

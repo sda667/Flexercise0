@@ -19,18 +19,9 @@ public class StatisticsViewController {
     public Label averageDetailsLabel;
     private record parseAndAccumulate(int totalReps, int totalSets, int totalTime, int exerciseCount) {
     }
-    protected ProgramViewController programViewController;
-    protected ExerciseViewController exerciseViewController;
-    protected SessionViewController sessionViewController;
-    protected MusicViewController musicViewController;
     protected Parent statisticsRoot;
 
     protected StatisticsViewListener listener;
-
-    public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-    public void setMusicViewController(MusicViewController musicViewController) { this.musicViewController = musicViewController; }
 
     public void setParent(Parent statisticsRoot) { this.statisticsRoot = statisticsRoot; }
     public void setListener(StatisticsViewListener listener) { this.listener = listener; }

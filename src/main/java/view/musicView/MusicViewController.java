@@ -39,17 +39,9 @@ public class MusicViewController {
     private String musicPath;
     @FXML
     public Label imagePathLabel;
-    protected ProgramViewController programViewController;
-    protected ExerciseViewController exerciseViewController;
-    protected SessionViewController sessionViewController;
-    protected StatisticsViewController statisticsViewController;
     protected Parent musicRoot;
 
     protected MusicViewController.MusicViewListener listener;
-    public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
-    public void setExerciseViewController(ExerciseViewController exerciseViewController) { this.exerciseViewController = exerciseViewController; }
-    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
-    public void setStatisticsViewController(StatisticsViewController statisticsViewController) { this.statisticsViewController = statisticsViewController; }
 
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
     public void setListener(MusicViewListener listener) { this.listener = listener; }
