@@ -70,14 +70,29 @@ public class MusicViewController {
         musicRoot.toFront();
         musicMenuVisibility(true);
     }
+
+    /**
+     * Sets the visibility of the music menu.
+     * @param show {@code true} to make the music menu visible, {@code false} to hide it.
+     */
     public void musicMenuVisibility(boolean show){musicMenu.setVisible(show);}
 
+    /**
+     * This method is called to perform post-initialization tasks for the music view grid.
+     * It initializes the playlist from the database and sets up the playlist combo box.
+     */
     public void postInitialize() {
         MusicViewGridManager.setController(this);
-        musicViewGridManager.initializePalylistFromDatabase();
+        musicViewGridManager.initializePlaylistFromDatabase();
         initializePlaylistComboBox();
     }
 
+    /**
+     * Saves the current song to the database and copies the music file to the specified music folder.
+     * @throws DatabaseException if there is an error saving the music information to the database.
+     * @throws IOException if an I/O error occurs during the file copying process.
+     * @throws IllegalArgumentException if the music file does not exist at the specified path.
+     */
     public void saveSong() throws DatabaseException, IOException {
         if (!isAnyMusicFieldEmpty()) {
             String playlistName = musicNameTextField.getText();
@@ -100,6 +115,9 @@ public class MusicViewController {
         }
     }
 
+    /**
+     * Opens a file chooser dialog for the user to select a music file and updates the music path label.
+     */
     public void loadMusicPath() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose Music File");
@@ -147,6 +165,10 @@ public class MusicViewController {
         return isAnyFieldEmpty;
     }
 
+    /**
+     * Checks if any of the playlist fields are empty.
+     * @return {@code true} if any of the playlist fields are empty, {@code false} otherwise.
+     */
     public boolean isAnyPlaylistFieldEmpty() {
         boolean isAnyFieldEmpty = false;
         isAnyFieldEmpty |= ViewUtils.isFieldEmpty(playlistNameTextField);
@@ -175,7 +197,6 @@ public class MusicViewController {
     }
 
     /**
-     *
      * Modify an already existing music by prefilling the exercise creation fields with the information of
      * the last selected music. The music will be modified when saving it again with the same name.
      */
@@ -185,15 +206,21 @@ public class MusicViewController {
         artistNameTextField.setText(lastMusicSelected.getArtist());
     }
 
+    /**
+     * Saves the current playlist if none of the playlist fields are empty.
+     */
     public void savePlaylist() {
         if (!isAnyPlaylistFieldEmpty()){
             String playlistName = playlistNameTextField.getText();
             listener.savePlaylist(playlistName,playlistSongsSelected.getText().split("\n"));
-            this.playlitResetDefaultMenu();
+            this.playlistResetDefaultMenu();
         }
     }
 
-    public void playlitResetDefaultMenu(){
+    /**
+     * Resets the playlist text fields to its default menu state.
+     */
+    public void playlistResetDefaultMenu(){
         playlistNameTextField.setText("");
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");

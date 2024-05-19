@@ -22,9 +22,9 @@ class PlaylistTest {
 
         @Test
         void getMusicList() {
-            String[] musicList = new String[]{"Sunrise", "Morning Coffee"};
-            playlist.setMusicList(musicList);
-            assertArrayEquals(musicList, playlist.getMusicList());
+            String[] musicsList = new String[]{"Sunrise", "Morning Coffee"};
+            playlist.setMusics(musicsList);
+            assertArrayEquals(musicsList, playlist.getMusics());
         }
 
         @Test
