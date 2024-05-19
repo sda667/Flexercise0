@@ -13,7 +13,6 @@ import view.musicView.MusicViewController.MusicViewListener;
 
 import java.io.ByteArrayInputStream;
 import java.util.Arrays;
-import java.util.Objects;
 
 /**
  * Class used to manage the grid of musics in the music view
@@ -133,44 +132,9 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Add a music to the grid in the music menu
-     * @param newMusic Music being added
-     */
-    protected static synchronized void addMusicToGrid(@NotNull Music newMusic, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton, GridPane musicGrid) {
-        if (!Objects.equals(newMusic.getName(), "FirstTest")) {
-            Button newMusicButton = createMusicButton(newMusic.getName(), musicDetailsLabel, musicModifyButton, musicDeleteButton);
-
-            // Add the new button to the GridPane at the current column and row indices
-            GridPane.setColumnIndex(newMusicButton, musicCurrentColumnIndex);
-            GridPane.setRowIndex(newMusicButton, musicCurrentRowIndex);
-            musicGrid.getChildren().add(newMusicButton);
-
-            // Update the column and row indices for the next button
-            updateGridIndex();
-        }
-    }
-
-//    /**
-//     * Update the music grid with the musics from the database
-//     * @param musicGrid GridPane
-//     * @param listener MusicViewListener
-//     * @param musicDetailsLabel Label
-//     * @param musicModifyButton Button
-//     */
-//    protected static synchronized void updateMusicGrid(@NotNull GridPane musicGrid, @NotNull MusicViewListener listener, Label musicDetailsLabel, Button musicModifyButton, @NotNull Button musicDeleteButton) {
-//        musicCurrentColumnIndex = 0;
-//        musicCurrentRowIndex = 0;
-//        musicGrid.getChildren().clear();
-//        List<Music> allMusics = listener.getMusics();
-//        for (Music music : allMusics) {
-//            addMusicToGrid(music, musicDetailsLabel, musicModifyButton, musicDeleteButton, musicGrid);
-//        }
-//    }
-
-    /**
      * Reload playlist grid with all existing music
      */
-    void updateMusicGrid() {
+    void updatePlaylistGrid() {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
         musicViewController.musicGrid.getChildren().clear();

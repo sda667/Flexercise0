@@ -169,7 +169,7 @@ public class MusicViewController {
         playlistNameTextField.setText("");
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");
-        musicViewGridManager.updateMusicGrid();
+        musicViewGridManager.updatePlaylistGrid();
         musicModifyButton.setVisible(false);
     }
 
