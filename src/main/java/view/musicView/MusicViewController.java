@@ -13,6 +13,10 @@ import model.Playlist;
 import view.ViewUtils;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 public class MusicViewController {
@@ -60,11 +64,21 @@ public class MusicViewController {
         initializePlaylistComboBox();
     }
 
-    public void saveSong() throws DatabaseException {
+    public void saveSong() throws DatabaseException, IOException {
         if (!isAnyMusicFieldEmpty()) {
             String playlistName = musicNameTextField.getText();
             String artistName = artistNameTextField.getText();
             listener.saveMusic(playlistName, artistName, imagePath, musicPath);
+            String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+            Path sourcePath = Paths.get(musicPath);
+            File sourceFile = sourcePath.toFile();
+            if (!sourceFile.exists()) {
+                throw new IllegalArgumentException("Music file does not exist: " + musicPath);
+            }
+
+            Path destinationPath = Paths.get(MUSIC_FOLDER_PATH, sourceFile.getName());
+            Files.copy(sourcePath, destinationPath);
+
             musicNameTextField.setText("");
             artistNameTextField.setText("");
             imagePathLabel.setText("");
