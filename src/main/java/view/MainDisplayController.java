@@ -1,7 +1,8 @@
 package view;
 
+import controller.MainController;
 import javafx.fxml.FXML;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.control.Button;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
 import view.sessionView.SessionViewController;
@@ -11,21 +12,23 @@ import view.musicView.MusicViewController;
 public class MainDisplayController {
 
     @FXML
-    public AnchorPane mainAnchorPane;
-    @FXML
+    protected Button styleButton;
+
     protected ExerciseViewController exerciseViewController;
-    @FXML
     protected ProgramViewController programViewController;
-    @FXML
     protected SessionViewController sessionViewController;
-    @FXML
     protected StatisticsViewController statisticsViewController;
-    @FXML
     protected MusicViewController musicViewController;
 
-    protected MainDisplayController.DisplayListener listener;
+    protected DisplayListener listener;
 
-    public interface DisplayListener {}
+    public void setTextToggleButton(String text) {
+        styleButton.setText(text);
+    }
+
+    public interface DisplayListener {
+        void toggleStyle();
+    }
 
     /**
      * Set the listener for the display
@@ -122,4 +125,8 @@ public class MainDisplayController {
     public void showMusicMenu() {
         this.noMenus();
         musicViewController.showMusicMenu();}
+
+    public void toggleStyle(){
+        listener.toggleStyle();
+    }
 }

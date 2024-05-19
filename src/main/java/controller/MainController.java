@@ -34,6 +34,12 @@ public class MainController extends Application implements MainDisplayController
     private static final int WINDOW_WIDTH = 1100;
     private static final int WINDOW_HEIGHT = 800;
     private static final String WINDOW_TITLE = "FleXercise";
+    private static final String LIGHT_STYLE = "/view/style_light.css";
+    private static final String DARK_STYLE = "/view/style_dark.css";
+    private MainDisplayController mainDisplayController;
+    // VARIABLES
+    private boolean isDarkMode = false;
+    private Stage currentStage;
 
     /**
      * Loads application from FXML and setting all controllers dependencies
@@ -41,7 +47,8 @@ public class MainController extends Application implements MainDisplayController
      * @throws IOException Throws the exception
      */
     @Override
-    public void start(Stage stage) throws IOException, DatabaseException {
+    public  void start(Stage stage) throws IOException, DatabaseException {
+        this.currentStage = stage;
         // CREATE THE CONTROLLERS
         ProgramController programController = new ProgramController();
         ExerciseController exerciseController = new ExerciseController();
@@ -70,22 +77,21 @@ public class MainController extends Application implements MainDisplayController
         AnchorPane.setBottomAnchor(mainPane, 5.0);
         root.getChildren().add(mainPane);
         // GETTING THE CONTROLLERS
-        MainDisplayController mainDisplayController = mainFxmlLoader.getController();
+        mainDisplayController = mainFxmlLoader.getController();
         ExerciseViewController exerciseViewController = exerciseFxmlLoader.getController();
         ProgramViewController programViewController = programFxmlLoader.getController();
         SessionViewController sessionViewController = sessionFxmlloader.getController();
         StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
         MusicViewController musicViewController = musicFxmlloader.getController();
 
-        setListeners(mainDisplayController, exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController, musicViewController, musicController);
+        setListeners(exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController, musicViewController, musicController);
         initControllers(programViewController, exerciseViewController, sessionViewController, musicViewController);
-        setDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
+        setDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
         setScene(stage, root, exerciseViewController);
     }
 
     /**
      * Set the dependencies for the controllers
-     * @param mainDisplayController Controller for the main display
      * @param exerciseViewController Controller for the view part of exercises
      * @param programViewController  Controller for the view part of programs
      * @param sessionViewController Controller for the view part of the session
@@ -95,7 +101,7 @@ public class MainController extends Application implements MainDisplayController
      * @param sessionRoot Parent for the session
      * @param statisticsRoot Parent for the statistics
      */
-    private static void setDependencies(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot, Parent musicRoot) {
+    private void setDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot, Parent musicRoot) {
         setMainDisplayControllerDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
         programViewController.setSessionViewController(sessionViewController);
         sessionViewController.setProgramViewController(programViewController);
@@ -138,7 +144,6 @@ public class MainController extends Application implements MainDisplayController
 
     /**
      * Set the listeners for the controllers
-     * @param mainDisplayController MainDisplayController
      * @param exerciseViewController ExerciseViewController
      * @param exerciseController ExerciseController
      * @param programViewController ProgramViewController
@@ -150,7 +155,7 @@ public class MainController extends Application implements MainDisplayController
      * @param musicViewController StatisticsViewController
      * @param musicController StatisticsController
      */
-    private void setListeners(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ExerciseController exerciseController, ProgramViewController programViewController, ProgramController programController, SessionViewController sessionViewController, SessionController sessionController, StatisticsViewController statisticsViewController, StatisticsController statisticsController, MusicViewController musicViewController, MusicController musicController) {
+    private void setListeners(ExerciseViewController exerciseViewController, ExerciseController exerciseController, ProgramViewController programViewController, ProgramController programController, SessionViewController sessionViewController, SessionController sessionController, StatisticsViewController statisticsViewController, StatisticsController statisticsController, MusicViewController musicViewController, MusicController musicController) {
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
         programViewController.setListener(programController);
@@ -164,7 +169,7 @@ public class MainController extends Application implements MainDisplayController
      *
      * @param programViewController  ProgramViewController
      * @param exerciseViewController ExerciseViewController
-     * @param musicViewController
+     * @param musicViewController MusicViewController
      */
     private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController, MusicViewController musicViewController) {
         programViewController.postInitialize();
@@ -181,11 +186,30 @@ public class MainController extends Application implements MainDisplayController
      */
     private void setScene(@NotNull Stage stage, Pane root, @NotNull ExerciseViewController exerciseViewController) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/view/styles_base.css")).toExternalForm());
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
         stage.setScene(scene);
         stage.show();
         exerciseViewController.showExerciseMenu();
+    }
+
+    /**
+     * Toggles the style of the application
+     */
+    @Override
+    public void toggleStyle() {
+        if (isDarkMode) {
+            mainDisplayController.setTextToggleButton("Light Mode");
+            currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
+            currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
+            isDarkMode = false;
+        } else {
+            mainDisplayController.setTextToggleButton("Dark Mode");
+            currentStage.getScene().getStylesheets().remove(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
+            currentStage.getScene().getStylesheets().add(Objects.requireNonNull(getClass().getResource(DARK_STYLE)).toExternalForm());
+            isDarkMode = true;
+        }
+
     }
 
     /**

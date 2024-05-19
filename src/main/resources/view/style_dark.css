@@ -7,16 +7,28 @@
     src: url(fonts/Inter-Regular.ttf);
 }
 .background-color {
-    -fx-background-color: #eaedf4;
+    -fx-background-color: #212226;
 }
 .background-color-right-menu {
-    -fx-background-color: #eaedf4;
+    -fx-background-color: #212226;
     -fx-padding: 10;
 }
+.label-color {
+    -fx-text-fill: #f6f8f9;
+}
+.session-left-pane {
+    -fx-background-color: #313865;
+    -fx-border-color: #504099;
+    -fx-text-fill: #f6f8f9;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
 .right-menu-button {
-    -fx-background-color: #a8b6d1;
+    -fx-background-color: #313865;
     -fx-background-insets: 3px;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: #eff1f2;
     -fx-min-width: 150px;
     -fx-min-height: 100px;
     -fx-border-color: #313e5b;
@@ -30,43 +42,48 @@
 
 
 .right-menu-button:hover {
-    -fx-background-color: #87cefa;
+    -fx-background-color: #504099;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 8, 7;
     -fx-padding: 15 30 15 30;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: #eff1f2;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 5, 0, 0, 0);
     -fx-cursor: hand;
     -fx-border-width: 1;
 }
 
 .right-menu-button:pressed {
-    -fx-background-color: #1e90ff;
+    -fx-background-color: #212226;
 }
 
 .side-pane{
-    -fx-background-color: #a8b6d1;
+    -fx-background-color: #313865;
     -fx-border-color: #313e5b;
 }
 
 .side-pane-label {
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: #eff1f2;
     -fx-font-family: "Roboto Light";
     -fx-font-weight: bold;
 }
 
 .side-pane .text-field, .side-pane .text-area, .side-pane .combo-box, .side-pane .save-button {
-    -fx-background-color: #ffffff; /* Couleur de fond */
-    -fx-border-color: #cccccc; /* Couleur de la bordure */
+    -fx-background-color: #212226; /* Couleur de fond */
+    -fx-border-color: #212226; /* Couleur de la bordure */
+    -fx-prompt-text-fill: #504099;
+    -fx-text-fill: #eff1f2;
     -fx-border-width: 2px; /* Largeur de la bordure */
     -fx-border-radius: 5px; /* Rayon des coins */
     -fx-pref-width: 100px; /* Largeur préférée */
     -fx-pref-height: 20px; /* Hauteur préférée */
 }
-
+.text-area .content {
+    -fx-background-color: #212226;
+    -fx-text-fill: #eff1f2;
+}
 .details-view {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: #313e5b;
+    -fx-background-color: #313865;
+    -fx-border-color: #504099;
     -fx-border-width: 2px;
     -fx-border-radius: 5px;
     -fx-padding: 10px;
@@ -75,23 +92,21 @@
 
 .details-view-label {
     -fx-font-size: 16px;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: #eff1f2;
     -fx-font-family: "Roboto Light";
 }
 
 .modify-button {
-    -fx-background-color: #a8b6d1;
-    -fx-text-fill: #1e2433;
-    -fx-border-color: #313e5b;
+    -fx-background-color: #313865;
+    -fx-text-fill: #eff1f2;
+    -fx-border-color: #504099;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
     -fx-transition: font-size 1s;
-    -fx-pref-width: 80px;
-    -fx-alignment: CENTER;
 }
 
 .modify-button:hover {
-    -fx-background-color: #87cefa;
+    -fx-background-color: #504099;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 9;
     -fx-text-fill: #1e2433;
@@ -121,10 +136,10 @@
 }
 
 .session-button {
-    -fx-background-color: #a8b6d1;
+    -fx-background-color: #313865;
     -fx-background-insets: 3px;
     -fx-background-radius: 9px;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: #eff1f2;
     -fx-font-size: 16px;
     -fx-min-width: 200px;
     -fx-min-height: 50px;
@@ -137,7 +152,7 @@
 
 
 .session-button:hover {
-    -fx-background-color: #87cefa;
+    -fx-background-color: #504099;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 9;
     -fx-text-fill: #1e2433;
@@ -160,6 +175,12 @@
 
 .session-display-timer {
     -fx-font-size: 25px;
+    -fx-text-fill: green;
+    -fx-font-family: "Roboto Light";
+}
+
+.session-display-pretimer {
+    -fx-font-size: 90px;
     -fx-text-fill: green;
     -fx-font-family: "Roboto Light";
 }
@@ -195,5 +216,3 @@
 .statistics-display .content {
     -fx-background-color: #a8b6d1;
 }
-
-
