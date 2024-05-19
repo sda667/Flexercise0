@@ -92,7 +92,7 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Set the action of a button to show the details of an music
+     * Set the action of a button to show the details of a music
      * @param button Button to set the action on
      * @param selectedMusic Music to show the details of
      * @param musicDetailsLabel Label to display the details of the music
@@ -103,7 +103,7 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Show details of a music on the app
+     * Show details of a song on the app
      * @param selectedMusic Music with the details to be shown
      */
     public static void showMusicDetails(@NotNull Music selectedMusic, @NotNull Label musicDetailsLabel, @NotNull Button musicModifyButton, @NotNull Button musicDeleteButton) {
@@ -115,7 +115,7 @@ public class MusicViewGridManager {
     }
 
     /**
-     * Set the details of an music with a timer
+     * Set the details of a song with a timer
      * @param selectedMusic Music with the details to be shown
      * @param musicDetailsLabel Label to display the details of the music
      */

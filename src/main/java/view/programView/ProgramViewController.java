@@ -34,6 +34,9 @@ public class ProgramViewController {
     protected ComboBox<String> programDifficultyComboBox;
     @FXML
     public HBox programMenu;
+
+
+
     @FXML
     protected GridPane programGrid;
     @FXML
@@ -53,6 +56,10 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
+
+    public GridPane getProgramGrid() {
+        return programGrid;
+    }
 
     /**
      * Initialize the program view controller
