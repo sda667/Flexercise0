@@ -99,7 +99,7 @@ public class SessionViewController {
     public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
     public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
     public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
-
+    public void sessionMenuVisibility(boolean show){sessionMenu.setVisible(show);}
 
 
     // Setter for the visibility of sets and reps
@@ -154,7 +154,7 @@ public class SessionViewController {
      */
     public void showSessionMenu() {
         sessionRoot.toFront();
-        sessionMenu.setVisible(true);
+        sessionMenuVisibility(true);
         principalDisplay.setVisible(false);
     }
 

@@ -60,6 +60,7 @@ public class ProgramViewController {
     public GridPane getProgramGrid() {return programGrid;}
     public Program getLastProgramSelected() {return lastProgramSelected;}
     public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    public void programMenuVisibility(boolean show){programMenu.setVisible(show);}
 
     /**
      * Initialize the program view controller
@@ -140,7 +141,7 @@ public class ProgramViewController {
      */
     public void showProgramMenu() {
         programRoot.toFront();
-        programMenu.setVisible(true);
+        programMenuVisibility(true);
         this.programResetDefaultMenu();
     }
 
@@ -226,8 +227,8 @@ public class ProgramViewController {
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }
-        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());
-        sessionViewController.sessionDetailsScrollPane.setVisible(true);
+        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());//TODO
+        sessionViewController.sessionDetailsScrollPane.setVisible(true);//TODO
         sessionViewController.showSessionMenu();
     }
 
