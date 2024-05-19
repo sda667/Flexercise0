@@ -93,7 +93,7 @@ public class ProgramViewGridManager {
     void updateProgramGrid() {
         programCurrentColumnIndex = 0;
         programCurrentRowIndex = 0;
-        programViewController.programGrid.getChildren().clear();//TODO
+        getProgramViewControllerGridChildren().clear();
         initializeProgramsFromDatabase();
     }
 
@@ -108,7 +108,7 @@ public class ProgramViewGridManager {
             // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
             GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
-            programViewController.programGrid.getChildren().add(newProgramButton);
+            getProgramViewControllerGridChildren().add(newProgramButton);
 
             // Update the column and row indices for the next button
             updateGridIndex();
