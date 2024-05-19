@@ -67,11 +67,6 @@ public class SessionViewController {
     protected ProgramViewController programViewController;
     protected Parent sessionRoot;
     protected SessionViewListener listener;
-
-
-
-
-
     ImageView imageViewExercise;
     final SessionTimerView sessionTimerView;
     final SessionExerciseView sessionExerciseView;
@@ -88,6 +83,7 @@ public class SessionViewController {
     public ImageView getImageViewExercise() {return imageViewExercise;}
     public VBox getPrincipalDisplay() {return principalDisplay;}
     public List<Node> getPrincipalDisplayChildren(){return getPrincipalDisplay().getChildren();}
+    public SessionMusicView getMusicControlsController() {return musicControlsController;}
 
 
     //Setters
@@ -97,11 +93,12 @@ public class SessionViewController {
      */
     public void setProgramViewController(ProgramViewController programViewController) { this.programViewController = programViewController; }
     public void setCurrentExerciseNameLabel(String text) {getCurrentExerciseNameLabel().setText(text);}
-
+    public void setProgramCompletionHandled(boolean programCompletionHandled) {this.programCompletionHandled = programCompletionHandled;}
     public void setCurrentExerciseNameDescription(String text) {getCurrentExerciseNameDescription().setText(text);}
     public void setImageViewExercise(Image imageViewExercise) {this.imageViewExercise = new ImageView(imageViewExercise);}
     public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
     public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
+    public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
 
 
 
@@ -125,24 +122,30 @@ public class SessionViewController {
 
 
     public void addToPrincipalDisplay(ImageView image) {getPrincipalDisplayChildren().add(image);}
+    public void principalDisplayChildrenRemove(ImageView image) {getPrincipalDisplayChildren().remove(image);}
 
     public SessionViewController() {
         sessionTimerView = new SessionTimerView(this);
         sessionExerciseView = new SessionExerciseView(this);
     }
+
+
+
+
+
     @FXML
     private void initialize() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/music-player-view.fxml"));
             VBox musicControls = loader.load();
-            musicControlsController = loader.getController();
+            setMusicControlsController(loader.getController());
             musicControlsController.setSessionViewController(this);
             musicControlsContainer.getChildren().add(musicControls);
         } catch (IOException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Error while loading FXML for music player", true);
         }
     }
-    public void showMusicControls(boolean show) {
+    public void showMusicControls(boolean show) {//TODO
         musicControlsController.changeMusicButton.setVisible(show);
         musicControlsController.playPauseButton.setVisible(show);
         musicControlsController.volume.setVisible(show);
@@ -165,7 +168,7 @@ public class SessionViewController {
      */
     void handleStart() {
         if (currentExerciseIndex==0){
-            programCompletionHandled = false;
+            setProgramCompletionHandled(false);
         }
         List<Exercise> exerciseList = createExerciseListFromSelectedProgram();
         sessionTimerView.stopTimelineIfRunning();
@@ -209,7 +212,7 @@ public class SessionViewController {
     @NotNull
     private List<Exercise> createExerciseListFromSelectedProgram() {
         List<Exercise> exerciseList = new ArrayList<>();
-        for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {
+        for (String exerciseName : programViewController.lastProgramSelected.getExerciseListNames()) {//TODO
             Exercise exercise = listener.getExerciseByName(exerciseName);
             exerciseList.add(exercise);
         }
@@ -235,15 +238,15 @@ public class SessionViewController {
     void handleExerciseEnd(@NotNull List<Exercise> exerciseList) {
         if (currentExerciseIndex <  exerciseList.size()-1) {
             currentExerciseIndex++;
-            principalDisplay.getChildren().remove(imageViewExercise);
+            principalDisplayChildrenRemove(imageViewExercise);
             handleStart();
         } else {
-            programCompletionHandled = true;
+            setProgramCompletionHandled(true);
             timeline.stop();
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
             Platform.runLater(this::showProgramCompletionAlert);
-            principalDisplay.getChildren().remove(imageViewExercise);
+            principalDisplayChildrenRemove(imageViewExercise);
             musicControlsController.stopMusic();
             showMusicControls(false);
             currentExerciseIndex=0;
@@ -265,7 +268,7 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         setSetsVisible(false);
         setRepsVisible(false);
-        programCompletionHandled = true;
+        setProgramCompletionHandled(true);
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Session Stopped");
         alert.setHeaderText(null);
@@ -286,17 +289,17 @@ public class SessionViewController {
         currentExerciseIndex++;
         int exerciseListLength = programViewController.lastProgramSelected.getExerciseListNames().length;
         if (currentExerciseIndex < exerciseListLength) {
-            principalDisplay.getChildren().remove(imageViewExercise);
+            principalDisplayChildrenRemove(imageViewExercise);
             handleStart();
         } else {
-            programCompletionHandled = true;
+            setProgramCompletionHandled(true);
             showProgramCompletionAlert();
             exerciseFinishedButton.setVisible(false);
             currentExerciseNameLabel.setVisible(false);
             currentExerciseNameDescription.setVisible(false);
             setSetsVisible(false);
             setRepsVisible(false);
-            principalDisplay.getChildren().remove(imageViewExercise);
+            principalDisplayChildrenRemove(imageViewExercise);
         }
     }
 
@@ -306,7 +309,7 @@ public class SessionViewController {
      * and shows the alert with a wait for user input.
      */
     private void showProgramCompletionAlert() {
-        programCompletionHandled = true;
+        setProgramCompletionHandled(true);
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Program finished");
         alert.setHeaderText(null);
@@ -315,13 +318,15 @@ public class SessionViewController {
 
     }
 
+
+
     /**
      * Handles the completion of the program.
      * This method stops the timeline, hides the pause timer, displays an alert indicating program completion,
      * hides UI elements related to the current exercise, and removes the exercise image from the display.
      */
     void handleProgramCompletion() {
-        programCompletionHandled = true;
+        setProgramCompletionHandled(true);
         timeline.stop();
         timerPause.setVisible(false);
         Platform.runLater(this::showProgramCompletionAlert);
@@ -330,7 +335,7 @@ public class SessionViewController {
         currentExerciseNameDescription.setVisible(false);
         setSetsVisible(false);
         setRepsVisible(false);
-        principalDisplay.getChildren().remove(imageViewExercise);
+        principalDisplayChildrenRemove(imageViewExercise);
     }
     public void finishExercise() { sessionTimerView.pauseTimerBetweenExercisesWithoutTimer(); }
 
@@ -340,8 +345,8 @@ public class SessionViewController {
     public void resetSession(){
         pretimer.setText("");
         timerLabel.setText("");
-        currentExerciseNameLabel.setText("");
-        currentExerciseNameDescription.setText("");
+        setCurrentExerciseNameLabel("");
+        setCurrentExerciseNameDescription("");
         sets.setText("");
         reps.setText("");
         timerPause.setText("");
