@@ -8,22 +8,22 @@
 <HBox fx:id="musicMenu" prefWidth="200" spacing="10" styleClass="background-color" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.2-ea" fx:controller="view.musicView.MusicViewController">
     <VBox maxWidth="200" minWidth="200" spacing="10" styleClass="side-pane">
         <Label styleClass="side-pane-label" text="Music name" />
-        <TextField fx:id="musicNameTextField" promptText="Music name" styleClass="text-field" />
+        <TextField fx:id="musicNameTextField" promptText="Song name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Artist name" />
         <TextField fx:id="artistNameTextField" promptText="Artist name" styleClass="text-field" />
         <Button onAction="#loadImagePath" styleClass="save-button" text="Select image" />
         <Label fx:id="imagePathLabel" styleClass="side-pane-label" />
-        <Label styleClass="side-pane-label" text="Download song" />
-        <Button onAction="#loadMusicPath" styleClass="save-button" text="Download song" />
+        <Label styleClass="side-pane-label" text="Select song" />
+        <Button onAction="#loadMusicPath" styleClass="save-button" text="Select song" />
         <Label fx:id="musicPathLabel" styleClass="side-pane-label" />
-        <Button alignment="CENTER" onAction="#saveSong" styleClass="save-button" text="Save" />
+        <Button alignment="CENTER" onAction="#saveSong" styleClass="save-button" text="Save song" />
         <Label styleClass="side-pane-label" text="Playlist name" />
         <TextField fx:id="playlistNameTextField" promptText="Playlist name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Add musics to playlist" />
         <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong" />
         <Label fx:id="playlistSongsSelected" styleClass="side-pane-label" />
 
-        <Button alignment="CENTER" onAction="#savePlaylist" styleClass="save-button" text="Save" />
+        <Button alignment="CENTER" onAction="#savePlaylist" styleClass="save-button" text="Save playlist" />
 
 
     </VBox>
