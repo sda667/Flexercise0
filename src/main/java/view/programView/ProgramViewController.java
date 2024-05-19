@@ -56,12 +56,23 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
 
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-
+    //Getters
     public GridPane getProgramGrid() {return programGrid;}
     public Program getLastProgramSelected() {return lastProgramSelected;}
     public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
     public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
+    public String[] getAllProgramsNames(){return listener.getAllProgramNames();}
+
+    //Setters
+    public void setLastProgramSelected(Program lastProgramSelected) {this.lastProgramSelected = lastProgramSelected;}
+    public void setProgramDetailsLabel(String text){programDetailsLabel.setText(text);}
+
+    //Visibility Setters
     public void programMenuVisibility(boolean show){programMenu.setVisible(show);}
+    public void programModifyButtonVisibility(boolean show){programModifyButton.setVisible(show);}
+    public void programStartButtonVisibility(boolean show){programStartButton.setVisible(show);}
+    public void programDeleteButtonVisibility(boolean show){programDeleteButton.setVisible(show);}
+
 
     /**
      * Initialize the program view controller
