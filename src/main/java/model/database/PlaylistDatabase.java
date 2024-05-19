@@ -1,6 +1,8 @@
 package model.database;
 
 import controller.DatabaseException;
+import model.ArrayUtil;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -33,12 +35,12 @@ public class PlaylistDatabase {
      * @param songNames a comma-separated list of song names.
      * @throws DatabaseException if a database access error occurs.
      */
-    public void addPlaylist(String playlistName, String songNames) throws DatabaseException {
+    public void addPlaylist(String playlistName, String[] songNames) throws DatabaseException {
         String sql = "INSERT INTO Playlists (playlistName, songNames) VALUES (?, ?);";
-
+        ArrayUtil util = new ArrayUtil();
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, playlistName);
-            stmt.setString(2, songNames);
+            stmt.setString(2, util.arrayToString(songNames));
             stmt.executeUpdate();
         } catch (SQLException e) {
             throw new DatabaseException("Error adding playlist: " + e.getMessage(), e);
@@ -51,12 +53,12 @@ public class PlaylistDatabase {
      * @param newSongNames the new comma-separated list of song names.
      * @throws DatabaseException if a database access error occurs.
      */
-    public void updatePlaylist(String playlistName, String newSongNames) throws DatabaseException {
+    public void updatePlaylist(String playlistName, String[] newSongNames) throws DatabaseException {
         String sql = "UPDATE Playlists SET songNames = ? WHERE playlistName = ?;";
-
+        ArrayUtil util = new ArrayUtil();
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, newSongNames);
-            stmt.setString(2, playlistName);
+            stmt.setString(1, playlistName);
+            stmt.setString(2, util.arrayToString(newSongNames));
             stmt.executeUpdate();
         } catch (SQLException e) {
             throw new DatabaseException("Error updating playlist: " + e.getMessage(), e);

@@ -3,6 +3,7 @@ package controller;
 import model.Music;
 import model.database.ExerciseDatabase;
 import model.database.MusicDatabase;
+import model.database.PlaylistDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.musicView.MusicViewController.MusicViewListener;
 
@@ -15,6 +16,7 @@ import java.util.List;
 
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
+    private PlaylistDatabase playlistDatabase = null;
     private Music lastMusicSelected;
 
     /**
@@ -23,6 +25,7 @@ public class MusicController implements MusicViewListener {
     public MusicController()  {
         try{
             musicDatabase = new MusicDatabase();
+            playlistDatabase = new PlaylistDatabase();
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
@@ -49,13 +52,17 @@ public class MusicController implements MusicViewListener {
 
         musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getMusic());
         } catch (DatabaseException e){
-            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the exercise in the database.", false);
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }
+    }
 
-        System.out.println(musicObject.getName());
-        System.out.println(musicObject.getArtist());
-        System.out.println(musicObject.getImage());
-        System.out.println(musicObject.getMusic());
+    public void savePlaylist(String playlistName, String[] musicList) {
+        try {
+            playlistDatabase = new PlaylistDatabase();
+            playlistDatabase.addPlaylist(playlistName,musicList);
+        } catch (DatabaseException e) {
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the palylist to the database.", false);
+        }
     }
 
     /**

@@ -8,7 +8,7 @@
 <HBox fx:id="musicMenu" prefWidth="200" spacing="10" styleClass="background-color" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.2-ea" fx:controller="view.musicView.MusicViewController">
     <VBox maxWidth="200" minWidth="200" spacing="10" styleClass="side-pane">
         <Label styleClass="side-pane-label" text="Music name" />
-        <TextField fx:id="playlistNameTextField" promptText="Playlist name" styleClass="text-field" />
+        <TextField fx:id="musicNameTextField" promptText="Music name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Artist name" />
         <TextField fx:id="artistNameTextField" promptText="Artist name" styleClass="text-field" />
         <Button onAction="#loadImagePath" styleClass="save-button" text="Select image" />
@@ -17,6 +17,8 @@
         <Button onAction="#loadMusicPath" styleClass="save-button" text="Download song" />
         <Label fx:id="musicPathLabel" styleClass="side-pane-label" />
         <Button alignment="CENTER" onAction="#saveSong" styleClass="save-button" text="Save" />
+        <Label styleClass="side-pane-label" text="Playlist name" />
+        <TextField fx:id="playlistNameTextField" promptText="Playlist name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Add to playlist" />
         <ComboBox fx:id="playlistListComboBox" maxWidth="150" onMouseClicked="#updateSelectedSong" />
         <Label fx:id="playlistSongsSelected" styleClass="side-pane-label" />

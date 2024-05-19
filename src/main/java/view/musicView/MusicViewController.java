@@ -4,7 +4,6 @@ import controller.DatabaseException;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
@@ -18,7 +17,7 @@ import java.util.List;
 public class MusicViewController {
     public HBox musicMenu;
     public ComboBox playlistListComboBox;
-    public TextField playlistNameTextField;
+    public TextField musicNameTextField;
     public TextField artistNameTextField;
     @FXML
     public Button musicDeleteButton;
@@ -30,6 +29,7 @@ public class MusicViewController {
     public Label playlistSongsSelected;
     @FXML
     public Label musicPathLabel;
+    public TextField playlistNameTextField;
     private String imagePath;
     private String musicPath;
     @FXML
@@ -57,18 +57,16 @@ public class MusicViewController {
     }
 
     public void saveSong() throws DatabaseException {
-        String playlistName = playlistNameTextField.getText();
-        String artistName = artistNameTextField.getText();
-
-
-        listener.saveMusic(playlistName, artistName, imagePath, musicPath);
-        playlistNameTextField.setText("");
-        artistNameTextField.setText("");
-        imagePathLabel.setText("");
-        musicPathLabel.setText("");
+        if (!isAnyMusicFieldEmpty()) {
+            String playlistName = musicNameTextField.getText();
+            String artistName = artistNameTextField.getText();
+            listener.saveMusic(playlistName, artistName, imagePath, musicPath);
+            musicNameTextField.setText("");
+            artistNameTextField.setText("");
+            imagePathLabel.setText("");
+            musicPathLabel.setText("");
+        }
     }
-
-
 
     public void loadMusicPath() {
         FileChooser fileChooser = new FileChooser();
@@ -97,19 +95,6 @@ public class MusicViewController {
     }
 
     /**
-     * Gather inputs and save music
-     */
-    @FXML
-    protected void saveMusic() throws DatabaseException {
-        if (!isAnyMusicFieldEmpty()) {
-            String musicName = playlistNameTextField.getText();
-            String artistName = artistNameTextField.getText();
-            listener.saveMusic(musicName, artistName, imagePath, musicPath);
-            //this.exerciseResetDefaultMenu();
-        }
-    }
-
-    /**
      * Delete the selected music and reload display
      */
     public void deleteMusic() {
@@ -125,8 +110,15 @@ public class MusicViewController {
      */
     public boolean isAnyMusicFieldEmpty() {
         boolean isAnyFieldEmpty = false;
-        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(playlistNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(musicNameTextField);
         isAnyFieldEmpty |= ViewUtils.isFieldEmpty(artistNameTextField);
+        return isAnyFieldEmpty;
+    }
+
+    public boolean isAnyPlaylistFieldEmpty() {
+        boolean isAnyFieldEmpty = false;
+        isAnyFieldEmpty |= ViewUtils.isFieldEmpty(playlistNameTextField);
+        isAnyFieldEmpty |= ViewUtils.isLabelEmpty(playlistSongsSelected, playlistListComboBox);
         return isAnyFieldEmpty;
     }
 
@@ -151,21 +143,35 @@ public class MusicViewController {
     }
 
     /**
+     *
      * Modify an already existing music by prefilling the exercise creation fields with the information of
      * the last selected music. The music will be modified when saving it again with the same name.
      */
     public void modifyMusic() {
         Music lastMusicSelected = listener.getLastMusicSelected();
-        playlistNameTextField.setText(lastMusicSelected.getName());
+        musicNameTextField.setText(lastMusicSelected.getName());
         artistNameTextField.setText(lastMusicSelected.getArtist());
     }
 
-    public void savePlaylist() {//TODO
+    public void savePlaylist() {
+        if (!isAnyPlaylistFieldEmpty()){
+            String playlistName = playlistNameTextField.getText();
+            listener.savePlaylist(playlistName,playlistSongsSelected.getText().split("\n"));
+            this.playlitResetDefaultMenu();
+        }
+    }
+
+    public void playlitResetDefaultMenu(){
+        playlistNameTextField.setText("");
+        this.initializePlaylistComboBox();
+        playlistSongsSelected.setText("");
+        //musicViewGridManager.updateMusicGrid();
     }
 
 
     public interface MusicViewListener {
-        void saveMusic(String musicName, String artistName, String image, String music ) throws DatabaseException;
+        void saveMusic(String musicName, String artistName, String image, String music );
+        void savePlaylist(String playlistName, String[] musicList);
         void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
         Music getMusicByName(String musicName);
