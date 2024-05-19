@@ -101,7 +101,7 @@ public class SessionViewController {
     public int getCurrentExerciseIndex() {return currentExerciseIndex;}
     public List<KeyFrame> getPauseTimeLineKeyFrames(){return pauseTimeline.getKeyFrames();}
     public List<KeyFrame> getTimeLineKeyFrames(){return timeline.getKeyFrames();}
-
+    public Label getTimerPause() {return timerPause;}
 
     //Setters
     /**
@@ -127,6 +127,7 @@ public class SessionViewController {
     public void setCurrentExerciseIndex(int index) {currentExerciseIndex = index;}
     public void setTimeLineCycleCount(int animation){timeline.setCycleCount(animation);}
     public void setPauseTimeLineCycleCount(int animation){pauseTimeline.setCycleCount(animation);}
+    public void updateSessionTimer(Label timerPause){sessionTimerView.updateTimer(timerPause,"Pause: ");}
 
 
     // Setter for the visibility

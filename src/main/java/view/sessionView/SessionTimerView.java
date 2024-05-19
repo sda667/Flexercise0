@@ -218,11 +218,11 @@ public class SessionTimerView {
         sessionViewController.getTimeLineKeyFrames().add(
                 new KeyFrame(Duration.seconds(1), e -> {
                     timeSeconds--;
-                    sessionViewController.sessionTimerView.updateTimer(sessionViewController.timerPause, "Pause: ");
+                    sessionViewController.updateSessionTimer(sessionViewController.getTimerPause());
                     handePauseTimerEnd();
                 })
         );
-        sessionViewController.timeline.playFromStart();
+        sessionViewController.getTimeline().playFromStart();
     }
 
     /**
