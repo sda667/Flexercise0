@@ -13,7 +13,7 @@
             <Button onAction="#showSessionMenu" styleClass="right-menu-button" text="Session" />
             <Button onAction="#showStatisticsMenu" styleClass="right-menu-button" text="Statistics" />
             <Button onAction="#showMusicMenu" styleClass="right-menu-button" text="Music" />
-            <Button onAction="#toggleStyle" styleClass="toggle-button" text="Toggle Style" />
+            <Button fx:id="styleButton" onAction="#toggleStyle" styleClass="right-menu-button" text="Light Mode" />
         </VBox>
 
 
