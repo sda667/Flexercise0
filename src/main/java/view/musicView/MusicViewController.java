@@ -58,9 +58,10 @@ public class MusicViewController {
         playlistNameTextField.setText("");
         artistNameTextField.setText("");
         imagePathLabel.setText("");
-        //musicPathLabel.setText("");
-
+        musicPathLabel.setText("");
     }
+
+
 
     public void loadMusicPath() {
         FileChooser fileChooser = new FileChooser();
@@ -74,7 +75,10 @@ public class MusicViewController {
             musicPathLabel.setText(musicPath);
         }
     }
-    public void updateSelectedSong(MouseEvent mouseEvent) {//TODO
+    public void updateSelectedSong(MouseEvent mouseEvent) {
+        playlistListComboBox.getItems().clear();
+        String[] musicListDb = listener.getMusicNames();
+        playlistListComboBox.getItems().addAll(musicListDb);
     }
 
     /**
