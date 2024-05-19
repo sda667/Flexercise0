@@ -1,10 +1,8 @@
 package view.sessionView;
 
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import model.Exercise;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.ByteArrayInputStream;
 
 /**
@@ -46,9 +44,9 @@ public class SessionExerciseView {
      */
     void displayExerciseImage(@NotNull Exercise currentExercise) {
         Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
-        listener.imageViewExercise = new ImageView(image);
-        listener.imageViewExercise.setFitHeight(300);
-        listener.imageViewExercise.setFitWidth(300);
-        listener.principalDisplay.getChildren().addAll(listener.imageViewExercise);
+        listener.setImageViewExercise(image);
+        listener.setImageHeight(300);
+        listener.setImageWidth(300);
+        listener.addToPrincipalDisplay(listener.getImageViewExercise());
     }
 }

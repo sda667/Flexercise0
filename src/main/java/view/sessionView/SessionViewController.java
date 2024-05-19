@@ -3,6 +3,7 @@ package view.sessionView;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -11,6 +12,7 @@ import javafx.scene.layout.VBox;
 import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -19,10 +21,7 @@ import java.util.List;
 import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
-import view.exerciseView.ExerciseViewController;
-import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
-import view.statisticsView.StatisticsViewController;
 
 
 /**
@@ -68,6 +67,11 @@ public class SessionViewController {
     protected ProgramViewController programViewController;
     protected Parent sessionRoot;
     protected SessionViewListener listener;
+
+
+
+
+
     ImageView imageViewExercise;
     final SessionTimerView sessionTimerView;
     final SessionExerciseView sessionExerciseView;
@@ -81,6 +85,10 @@ public class SessionViewController {
     public Label getCurrentExerciseNameDescription() {return currentExerciseNameDescription;}
     public Label getSets(){return this.sets;}
     public Label getReps(){return this.reps;}
+    public ImageView getImageViewExercise() {return imageViewExercise;}
+    public VBox getPrincipalDisplay() {return principalDisplay;}
+    public List<Node> getPrincipalDisplayChildren(){return getPrincipalDisplay().getChildren();}
+
 
     //Setters
     /**
@@ -91,6 +99,9 @@ public class SessionViewController {
     public void setCurrentExerciseNameLabel(String text) {getCurrentExerciseNameLabel().setText(text);}
 
     public void setCurrentExerciseNameDescription(String text) {getCurrentExerciseNameDescription().setText(text);}
+    public void setImageViewExercise(Image imageViewExercise) {this.imageViewExercise = new ImageView(imageViewExercise);}
+    public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
+    public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
 
 
 
@@ -110,6 +121,10 @@ public class SessionViewController {
      * @param listener SessionController
      */
     public void setListener(SessionViewListener listener) { this.listener = listener; }
+
+
+
+    public void addToPrincipalDisplay(ImageView image) {getPrincipalDisplayChildren().add(image);}
 
     public SessionViewController() {
         sessionTimerView = new SessionTimerView(this);
