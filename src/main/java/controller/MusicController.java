@@ -10,10 +10,11 @@ import view.musicView.MusicViewController.MusicViewListener;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collections;
-import java.util.List;
 
 
+/**
+ * Class used to control the exercise part
+ */
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
     private PlaylistDatabase playlistDatabase = null;
@@ -31,6 +32,13 @@ public class MusicController implements MusicViewListener {
         }
     }
 
+    /**
+     * Add a music and its information to the database
+     * @param musicName The name of the music
+     * @param artistName The name of the artist
+     * @param imagePath The local path to access the image
+     * @param musicPath The local path to access the music file
+     */
     public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
         // Read image and music bytes
         byte[] image = null;
@@ -45,17 +53,19 @@ public class MusicController implements MusicViewListener {
         } catch (IOException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
         }
-
         Music musicObject = new Music(musicName, artistName, image, music);
-
         try {
-
-        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
+            musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }
     }
 
+    /**
+     * Add a playlist of musics to the database
+     * @param playlistName The name of the playlist
+     * @param musicList A list containing the name of each music in the playlist
+     */
     public void savePlaylist(String playlistName, String[] musicList) {
         try {
             playlistDatabase = new PlaylistDatabase();
@@ -108,19 +118,6 @@ public class MusicController implements MusicViewListener {
     }
 
     /**
-     * Get a list of the musics in the database
-     * @return An array list of musics
-     */
-    public List<Music> getMusics() {
-        try {
-            return musicDatabase.getMusics();
-        } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.defaultDatabaseAccessError();
-        }
-        return Collections.emptyList();
-    }
-
-    /**
      * Get all the musics present in the table
      * @return An array of strings representing every music
      */
@@ -146,6 +143,11 @@ public class MusicController implements MusicViewListener {
         }
     }
 
+    /**
+     * Retrieves a playlist from the database based on its name.
+     * @param playListName The name of the playlist to get
+     * @return The Playlist object representing the playlist with the specified name.
+     */
     public Playlist getPlayListByName(String playListName) {
         try {
             return playlistDatabase.getPlaylistByName(playListName);
