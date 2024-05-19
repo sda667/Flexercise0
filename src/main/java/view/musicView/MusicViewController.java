@@ -21,6 +21,8 @@ import java.nio.file.Paths;
 import java.util.List;
 
 public class MusicViewController {
+    String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+
     public HBox musicMenu;
     public ComboBox playlistListComboBox;
     public TextField musicNameTextField;
@@ -98,7 +100,6 @@ public class MusicViewController {
             String playlistName = musicNameTextField.getText();
             String artistName = artistNameTextField.getText();
             listener.saveMusic(playlistName, artistName, imagePath, musicPath);
-            String MUSIC_FOLDER_PATH = "src/main/resources/Music";
             Path sourcePath = Paths.get(musicPath);
             File sourceFile = sourcePath.toFile();
             if (!sourceFile.exists()) {
@@ -241,7 +242,6 @@ public class MusicViewController {
         void savePlaylist(String playlistName, String[] musicList);
         void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
-        Music getMusicByName(String musicName);
         void setLastMusicSelected(Music lastMusicSelected);
         String[] getMusicNames();
         String[] getAllPlayListNames();
