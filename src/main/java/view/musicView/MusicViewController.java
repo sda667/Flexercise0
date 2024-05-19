@@ -61,7 +61,7 @@ public class MusicViewController {
 
     public void postInitialize() {
         MusicViewGridManager.setController(this);
-        musicViewGridManager.initializePalylistFromDatabase();
+        musicViewGridManager.initializePlaylistFromDatabase();
         initializePlaylistComboBox();
     }
 
@@ -176,11 +176,11 @@ public class MusicViewController {
         if (!isAnyPlaylistFieldEmpty()){
             String playlistName = playlistNameTextField.getText();
             listener.savePlaylist(playlistName,playlistSongsSelected.getText().split("\n"));
-            this.playlitResetDefaultMenu();
+            this.playlistResetDefaultMenu();
         }
     }
 
-    public void playlitResetDefaultMenu(){
+    public void playlistResetDefaultMenu(){
         playlistNameTextField.setText("");
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");

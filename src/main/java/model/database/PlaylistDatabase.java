@@ -124,7 +124,7 @@ public class PlaylistDatabase {
                     // Convert array to String[]
                     String[] musicList = musicArray.clone();
                     Playlist playlist = new Playlist(name);
-                    playlist.setMusicList(musicList);
+                    playlist.setMusics(musicList);
 
                     return playlist;
                 }

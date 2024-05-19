@@ -138,13 +138,13 @@ public class MusicViewGridManager {
         musicCurrentColumnIndex = 0;
         musicCurrentRowIndex = 0;
         musicViewController.musicGrid.getChildren().clear();
-        initializePalylistFromDatabase();
+        initializePlaylistFromDatabase();
     }
 
     /**
      * Initializes the programs from the database and create a button in the exercises grid of the exercise menu.
      */
-    void initializePalylistFromDatabase() {
+    void initializePlaylistFromDatabase() {
         String[] allPlaylistsName = musicViewController.listener.getAllPlayListNames();
 
         for (String playListName : allPlaylistsName) {
@@ -192,9 +192,9 @@ public class MusicViewGridManager {
      * @param selectedPlaylist Playlist with the details to be shown
      */
     public void showPlaylistDetails(Playlist selectedPlaylist) {
-        String listMusic = Arrays.toString(selectedPlaylist.getMusicList()).replace("[", "").replace("]", "");
+        String musicsList = Arrays.toString(selectedPlaylist.getMusics()).replace("[", "").replace("]", "");
         musicViewController.playlistDetailsLabel.setText("Name : " + selectedPlaylist.getTitle() + "\n" +
-                "Music list : " + listMusic + "\n");
+                "Music list : " + musicsList + "\n");
         musicViewController.musicModifyButton.setVisible(true);
         musicViewController.musicDeleteButton.setVisible(true);
         musicViewController.lastPlaylistSelected = selectedPlaylist;

@@ -2,23 +2,22 @@ package model;
 
 public class Playlist {
     private String title;
-    private String[] musicList;
+    private String[] musics;
 
     /**
      * Playlist constructor
      * @param title title of program
      */
-
     public Playlist(String title) {
         this.title = title;
     }
 
-    public String[] getMusicList() {
-        return this.musicList;
+    public String[] getMusics() {
+        return this.musics;
     }
 
-    public void setMusicList(String[] musicList) {
-        this.musicList = musicList;
+    public void setMusics(String[] musics) {
+        this.musics = musics;
     }
 
     public String getTitle() {

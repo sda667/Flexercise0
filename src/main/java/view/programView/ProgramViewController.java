@@ -16,7 +16,6 @@ import view.sessionView.SessionViewController;
 public class ProgramViewController {
     @FXML
     public Button programDeleteButton;
-    //JavaFX ELEMENTS
     @FXML
     private HBox details;
     @FXML
@@ -32,8 +31,6 @@ public class ProgramViewController {
     @FXML
     public HBox programMenu;
 
-
-
     @FXML
     protected GridPane programGrid;
     @FXML
@@ -45,8 +42,6 @@ public class ProgramViewController {
     @FXML
     public Button programStartButton;
 
-
-
     public Program lastProgramSelected;
     protected Parent programRoot;
     //LISTENER
@@ -54,9 +49,7 @@ public class ProgramViewController {
     //CONTROLLER ELEMENTS
     @FXML
     protected SessionViewController sessionViewController;
-
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
-
     public GridPane getProgramGrid() {return programGrid;}
     public Program getLastProgramSelected() {return lastProgramSelected;}
     public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
@@ -99,7 +92,6 @@ public class ProgramViewController {
      * @param listener The listener of the program view controller
      */
     public void setListener(ProgramViewListener listener) { this.listener = listener; }
-
 
     /**
      * Set the last program selected
@@ -242,6 +234,5 @@ public class ProgramViewController {
         void deleteProgramInDatabase(String programName);
         Program getProgramByName(String programName);
         Exercise getExerciseByName(String exerciseName);
-
     }
 }
