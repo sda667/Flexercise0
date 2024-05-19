@@ -1,6 +1,7 @@
 package view.sessionView;
 
 import javafx.application.Platform;
+import javafx.beans.property.DoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -9,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.MediaPlayer;
 import model.Exercise;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -84,6 +86,8 @@ public class SessionViewController {
     public VBox getPrincipalDisplay() {return principalDisplay;}
     public List<Node> getPrincipalDisplayChildren(){return getPrincipalDisplay().getChildren();}
     public SessionMusicView getMusicControlsController() {return musicControlsController;}
+    public MediaPlayer getMusicControllerMediaPlayer(){return getMusicControlsController().mediaPlayer;}
+    public DoubleProperty getVolumeSliderValue(){return getMusicControlsController().volumeSlider.valueProperty();}
 
 
     //Setters
@@ -95,11 +99,14 @@ public class SessionViewController {
     public void setCurrentExerciseNameLabel(String text) {getCurrentExerciseNameLabel().setText(text);}
     public void setProgramCompletionHandled(boolean programCompletionHandled) {this.programCompletionHandled = programCompletionHandled;}
     public void setCurrentExerciseNameDescription(String text) {getCurrentExerciseNameDescription().setText(text);}
+    public void setSessionDetailsLabel(String text) {sessionDetailsLabel.setText(text);}
     public void setImageViewExercise(Image imageViewExercise) {this.imageViewExercise = new ImageView(imageViewExercise);}
     public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
     public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
     public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
     public void sessionMenuVisibility(boolean show){sessionMenu.setVisible(show);}
+    public void setSessionDetailsScrollPaneVisibility(boolean show){sessionDetailsScrollPane.setVisible(show);}
+    public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
 
 
     // Setter for the visibility of sets and reps

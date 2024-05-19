@@ -216,7 +216,7 @@ public class ProgramViewController {
     public void generateSession() {
         sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
-        exerciseListInfo.append("PROGRAM DETAILS\n\n"+"Pause time: " + lastProgramSelected.getPause() +" sec\n\n");
+        exerciseListInfo.append("PROGRAM DETAILS\n\n" + "Pause time: ").append(lastProgramSelected.getPause()).append(" sec\n\n");
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
             if (exercise.getExerciseTime() == 0) {
@@ -227,8 +227,8 @@ public class ProgramViewController {
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }
-        sessionViewController.sessionDetailsLabel.setText(exerciseListInfo.toString());//TODO
-        sessionViewController.sessionDetailsScrollPane.setVisible(true);//TODO
+        sessionViewController.setSessionDetailsLabel(exerciseListInfo.toString());
+        sessionViewController.setSessionDetailsScrollPaneVisibility(true);
         sessionViewController.showSessionMenu();
     }
 
