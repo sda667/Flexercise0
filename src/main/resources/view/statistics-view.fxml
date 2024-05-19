@@ -6,11 +6,10 @@
 
 <BorderPane fx:id="statisticsMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.statisticsView.StatisticsViewController" styleClass="background-color">
     <center>
-        <VBox alignment="TOP_CENTER" visible="false" >
+        <VBox alignment="TOP_CENTER" >
             <Label style="-fx-font-size: 50px" text="Statistics" styleClass="label-color" />
 
-            <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false"
-                        fitToWidth="true">
+            <ScrollPane styleClass="statistics-display" fx:id="statisticsDetailsScrollPane" visible="false" fitToWidth="true">
                 <VBox styleClass="content">
                     <Label styleClass="header" text="EXERCISES COMPLETED: "/>
                     <Label styleClass="content" fx:id="statisticsDetailsLabel"/>
