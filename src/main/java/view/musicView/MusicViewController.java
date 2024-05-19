@@ -1,6 +1,5 @@
 package view.musicView;
 
-import controller.DatabaseException;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -21,6 +20,8 @@ import java.nio.file.Paths;
 import java.util.List;
 
 public class MusicViewController {
+    String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+
     public HBox musicMenu;
     public ComboBox playlistListComboBox;
     public TextField musicNameTextField;
@@ -89,22 +90,18 @@ public class MusicViewController {
 
     /**
      * Saves the current song to the database and copies the music file to the specified music folder.
-     * @throws DatabaseException if there is an error saving the music information to the database.
      * @throws IOException if an I/O error occurs during the file copying process.
-     * @throws IllegalArgumentException if the music file does not exist at the specified path.
      */
-    public void saveSong() throws DatabaseException, IOException {
+    public void saveSong() throws IOException {
         if (!isAnyMusicFieldEmpty()) {
             String playlistName = musicNameTextField.getText();
             String artistName = artistNameTextField.getText();
             listener.saveMusic(playlistName, artistName, imagePath, musicPath);
-            String MUSIC_FOLDER_PATH = "src/main/resources/Music";
             Path sourcePath = Paths.get(musicPath);
             File sourceFile = sourcePath.toFile();
             if (!sourceFile.exists()) {
                 throw new IllegalArgumentException("Music file does not exist: " + musicPath);
             }
-
             Path destinationPath = Paths.get(MUSIC_FOLDER_PATH, sourceFile.getName());
             Files.copy(sourcePath, destinationPath);
 
@@ -228,16 +225,23 @@ public class MusicViewController {
         musicModifyButton.setVisible(false);
     }
 
+    /**
+     * Delete the selected playlist and reload display
+     */
+    public void deletePlaylist() {
+        listener.deletePlaylistInDatabase(lastPlaylistSelected.getTitle());
+        this.playlistResetDefaultMenu();
+    }
 
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String image, String music );
         void savePlaylist(String playlistName, String[] musicList);
         void deleteMusicInDatabase(String musicName);
         Music getLastMusicSelected();
-        Music getMusicByName(String musicName);
         void setLastMusicSelected(Music lastMusicSelected);
         String[] getMusicNames();
         String[] getAllPlayListNames();
         Playlist getPlayListByName(String playListName);
-        }
+        void deletePlaylistInDatabase(String playlistName);
+    }
 }
