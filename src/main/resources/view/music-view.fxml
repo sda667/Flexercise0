@@ -33,7 +33,7 @@
         <GridPane fx:id="musicGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
         <Region VBox.vgrow="ALWAYS" />
         <HBox fx:id="details" styleClass="details-view">
-            <Label fx:id="musicDetailsLabel" alignment="BOTTOM_CENTER" styleClass="details-view-label" />
+            <Label fx:id="playlistDetailsLabel" alignment="BOTTOM_CENTER" styleClass="details-view-label" />
             <Region HBox.hgrow="ALWAYS" />
             <VBox>
                 <Button fx:id="musicModifyButton" alignment="CENTER_RIGHT" onAction="#modifyMusic" styleClass="modify-button" text="Modify" visible="false" />
