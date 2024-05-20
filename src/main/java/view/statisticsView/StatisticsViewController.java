@@ -23,8 +23,6 @@ public class StatisticsViewController {
     public void setListener(StatisticsViewListener listener) { this.listener = listener; }
     public void statisticsMenuVisibility(boolean show){statisticsMenu.setVisible(show);}
 
-    public StatisticsViewController() {
-    }
 
     /**
      * Change view to session menu
