@@ -151,12 +151,12 @@ public class ProgramViewController {
      */
     public void setListener(ProgramViewListener listener) { this.listener = listener; }
 
+
     /**
-     * Set the last program selected
+     * Save the program.
      */
     @FXML
     protected void saveProgram() {
-        // Check if any field is empty and if not, add the program to the list
         if (!isAnyProgramFieldEmpty()) {
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
