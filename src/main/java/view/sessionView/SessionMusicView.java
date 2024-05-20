@@ -31,6 +31,9 @@ public class SessionMusicView {
     @FXML
     public ProgressBar progressBar;
 
+    private int currentMusic = 0;
+    private String styleChangeMusic = "r";
+
     //Getters
     public Button getChangeMusicButton() {return randomMusicButton;}
 
@@ -59,6 +62,8 @@ public class SessionMusicView {
 
     public void setVolumeLabel(String text){volume.setText(text);}
 
+    public void setStyleChangeMusic(String text){styleChangeMusic = text;}
+
 
     private SessionViewController sessionViewController;
 
@@ -77,6 +82,17 @@ public class SessionMusicView {
         stopMusic();
         playRandomMusic();
     }
+    @FXML
+    void handleChangeMusicNext() {
+        stopMusic();
+        playNextMusic();
+    }
+    @FXML
+    void handleChangeMusicPrevious() {
+        stopMusic();
+        playPreviousMusic();
+    }
+
     /**
      * Handles the play/pause button for the music.
      */
@@ -133,7 +149,7 @@ public class SessionMusicView {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeYes) {
             try {
-                File randomMusicFile = getRandomMusicFile();
+                File randomMusicFile = getMusicFile();
                 if (randomMusicFile != null) {
                     Media sound = new Media(randomMusicFile.toURI().toString());
                     mediaPlayer = new MediaPlayer(sound);
@@ -154,13 +170,32 @@ public class SessionMusicView {
      * Choose a random music in the files
      * @return The new music file
      */
-    private File getRandomMusicFile() {
+    private File getMusicFile() {
         String MUSIC_FOLDER_PATH = "src/main/resources/Music";
         File musicFolder = new File(MUSIC_FOLDER_PATH);
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
 
-        if (musicFiles != null && musicFiles.length > 0) {
-            return musicFiles[random.nextInt(musicFiles.length)];
+        if (this.styleChangeMusic.equals("r") && musicFiles != null && musicFiles.length > 0) {
+            currentMusic = random.nextInt(musicFiles.length);
+            return musicFiles[currentMusic];
+        }
+        else if (this.styleChangeMusic.equals("n") && musicFiles != null && musicFiles.length > 0){
+            if(currentMusic + 1 < musicFiles.length){
+                currentMusic++;
+            }
+            else {
+                currentMusic = 0;
+            }
+            return musicFiles[currentMusic];
+        }
+        else if (this.styleChangeMusic.equals("p") && musicFiles != null && musicFiles.length > 0){
+            if(currentMusic - 1 >= 0){
+                currentMusic--;
+            }
+            else {
+                currentMusic = musicFiles.length - 1;
+            }
+            return musicFiles[currentMusic];
         }
         return null;
     }
@@ -169,9 +204,31 @@ public class SessionMusicView {
      * Play a random music from the list
      */
     private void playRandomMusic() {
-        File randomMusicFile = getRandomMusicFile();
+        this.setStyleChangeMusic("r");
+        File randomMusicFile = getMusicFile();
         if (randomMusicFile != null) {
             Media sound = new Media(randomMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+    }
+
+    private void playNextMusic() {
+        this.setStyleChangeMusic("n");
+        File nextMusicFile = getMusicFile();
+        if (nextMusicFile != null) {
+            Media sound = new Media(nextMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+    }
+    private void playPreviousMusic() {
+        this.setStyleChangeMusic("p");
+        File previousMusicFile = getMusicFile();
+        if (previousMusicFile != null) {
+            Media sound = new Media(previousMusicFile.toURI().toString());
             mediaPlayer = new MediaPlayer(sound);
             mediaPlayer.play();
             isMusicPlaying = true;
