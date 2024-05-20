@@ -6,17 +6,17 @@
 
 <VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionMusicView">
     <HBox alignment="TOP_CENTER">
-        <Button fx:id="previousMusicButton" text="Next music" prefHeight="25" prefWidth="150" visible="false">
+        <Button fx:id="previousMusicButton" text="Previous music" styleClass="modify-player-music-button" prefHeight="25" prefWidth="150" visible="false">
             <font>
                 <Font size="12"/>
             </font>
         </Button>
-        <Button fx:id="playPauseButton" text="Pause" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">
+        <Button fx:id="playPauseButton" text="Pause" styleClass="modify-button" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">
             <font>
                 <Font size="12"/>
             </font>
         </Button>
-        <Button fx:id="nextMusicButton" text="Previous music" prefHeight="25" prefWidth="150" visible="false">
+        <Button fx:id="nextMusicButton" text="Next music" styleClass="modify-player-music-button" prefHeight="25" prefWidth="150" visible="false">
             <font>
                 <Font size="12"/>
             </font>
@@ -26,12 +26,12 @@
         <ProgressBar fx:id="progressBar" prefWidth="300" visible="false"/>
     </HBox>
     <HBox spacing="100" alignment="BASELINE_LEFT">
-        <Button fx:id="randomMusicButton" text="Randomize Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
+        <Button fx:id="randomMusicButton" styleClass="modify-player-music-button" text="Randomize Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
             <font>
                 <Font size="12"/>
             </font>
         </Button>
-        <ComboBox fx:id="musicChoice" visible="false"/>
+        <ComboBox fx:id="musicChoice" styleClass="modify-player-music-button" visible="false"/>
         <Label fx:id="volume" text="Volume" visible="false"/>
         <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
     </HBox>
