@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import view.MainDisplayController;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionMusicViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 import view.musicView.MusicViewController;
@@ -48,6 +49,7 @@ public class MainController extends Application implements MainDisplayController
     private SessionController sessionController;
     private StatisticsController statisticsController;
     private MusicController musicController;
+    private SessionMusicViewController sessionMusicViewController;
     //FXMLLoader
     private FXMLLoader mainFxmlLoader;
     private FXMLLoader exerciseFxmlLoader;
@@ -128,6 +130,7 @@ public class MainController extends Application implements MainDisplayController
         sessionViewController = sessionFxmlloader.getController();
         statisticsViewController = statisticsFxmlloader.getController();
         musicViewController = musicFxmlloader.getController();
+        sessionMusicViewController = musicFxmlloader.getController();
     }
 
     /**
@@ -151,6 +154,7 @@ public class MainController extends Application implements MainDisplayController
         sessionController = new SessionController();
         statisticsController = new StatisticsController();
         musicController = new MusicController();
+        sessionMusicViewController = new SessionMusicViewController();
     }
 
     /**
@@ -182,6 +186,7 @@ public class MainController extends Application implements MainDisplayController
         sessionViewController.setParent(sessionRoot);
         statisticsViewController.setParent(statisticsRoot);
         musicViewController.setParent(musicRoot);
+        sessionMusicViewController.setParent(musicRoot);
     }
 
     /**
@@ -194,6 +199,7 @@ public class MainController extends Application implements MainDisplayController
         sessionViewController.setListener(sessionController);
         statisticsViewController.setListener(statisticsController);
         musicViewController.setListener(musicController);
+        sessionMusicViewController.setListener(musicController);
     }
 
 
@@ -205,6 +211,7 @@ public class MainController extends Application implements MainDisplayController
         exerciseViewController.postInitialize();
         sessionViewController.postInitialize();
         musicViewController.postInitialize();
+        sessionMusicViewController.postInitialize();
     }
 
     /**

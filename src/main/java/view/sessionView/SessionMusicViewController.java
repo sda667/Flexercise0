@@ -1,10 +1,13 @@
 package view.sessionView;
 
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import org.jetbrains.annotations.NotNull;
+import view.musicView.MusicViewController;
+import view.programView.ProgramViewController;
 
 import java.io.File;
 import java.util.Optional;
@@ -14,7 +17,7 @@ import java.util.Random;
 /**
  * Class used to manage the view for the music elements during the session
  */
-public class SessionMusicView {
+public class SessionMusicViewController {
     @FXML
     public Label volume;
     @FXML
@@ -23,10 +26,12 @@ public class SessionMusicView {
     public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
+    protected MusicViewController listener;
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
     private final Random random = new Random();
+    protected Parent programRoot;
 
     private SessionViewController sessionViewController;
     @FXML
@@ -87,8 +92,16 @@ public class SessionMusicView {
     public void setStyleChangeMusic(String text){styleChangeMusic = text;}
 
 
+
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
+    }
+
+    public void setListener(MusicViewController.MusicViewListener listener) { this.listener = (MusicViewController) listener; }
+
+    @FXML
+    public void postInitialize() {
+        initializeComboBox();
     }
 
     /**
@@ -256,6 +269,23 @@ public class SessionMusicView {
             mediaPlayer.play();
             isMusicPlaying = true;
         }
+    }
+
+    /**
+     * Set the parent of the program view
+     * @param programRoot The parent of the program view
+     */
+    public void setParent(Parent programRoot) {
+        this.programRoot = programRoot;
+    }
+
+    /**
+     * initialize the add ExerciseListComboBox from the database
+     */
+    public void initializeComboBox() {
+        playlistChoice.getItems().clear();
+        String[] playListDB = listener.getPlayListsNames();
+        playlistChoice.getItems().addAll(playListDB);
     }
     /**
      * Visually update which exercises have been selected for a program
