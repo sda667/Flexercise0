@@ -204,24 +204,23 @@
 }
 
 #volumeSlider {
-    -fx-control-inner-background: #a8b6d1;
+    -fx-control-inner-background:#313865;
     -fx-accent: #a8b6d1;
 }
 
 #changeMusicButton,
 #playPauseButton {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: black;
+    -fx-background-color: #313865;
+    -fx-border-color: #504099;
     -fx-border-width: 1px;
-    -fx-text-fill: black;
+    -fx-text-fill: white;
 }
 
 #changeMusicButton:hover,
 #playPauseButton:hover {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: black;
+    -fx-background-color: #504099;
     -fx-border-width: 1px;
-    -fx-text-fill: black;}
+    -fx-text-fill: white;}
 
 .statistics-display {
     -fx-background-color: #313865;

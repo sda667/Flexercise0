@@ -44,8 +44,8 @@ public class SessionExerciseView {
     void displayExerciseImage(@NotNull Exercise currentExercise) {
         Image image = new Image(new ByteArrayInputStream(currentExercise.getImage()));
         listener.setImageViewExercise(image);
-        listener.setImageHeight(300);
-        listener.setImageWidth(300);
+        listener.setImageHeight(150);
+        listener.setImageWidth(150);
         listener.addToPrincipalDisplay(listener.getImageViewExercise());
     }
 }
