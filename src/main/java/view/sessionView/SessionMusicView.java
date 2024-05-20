@@ -19,20 +19,26 @@ public class SessionMusicView {
     @FXML
     public Slider volumeSlider;
     @FXML
-    public Button changeMusicButton;
+    public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
     @FXML
     public Button previousMusicButton;
     @FXML
     public Button nextMusicButton;
+    @FXML
+    public ComboBox musicChoice;
+    @FXML
+    public ProgressBar progressBar;
 
     //Getters
-    public Button getChangeMusicButton() {return changeMusicButton;}
+    public Button getChangeMusicButton() {return randomMusicButton;}
 
     public Button getPlayPauseButton() {return playPauseButton;}
     public Button getPreviousMusicButton() {return previousMusicButton;}
     public Button getNextMusicButton() {return nextMusicButton;}
+    public ProgressBar getProgressBar() {return progressBar;}
+    public ComboBox getMusicChoice() {return musicChoice;}
 
     public Label getVolume() {return volume;}
 
@@ -44,6 +50,8 @@ public class SessionMusicView {
     public void setPlayPauseButtonVisible(boolean visible) {getPlayPauseButton().setVisible(visible);}
     public void setPreviousMusicButtonVisible(boolean visible) {getPreviousMusicButton().setVisible(visible);}
     public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
+    public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
+    public void setMusicChoiceVisible(boolean visible) {getMusicChoice().setVisible(visible);}
 
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
 

@@ -22,15 +22,17 @@
             </font>
         </Button>
     </HBox>
-    <HBox alignment="BASELINE_RIGHT">
-        <Label fx:id="volume" text="Volume" visible="false"/>
-        <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
+    <HBox alignment="CENTER">
+        <ProgressBar fx:id="progressBar" prefWidth="300" visible="false"/>
     </HBox>
-    <VBox>
-        <Button fx:id="changeMusicButton" text="Change Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
+    <HBox spacing="100" alignment="BASELINE_LEFT">
+        <Button fx:id="randomMusicButton" text="Randomize Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">
             <font>
                 <Font size="12"/>
             </font>
         </Button>
-    </VBox>
+        <ComboBox fx:id="musicChoice" visible="false"/>
+        <Label fx:id="volume" text="Volume" visible="false"/>
+        <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
+    </HBox>
 </VBox>

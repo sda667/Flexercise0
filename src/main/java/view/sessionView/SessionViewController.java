@@ -181,6 +181,8 @@ public class SessionViewController {
         musicControlsController.setPlayPauseButtonVisible(show);
         musicControlsController.setPreviousMusicButtonVisible(show);
         musicControlsController.setNextMusicButtonVisible(show);
+        musicControlsController.setProgressBarVisible(show);
+        musicControlsController.setMusicChoiceVisible(show);
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }
