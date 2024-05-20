@@ -169,6 +169,7 @@ public class SessionViewController {
     public SessionViewController() {
         sessionTimerView = new SessionTimerView(this);
         sessionExerciseView = new SessionExerciseView(this);
+
     }
 
     /**

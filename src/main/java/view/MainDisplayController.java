@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import view.exerciseView.ExerciseViewController;
 import view.programView.ProgramViewController;
+import view.sessionView.SessionMusicViewController;
 import view.sessionView.SessionViewController;
 import view.statisticsView.StatisticsViewController;
 import view.musicView.MusicViewController;
@@ -18,6 +19,7 @@ public class MainDisplayController {
     protected SessionViewController sessionViewController;
     protected StatisticsViewController statisticsViewController;
     protected MusicViewController musicViewController;
+    protected SessionMusicViewController sessionMusicViewController;
 
     protected DisplayListener listener;
 
@@ -66,6 +68,11 @@ public class MainDisplayController {
      * @param musicViewController MusicViewController
      */
     public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
+
+    /**
+     * @param sessionMusicViewController SessionMusicViewController
+     */
+    public void setSessionMusicViewController(SessionMusicViewController sessionMusicViewController) {this.sessionMusicViewController = sessionMusicViewController;}
 
     /**
      * Hides all menus in the application

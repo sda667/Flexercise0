@@ -1,5 +1,6 @@
 package view.sessionView;
 
+import controller.MusicController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -7,7 +8,6 @@ import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import org.jetbrains.annotations.NotNull;
 import view.musicView.MusicViewController;
-import view.programView.ProgramViewController;
 
 import java.io.File;
 import java.util.Optional;
@@ -26,12 +26,14 @@ public class SessionMusicViewController {
     public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
-    protected MusicViewController listener;
+    protected MusicViewController.MusicViewListener listener;
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
     private final Random random = new Random();
     protected Parent programRoot;
+
+    private SessionMusicViewController sessionMusicViewController;
 
     private SessionViewController sessionViewController;
     @FXML
@@ -93,11 +95,11 @@ public class SessionMusicViewController {
 
 
 
-    public void setSessionViewController(SessionViewController sessionViewController) {
-        this.sessionViewController = sessionViewController;
+    public void setSessionMusicViewController(SessionMusicViewController sessionMusicViewController) {
+        this.sessionMusicViewController = sessionMusicViewController;
     }
 
-    public void setListener(MusicViewController.MusicViewListener listener) { this.listener = (MusicViewController) listener; }
+    public void setListener(MusicViewController.MusicViewListener listener) { this.listener =  listener; }
 
     @FXML
     public void postInitialize() {
@@ -283,18 +285,16 @@ public class SessionMusicViewController {
      * initialize the add ExerciseListComboBox from the database
      */
     public void initializeComboBox() {
-        playlistChoice.getItems().clear();
-        String[] playListDB = listener.getPlayListsNames();
+        if (playlistChoice.getItems() != null)
+            playlistChoice.getItems().clear();
+        String[] playListDB = listener.getAllPlayListNames();
         playlistChoice.getItems().addAll(playListDB);
+        System.out.println(playlistChoice.getItems().toString());
+        for(String s:playListDB)
+            System.out.println(s);
     }
-    /**
-     * Visually update which exercises have been selected for a program
-    public void updateSelectedPlaylist() {
-        playlistChoice.setOnAction(event -> {
-            String selectedItem = playlistChoice.getSelectionModel().getSelectedItem();
-            if (selectedItem != null && !selectedItem.equals("null")){
-                playlistChoice.setText(playlistChoice.getText() + selectedItem + "\n");}
-        });
+
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
     }
-     */
 }

@@ -31,6 +31,7 @@ public class MainController extends Application implements MainDisplayController
     private static final String FXML_PATH_SESSION = "/view/session-view.fxml";
     private static final String FXML_PATH_STATISTICS = "/view/statistics-view.fxml";
     private static final String FXML_PATH_MUSIC = "/view/music-view.fxml";
+    private static final String FXML_PATH_MUSIC_PLAYER = "/view/music-player-view.fxml";
     private static final int WINDOW_WIDTH = 1100;
     private static final int WINDOW_HEIGHT = 800;
     private static final String WINDOW_TITLE = "FleXercise";
@@ -43,13 +44,13 @@ public class MainController extends Application implements MainDisplayController
     private ProgramViewController programViewController;
     private SessionViewController sessionViewController;
     private StatisticsViewController statisticsViewController;
+    private SessionMusicViewController sessionMusicViewController;
     // CONTROLLERS logic
     private ExerciseController exerciseController;
     private ProgramController programController;
     private SessionController sessionController;
     private StatisticsController statisticsController;
     private MusicController musicController;
-    private SessionMusicViewController sessionMusicViewController;
     //FXMLLoader
     private FXMLLoader mainFxmlLoader;
     private FXMLLoader exerciseFxmlLoader;
@@ -57,6 +58,7 @@ public class MainController extends Application implements MainDisplayController
     private FXMLLoader sessionFxmlloader;
     private FXMLLoader statisticsFxmlloader;
     private FXMLLoader musicFxmlloader;
+    private FXMLLoader musicPlayerFxmlloader;
     //FXML ROOTs
     private AnchorPane root;
     private Parent exerciseRoot;
@@ -64,6 +66,7 @@ public class MainController extends Application implements MainDisplayController
     private Parent sessionRoot;
     private Parent statisticsRoot;
     private Parent musicRoot;
+    private Parent sessionMusicRoot;
     // VARIABLES
     private boolean isDarkMode = false;
     private Stage currentStage;
@@ -84,7 +87,7 @@ public class MainController extends Application implements MainDisplayController
         loadFxmlRoot();
 
         StackPane mainPane = new StackPane();
-        mainPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot);
+        mainPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot, sessionMusicRoot);
         setAnchorPane(mainPane);
         root.getChildren().add(mainPane);
         // GETTING THE CONTROLLERS
@@ -107,6 +110,7 @@ public class MainController extends Application implements MainDisplayController
         sessionRoot = sessionFxmlloader.load();
         statisticsRoot = statisticsFxmlloader.load();
         musicRoot = musicFxmlloader.load();
+        sessionMusicRoot = musicPlayerFxmlloader.load();
     }
 
     /**
@@ -130,7 +134,7 @@ public class MainController extends Application implements MainDisplayController
         sessionViewController = sessionFxmlloader.getController();
         statisticsViewController = statisticsFxmlloader.getController();
         musicViewController = musicFxmlloader.getController();
-        sessionMusicViewController = musicFxmlloader.getController();
+        sessionMusicViewController = musicPlayerFxmlloader.getController();
     }
 
     /**
@@ -143,6 +147,7 @@ public class MainController extends Application implements MainDisplayController
         sessionFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_SESSION));
         statisticsFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_STATISTICS));
         musicFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MUSIC));
+        musicPlayerFxmlloader =  new FXMLLoader(MainController.class.getResource(FXML_PATH_MUSIC_PLAYER));
     }
 
     /**
@@ -155,6 +160,7 @@ public class MainController extends Application implements MainDisplayController
         statisticsController = new StatisticsController();
         musicController = new MusicController();
         sessionMusicViewController = new SessionMusicViewController();
+        musicViewController = new MusicViewController();
     }
 
     /**
@@ -175,6 +181,7 @@ public class MainController extends Application implements MainDisplayController
         mainDisplayController.setSessionViewController(sessionViewController);
         mainDisplayController.setStatisticsViewController(statisticsViewController);
         mainDisplayController.setMusicViewController(musicViewController);
+        mainDisplayController.setSessionMusicViewController(sessionMusicViewController);
     }
 
     /**

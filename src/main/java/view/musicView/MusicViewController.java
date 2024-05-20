@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 import model.Music;
 import model.Playlist;
 import view.ViewUtils;
+import view.sessionView.SessionMusicViewController;
 
 import java.io.File;
 import java.io.IOException;
@@ -53,6 +54,7 @@ public class MusicViewController {
 
     protected MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
+    protected SessionMusicViewController sessionMusicViewController;
     //Getters
     /**
      * Get the list of children nodes in the music grid.
@@ -233,6 +235,7 @@ public class MusicViewController {
             listener.savePlaylist(playlistName,playlistSongsSelected.getText().split("\n"));
             this.playlistResetDefaultMenu();
         }
+        sessionMusicViewController.initializeComboBox();
     }
 
     /**
@@ -243,7 +246,6 @@ public class MusicViewController {
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");
         musicViewGridManager.updatePlaylistGrid();
-        musicModifyButton.setVisible(false);
     }
 
     /**
