@@ -8,7 +8,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import model.Music;
 import model.Playlist;
 import view.ViewUtils;
 import view.sessionView.SessionMusicViewController;
@@ -255,7 +254,6 @@ public class MusicViewController {
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String music );
         void savePlaylist(String playlistName, String[] musicList);
-        Music getLastMusicSelected();
         String[] getMusicNames();
         String[] getAllPlayListNames();
         Playlist getPlayListByName(String playListName);

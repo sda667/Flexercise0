@@ -48,7 +48,9 @@ public class MainDisplayController {
      * Set the program view controller
      * @param programViewController ProgramViewController
      */
-    public void setProgramViewController(ProgramViewController programViewController) {this.programViewController = programViewController;}
+    public void setProgramViewController(ProgramViewController programViewController) {
+        this.programViewController = programViewController;
+    }
 
     /**
      * Set the session view controller

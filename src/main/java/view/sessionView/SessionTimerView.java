@@ -43,7 +43,7 @@ public class SessionTimerView {
     public void displayTimerLabel() { sessionViewController.setTimerLabelVisibility(true); }
 
     /**
-     * Stops the listener.timeline if it is running.
+     * Stops the listenerTimeline if it is running.
      */
      void stopTimelineIfRunning() {
         if (sessionViewController.getTimeline() != null) {
@@ -147,8 +147,8 @@ public class SessionTimerView {
         preTimer.play();
     }
     /**
-     * Gets a listener.timeline for the pre-timer countdown.
-     * @return a listener.timeline for the pre-timer countdown
+     * Gets a listener_timeline for the pre-timer countdown.
+     * @return a listener_timeline for the pre-timer countdown
      */
     @NotNull
     Timeline getTimeline() {
@@ -206,7 +206,7 @@ public class SessionTimerView {
     /**
      * Handles the pause between exercises without using a timer.
      * This method displays the pause timer, updates it every second, and when the pause time is over,
-     * it stops the listener.timeline, hides the pause timer, and either shows an alert indicating the pause time is over
+     * it stops the listener_timeline, hides the pause timer, and either shows an alert indicating the pause time is over
      * or handles the completion of the program if the current exercise is the last one.
      */
     public void pauseTimerBetweenExercisesWithoutTimer() {

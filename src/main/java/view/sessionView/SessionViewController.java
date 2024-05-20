@@ -201,7 +201,6 @@ public class SessionViewController {
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }
-    public void postInitialize(){}
 
     /**
      * Change view to session menu
@@ -210,6 +209,17 @@ public class SessionViewController {
         sessionRoot.toFront();
         sessionMenuVisibility(true);
         principalDisplay.setVisible(false);
+    }
+
+    /**
+     * Receives a list of exercises and sets up the session menu so that a session can be started
+     * @param exerciseListInfo String with the list of exercise to be performed during the session
+     */
+    public void applySession(String exerciseListInfo) {
+        this.resetSession();
+        this.setSessionDetailsLabel(exerciseListInfo);
+        this.setSessionDetailsScrollPaneVisibility(true);
+        this.showSessionMenu();
     }
 
     /**

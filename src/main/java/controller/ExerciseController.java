@@ -20,7 +20,7 @@ public class ExerciseController implements ExerciseViewListener {
     private Exercise lastExerciseSelected;
 
     private ExerciseDatabase exerciseDatabase = null;
-    private String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+    private final String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
             "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
             "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
             "Tibialis anterior"};
