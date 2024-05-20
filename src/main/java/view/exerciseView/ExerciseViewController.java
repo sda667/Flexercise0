@@ -23,7 +23,7 @@ import java.util.List;
  * Class used to manage the exercise view and its elements
  */
 public class ExerciseViewController {
-    // JAVA FX ELEMENTS
+    // JAVAFX ELEMENTS
     @FXML
     public Label imagePathLabel;
     @FXML
@@ -82,6 +82,10 @@ public class ExerciseViewController {
      */
     public void setParent(Parent exerciseRoot) {this.exerciseRoot = exerciseRoot;}
 
+    /**
+     * Sets the visibility of the exercise menu.
+     * @param show a boolean indicating whether to show or hide the exercise menu
+     */
     public void exerciseMenuVisibility(boolean show){exerciseMenu.setVisible(show);}
 
     /**
@@ -112,7 +116,6 @@ public class ExerciseViewController {
             String description = exerciseDescriptionTextArea.getText();
             String difficulty = exerciseDifficultyComboBox.getValue();
             boolean hasTimer = timerCheckbox.isSelected();
-
             int sets = 0;
             int reps = 0;
             int time = 0;

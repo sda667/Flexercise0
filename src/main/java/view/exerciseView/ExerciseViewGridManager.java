@@ -146,13 +146,9 @@ public class ExerciseViewGridManager {
     protected static synchronized void addExerciseToGrid(@NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = createExerciseButton(newExercise.getName(), exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
-
-            // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
             GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
             exerciseGrid.getChildren().add(newExerciseButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }
@@ -169,7 +165,6 @@ public class ExerciseViewGridManager {
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         List<Exercise> allExercises = listener.getExercises();
-
         for (Exercise exercise : allExercises) {
             addExerciseToGrid(exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
         }
