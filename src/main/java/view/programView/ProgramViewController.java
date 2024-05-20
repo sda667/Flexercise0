@@ -112,8 +112,6 @@ public class ProgramViewController {
      * @param show a boolean indicating whether to show or hide the program delete button
      */
     public void programDeleteButtonVisibility(boolean show){programDeleteButton.setVisible(show);}
-
-
     /**
      * Initialize the program view controller
      */
