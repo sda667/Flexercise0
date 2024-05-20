@@ -5,6 +5,7 @@ model.database
 view
 view.errorMessages
 view.exerciseView
+view.musicView
 view.programView
 view.sessionView
 view.statisticsView
