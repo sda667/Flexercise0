@@ -155,8 +155,15 @@ public class SessionViewController {
      * @param listener SessionController
      */
     public void setListener(SessionViewListener listener) { this.listener = listener; }
-
+    /**
+     * Adds an ImageView to the principal display.
+     * @param image the ImageView to add to the principal display
+     */
     public void addToPrincipalDisplay(ImageView image) {getPrincipalDisplayChildren().add(image);}
+    /**
+     * Removes an ImageView from the principal display.
+     * @param image the ImageView to remove from the principal display
+     */
     public void principalDisplayChildrenRemove(ImageView image) {getPrincipalDisplayChildren().remove(image);}
 
     public SessionViewController() {
@@ -164,6 +171,9 @@ public class SessionViewController {
         sessionExerciseView = new SessionExerciseView(this);
     }
 
+    /**
+     * Initializes the music player view.
+     */
     @FXML
     private void initialize() {
         try {
@@ -176,6 +186,10 @@ public class SessionViewController {
             DatabaseAlertsBoxes.customDatabaseAccessError("Error while loading FXML for music player", true);
         }
     }
+    /**
+     * Shows or hides the music controls.
+     * @param show a boolean indicating whether to show or hide the music controls components
+     */
     public void showMusicControls(boolean show) {
         musicControlsController.setChangeMusicButtonVisible(show);
         musicControlsController.setPlayPauseButtonVisible(show);
@@ -373,7 +387,10 @@ public class SessionViewController {
         reps.setText("");
         timerPause.setText("");
     }
-
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.SessionController}
+     */
     public interface SessionViewListener {
         Exercise getExerciseByName(String exerciseName);
         void updateStatistics(String name, int sets, int reps, int time);

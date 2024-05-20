@@ -24,11 +24,11 @@ public class PlaylistDatabase {
     private static final String PLAYLIST_NAME ="playlistName";
 
     /**
-     * Constructs a new PlaylistDatabase.
-     *
-     * @throws DatabaseException if a database access error occurs.
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public PlaylistDatabase() throws DatabaseException {
+        //Public default constructor
     }
 
     /**

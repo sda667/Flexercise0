@@ -20,6 +20,10 @@ public class ExerciseController implements ExerciseViewListener {
     private Exercise lastExerciseSelected;
 
     private ExerciseDatabase exerciseDatabase = null;
+    private String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
+            "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
+            "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
+            "Tibialis anterior"};
 
     /**
      * Constructor to handle DatabaseException
@@ -81,11 +85,6 @@ public class ExerciseController implements ExerciseViewListener {
      * Add the first exercise in the database
      */
     public void addFirstExercise() {
-
-        String[] musclesList = {"Pectoralis major", "Latissimus dorsi", "Deltoids", "Biceps", "Triceps", "Rectus abdominis",
-                "Obliques", "Quadriceps", "Hamstrings", "Gluteus maximus", "Gastrocnemius", "Soleus", "Trapezius",
-                "Rhomboids", "Erector spinae", "Serratus anterior", "Transverse abdominis", "Adductors", "Abductor muscles",
-                "Tibialis anterior"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
         try {
             String DEFAULT_IMAGE_PATH = "src/main/resources/images/default.png";

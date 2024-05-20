@@ -25,6 +25,22 @@
     -fx-padding: 10px;
     -fx-spacing: 10px;
 }
+
+.session-left-pane .scroll-bar {
+    -fx-opacity: 0;
+    -fx-background-color: #313865;
+}
+
+.session-left-pane .corner{
+    -fx-background-color: transparent;
+    visibility: hidden;
+}
+
+.content-scroll{
+    -fx-background-color: #313865;
+    -fx-text-fill: #f6f8f9;
+    -fx-min-height: 1000px;
+}
 .right-menu-button {
     -fx-background-color: #313865;
     -fx-background-insets: 3px;
@@ -68,14 +84,14 @@
 }
 
 .side-pane .text-field, .side-pane .text-area, .side-pane .combo-box, .side-pane .save-button {
-    -fx-background-color: #212226; /* Couleur de fond */
-    -fx-border-color: #212226; /* Couleur de la bordure */
+    -fx-background-color: #212226;
+    -fx-border-color: #212226;
     -fx-prompt-text-fill: #504099;
     -fx-text-fill: #eff1f2;
-    -fx-border-width: 2px; /* Largeur de la bordure */
-    -fx-border-radius: 5px; /* Rayon des coins */
-    -fx-pref-width: 100px; /* Largeur préférée */
-    -fx-pref-height: 20px; /* Hauteur préférée */
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 20px;
 }
 .text-area .content {
     -fx-background-color: #212226;
