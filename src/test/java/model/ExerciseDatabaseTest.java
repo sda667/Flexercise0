@@ -125,6 +125,7 @@ class ExerciseDatabaseTest {
     @Test
     void testGetAllMuscles() throws DatabaseException {
         ExerciseDatabase app = new ExerciseDatabase();
+        app.clearExercisesTable();
         String[] muscles1 = {"biceps", "triceps"};
         String[] muscles2 = {"quadriceps", "hamstrings"};
         ExerciseDetails exerciseDetails = new ExerciseDetails(true, 10, 0, 0);
