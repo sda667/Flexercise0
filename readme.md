@@ -41,7 +41,7 @@ mvn test
 Some tests might not pass if you have a preexisting database.
 ### Release
 
-You can also run the app by executing the `.jar` file. For this to work you will need a file called `default.png` in the same directory as `demo.jar`. However, you will not have access to music while working out, so it is recommended to follow the instructions to run the program with Maven.
+You can also run the app by executing the `.jar` file. For this to work you will need a file called `default.png` in the same directory as `demo.jar`. If you want to have the music in the application, you have to create a Music folder where you put your music.
 
 Download `demo.jar` from the latest release and run it with:
 ```bash
