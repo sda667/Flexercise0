@@ -5,7 +5,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
@@ -36,7 +35,33 @@ public class MainController extends Application implements MainDisplayController
     private static final String WINDOW_TITLE = "FleXercise";
     private static final String LIGHT_STYLE = "/view/style_light.css";
     private static final String DARK_STYLE = "/view/style_dark.css";
+    // CONTROLLERS display
     private MainDisplayController mainDisplayController;
+    private ExerciseViewController exerciseViewController;
+    private MusicViewController musicViewController;
+    private ProgramViewController programViewController;
+    private SessionViewController sessionViewController;
+    private StatisticsViewController statisticsViewController;
+    // CONTROLLERS logic
+    private ExerciseController exerciseController;
+    private ProgramController programController;
+    private SessionController sessionController;
+    private StatisticsController statisticsController;
+    private MusicController musicController;
+    //FXMLLoader
+    private FXMLLoader mainFxmlLoader;
+    private FXMLLoader exerciseFxmlLoader;
+    private FXMLLoader programFxmlLoader;
+    private FXMLLoader sessionFxmlloader;
+    private FXMLLoader statisticsFxmlloader;
+    private FXMLLoader musicFxmlloader;
+    //FXML ROOTs
+    private AnchorPane root;
+    private Parent exerciseRoot;
+    private Parent programRoot;
+    private Parent sessionRoot;
+    private Parent statisticsRoot;
+    private Parent musicRoot;
     // VARIABLES
     private boolean isDarkMode = false;
     private Stage currentStage;
@@ -48,74 +73,99 @@ public class MainController extends Application implements MainDisplayController
      */
     @Override
     public  void start(Stage stage) throws IOException, DatabaseException {
-        this.currentStage = stage;
+        currentStage = stage;
         // CREATE THE CONTROLLERS
-        ProgramController programController = new ProgramController();
-        ExerciseController exerciseController = new ExerciseController();
-        SessionController sessionController = new SessionController();
-        StatisticsController statisticsController = new StatisticsController();
-        MusicController musicController = new MusicController();
+        setControllers();
         // LOAD THE FXML FILES
-        FXMLLoader mainFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MAIN));
-        FXMLLoader exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_EXERCISE));
-        FXMLLoader programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
-        FXMLLoader sessionFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_SESSION));
-        FXMLLoader statisticsFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_STATISTICS));
-        FXMLLoader musicFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MUSIC));
+        loadFxml();
         // LOAD THE ROOTS FROM THE FXML FILES
-        AnchorPane root = mainFxmlLoader.load();
-        Parent exerciseRoot = exerciseFxmlLoader.load();
-        Parent programRoot = programFxmlLoader.load();
-        Parent sessionRoot = sessionFxmlloader.load();
-        Parent statisticsRoot = statisticsFxmlloader.load();
-        Parent musicRoot = musicFxmlloader.load();
+        loadFxmlRoot();
+
         StackPane mainPane = new StackPane();
         mainPane.getChildren().addAll(programRoot, exerciseRoot, sessionRoot, statisticsRoot, musicRoot);
+        setAnchorPane(mainPane);
+        root.getChildren().add(mainPane);
+        // GETTING THE CONTROLLERS
+        setViewControllers();
+        setListeners();
+        initControllers();
+        setDependencies();
+        setScene(stage);
+
+    }
+
+    /**
+     * Load the FXML roots
+     * @throws IOException Throws the exception
+     */
+    private void loadFxmlRoot() throws IOException {
+        root = mainFxmlLoader.load();
+        exerciseRoot = exerciseFxmlLoader.load();
+        programRoot = programFxmlLoader.load();
+        sessionRoot = sessionFxmlloader.load();
+        statisticsRoot = statisticsFxmlloader.load();
+        musicRoot = musicFxmlloader.load();
+    }
+
+    /**
+     * Set the anchor pane for the main pane
+     * @param mainPane StackPane
+     */
+    private static void setAnchorPane(StackPane mainPane) {
         AnchorPane.setLeftAnchor(mainPane, 5.0);
         AnchorPane.setTopAnchor(mainPane, 5.0);
         AnchorPane.setRightAnchor(mainPane, 170.0);
         AnchorPane.setBottomAnchor(mainPane, 5.0);
-        root.getChildren().add(mainPane);
-        // GETTING THE CONTROLLERS
-        mainDisplayController = mainFxmlLoader.getController();
-        ExerciseViewController exerciseViewController = exerciseFxmlLoader.getController();
-        ProgramViewController programViewController = programFxmlLoader.getController();
-        SessionViewController sessionViewController = sessionFxmlloader.getController();
-        StatisticsViewController statisticsViewController = statisticsFxmlloader.getController();
-        MusicViewController musicViewController = musicFxmlloader.getController();
+    }
 
-        setListeners(exerciseViewController, exerciseController, programViewController, programController, sessionViewController, sessionController, statisticsViewController, statisticsController, musicViewController, musicController);
-        initControllers(programViewController, exerciseViewController, sessionViewController, musicViewController);
-        setDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
-        setScene(stage, root, exerciseViewController);
+    /**
+     * Set the view controllers
+     */
+    private void setViewControllers() {
+        mainDisplayController = mainFxmlLoader.getController();
+        exerciseViewController = exerciseFxmlLoader.getController();
+        programViewController = programFxmlLoader.getController();
+        sessionViewController = sessionFxmlloader.getController();
+        statisticsViewController = statisticsFxmlloader.getController();
+        musicViewController = musicFxmlloader.getController();
+    }
+
+    /**
+     * Load the FXML files
+     */
+    private void loadFxml() {
+        mainFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MAIN));
+        exerciseFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_EXERCISE));
+        programFxmlLoader = new FXMLLoader(MainController.class.getResource(FXML_PATH_PROGRAM));
+        sessionFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_SESSION));
+        statisticsFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_STATISTICS));
+        musicFxmlloader = new FXMLLoader(MainController.class.getResource(FXML_PATH_MUSIC));
+    }
+
+    /**
+     * Set the controllers
+     */
+    private void setControllers() {
+        programController = new ProgramController();
+        exerciseController = new ExerciseController();
+        sessionController = new SessionController();
+        statisticsController = new StatisticsController();
+        musicController = new MusicController();
     }
 
     /**
      * Set the dependencies for the controllers
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     * @param exerciseRoot Parent for the exercise
-     * @param programRoot Parent for the program
-     * @param sessionRoot Parent for the session
-     * @param statisticsRoot Parent for the statistics
      */
-    private void setDependencies(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot, Parent musicRoot) {
-        setMainDisplayControllerDependencies(mainDisplayController, exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController);
+    private void setDependencies() {
+        setMainDisplayControllerDependencies();
         programViewController.setSessionViewController(sessionViewController);
         sessionViewController.setProgramViewController(programViewController);
-        setControllersParents(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
+        setControllersParents();
     }
     /**
      * Set the dependencies for mainDisplayController
-     * @param mainDisplayController Controller for the main display
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
      */
-    private static void setMainDisplayControllerDependencies(MainDisplayController mainDisplayController, ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController) {
+    private void setMainDisplayControllerDependencies() {
         mainDisplayController.setExerciseViewController(exerciseViewController);
         mainDisplayController.setProgramViewController(programViewController);
         mainDisplayController.setSessionViewController(sessionViewController);
@@ -125,16 +175,8 @@ public class MainController extends Application implements MainDisplayController
 
     /**
      * Set the parents for each controller
-     * @param exerciseViewController Controller for the view part of exercises
-     * @param programViewController  Controller for the view part of programs
-     * @param sessionViewController Controller for the view part of the session
-     * @param statisticsViewController Controller for the view part of statistics
-     * @param exerciseRoot Parent for the exercise
-     * @param programRoot Parent for the program
-     * @param sessionRoot Parent for the session
-     * @param statisticsRoot Parent for the statistics
      */
-    private static void setControllersParents(ExerciseViewController exerciseViewController, ProgramViewController programViewController, SessionViewController sessionViewController, StatisticsViewController statisticsViewController, MusicViewController musicViewController, Parent exerciseRoot, Parent programRoot, Parent sessionRoot, Parent statisticsRoot, Parent musicRoot) {
+    private void setControllersParents() {
         exerciseViewController.setParent(exerciseRoot);
         programViewController.setParent(programRoot);
         sessionViewController.setParent(sessionRoot);
@@ -144,18 +186,8 @@ public class MainController extends Application implements MainDisplayController
 
     /**
      * Set the listeners for the controllers
-     * @param exerciseViewController ExerciseViewController
-     * @param exerciseController ExerciseController
-     * @param programViewController ProgramViewController
-     * @param programController ProgramController
-     * @param sessionViewController SessionViewController
-     * @param sessionController SessionController
-     * @param statisticsViewController StatisticsViewController
-     * @param statisticsController StatisticsController
-     * @param musicViewController StatisticsViewController
-     * @param musicController StatisticsController
      */
-    private void setListeners(ExerciseViewController exerciseViewController, ExerciseController exerciseController, ProgramViewController programViewController, ProgramController programController, SessionViewController sessionViewController, SessionController sessionController, StatisticsViewController statisticsViewController, StatisticsController statisticsController, MusicViewController musicViewController, MusicController musicController) {
+    private void setListeners() {
         mainDisplayController.setListener(this);
         exerciseViewController.setListener(exerciseController);
         programViewController.setListener(programController);
@@ -164,14 +196,11 @@ public class MainController extends Application implements MainDisplayController
         musicViewController.setListener(musicController);
     }
 
+
     /**
      * Initialize the controllers
-     *
-     * @param programViewController  ProgramViewController
-     * @param exerciseViewController ExerciseViewController
-     * @param musicViewController MusicViewController
      */
-    private static void initControllers(ProgramViewController programViewController, ExerciseViewController exerciseViewController, SessionViewController sessionViewController, MusicViewController musicViewController) {
+    private void initControllers() {
         programViewController.postInitialize();
         exerciseViewController.postInitialize();
         sessionViewController.postInitialize();
@@ -181,10 +210,8 @@ public class MainController extends Application implements MainDisplayController
     /**
      * Set the scene for the application
      * @param stage Container in which to display application
-     * @param root BorderPane root
-     * @param exerciseViewController ExerciseViewController
      */
-    private void setScene(@NotNull Stage stage, Pane root, @NotNull ExerciseViewController exerciseViewController) {
+    private void setScene(@NotNull Stage stage) {
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource(LIGHT_STYLE)).toExternalForm());
         stage.setTitle(WINDOW_TITLE);
