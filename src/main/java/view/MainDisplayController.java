@@ -67,6 +67,9 @@ public class MainDisplayController {
      */
     public void setMusicViewController(MusicViewController musicViewController) {this.musicViewController = musicViewController;}
 
+    /**
+     * Hides all menus in the application
+     */
     public void noMenus(){
         exerciseViewController.exerciseMenuVisibility(false);
         programViewController.programMenuVisibility(false);
@@ -113,6 +116,9 @@ public class MainDisplayController {
         this.noMenus();
         musicViewController.showMusicMenu();}
 
+    /**
+     * Toggles the current style of the application.
+     */
     public void toggleStyle(){
         listener.toggleStyle();
     }

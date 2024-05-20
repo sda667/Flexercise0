@@ -18,6 +18,9 @@ import java.util.Objects;
  * Class used to manage the grid of exercises in the exercise view
  */
 public class ExerciseViewGridManager {
+    /**
+     * Private constructor to prevent instantiation.
+     */
     private ExerciseViewGridManager(){
         //Non public constructor
     }
@@ -146,13 +149,9 @@ public class ExerciseViewGridManager {
     protected static synchronized void addExerciseToGrid(@NotNull Exercise newExercise, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton, GridPane exerciseGrid) {
         if (!Objects.equals(newExercise.getName(), "FirstTest")) {
             Button newExerciseButton = createExerciseButton(newExercise.getName(), exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
-
-            // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newExerciseButton, exerciseCurrentColumnIndex);
             GridPane.setRowIndex(newExerciseButton, exerciseCurrentRowIndex);
             exerciseGrid.getChildren().add(newExerciseButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }

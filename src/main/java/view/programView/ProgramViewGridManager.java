@@ -22,16 +22,32 @@ public class ProgramViewGridManager {
     // CONSTANTS
     private static final int MAX_COLUMN_INDEX = 3;
 
+    /**
+     * Retrieves the ProgramViewController instance.
+     * @return the ProgramViewController instance
+     */
     public static ProgramViewController getProgramViewController() {
         return programViewController;
     }
 
+    /**
+     * Sets the ProgramViewController instance.
+     * @param programViewController the ProgramViewController instance to set
+     */
     public static void setProgramViewController(ProgramViewController programViewController) {
         ProgramViewGridManager.programViewController = programViewController;
     }
 
+    /**
+     * Retrieves the program grid from the ProgramViewController.
+     * @return the GridPane object representing the program grid
+     */
     public GridPane getProgramViewControllerGrid() { return programViewController.getProgramGrid();}
 
+    /**
+     * Retrieves the children nodes of the program grid.
+     * @return a list containing the children nodes of the program grid
+     */
     public List<Node> getProgramViewControllerGridChildren() {
         GridPane programGrid = getProgramViewControllerGrid();
         return programGrid.getChildren();}
@@ -55,7 +71,6 @@ public class ProgramViewGridManager {
         newProgramButton.setPrefWidth(100);
         newProgramButton.setPrefHeight(100);
         newProgramButton.getStyleClass().add("colored-program-button");
-        // Set the action for the button to show exercise details
         newProgramButton.setOnAction(e -> {
             Program selectedProgram;
             selectedProgram = programViewController.listener.getProgramByName(programName);
@@ -81,12 +96,9 @@ public class ProgramViewGridManager {
         String[] allProgramNames = programViewController.getAllProgramsNames();
         for (String programName : allProgramNames) {
             Button newProgramButton = createNewButton(programName);
-            // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newProgramButton, this.programCurrentColumnIndex);
             GridPane.setRowIndex(newProgramButton, this.programCurrentRowIndex);
             getProgramViewControllerGridChildren().add(newProgramButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }
@@ -107,6 +119,10 @@ public class ProgramViewGridManager {
         programViewController.programDeleteButtonVisibility(true);
         programViewController.setLastProgramSelected(selectedProgram);
     }
+
+    /**
+     * Updates the grid index for program layout
+     */
     private void updateGridIndex() {
         programCurrentColumnIndex++;
         if (programCurrentColumnIndex >= ProgramViewGridManager.MAX_COLUMN_INDEX) {

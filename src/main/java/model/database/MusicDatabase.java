@@ -19,12 +19,13 @@ public class MusicDatabase {
      * The connection to the database.
      */
     private final Connection connection = DatabaseManager.getInstance().getConnection();
+
     /**
-     * Constructs a new MusicDatabase.
-     *
-     * @throws DatabaseException if a database access error occurs.
+     * Default empty constructor to allow the class to throws database exceptions
+     * @throws DatabaseException Exception in case of incorrect database access
      */
     public MusicDatabase() throws DatabaseException {
+        //Public default constructor
     }
     /**
      * Adds a new music to the database.

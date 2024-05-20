@@ -6,9 +6,9 @@
 
 <BorderPane fx:id="sessionMenu" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionViewController" styleClass="background-color">
     <left>
-        <StackPane>
-            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false" styleClass="session-left-pane">
-                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER" styleClass="session-left-pane"/>
+        <StackPane >
+            <ScrollPane  fx:id="sessionDetailsScrollPane" visible="false" styleClass="session-left-pane" >
+                <Label fx:id="sessionDetailsLabel" prefWidth="200"  alignment="TOP_CENTER" styleClass="content-scroll"/>
             </ScrollPane>
         </StackPane>
     </left>

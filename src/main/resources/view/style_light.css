@@ -56,12 +56,12 @@
 }
 
 .side-pane .text-field, .side-pane .text-area, .side-pane .combo-box, .side-pane .save-button {
-    -fx-background-color: #ffffff; /* Couleur de fond */
-    -fx-border-color: #cccccc; /* Couleur de la bordure */
-    -fx-border-width: 2px; /* Largeur de la bordure */
-    -fx-border-radius: 5px; /* Rayon des coins */
-    -fx-pref-width: 100px; /* Largeur préférée */
-    -fx-pref-height: 20px; /* Hauteur préférée */
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 20px;
 }
 
 .details-view {
@@ -196,6 +196,31 @@
 
 .statistics-display .content {
     -fx-background-color: #a8b6d1;
+}
+
+.session-left-pane {
+    -fx-background-color: #a8b6d1;
+    -fx-border-color: #313e5b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+
+.session-left-pane .scroll-bar {
+    -fx-opacity: 0;
+    -fx-background-color: #a8b6d1;
+}
+
+.session-left-pane .corner{
+    -fx-background-color: transparent;
+    visibility: hidden;
+}
+
+.content-scroll{
+    -fx-background-color: #a8b6d1;
+    -fx-text-fill: black;
+    -fx-min-height: 1000px;
 }
 
 
