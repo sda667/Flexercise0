@@ -57,20 +57,15 @@ public class ProgramViewController {
      */
     public GridPane getProgramGrid() {return programGrid;}
     /**
-     * Retrieves the last selected program.
-     * @return the last selected {@link Program} object
-     */
-    public Program getLastProgramSelected() {return lastProgramSelected;}
-    /**
      * Retrieves the exercise list of the last selected program.
      * @return an array of exercise names belonging to the last selected program
      */
-    public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    public String[] getLastProgramExerciseList() {return lastProgramSelected.getExerciseListNames();}
     /**
      * Retrieves the pause duration of the last selected program.
      * @return the pause duration in seconds for the last selected program
      */
-    public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
+    public int getLastProgramSelectedPause(){return lastProgramSelected.getPause();}
     /**
      * Retrieves the names of all programs.
      * @return an array of strings representing the names of all programs
@@ -262,7 +257,10 @@ public class ProgramViewController {
     public void generateSession() {
         sessionViewController.resetSession();
         StringBuilder exerciseListInfo = new StringBuilder();
-        exerciseListInfo.append("PROGRAM DETAILS\n\n" + "Pause time: ").append(lastProgramSelected.getPause()).append(" sec\n\n");
+        exerciseListInfo.append(String.format(
+                "PROGRAM DETAILS%n%n Pause time: %d sec%n%n",
+                lastProgramSelected.getPause()
+        ));
         for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
             Exercise exercise = listener.getExerciseByName(exerciseName);
             if (exercise.getExerciseTime() == 0) {
