@@ -212,6 +212,11 @@
     -fx-background-color: #a8b6d1;
 }
 
+.session-left-pane .corner{
+    -fx-background-color: transparent;
+    visibility: hidden;
+}
+
 .content-scroll{
     -fx-background-color: #a8b6d1;
     -fx-text-fill: black;
