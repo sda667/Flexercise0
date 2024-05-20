@@ -124,7 +124,7 @@ public class MusicViewController {
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile != null) {
             musicPath = chosenFile.getAbsolutePath();
-            musicPathLabel.setText(musicPath);
+            musicPathLabel.setText("Music added");
         }
     }
     public void updateSelectedSong() {
