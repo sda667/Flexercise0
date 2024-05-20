@@ -52,7 +52,6 @@ public class ProgramViewController {
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     //Getters
     public GridPane getProgramGrid() {return programGrid;}
-    public Program getLastProgramSelected() {return lastProgramSelected;}
     public String[] getLastProgramExerciseList() {return lastProgramSelected.getExerciseListNames();}
     public int getLastProgramSelectedPause(){return lastProgramSelected.getPause();}
     public String[] getAllProgramsNames(){return listener.getAllProgramNames();}
