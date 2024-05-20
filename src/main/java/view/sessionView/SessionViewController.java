@@ -218,6 +218,9 @@ public class SessionViewController {
      * for the program selected, start the timer and show details for the ongoing exercise.
      */
     void handleStart() {
+        if (programViewController.lastProgramSelected == null) {
+            return;
+        }
         if (currentExerciseIndex==0){
             setProgramCompletionHandled(false);
         }
@@ -228,9 +231,6 @@ public class SessionViewController {
         hideExerciseFinishedButton();
         currentExerciseNameLabel.setVisible(true);
         currentExerciseNameDescription.setVisible(true);
-        if (programViewController.lastProgramSelected == null) {
-            return;
-        }
         if (currentExerciseIndex < exerciseList.size()) {
             Exercise currentExercise = exerciseList.get(currentExerciseIndex);
             sessionExerciseView.displayCurrentExerciseInformation(currentExercise);

@@ -225,16 +225,6 @@ public class MusicViewController {
     }
 
     /**
-     * Modify an already existing music by prefilling the exercise creation fields with the information of
-     * the last selected music. The music will be modified when saving it again with the same name.
-     */
-    public void modifyMusic() {
-        Music lastMusicSelected = listener.getLastMusicSelected();
-        musicNameTextField.setText(lastMusicSelected.getName());
-        artistNameTextField.setText(lastMusicSelected.getArtist());
-    }
-
-    /**
      * Saves the current playlist if none of the playlist fields are empty.
      */
     public void savePlaylist() {
