@@ -10,8 +10,6 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Playlist;
 import view.ViewUtils;
-import view.sessionView.SessionMusicViewController;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -25,7 +23,7 @@ public class MusicViewController {
     @FXML
     public HBox musicMenu;
     @FXML
-    public ComboBox playlistListComboBox;
+    public ComboBox<String> playlistListComboBox;
     @FXML
     public TextField musicNameTextField;
     @FXML
@@ -50,7 +48,6 @@ public class MusicViewController {
 
     protected MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
-    protected SessionMusicViewController sessionMusicViewController = new SessionMusicViewController();
     //Getters
     /**
      * Get the list of children nodes in the music grid.
@@ -180,7 +177,7 @@ public class MusicViewController {
      */
     public void updateSelectedSong() {
         playlistListComboBox.setOnAction(event -> {
-            String selectedItem = (String) playlistListComboBox.getSelectionModel().getSelectedItem();
+            String selectedItem = playlistListComboBox.getSelectionModel().getSelectedItem();
             if (selectedItem != null && !selectedItem.equals("null")){
                 playlistSongsSelected.setText(playlistSongsSelected.getText() + selectedItem + "\n");}
         });
