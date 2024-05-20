@@ -1,5 +1,6 @@
 package view.statisticsView;
 
+import java.util.logging.Logger;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -22,6 +23,7 @@ public class StatisticsViewController {
     public void setParent(Parent statisticsRoot) { this.statisticsRoot = statisticsRoot; }
     public void setListener(StatisticsViewListener listener) { this.listener = listener; }
     public void statisticsMenuVisibility(boolean show){statisticsMenu.setVisible(show);}
+    private static final Logger logger = Logger.getLogger(StatisticsViewController.class.getName());
 
 
     /**
@@ -75,7 +77,7 @@ public class StatisticsViewController {
         String averageDetails = String.format(" Average Reps: %.2f%n Average Sets: %.2f%n Average Time: %.2f", averageReps, averageSets, averageTime);
         averageDetailsLabel.setText("AVERAGE STATISTICS :"+"\n" + averageDetails);
         } catch(ArithmeticException e){
-            System.out.println("Division by zero is not allowed.");
+            logger.severe("Division by zero is not allowed.");
         }
     }
 
