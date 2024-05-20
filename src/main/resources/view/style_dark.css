@@ -47,7 +47,7 @@
     -fx-text-fill: #eff1f2;
     -fx-min-width: 150px;
     -fx-min-height: 100px;
-    -fx-border-color: #313e5b;
+    -fx-border-color: #504099;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
     -fx-padding: 0;
@@ -74,7 +74,7 @@
 
 .side-pane{
     -fx-background-color: #313865;
-    -fx-border-color: #313e5b;
+    -fx-border-color:#504099 ;
 }
 
 .side-pane-label {
@@ -125,7 +125,7 @@
     -fx-background-color: #504099;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 9;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: white;
     -fx-cursor: hand;
 }
 
@@ -161,7 +161,7 @@
     -fx-font-size: 16px;
     -fx-min-width: 200px;
     -fx-min-height: 50px;
-    -fx-border-color: #313e5b;
+    -fx-border-color: #504099;
     -fx-border-width: 3px;
     -fx-border-radius: 9px;
     -fx-padding: 0;
@@ -173,21 +173,20 @@
     -fx-background-color: #504099;
     -fx-background-insets: 0, 0 0 5 0;
     -fx-background-radius: 9;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: white;
     -fx-cursor: hand;
 }
 
 .session-display {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: #313e5b;
-    -fx-padding: 10px;
+    -fx-background-color: #313865;
+    -fx-border-color: #504099;
     -fx-border-width: 2px;
     -fx-border-radius: 5px;
 }
 
 .session-display-label {
     -fx-font-size: 16px;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: white;
     -fx-font-family: "Roboto Light";
 }
 
@@ -197,31 +196,24 @@
     -fx-font-family: "Roboto Light";
 }
 
-.session-display-pretimer {
-    -fx-font-size: 90px;
-    -fx-text-fill: green;
-    -fx-font-family: "Roboto Light";
-}
-
 #volumeSlider {
-    -fx-control-inner-background: #a8b6d1;
+    -fx-control-inner-background:#313865;
     -fx-accent: #a8b6d1;
 }
 
 #changeMusicButton,
 #playPauseButton {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: black;
+    -fx-background-color: #313865;
+    -fx-border-color: #504099;
     -fx-border-width: 1px;
-    -fx-text-fill: black;
+    -fx-text-fill: white;
 }
 
 #changeMusicButton:hover,
 #playPauseButton:hover {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: black;
+    -fx-background-color: #504099;
     -fx-border-width: 1px;
-    -fx-text-fill: black;}
+    -fx-text-fill: white;}
 
 .statistics-display {
     -fx-background-color: #313865;
@@ -240,7 +232,7 @@
 .modify-player-music-button {
     -fx-background-color: #313865;
     -fx-background-insets: 0;
-    -fx-text-fill: #1e2433;
+    -fx-text-fill: white;
     -fx-border-color: #504099;
     -fx-border-width: 1px;
     -fx-border-radius: 9px;

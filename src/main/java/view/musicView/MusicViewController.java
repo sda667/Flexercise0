@@ -51,7 +51,7 @@ public class MusicViewController {
     protected Parent musicRoot;
     protected Playlist lastPlaylistSelected;
 
-    protected MusicViewController.MusicViewListener listener;
+    protected MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
     //Getters
     /**
@@ -222,16 +222,6 @@ public class MusicViewController {
         isAnyFieldEmpty |= ViewUtils.isFieldEmpty(playlistNameTextField);
         isAnyFieldEmpty |= ViewUtils.isLabelEmpty(playlistSongsSelected, playlistListComboBox);
         return isAnyFieldEmpty;
-    }
-
-    /**
-     * Modify an already existing music by prefilling the exercise creation fields with the information of
-     * the last selected music. The music will be modified when saving it again with the same name.
-     */
-    public void modifyMusic() {
-        Music lastMusicSelected = listener.getLastMusicSelected();
-        musicNameTextField.setText(lastMusicSelected.getName());
-        artistNameTextField.setText(lastMusicSelected.getArtist());
     }
 
     /**

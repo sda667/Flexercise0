@@ -34,7 +34,6 @@
             <Label fx:id="playlistDetailsLabel" alignment="BOTTOM_CENTER" styleClass="details-view-label" />
             <Region HBox.hgrow="ALWAYS" />
             <VBox>
-                <Button fx:id="musicModifyButton" alignment="CENTER_RIGHT" onAction="#modifyMusic" styleClass="modify-button" text="Modify" visible="false" />
                 <Button fx:id="musicDeleteButton" alignment="CENTER_RIGHT" onAction="#deletePlaylist" styleClass="modify-button" text="Delete" visible="false" />
             </VBox>
         </HBox>
