@@ -12,6 +12,9 @@ import java.util.Arrays;
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
+    /**
+     * Private constructor to prevent instantiation.
+     */
     MusicViewGridManager(){}
     protected static int musicCurrentColumnIndex = 0;
     protected static int musicCurrentRowIndex = 0;
@@ -32,8 +35,6 @@ public class MusicViewGridManager {
      */
     public static void setController(MusicViewController controller) { MusicViewGridManager.musicViewController = controller; }
 
-
-
     /**
      * Reload playlist grid with all existing music
      */
@@ -49,15 +50,11 @@ public class MusicViewGridManager {
      */
     void initializePlaylistFromDatabase() {
         String[] allPlaylistsName = musicViewController.getPlayListsNames();
-
         for (String playListName : allPlaylistsName) {
             Button newPlaylistButton = createNewButton(playListName);
-            // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newPlaylistButton, musicCurrentColumnIndex);
             GridPane.setRowIndex(newPlaylistButton, musicCurrentRowIndex);
             musicViewController.addMusicGridChildren(newPlaylistButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }

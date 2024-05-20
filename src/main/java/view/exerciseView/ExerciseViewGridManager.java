@@ -18,6 +18,9 @@ import java.util.Objects;
  * Class used to manage the grid of exercises in the exercise view
  */
 public class ExerciseViewGridManager {
+    /**
+     * Private constructor to prevent instantiation.
+     */
     private ExerciseViewGridManager(){
         //Non public constructor
     }
@@ -165,6 +168,7 @@ public class ExerciseViewGridManager {
         exerciseCurrentRowIndex = 0;
         exerciseGrid.getChildren().clear();
         List<Exercise> allExercises = listener.getExercises();
+
         for (Exercise exercise : allExercises) {
             addExerciseToGrid(exercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton, exerciseGrid);
         }
