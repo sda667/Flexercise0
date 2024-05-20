@@ -107,8 +107,9 @@ public class MusicViewController {
 
             musicNameTextField.setText("");
             artistNameTextField.setText("");
-            imagePathLabel.setText("");
+
             musicPathLabel.setText("");
+            initializePlaylistComboBox();
         }
     }
 
