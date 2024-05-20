@@ -5,12 +5,17 @@ import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.programView.ProgramViewController.ProgramViewListener;
+import view.sessionView.SessionViewController;
 
 
 /**
  * Class used to control the program part
  */
 public class ProgramController implements ProgramViewListener {
+
+    private ProgramDatabase programDatabase = null;
+    private ExerciseDatabase exerciseDatabase = null;
+    private SessionViewController sessionViewController;
 
     /**
      * Constructor to manage DatabaseException
@@ -24,8 +29,9 @@ public class ProgramController implements ProgramViewListener {
         }
     }
 
-    private ProgramDatabase programDatabase = null;
-    private ExerciseDatabase exerciseDatabase = null;
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
+    }
 
     /**
      * Function to save a program in database
@@ -114,6 +120,28 @@ public class ProgramController implements ProgramViewListener {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the exercise from the database.", true);
             return null;
         }
+    }
 
+    /**
+     * Creates a string containing all the exercise information necessary for a session
+     * @param lastProgramSelected program from which the session is created
+     */
+    public void generateSession(Program lastProgramSelected) {
+        StringBuilder exerciseListInfo = new StringBuilder();
+        exerciseListInfo.append(String.format(
+                "PROGRAM DETAILS%n%n Pause time: %d sec%n%n",
+                lastProgramSelected.getPause()
+        ));
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = this.getExerciseByName(exerciseName);
+            if (exercise.getExerciseTime() == 0) {
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseSets(), exercise.getExerciseReps() ));
+            } else if (exercise.getExerciseReps() == 0 && exercise.getExerciseSets()== 0) {
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nExercise time: %d sec%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
+            }
+        }
+        this.sessionViewController.applySession(String.valueOf(exerciseListInfo));
     }
 }

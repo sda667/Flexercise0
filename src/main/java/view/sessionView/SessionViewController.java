@@ -214,6 +214,17 @@ public class SessionViewController {
     }
 
     /**
+     * Receives a list of exercises and sets up the session menu so that a session can be started
+     * @param exerciseListInfo String with the list of exercise to be performed during the session
+     */
+    public void applySession(String exerciseListInfo) {
+        this.resetSession();
+        this.setSessionDetailsLabel(exerciseListInfo);
+        this.setSessionDetailsScrollPaneVisibility(true);
+        this.showSessionMenu();
+    }
+
+    /**
      * Handles the start of the exercises routine. It initializes the list of exercises
      * for the program selected, start the timer and show details for the ongoing exercise.
      */
