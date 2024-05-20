@@ -156,6 +156,18 @@ public class ExerciseDatabase {
     }
 
     /**
+     * Delete all exercises from the table.
+     */
+    public void clearExercisesTable() throws DatabaseException {
+        String sql = "DELETE FROM Exercises";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException("An error occurred while trying to clear the table.");
+        }
+    }
+
+    /**
      * Delete the exercise from the table
      * @param name The name of the exercise to delete
      * @throws DatabaseException Exception in case of incorrect database access
