@@ -236,3 +236,16 @@
     -fx-background-color: #313865;
     -fx-text-fill: #eff1f2;
 }
+
+.modify-player-music-button {
+    -fx-background-color: #313865;
+    -fx-background-insets: 0;
+    -fx-text-fill: #1e2433;
+    -fx-border-color: #504099;
+    -fx-border-width: 1px;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 8px;
+    -fx-transition: font-size 1s;
+    -fx-pref-width: 80px;
+    -fx-alignment: CENTER;
+}

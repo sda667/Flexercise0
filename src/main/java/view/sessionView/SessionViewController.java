@@ -24,6 +24,7 @@ import java.util.List;
 import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
+import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 
 
@@ -193,6 +194,11 @@ public class SessionViewController {
     public void showMusicControls(boolean show) {
         musicControlsController.setChangeMusicButtonVisible(show);
         musicControlsController.setPlayPauseButtonVisible(show);
+        musicControlsController.setPreviousMusicButtonVisible(show);
+        musicControlsController.setNextMusicButtonVisible(show);
+        musicControlsController.setProgressBarVisible(show);
+        musicControlsController.setSelectPlaylistVisible(show);
+        musicControlsController.setMusicChoiceVisible(show);
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }
@@ -388,9 +394,15 @@ public class SessionViewController {
         timerPause.setText("");
     }
     /**
-     * Interface necessary to interact with view controller
-     * Implemented by {@link controller.SessionController}
+     * initialize the add ExerciseListComboBox from the database
+
+    public void initializeComboBox() {
+        musicControlsController.playlistChoice.getItems().clear();
+        String[] playlistDB = listener.
+        musicControlsController.playlistChoice.getItems().addAll(playlistDB);
+    }
      */
+
     public interface SessionViewListener {
         Exercise getExerciseByName(String exerciseName);
         void updateStatistics(String name, int sets, int reps, int time);

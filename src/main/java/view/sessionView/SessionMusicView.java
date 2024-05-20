@@ -15,13 +15,12 @@ import java.util.Random;
  * Class used to manage the view for the music elements during the session
  */
 public class SessionMusicView {
-    // JAVAFX ELEMENTS
     @FXML
     public Label volume;
     @FXML
     public Slider volumeSlider;
     @FXML
-    public Button changeMusicButton;
+    public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
 
@@ -30,21 +29,37 @@ public class SessionMusicView {
     private final Random random = new Random();
 
     private SessionViewController sessionViewController;
+    @FXML
+    public Button previousMusicButton;
+    @FXML
+    public Button nextMusicButton;
+    @FXML
+    public Label selectPlaylist;
+    @FXML
+    public ComboBox<String> playlistChoice;
+    @FXML
+    public ProgressBar progressBar;
+
+    private int currentMusic = 0;
+    private String styleChangeMusic = "r";
+
     //Getters
-    /**
-     * Retrieves the change music button.
-     * @return the change music button
-     */
-    public Button getChangeMusicButton() {return changeMusicButton;}
     /**
      * Retrieves the play/pause button.
      * @return the play/pause button
      */
+    public Button getChangeMusicButton() {return randomMusicButton;}
+
     public Button getPlayPauseButton() {return playPauseButton;}
     /**
      * Retrieves the volume label.
      * @return the volume label
      */
+    public Button getPreviousMusicButton() {return previousMusicButton;}
+    public Button getNextMusicButton() {return nextMusicButton;}
+    public ProgressBar getProgressBar() {return progressBar;}
+    public Label getSelectPlaylist() {return selectPlaylist;}
+    public ComboBox getPlaylistChoice() {return playlistChoice;}
     public Label getVolume() {return volume;}
     /**
      * Retrieves the volume slider.
@@ -53,38 +68,29 @@ public class SessionMusicView {
     public Slider getVolumeSlider() {return volumeSlider;}
 
     // Setters
-    /**
-     * Sets the visibility of the change music button.
-     * @param visible a boolean indicating whether to show or hide the change music button
-     */
     public void setChangeMusicButtonVisible(boolean visible) {getChangeMusicButton().setVisible(visible);}
-    /**
-     * Sets the visibility of the play/pause button.
-     * @param visible a boolean indicating whether to show or hide the play/pause button
-     */
+
     public void setPlayPauseButtonVisible(boolean visible) {getPlayPauseButton().setVisible(visible);}
-    /**
-     * Sets the visibility of the volume label.
-     * @param visible a boolean indicating whether to show or hide the volume label
-     */
+    public void setPreviousMusicButtonVisible(boolean visible) {getPreviousMusicButton().setVisible(visible);}
+    public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
+    public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
+    public void setSelectPlaylistVisible(boolean visible) {getSelectPlaylist().setVisible(visible);}
+    public void setMusicChoiceVisible(boolean visible) {
+        getPlaylistChoice().setVisible(visible);}
+
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
-    /**
-     * Sets the visibility of the volume slider.
-     * @param visible a boolean indicating whether to show or hide the volume slider
-     */
+
     public void setVolumeSliderVisible(boolean visible) {getVolumeSlider().setVisible(visible);}
-    /**
-     * Sets the text of the volume label.
-     * @param text the text to set in the volume label
-     */
+
     public void setVolumeLabel(String text){volume.setText(text);}
-    /**
-     * Sets the SessionViewController instance.
-     * @param sessionViewController the SessionViewController instance to set
-     */
+
+    public void setStyleChangeMusic(String text){styleChangeMusic = text;}
+
+
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
     }
+
     /**
      * Linked to the button to change the music
      */
@@ -93,6 +99,17 @@ public class SessionMusicView {
         stopMusic();
         playRandomMusic();
     }
+    @FXML
+    void handleChangeMusicNext() {
+        stopMusic();
+        playNextMusic();
+    }
+    @FXML
+    void handleChangeMusicPrevious() {
+        stopMusic();
+        playPreviousMusic();
+    }
+
     /**
      * Handles the play/pause button for the music.
      */
@@ -144,7 +161,7 @@ public class SessionMusicView {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeYes) {
             try {
-                File randomMusicFile = getRandomMusicFile();
+                File randomMusicFile = getMusicFile();
                 if (randomMusicFile != null) {
                     Media sound = new Media(randomMusicFile.toURI().toString());
                     mediaPlayer = new MediaPlayer(sound);
@@ -176,12 +193,32 @@ public class SessionMusicView {
      * Choose a random music in the files
      * @return The new music file
      */
-    private File getRandomMusicFile() {
+    private File getMusicFile() {
         String MUSIC_FOLDER_PATH = "src/main/resources/Music";
         File musicFolder = new File(MUSIC_FOLDER_PATH);
         File[] musicFiles = musicFolder.listFiles((dir, name) -> name.endsWith(".mp3"));
-        if (musicFiles != null && musicFiles.length > 0) {
-            return musicFiles[random.nextInt(musicFiles.length)];
+
+        if (this.styleChangeMusic.equals("r") && musicFiles != null && musicFiles.length > 0) {
+            currentMusic = random.nextInt(musicFiles.length);
+            return musicFiles[currentMusic];
+        }
+        else if (this.styleChangeMusic.equals("n") && musicFiles != null && musicFiles.length > 0){
+            if(currentMusic + 1 < musicFiles.length){
+                currentMusic++;
+            }
+            else {
+                currentMusic = 0;
+            }
+            return musicFiles[currentMusic];
+        }
+        else if (this.styleChangeMusic.equals("p") && musicFiles != null && musicFiles.length > 0){
+            if(currentMusic - 1 >= 0){
+                currentMusic--;
+            }
+            else {
+                currentMusic = musicFiles.length - 1;
+            }
+            return musicFiles[currentMusic];
         }
         return null;
     }
@@ -190,7 +227,8 @@ public class SessionMusicView {
      * Play a random music from the list
      */
     private void playRandomMusic() {
-        File randomMusicFile = getRandomMusicFile();
+        this.setStyleChangeMusic("r");
+        File randomMusicFile = getMusicFile();
         if (randomMusicFile != null) {
             Media sound = new Media(randomMusicFile.toURI().toString());
             mediaPlayer = new MediaPlayer(sound);
@@ -198,4 +236,35 @@ public class SessionMusicView {
             isMusicPlaying = true;
         }
     }
+
+    private void playNextMusic() {
+        this.setStyleChangeMusic("n");
+        File nextMusicFile = getMusicFile();
+        if (nextMusicFile != null) {
+            Media sound = new Media(nextMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+    }
+    private void playPreviousMusic() {
+        this.setStyleChangeMusic("p");
+        File previousMusicFile = getMusicFile();
+        if (previousMusicFile != null) {
+            Media sound = new Media(previousMusicFile.toURI().toString());
+            mediaPlayer = new MediaPlayer(sound);
+            mediaPlayer.play();
+            isMusicPlaying = true;
+        }
+    }
+    /**
+     * Visually update which exercises have been selected for a program
+    public void updateSelectedPlaylist() {
+        playlistChoice.setOnAction(event -> {
+            String selectedItem = playlistChoice.getSelectionModel().getSelectedItem();
+            if (selectedItem != null && !selectedItem.equals("null")){
+                playlistChoice.setText(playlistChoice.getText() + selectedItem + "\n");}
+        });
+    }
+     */
 }
