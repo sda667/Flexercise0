@@ -5,6 +5,7 @@ import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
 import view.programView.ProgramViewController.ProgramViewListener;
+import view.sessionView.SessionViewController;
 
 
 /**
@@ -14,6 +15,7 @@ public class ProgramController implements ProgramViewListener {
 
     private ProgramDatabase programDatabase = null;
     private ExerciseDatabase exerciseDatabase = null;
+    private SessionViewController sessionViewController;
 
     /**
      * Constructor to manage DatabaseException
@@ -25,6 +27,10 @@ public class ProgramController implements ProgramViewListener {
         } catch (DatabaseException e) {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
+    }
+
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
     }
 
     /**
@@ -119,9 +125,8 @@ public class ProgramController implements ProgramViewListener {
     /**
      * Creates a string containing all the exercise information necessary for a session
      * @param lastProgramSelected program from which the session is created
-     * @return string with relevant information for session
      */
-    public String generateSession(Program lastProgramSelected) {
+    public void generateSession(Program lastProgramSelected) {
         StringBuilder exerciseListInfo = new StringBuilder();
         exerciseListInfo.append(String.format(
                 "PROGRAM DETAILS%n%n Pause time: %d sec%n%n",
@@ -137,7 +142,6 @@ public class ProgramController implements ProgramViewListener {
                         exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
             }
         }
-
-        return String.valueOf(exerciseListInfo);
+        this.sessionViewController.applySession(String.valueOf(exerciseListInfo));
     }
 }

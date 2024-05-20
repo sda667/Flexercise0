@@ -46,9 +46,6 @@ public class ProgramViewController {
     protected Parent programRoot;
     //LISTENER
     protected ProgramViewListener listener;
-    //CONTROLLER ELEMENTS
-    @FXML
-    protected SessionViewController sessionViewController;
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     //Getters
     /**
@@ -131,12 +128,6 @@ public class ProgramViewController {
     public void setParent(Parent programRoot) {
         this.programRoot = programRoot;
     }
-
-    /**
-     * Set the listener of the program view controller
-     * @param sessionViewController The session view controller
-     */
-    public void setSessionViewController(SessionViewController sessionViewController) { this.sessionViewController = sessionViewController; }
 
     /**
      * Set the listener of the program view controller
@@ -255,8 +246,7 @@ public class ProgramViewController {
      * Generates a session from a selected program and changes to the session menu
      */
     public void generateSession() {
-        String exerciseListInfo = listener.generateSession(this.lastProgramSelected);
-        sessionViewController.applySession(exerciseListInfo);
+        listener.generateSession(this.lastProgramSelected);
     }
 
     /**
@@ -270,7 +260,6 @@ public class ProgramViewController {
         void deleteProgramInDatabase(String programName);
         Program getProgramByName(String programName);
         Exercise getExerciseByName(String exerciseName);
-        
-        String generateSession(Program program);
+        void generateSession(Program program);
     }
 }
