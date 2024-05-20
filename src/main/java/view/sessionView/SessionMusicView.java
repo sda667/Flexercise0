@@ -29,7 +29,7 @@ public class SessionMusicView {
     @FXML
     public Label selectPlaylist;
     @FXML
-    public ComboBox musicChoice;
+    public ComboBox<String> playlistChoice;
     @FXML
     public ProgressBar progressBar;
 
@@ -44,7 +44,7 @@ public class SessionMusicView {
     public Button getNextMusicButton() {return nextMusicButton;}
     public ProgressBar getProgressBar() {return progressBar;}
     public Label getSelectPlaylist() {return selectPlaylist;}
-    public ComboBox getMusicChoice() {return musicChoice;}
+    public ComboBox getPlaylistChoice() {return playlistChoice;}
     public Label getVolume() {return volume;}
 
     public Slider getVolumeSlider() {return volumeSlider;}
@@ -57,7 +57,8 @@ public class SessionMusicView {
     public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
     public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
     public void setSelectPlaylistVisible(boolean visible) {getSelectPlaylist().setVisible(visible);}
-    public void setMusicChoiceVisible(boolean visible) {getMusicChoice().setVisible(visible);}
+    public void setMusicChoiceVisible(boolean visible) {
+        getPlaylistChoice().setVisible(visible);}
 
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
 
@@ -237,4 +238,14 @@ public class SessionMusicView {
             isMusicPlaying = true;
         }
     }
+    /**
+     * Visually update which exercises have been selected for a program
+    public void updateSelectedPlaylist() {
+        playlistChoice.setOnAction(event -> {
+            String selectedItem = playlistChoice.getSelectionModel().getSelectedItem();
+            if (selectedItem != null && !selectedItem.equals("null")){
+                playlistChoice.setText(playlistChoice.getText() + selectedItem + "\n");}
+        });
+    }
+     */
 }

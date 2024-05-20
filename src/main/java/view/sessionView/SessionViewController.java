@@ -24,6 +24,7 @@ import java.util.List;
 import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
+import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 
 
@@ -378,6 +379,15 @@ public class SessionViewController {
         reps.setText("");
         timerPause.setText("");
     }
+    /**
+     * initialize the add ExerciseListComboBox from the database
+
+    public void initializeComboBox() {
+        musicControlsController.playlistChoice.getItems().clear();
+        String[] playlistDB = listener.
+        musicControlsController.playlistChoice.getItems().addAll(playlistDB);
+    }
+     */
 
     public interface SessionViewListener {
         Exercise getExerciseByName(String exerciseName);
