@@ -18,8 +18,6 @@ public class MusicViewGridManager {
 
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
-    private static final String STYLE_1 = "-fx-background-color: #313865; -fx-border-color: #504099";
-    private static final String STYLE_2 = "-fx-background-color: #504099";
     private static MusicViewController musicViewController;
 
     /**
@@ -77,14 +75,11 @@ public class MusicViewGridManager {
         newPlaylistButton.setPrefWidth(100);
         newPlaylistButton.setPrefHeight(100);
         newPlaylistButton.getStyleClass().add("colored-program-button");
-        newPlaylistButton.setStyle(STYLE_1);
         newPlaylistButton.setOnAction(e -> {
             Playlist selectedPlaylist;
             selectedPlaylist = musicViewController.getPlaylistByName(playlistName);
             showPlaylistDetails(selectedPlaylist);
         });
-        newPlaylistButton.setOnMouseEntered(e -> newPlaylistButton.setStyle(STYLE_2));
-        newPlaylistButton.setOnMouseExited(e -> newPlaylistButton.setStyle(STYLE_1));
         return newPlaylistButton;
     }
 
@@ -98,6 +93,7 @@ public class MusicViewGridManager {
                 "Music list : " + listMusic + "\n");
         musicViewController.setMusicModifyButtonVisible(true);
         musicViewController.setMusicDeleteButtonVisible(true);
+        musicViewController.details.setVisible(true);
         musicViewController.setLastPlaylistSelected(selectedPlaylist);
     }
 

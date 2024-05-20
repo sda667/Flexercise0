@@ -4,6 +4,7 @@ import model.*;
 import model.database.ExerciseDatabase;
 import model.database.ProgramDatabase;
 import view.errorMessages.DatabaseAlertsBoxes;
+import view.programView.ProgramViewController;
 import view.programView.ProgramViewController.ProgramViewListener;
 
 
@@ -11,6 +12,8 @@ import view.programView.ProgramViewController.ProgramViewListener;
  * Class used to control the program part
  */
 public class ProgramController implements ProgramViewListener {
+
+    private ProgramViewController programViewController;
 
     /**
      * Constructor to manage DatabaseException

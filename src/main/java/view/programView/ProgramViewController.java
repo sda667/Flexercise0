@@ -234,7 +234,6 @@ public class ProgramViewController {
         sessionViewController.showSessionMenu();
     }
 
-
     /**
      * Interface necessary to interact with view controller
      * Implemented by {@link controller.ProgramController}

@@ -114,27 +114,27 @@
 }
 
 .colored-button {
-    -fx-background-color: #a8b6d1;
-    -fx-border-color: #313e5b;
+    -fx-background-color: #313865;
+    -fx-text-fill: #eff1f2;
+    -fx-border-color: #504099;
     -fx-border-width: 1px;
-    -fx-text-fill: black;
     -fx-min-height: 100px;
     -fx-min-width: 100px;
 }
 
 .colored-button:hover {
-    -fx-background-color:#87cefa;
+    -fx-background-color:#504099;
 }
 
 .colored-program-button {
-    -fx-background-color: #a8b6d1;
+    -fx-background-color: #313865;
     -fx-border-color: #313e5b;
     -fx-border-width: 1px;
-    -fx-text-fill: black;
+    -fx-text-fill: #eff1f2;
 }
 
 .colored-program-button:hover {
-    -fx-background-color: #87cefa;
+    -fx-background-color: #504099;
 }
 
 .session-button {

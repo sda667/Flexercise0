@@ -20,11 +20,14 @@ import java.nio.file.Paths;
 import java.util.List;
 
 public class MusicViewController {
-    String MUSIC_FOLDER_PATH = "src/main/resources/Music";
-
+    public static final String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+    @FXML
     public HBox musicMenu;
+    @FXML
     public ComboBox playlistListComboBox;
+    @FXML
     public TextField musicNameTextField;
+    @FXML
     public TextField artistNameTextField;
     @FXML
     public Button musicDeleteButton;
@@ -36,15 +39,16 @@ public class MusicViewController {
     public Label playlistSongsSelected;
     @FXML
     public Label musicPathLabel;
+    @FXML
     public TextField playlistNameTextField;
+    @FXML
     public Label playlistDetailsLabel;
+    @FXML
     public Button musicModifyButton;
 
     private String musicPath;
-    @FXML
-    public Label imagePathLabel;
     protected Parent musicRoot;
-    public Playlist lastPlaylistSelected;
+    protected Playlist lastPlaylistSelected;
 
     protected MusicViewController.MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
@@ -204,6 +208,7 @@ public class MusicViewController {
     public void deletePlaylist() {
         listener.deletePlaylistInDatabase(lastPlaylistSelected.getTitle());
         this.playlistResetDefaultMenu();
+        this.details.setVisible(false);
     }
 
     public interface MusicViewListener {
