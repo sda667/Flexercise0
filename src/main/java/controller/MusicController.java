@@ -33,25 +33,18 @@ public class MusicController implements MusicViewListener {
      * Saves music data to the database.
      * @param musicName The name of the music.
      * @param artistName The name of the artist.
-     * @param imagePath The path to the image associated with the music.
      * @param musicPath The path to the music file.
      */
-    public void saveMusic(String musicName, String artistName, String imagePath, String musicPath){
-        byte[] image = null;
+    public void saveMusic(String musicName, String artistName, String musicPath){
         byte[] music = null;
-        try {
-            image = Files.readAllBytes(Path.of(imagePath));
-        } catch (IOException e) {
-            DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load exercise image path.", false);
-        }
         try {
             music = Files.readAllBytes(Path.of(musicPath));
         } catch (IOException e) {
             DatabaseAlertsBoxes.customDatabaseAccessError("Couldn't load music file path.", false);
         }
-        Music musicObject = new Music(musicName, artistName, image, music);
+        Music musicObject = new Music(musicName, artistName, music);
         try {
-        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getImage(), musicObject.getSong());
+        musicDatabase.addMusic(musicObject.getName(), musicObject.getArtist(), musicObject.getSong());
         } catch (DatabaseException e){
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the music in the database.", false);
         }

@@ -2,12 +2,11 @@ package model;
 
 /**
  * Class used to represent a music and all information related to it.
- * A music has a name, an artist name, an image and a song
+ * A music has a name, an artist name and a song
  */
 public class Music {
     private String name;
     private String artist;
-    private final byte[] image;
     private final byte[] song;
 
     /**
@@ -15,10 +14,9 @@ public class Music {
      * @param name name of exercise
      * @param artist description of exercise
      */
-    public Music(String name, String artist, byte[] image, byte[] song){
+    public Music(String name, String artist, byte[] song){
         this.name = name;
         this.artist = artist;
-        this.image = image;
         this.song = song;
     }
 
@@ -56,14 +54,6 @@ public class Music {
      */
     public String getArtist() {
         return artist;
-    }
-
-    /**
-     * Getter for image variable
-     * @return the image for the exercise
-     */
-    public byte[] getImage() {
-        return image;
     }
 
     /**

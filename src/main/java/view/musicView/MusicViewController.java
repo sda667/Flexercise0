@@ -39,7 +39,7 @@ public class MusicViewController {
     public TextField playlistNameTextField;
     public Label playlistDetailsLabel;
     public Button musicModifyButton;
-    private String imagePath;
+
     private String musicPath;
     @FXML
     public Label imagePathLabel;
@@ -96,7 +96,7 @@ public class MusicViewController {
         if (!isAnyMusicFieldEmpty()) {
             String playlistName = musicNameTextField.getText();
             String artistName = artistNameTextField.getText();
-            listener.saveMusic(playlistName, artistName, imagePath, musicPath);
+            listener.saveMusic(playlistName, artistName, musicPath);
             Path sourcePath = Paths.get(musicPath);
             File sourceFile = sourcePath.toFile();
             if (!sourceFile.exists()) {
@@ -164,26 +164,6 @@ public class MusicViewController {
         return isAnyFieldEmpty;
     }
 
-
-    /**
-     * Opens a new file browser window to select an image.
-     * This image is used for the music icon. If no image is selected then a default one is used.
-     */
-    public void loadImagePath() {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Choose music image");
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg")
-        );
-        File chosenFile = fileChooser.showOpenDialog(new Stage());
-        if (chosenFile == null){
-            imagePath = "src/main/resources/images/default.png";
-        } else {
-            imagePath = chosenFile.getAbsolutePath();
-        }
-        imagePathLabel.setText(imagePath);
-    }
-
     /**
      * Modify an already existing music by prefilling the exercise creation fields with the information of
      * the last selected music. The music will be modified when saving it again with the same name.
@@ -225,7 +205,7 @@ public class MusicViewController {
     }
 
     public interface MusicViewListener {
-        void saveMusic(String musicName, String artistName, String image, String music );
+        void saveMusic(String musicName, String artistName, String music );
         void savePlaylist(String playlistName, String[] musicList);
         Music getLastMusicSelected();
         String[] getMusicNames();
