@@ -25,6 +25,17 @@
     -fx-padding: 10px;
     -fx-spacing: 10px;
 }
+
+.session-left-pane .scroll-bar {
+    -fx-opacity: 0;
+    -fx-background-color: #313865;
+}
+
+.content-scroll{
+    -fx-background-color: #313865;
+    -fx-text-fill: #f6f8f9;
+    -fx-min-height: 1000px;
+}
 .right-menu-button {
     -fx-background-color: #313865;
     -fx-background-insets: 3px;
