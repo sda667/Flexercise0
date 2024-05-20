@@ -8,7 +8,6 @@ import javafx.scene.layout.HBox;
 import model.Exercise;
 import model.Program;
 import view.ViewUtils;
-import view.sessionView.SessionViewController;
 
 /**
  * Class used to manage the program view

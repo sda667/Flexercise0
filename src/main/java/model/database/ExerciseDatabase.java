@@ -48,7 +48,7 @@ public class ExerciseDatabase {
      * @return The result of the sql query execution
      * @throws SQLException Exception in case of a sql error
      */
-    public int prepareStatement(String name, String[] muscles, String description, String difficulty, @NotNull ExerciseDetails exerciseDetails, byte[] image, ArrayUtil util, PreparedStatement preparedStatement) throws SQLException {
+    public int prepareStatement(String name, String[] muscles, String description, String difficulty, @NotNull ExerciseDetails exerciseDetails, byte[] image, @NotNull ArrayUtil util, @NotNull PreparedStatement preparedStatement) throws SQLException {
         preparedStatement.setString(1, name);
         String musclesStr = util.arrayToString(muscles);
         preparedStatement.setString(2, musclesStr);

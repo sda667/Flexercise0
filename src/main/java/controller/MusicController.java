@@ -15,7 +15,6 @@ import java.nio.file.Path;
 public class MusicController implements MusicViewListener {
     private MusicDatabase musicDatabase = null;
     private PlaylistDatabase playlistDatabase = null;
-    private Music lastMusicSelected;
 
     /**
      * Constructor to handle DatabaseException
@@ -60,16 +59,8 @@ public class MusicController implements MusicViewListener {
             playlistDatabase = new PlaylistDatabase();
             playlistDatabase.addPlaylist(playlistName,musicList);
         } catch (DatabaseException e) {
-            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the palylist to the database.", false);
+            DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to save the playlist to the database.", false);
         }
-    }
-
-    /**
-     * Getter for lastMusicSelected
-     * @return Last music selected in the grid
-     */
-    public Music getLastMusicSelected() {
-        return lastMusicSelected;
     }
 
     /**

@@ -24,7 +24,6 @@ import java.util.List;
 import javafx.animation.Timeline;
 import org.jetbrains.annotations.NotNull;
 import view.errorMessages.DatabaseAlertsBoxes;
-import view.musicView.MusicViewController;
 import view.programView.ProgramViewController;
 
 
@@ -202,7 +201,6 @@ public class SessionViewController {
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }
-    public void postInitialize(){}
 
     /**
      * Change view to session menu
