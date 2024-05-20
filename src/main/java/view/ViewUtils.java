@@ -8,9 +8,13 @@ import org.jetbrains.annotations.NotNull;
  * Utility class for the view
  */
 public final class ViewUtils {
-
+    private ViewUtils() {
+        throw new IllegalStateException("Utility class");
+    }
     public static final String BORDER_COLOR_RED = "-fx-border-color: red;";
     public static final String BORDER_COLOR_LIGHTGREEN = "-fx-border-color: lightgreen;";
+
+
 
     /**
      * Check if the field is empty

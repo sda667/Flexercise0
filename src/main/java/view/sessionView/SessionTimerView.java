@@ -99,7 +99,7 @@ public class SessionTimerView {
     void updateTimer(@NotNull Label timerLabel, String time) {
         int minutes = timeSeconds / 60;
         int seconds = timeSeconds % 60;
-        timerLabel.setText(String.format(time+"%02d:%02d", minutes, seconds));
+        timerLabel.setText(String.format("%s%02d:%02d", time, minutes, seconds));
     }
     /**
      * Handles the pre-timer countdown before starting the exercise session.
