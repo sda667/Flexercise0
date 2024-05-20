@@ -110,6 +110,7 @@ public class MusicViewController {
 
             musicPathLabel.setText("");
             initializePlaylistComboBox();
+
         }
     }
 
