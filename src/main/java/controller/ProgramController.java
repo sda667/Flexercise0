@@ -12,6 +12,9 @@ import view.programView.ProgramViewController.ProgramViewListener;
  */
 public class ProgramController implements ProgramViewListener {
 
+    private ProgramDatabase programDatabase = null;
+    private ExerciseDatabase exerciseDatabase = null;
+
     /**
      * Constructor to manage DatabaseException
      */
@@ -23,9 +26,6 @@ public class ProgramController implements ProgramViewListener {
             DatabaseAlertsBoxes.defaultDatabaseAccessError();
         }
     }
-
-    private ProgramDatabase programDatabase = null;
-    private ExerciseDatabase exerciseDatabase = null;
 
     /**
      * Function to save a program in database
@@ -114,6 +114,30 @@ public class ProgramController implements ProgramViewListener {
             DatabaseAlertsBoxes.customDatabaseAccessError("There was an error while trying to load the exercise from the database.", true);
             return null;
         }
+    }
 
+    /**
+     * Creates a string containing all the exercise information necessary for a session
+     * @param lastProgramSelected program from which the session is created
+     * @return string with relevant information for session
+     */
+    public String generateSession(Program lastProgramSelected) {
+        StringBuilder exerciseListInfo = new StringBuilder();
+        exerciseListInfo.append(String.format(
+                "PROGRAM DETAILS%n%n Pause time: %d sec%n%n",
+                lastProgramSelected.getPause()
+        ));
+        for (String exerciseName : lastProgramSelected.getExerciseListNames()) {
+            Exercise exercise = this.getExerciseByName(exerciseName);
+            if (exercise.getExerciseTime() == 0) {
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nSets: %d%nReps: %d%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseSets(), exercise.getExerciseReps() ));
+            } else if (exercise.getExerciseReps() == 0 && exercise.getExerciseSets()== 0) {
+                exerciseListInfo.append(String.format("Exercise Name: %s%nDescription: %s%nExercise time: %d sec%n%n",
+                        exercise.getName(), exercise.getDescription(), exercise.getExerciseTime()));
+            }
+        }
+
+        return String.valueOf(exerciseListInfo);
     }
 }
