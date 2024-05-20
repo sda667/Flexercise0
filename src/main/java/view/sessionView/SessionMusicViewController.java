@@ -1,6 +1,5 @@
 package view.sessionView;
 
-import controller.MusicController;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
@@ -33,16 +32,11 @@ public class SessionMusicViewController {
     private final Random random = new Random();
     protected Parent programRoot;
 
-    private SessionMusicViewController sessionMusicViewController;
-
-    private SessionViewController sessionViewController;
+    protected SessionViewController sessionViewController;
     @FXML
     public Button previousMusicButton;
     @FXML
     public Button nextMusicButton;
-    @FXML
-    public Label selectPlaylist;
-
     @FXML
     public ProgressBar progressBar;
 
@@ -64,7 +58,6 @@ public class SessionMusicViewController {
     public Button getPreviousMusicButton() {return previousMusicButton;}
     public Button getNextMusicButton() {return nextMusicButton;}
     public ProgressBar getProgressBar() {return progressBar;}
-    public Label getSelectPlaylist() {return selectPlaylist;}
 
     public Label getVolume() {return volume;}
     /**
@@ -75,27 +68,14 @@ public class SessionMusicViewController {
 
     // Setters
     public void setChangeMusicButtonVisible(boolean visible) {getChangeMusicButton().setVisible(visible);}
-
     public void setPlayPauseButtonVisible(boolean visible) {getPlayPauseButton().setVisible(visible);}
     public void setPreviousMusicButtonVisible(boolean visible) {getPreviousMusicButton().setVisible(visible);}
     public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
     public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
-    public void setSelectPlaylistVisible(boolean visible) {getSelectPlaylist().setVisible(visible);}
-
-
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
-
     public void setVolumeSliderVisible(boolean visible) {getVolumeSlider().setVisible(visible);}
-
     public void setVolumeLabel(String text){volume.setText(text);}
-
     public void setStyleChangeMusic(String text){styleChangeMusic = text;}
-
-
-
-    public void setSessionMusicViewController(SessionMusicViewController sessionMusicViewController) {
-        this.sessionMusicViewController = sessionMusicViewController;
-    }
 
     public void setListener(MusicViewController.MusicViewListener listener) { this.listener =  listener; }
 

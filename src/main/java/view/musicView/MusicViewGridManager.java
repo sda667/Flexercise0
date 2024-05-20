@@ -16,12 +16,31 @@ public class MusicViewGridManager {
      * Private constructor to prevent instantiation.
      */
     MusicViewGridManager(){}
-    protected static int musicCurrentColumnIndex = 0;
-    protected static int musicCurrentRowIndex = 0;
+
+
+
+    private static int musicCurrentColumnIndex = 0;
+    private static int musicCurrentRowIndex = 0;
+
+    public static void setMusicCurrentColumnIndex(int musicCurrentColumnIndex) {
+        MusicViewGridManager.musicCurrentColumnIndex = musicCurrentColumnIndex;
+    }
+
+    public static void setMusicCurrentRowIndex(int musicCurrentRowIndex) {
+        MusicViewGridManager.musicCurrentRowIndex = musicCurrentRowIndex;
+    }
 
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
     private static MusicViewController musicViewController;
+
+    public static void incrementMusicCurrentColumnIndex() {
+        musicCurrentColumnIndex++;
+    }
+
+    public static void incrementMusicCurrentRowIndex() {
+        musicCurrentRowIndex++;
+    }
 
     /**
      * Set the listener for the music view controller
@@ -39,8 +58,8 @@ public class MusicViewGridManager {
      * Reload playlist grid with all existing music
      */
     void updatePlaylistGrid() {
-        musicCurrentColumnIndex = 0;
-        musicCurrentRowIndex = 0;
+        setMusicCurrentColumnIndex(0);
+        setMusicCurrentRowIndex(0);
         musicViewController.clearMusicGridChildren();
         initializePlaylistFromDatabase();
     }
@@ -97,10 +116,10 @@ public class MusicViewGridManager {
      * Update the current column and row indices for the grid
      */
     private static void updateGridIndex() {
-        musicCurrentColumnIndex++;
+        incrementMusicCurrentColumnIndex();
         if (musicCurrentColumnIndex >= MAX_INDEX) {
-            musicCurrentColumnIndex = 0;
-            musicCurrentRowIndex++;
+            setMusicCurrentColumnIndex(0);
+            incrementMusicCurrentRowIndex();
         }
     }
 }
