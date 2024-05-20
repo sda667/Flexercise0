@@ -6,7 +6,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionMusicViewController">
 
-    <HBox alignment="BASELINE_LEFT">
+    <HBox alignment="BASELINE_RIGHT">
         <VBox alignment="CENTER">
             <Label fx:id="selectPlaylist" text="Select playlist :" visible="false"/>
             <ComboBox fx:id="playlistChoice" styleClass="modify-player-music-button" visible="false"/>
