@@ -179,6 +179,8 @@ public class SessionViewController {
     public void showMusicControls(boolean show) {
         musicControlsController.setChangeMusicButtonVisible(show);
         musicControlsController.setPlayPauseButtonVisible(show);
+        musicControlsController.setPreviousMusicButtonVisible(show);
+        musicControlsController.setNextMusicButtonVisible(show);
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }

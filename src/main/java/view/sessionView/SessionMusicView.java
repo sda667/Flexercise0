@@ -22,10 +22,17 @@ public class SessionMusicView {
     public Button changeMusicButton;
     @FXML
     public Button playPauseButton;
+    @FXML
+    public Button previousMusicButton;
+    @FXML
+    public Button nextMusicButton;
+
     //Getters
     public Button getChangeMusicButton() {return changeMusicButton;}
 
     public Button getPlayPauseButton() {return playPauseButton;}
+    public Button getPreviousMusicButton() {return previousMusicButton;}
+    public Button getNextMusicButton() {return nextMusicButton;}
 
     public Label getVolume() {return volume;}
 
@@ -35,6 +42,8 @@ public class SessionMusicView {
     public void setChangeMusicButtonVisible(boolean visible) {getChangeMusicButton().setVisible(visible);}
 
     public void setPlayPauseButtonVisible(boolean visible) {getPlayPauseButton().setVisible(visible);}
+    public void setPreviousMusicButtonVisible(boolean visible) {getPreviousMusicButton().setVisible(visible);}
+    public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
 
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
 

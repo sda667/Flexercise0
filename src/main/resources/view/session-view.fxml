@@ -20,7 +20,7 @@
                     <Font size="16"/>
                 </font>
             </Button>
-            <VBox styleClass="session-display" fx:id="principalDisplay" alignment="CENTER">
+            <VBox styleClass="session-display" fx:id="principalDisplay" alignment="TOP_CENTER">
                 <Label styleClass="session-display-pretimer" fx:id="preTimer" alignment="CENTER" visible="false"/>
                 <Label  styleClass="session-display-timer" fx:id="timerLabel" alignment="CENTER" visible="false"/>
                 <Label  styleClass="session-display-label" fx:id="currentExerciseNameLabel" alignment="CENTER"/>
@@ -36,31 +36,21 @@
             </Button>
 
             <Region VBox.vgrow="ALWAYS" />
-            <Region VBox.vgrow="ALWAYS" />
 
-
-            <HBox spacing="50">
-                <Button styleClass="session-button" fx:id="sessionNextButton" text="End" onAction="#handleStop">
-                    <font>
-                        <Font size="16"/>
-                    </font>
-                </Button>
-                <Region HBox.hgrow="ALWAYS" />
-                <Button styleClass="session-button" fx:id="sessionEndButton" text="Next" onAction="#handleNextExercise"/>
+            <VBox>
                 <fx:include fx:id="musicControlsContainer" source="music-player-view.fxml"/>
-<!--                <VBox>-->
-<!--                    <Button fx:id="changeMusicButton" text="Change Music" prefHeight="25" prefWidth="150" onAction="#handleChangeMusic" visible="false">-->
-<!--                        <font>-->
-<!--                            <Font size="12"/>-->
-<!--                        </font>-->
-<!--                    </Button>-->
-<!--                    <Button fx:id="playPauseButton" text="Pause" prefHeight="25" prefWidth="150" onAction="#handlePlayPause" visible="false">-->
-<!--                        <font>-->
-<!--                            <Font size="12"/>-->
-<!--                        </font>-->
-<!--                    </Button>-->
-<!--                </VBox>-->
-            </HBox>
+
+                <HBox spacing="50">
+                    <Button styleClass="session-button" fx:id="sessionNextButton" text="End" onAction="#handleStop">
+                        <font>
+                            <Font size="16"/>
+                        </font>
+                    </Button>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button styleClass="session-button" fx:id="sessionEndButton" text="Next" onAction="#handleNextExercise"/>
+                </HBox>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS" />
         </VBox>
     </center>
 </BorderPane>
