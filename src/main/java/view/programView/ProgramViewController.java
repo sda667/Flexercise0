@@ -53,7 +53,7 @@ public class ProgramViewController {
     //Getters
     public GridPane getProgramGrid() {return programGrid;}
     public Program getLastProgramSelected() {return lastProgramSelected;}
-    public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    public String[] getLastProgramExerciseList() {return lastProgramSelected.getExerciseListNames();}
     public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
     public String[] getAllProgramsNames(){return listener.getAllProgramNames();}
 
