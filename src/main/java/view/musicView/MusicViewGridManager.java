@@ -16,8 +16,8 @@ public class MusicViewGridManager {
      * Private constructor to prevent instantiation.
      */
     MusicViewGridManager(){}
-    protected static int musicCurrentColumnIndex = 0;
-    protected static int musicCurrentRowIndex = 0;
+    protected int musicCurrentColumnIndex = 0;
+    protected int musicCurrentRowIndex = 0;
 
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
