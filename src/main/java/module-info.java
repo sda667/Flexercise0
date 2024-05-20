@@ -34,4 +34,5 @@ module infof307 {
     exports view.musicView;
     opens view.musicView to javafx.fxml;
 
+
 }

@@ -88,7 +88,6 @@ public class MusicViewGridManager {
         String listMusic = Arrays.toString(selectedPlaylist.getMusics()).replace("[", "").replace("]", "");
         musicViewController.setPlaylistDetailsLabel("Name : " + selectedPlaylist.getTitle() + "\n" +
                 "Music list : " + listMusic + "\n");
-        musicViewController.setMusicModifyButtonVisible(true);
         musicViewController.setMusicDeleteButtonVisible(true);
         musicViewController.details.setVisible(true);
         musicViewController.setLastPlaylistSelected(selectedPlaylist);

@@ -75,7 +75,7 @@ public class SessionViewController {
     final SessionExerciseView sessionExerciseView;
     int currentExerciseIndex = 0;
     boolean programCompletionHandled = false;
-    SessionMusicView musicControlsController;
+    SessionMusicViewController musicControlsController;
 
 
     //Getters
@@ -86,7 +86,7 @@ public class SessionViewController {
     public ImageView getImageViewExercise() {return imageViewExercise;}
     public VBox getPrincipalDisplay() {return principalDisplay;}
     public List<Node> getPrincipalDisplayChildren(){return getPrincipalDisplay().getChildren();}
-    public SessionMusicView getMusicControlsController() {return musicControlsController;}
+    public SessionMusicViewController getMusicControlsController() {return musicControlsController;}
     public MediaPlayer getMusicControllerMediaPlayer(){return getMusicControlsController().mediaPlayer;}
     public DoubleProperty getVolumeSliderValue(){return getMusicControlsController().volumeSlider.valueProperty();}
     public Label getTimerLabel() {return timerLabel;}
@@ -116,7 +116,7 @@ public class SessionViewController {
     public void setImageViewExercise(Image imageViewExercise) {this.imageViewExercise = new ImageView(imageViewExercise);}
     public void setImageHeight(int imageHeight) {getImageViewExercise().setFitHeight(imageHeight);}
     public void setImageWidth(int imageWidth) {getImageViewExercise().setFitWidth(imageWidth);}
-    public void setMusicControlsController(SessionMusicView musicControlsController) {this.musicControlsController = musicControlsController;}
+    public void setMusicControlsController(SessionMusicViewController musicControlsController) {this.musicControlsController = musicControlsController;}
     public void setMediaVolume(double volume) {getMusicControllerMediaPlayer().setVolume(volume);}
     public void stopTimeLine() {timeline.stop();}
     public void stopPauseTimeLine() {pauseTimeline.stop();}
@@ -169,6 +169,7 @@ public class SessionViewController {
     public SessionViewController() {
         sessionTimerView = new SessionTimerView(this);
         sessionExerciseView = new SessionExerciseView(this);
+
     }
 
     /**
@@ -196,8 +197,7 @@ public class SessionViewController {
         musicControlsController.setPreviousMusicButtonVisible(show);
         musicControlsController.setNextMusicButtonVisible(show);
         musicControlsController.setProgressBarVisible(show);
-        musicControlsController.setSelectPlaylistVisible(show);
-        musicControlsController.setMusicChoiceVisible(show);
+        //musicControlsController.setSelectPlaylistVisible(show);
         musicControlsController.setVolumeVisible(show);
         musicControlsController.setVolumeSliderVisible(show);
     }

@@ -10,6 +10,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.Playlist;
 import view.ViewUtils;
+import view.sessionView.SessionMusicViewController;
 
 import java.io.File;
 import java.io.IOException;
@@ -43,15 +44,13 @@ public class MusicViewController {
     public TextField playlistNameTextField;
     @FXML
     public Label playlistDetailsLabel;
-    @FXML
-    public Button musicModifyButton;
-
     private String musicPath;
     protected Parent musicRoot;
     protected Playlist lastPlaylistSelected;
 
     protected MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
+    protected SessionMusicViewController sessionMusicViewController = new SessionMusicViewController();
     //Getters
     /**
      * Get the list of children nodes in the music grid.
@@ -101,11 +100,6 @@ public class MusicViewController {
     public void setLastPlaylistSelected(Playlist playlist){lastPlaylistSelected = playlist;}
 
     //Visibility Setters
-    /**
-     * Sets the visibility of the music modify button.
-     * @param visible a boolean indicating whether to show or hide the music modify button
-     */
-    public void setMusicModifyButtonVisible(boolean visible){musicModifyButton.setVisible(visible);}
     /**
      * Sets the visibility of the music delete button.
      * @param visible a boolean indicating whether to show or hide the music delete button
@@ -242,7 +236,6 @@ public class MusicViewController {
         this.initializePlaylistComboBox();
         playlistSongsSelected.setText("");
         musicViewGridManager.updatePlaylistGrid();
-        musicModifyButton.setVisible(false);
     }
 
     /**

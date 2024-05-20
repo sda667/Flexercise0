@@ -1,10 +1,13 @@
 package view.sessionView;
 
+import controller.MusicController;
 import javafx.fxml.FXML;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import org.jetbrains.annotations.NotNull;
+import view.musicView.MusicViewController;
 
 import java.io.File;
 import java.util.Optional;
@@ -14,7 +17,7 @@ import java.util.Random;
 /**
  * Class used to manage the view for the music elements during the session
  */
-public class SessionMusicView {
+public class SessionMusicViewController {
     @FXML
     public Label volume;
     @FXML
@@ -23,10 +26,14 @@ public class SessionMusicView {
     public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
+    protected MusicViewController.MusicViewListener listener;
 
     MediaPlayer mediaPlayer;
     boolean isMusicPlaying = false;
     private final Random random = new Random();
+    protected Parent programRoot;
+
+    private SessionMusicViewController sessionMusicViewController;
 
     private SessionViewController sessionViewController;
     @FXML
@@ -35,8 +42,7 @@ public class SessionMusicView {
     public Button nextMusicButton;
     @FXML
     public Label selectPlaylist;
-    @FXML
-    public ComboBox<String> playlistChoice;
+
     @FXML
     public ProgressBar progressBar;
 
@@ -59,7 +65,7 @@ public class SessionMusicView {
     public Button getNextMusicButton() {return nextMusicButton;}
     public ProgressBar getProgressBar() {return progressBar;}
     public Label getSelectPlaylist() {return selectPlaylist;}
-    public ComboBox getPlaylistChoice() {return playlistChoice;}
+
     public Label getVolume() {return volume;}
     /**
      * Retrieves the volume slider.
@@ -75,8 +81,7 @@ public class SessionMusicView {
     public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
     public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
     public void setSelectPlaylistVisible(boolean visible) {getSelectPlaylist().setVisible(visible);}
-    public void setMusicChoiceVisible(boolean visible) {
-        getPlaylistChoice().setVisible(visible);}
+
 
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
 
@@ -87,9 +92,12 @@ public class SessionMusicView {
     public void setStyleChangeMusic(String text){styleChangeMusic = text;}
 
 
-    public void setSessionViewController(SessionViewController sessionViewController) {
-        this.sessionViewController = sessionViewController;
+
+    public void setSessionMusicViewController(SessionMusicViewController sessionMusicViewController) {
+        this.sessionMusicViewController = sessionMusicViewController;
     }
+
+    public void setListener(MusicViewController.MusicViewListener listener) { this.listener =  listener; }
 
     /**
      * Linked to the button to change the music
@@ -257,14 +265,17 @@ public class SessionMusicView {
             isMusicPlaying = true;
         }
     }
+
     /**
-     * Visually update which exercises have been selected for a program
-    public void updateSelectedPlaylist() {
-        playlistChoice.setOnAction(event -> {
-            String selectedItem = playlistChoice.getSelectionModel().getSelectedItem();
-            if (selectedItem != null && !selectedItem.equals("null")){
-                playlistChoice.setText(playlistChoice.getText() + selectedItem + "\n");}
-        });
-    }
+     * Set the parent of the program view
+     * @param programRoot The parent of the program view
      */
+    public void setParent(Parent programRoot) {
+        this.programRoot = programRoot;
+    }
+
+
+    public void setSessionViewController(SessionViewController sessionViewController) {
+        this.sessionViewController = sessionViewController;
+    }
 }
