@@ -20,11 +20,15 @@ import java.nio.file.Paths;
 import java.util.List;
 
 public class MusicViewController {
-    String MUSIC_FOLDER_PATH = "src/main/resources/Music";
-
+    public static final String MUSIC_FOLDER_PATH = "src/main/resources/Music";
+    // JAVAFX ELEMENTS
+    @FXML
     public HBox musicMenu;
+    @FXML
     public ComboBox playlistListComboBox;
+    @FXML
     public TextField musicNameTextField;
+    @FXML
     public TextField artistNameTextField;
     @FXML
     public Button musicDeleteButton;
@@ -36,32 +40,77 @@ public class MusicViewController {
     public Label playlistSongsSelected;
     @FXML
     public Label musicPathLabel;
+    @FXML
     public TextField playlistNameTextField;
+    @FXML
     public Label playlistDetailsLabel;
+    @FXML
     public Button musicModifyButton;
 
     private String musicPath;
-    @FXML
-    public Label imagePathLabel;
     protected Parent musicRoot;
-    public Playlist lastPlaylistSelected;
+    protected Playlist lastPlaylistSelected;
 
     protected MusicViewController.MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
     //Getters
+    /**
+     * Get the list of children nodes in the music grid.
+     * @return a list of {@link Node} objects representing the children of the music grid
+     */
     public List<Node> getGridChildren(){return musicGrid.getChildren();}
+    /**
+     * Get the names of all playlists.
+     * @return an array of strings representing the names of all playlists
+     */
     public String[] getPlayListsNames(){return listener.getAllPlayListNames();}
+    /**
+     * Get a playlist by its name.
+     * @param name the name of the playlist to retrieve
+     * @return the {@link Playlist} object that matches the given name
+     */
     public Playlist getPlaylistByName(String name){return listener.getPlayListByName(name);}
     //Setters
+    /**
+     * Sets the parent node for the music view.
+     * @param musicRoot the parent node to set
+     */
     public void setParent(Parent musicRoot) { this.musicRoot = musicRoot; }
+    /**
+     * Sets the listener for music view
+     * @param listener the {@link MusicViewListener} to set
+     */
     public void setListener(MusicViewListener listener) { this.listener = listener; }
+    /**
+     * Clears all children from the music grid.
+     */
     public void clearMusicGridChildren(){getGridChildren().clear();}
+    /**
+     * Adds a button to the music grid.
+     * @param button the {@link Button} to add to the music grid
+     */
     public void addMusicGridChildren(Button button){getGridChildren().add(button);}
+    /**
+     * Sets the text of the playlist details label.
+     * @param text the text to set in the playlist details label
+     */
     public void setPlaylistDetailsLabel(String text){playlistDetailsLabel.setText(text);}
+    /**
+     * Sets the last selected playlist.
+     * @param playlist the {@link Playlist} to set as the last selected playlist
+     */
     public void setLastPlaylistSelected(Playlist playlist){lastPlaylistSelected = playlist;}
 
     //Visibility Setters
+    /**
+     * Sets the visibility of the music modify button.
+     * @param visible a boolean indicating whether to show or hide the music modify button
+     */
     public void setMusicModifyButtonVisible(boolean visible){musicModifyButton.setVisible(visible);}
+    /**
+     * Sets the visibility of the music delete button.
+     * @param visible a boolean indicating whether to show or hide the music delete button
+     */
     public void setMusicDeleteButtonVisible(boolean visible){musicDeleteButton.setVisible(visible);}
 
     /**
@@ -104,14 +153,17 @@ public class MusicViewController {
             }
             Path destinationPath = Paths.get(MUSIC_FOLDER_PATH, sourceFile.getName());
             Files.copy(sourcePath, destinationPath);
-
-            musicNameTextField.setText("");
-            artistNameTextField.setText("");
-
-            musicPathLabel.setText("");
+            resetMusicField();
             initializePlaylistComboBox();
-
         }
+    }
+    /**
+     * Resets the music input fields.
+     */
+    private void resetMusicField() {
+        musicNameTextField.setText("");
+        artistNameTextField.setText("");
+        musicPathLabel.setText("");
     }
 
     /**
@@ -129,6 +181,10 @@ public class MusicViewController {
             musicPathLabel.setText("Music added");
         }
     }
+
+    /**
+     * Updates the selected song information.
+     */
     public void updateSelectedSong() {
         playlistListComboBox.setOnAction(event -> {
             String selectedItem = (String) playlistListComboBox.getSelectionModel().getSelectedItem();
@@ -136,7 +192,9 @@ public class MusicViewController {
                 playlistSongsSelected.setText(playlistSongsSelected.getText() + selectedItem + "\n");}
         });
     }
-
+    /**
+     * Initializes the playlist combo box with music names.
+     */
     private void initializePlaylistComboBox() {
         playlistListComboBox.getItems().clear();
         String[] musicListDb = listener.getMusicNames();
@@ -204,8 +262,13 @@ public class MusicViewController {
     public void deletePlaylist() {
         listener.deletePlaylistInDatabase(lastPlaylistSelected.getTitle());
         this.playlistResetDefaultMenu();
+        this.details.setVisible(false);
     }
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.MusicController}
+     */
     public interface MusicViewListener {
         void saveMusic(String musicName, String artistName, String music );
         void savePlaylist(String playlistName, String[] musicList);

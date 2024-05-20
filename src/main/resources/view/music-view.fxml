@@ -30,7 +30,7 @@
     <Label alignment="CENTER" style="-fx-font-size: 50px" styleClass="label-color" text="Music" />
         <GridPane fx:id="musicGrid" alignment="center" hgap="10" vgap="10" xmlns:fx="http://javafx.com/fxml" />
         <Region VBox.vgrow="ALWAYS" />
-        <HBox fx:id="details" styleClass="details-view">
+        <HBox fx:id="details" styleClass="details-view" visible="false">
             <Label fx:id="playlistDetailsLabel" alignment="BOTTOM_CENTER" styleClass="details-view-label" />
             <Region HBox.hgrow="ALWAYS" />
             <VBox>

@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.util.Optional;
@@ -22,6 +23,12 @@ public class SessionMusicView {
     public Button randomMusicButton;
     @FXML
     public Button playPauseButton;
+
+    MediaPlayer mediaPlayer;
+    boolean isMusicPlaying = false;
+    private final Random random = new Random();
+
+    private SessionViewController sessionViewController;
     @FXML
     public Button previousMusicButton;
     @FXML
@@ -37,16 +44,32 @@ public class SessionMusicView {
     private String styleChangeMusic = "r";
 
     //Getters
+    /**
+     * Retrieves the change music button.
+     * @return the change music button
+     */
+    public Button getChangeMusicButton() {return changeMusicButton;}
+    /**
+     * Retrieves the play/pause button.
+     * @return the play/pause button
+     */
     public Button getChangeMusicButton() {return randomMusicButton;}
 
     public Button getPlayPauseButton() {return playPauseButton;}
+    /**
+     * Retrieves the volume label.
+     * @return the volume label
+     */
     public Button getPreviousMusicButton() {return previousMusicButton;}
     public Button getNextMusicButton() {return nextMusicButton;}
     public ProgressBar getProgressBar() {return progressBar;}
     public Label getSelectPlaylist() {return selectPlaylist;}
     public ComboBox getPlaylistChoice() {return playlistChoice;}
     public Label getVolume() {return volume;}
-
+    /**
+     * Retrieves the volume slider.
+     * @return the volume slider
+     */
     public Slider getVolumeSlider() {return volumeSlider;}
 
     // Setters
@@ -141,15 +164,10 @@ public class SessionMusicView {
      * @return A boolean meaning if music is asked or not
      */
     boolean showMusicConfirmationDialog() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Music Confirmation");
-        alert.setHeaderText("Do you want to train with music?");
-
+        Alert alert = setUpAlertMusic();
         ButtonType buttonTypeYes = new ButtonType("Yes", ButtonBar.ButtonData.YES);
         ButtonType buttonTypeNo = new ButtonType("No", ButtonBar.ButtonData.NO);
-
         alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
-
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeYes) {
             try {
@@ -168,6 +186,17 @@ public class SessionMusicView {
             alert.close();
         }
         return false;
+    }
+
+    /**
+     * Sets up the confirmation alert for music.
+     * @return the configured Alert object for music confirmation
+     */
+    private static @NotNull Alert setUpAlertMusic() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Music Confirmation");
+        alert.setHeaderText("Do you want to train with music?");
+        return alert;
     }
 
     /**

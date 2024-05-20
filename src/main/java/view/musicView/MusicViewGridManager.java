@@ -12,14 +12,15 @@ import java.util.Arrays;
  * Class used to manage the grid of musics in the music view
  */
 public class MusicViewGridManager {
+    /**
+     * Private constructor to prevent instantiation.
+     */
     MusicViewGridManager(){}
     protected static int musicCurrentColumnIndex = 0;
     protected static int musicCurrentRowIndex = 0;
 
     protected static MusicViewListener listener;
     protected static final int MAX_INDEX = 4;
-    private static final String STYLE_1 = "-fx-background-color: #313865; -fx-border-color: #504099";
-    private static final String STYLE_2 = "-fx-background-color: #504099";
     private static MusicViewController musicViewController;
 
     /**
@@ -33,8 +34,6 @@ public class MusicViewGridManager {
      * @param controller MusicViewController
      */
     public static void setController(MusicViewController controller) { MusicViewGridManager.musicViewController = controller; }
-
-
 
     /**
      * Reload playlist grid with all existing music
@@ -51,15 +50,11 @@ public class MusicViewGridManager {
      */
     void initializePlaylistFromDatabase() {
         String[] allPlaylistsName = musicViewController.getPlayListsNames();
-
         for (String playListName : allPlaylistsName) {
             Button newPlaylistButton = createNewButton(playListName);
-            // Add the new button to the GridPane at the current column and row indices
             GridPane.setColumnIndex(newPlaylistButton, musicCurrentColumnIndex);
             GridPane.setRowIndex(newPlaylistButton, musicCurrentRowIndex);
             musicViewController.addMusicGridChildren(newPlaylistButton);
-
-            // Update the column and row indices for the next button
             updateGridIndex();
         }
     }
@@ -77,14 +72,11 @@ public class MusicViewGridManager {
         newPlaylistButton.setPrefWidth(100);
         newPlaylistButton.setPrefHeight(100);
         newPlaylistButton.getStyleClass().add("colored-program-button");
-        newPlaylistButton.setStyle(STYLE_1);
         newPlaylistButton.setOnAction(e -> {
             Playlist selectedPlaylist;
             selectedPlaylist = musicViewController.getPlaylistByName(playlistName);
             showPlaylistDetails(selectedPlaylist);
         });
-        newPlaylistButton.setOnMouseEntered(e -> newPlaylistButton.setStyle(STYLE_2));
-        newPlaylistButton.setOnMouseExited(e -> newPlaylistButton.setStyle(STYLE_1));
         return newPlaylistButton;
     }
 
@@ -98,6 +90,7 @@ public class MusicViewGridManager {
                 "Music list : " + listMusic + "\n");
         musicViewController.setMusicModifyButtonVisible(true);
         musicViewController.setMusicDeleteButtonVisible(true);
+        musicViewController.details.setVisible(true);
         musicViewController.setLastPlaylistSelected(selectedPlaylist);
     }
 

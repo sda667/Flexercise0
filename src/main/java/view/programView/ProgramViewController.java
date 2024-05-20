@@ -51,23 +51,67 @@ public class ProgramViewController {
     protected SessionViewController sessionViewController;
     protected ProgramViewGridManager programViewGridManager = new ProgramViewGridManager();
     //Getters
+    /**
+     * Retrieves the program grid.
+     * @return the GridPane object representing the program grid
+     */
     public GridPane getProgramGrid() {return programGrid;}
+    /**
+     * Retrieves the last selected program.
+     * @return the last selected {@link Program} object
+     */
     public Program getLastProgramSelected() {return lastProgramSelected;}
+    /**
+     * Retrieves the exercise list of the last selected program.
+     * @return an array of exercise names belonging to the last selected program
+     */
     public String[] getLastProgramExerciseList() {return getLastProgramSelected().getExerciseListNames();}
+    /**
+     * Retrieves the pause duration of the last selected program.
+     * @return the pause duration in seconds for the last selected program
+     */
     public int getLastProgramSelectedPause(){return getLastProgramSelected().getPause();}
+    /**
+     * Retrieves the names of all programs.
+     * @return an array of strings representing the names of all programs
+     */
     public String[] getAllProgramsNames(){return listener.getAllProgramNames();}
 
     //Setters
+    /**
+     * Sets the last selected program.
+     * @param lastProgramSelected the {@link Program} object to set as the last selected program
+     */
     public void setLastProgramSelected(Program lastProgramSelected) {this.lastProgramSelected = lastProgramSelected;}
+    /**
+     * Sets the text of the program details label.
+     * @param text the text to set in the program details label
+     */
     public void setProgramDetailsLabel(String text){programDetailsLabel.setText(text);}
 
     //Visibility Setters
+    /**
+     * Sets the visibility of the program menu.
+     * @param show a boolean indicating whether to show or hide the program menu
+     */
     public void programMenuVisibility(boolean show){programMenu.setVisible(show);}
+
+    /**
+     * Sets the visibility of the program modify button.
+     * @param show a boolean indicating whether to show or hide the program modify button
+     */
     public void programModifyButtonVisibility(boolean show){programModifyButton.setVisible(show);}
+    /**
+     * Sets the visibility of the program start button.
+     * @param show a boolean indicating whether to show or hide the program start button
+     */
     public void programStartButtonVisibility(boolean show){programStartButton.setVisible(show);}
+
+    /**
+     * Sets the visibility of the program delete button.
+     * @param show a boolean indicating whether to show or hide the program delete button
+     */
     public void programDeleteButtonVisibility(boolean show){programDeleteButton.setVisible(show);}
-
-
     /**
      * Initialize the program view controller
      */
@@ -105,12 +149,12 @@ public class ProgramViewController {
      */
     public void setListener(ProgramViewListener listener) { this.listener = listener; }
 
+
     /**
-     * Set the last program selected
+     * Save the program.
      */
     @FXML
     protected void saveProgram() {
-        // Check if any field is empty and if not, add the program to the list
         if (!isAnyProgramFieldEmpty()) {
             String programName = programNameTextField.getText();
             String programDescription = programDescriptionTextArea.getText();
@@ -233,7 +277,6 @@ public class ProgramViewController {
         sessionViewController.setSessionDetailsScrollPaneVisibility(true);
         sessionViewController.showSessionMenu();
     }
-
 
     /**
      * Interface necessary to interact with view controller
