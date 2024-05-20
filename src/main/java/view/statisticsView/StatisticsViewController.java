@@ -109,6 +109,10 @@ public class StatisticsViewController {
         return new parseAndAccumulate(totalReps, totalSets, totalTime, exerciseCount);
     }
 
+    /**
+     * Interface necessary to interact with view controller
+     * Implemented by {@link controller.StatisticsController}
+     */
     public interface StatisticsViewListener {
         String[] getExerciseNames();
         int getTotalRepetitions(String exerciseName);
