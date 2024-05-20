@@ -5,6 +5,12 @@
 <?import javafx.scene.text.Font?>
 
 <VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sessionView.SessionMusicView">
+    <HBox alignment="BASELINE_LEFT">
+        <VBox alignment="CENTER">
+            <Label fx:id="selectPlaylist" text="Select playlist :" visible="false"/>
+            <ComboBox fx:id="musicChoice" styleClass="modify-player-music-button" visible="false"/>
+        </VBox>
+    </HBox>
     <HBox alignment="TOP_CENTER">
         <Button fx:id="previousMusicButton" text="Previous music" styleClass="modify-player-music-button" prefHeight="25" prefWidth="150" onAction="#handleChangeMusicPrevious" visible="false">
             <font>
@@ -31,7 +37,6 @@
                 <Font size="12"/>
             </font>
         </Button>
-        <ComboBox fx:id="musicChoice" styleClass="modify-player-music-button" visible="false"/>
         <Label fx:id="volume" text="Volume" visible="false"/>
         <Slider fx:id="volumeSlider" max="1.0" value="1.0" visible="false"/>
     </HBox>
