@@ -51,7 +51,7 @@ public class MusicViewController {
     protected Parent musicRoot;
     protected Playlist lastPlaylistSelected;
 
-    protected MusicViewController.MusicViewListener listener;
+    protected MusicViewListener listener;
     protected MusicViewGridManager musicViewGridManager =  new MusicViewGridManager();
     //Getters
     /**
