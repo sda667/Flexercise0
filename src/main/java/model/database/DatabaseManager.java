@@ -123,7 +123,6 @@ public class DatabaseManager {
         String sql = "CREATE TABLE IF NOT EXISTS Music (" +
                 "name TEXT PRIMARY KEY," +
                 "artist TEXT NOT NULL," +
-                "image BLOB," +
                 "music BLOB NOT NULL);";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {

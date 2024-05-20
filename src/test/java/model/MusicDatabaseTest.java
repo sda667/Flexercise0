@@ -34,9 +34,9 @@ class MusicDatabaseTest {
         try (PreparedStatement stmt = connection.prepareStatement("DELETE FROM Music")) {
             stmt.executeUpdate();
         }
-        musicDb.addMusic("TestSong", "TestArtist", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
-        musicDb.addMusic("TestSong2", "TestArtist2", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
-        musicDb.addMusic("TestSong3", "TestArtist3", new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic("TestSong", "TestArtist", new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic("TestSong2", "TestArtist2", new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic("TestSong3", "TestArtist3", new byte[]{1, 2, 3, 4, 5});
     }
 
     @AfterEach
@@ -49,7 +49,7 @@ class MusicDatabaseTest {
         String name = " NewSong";
         String artist = "NewArtist";
 
-        musicDb.addMusic(name, artist, new byte[]{1, 2, 3, 4, 5}, new byte[]{1, 2, 3, 4, 5});
+        musicDb.addMusic(name, artist, new byte[]{1, 2, 3, 4, 5});
 
         String sql = "SELECT name, artist FROM Music WHERE name = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -97,7 +97,6 @@ class MusicDatabaseTest {
             Music music = musics.remove(0);
             assertNotNull(music.getName());
             assertNotNull(music.getArtist());
-            assertNotNull(music.getImage());
             assertNotNull(music.getSong());
         }
     }

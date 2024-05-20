@@ -303,7 +303,7 @@ public class ExerciseViewController {
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }
-        imagePathLabel.setText(imagePath);
+        imagePathLabel.setText("Image added");
     }
 
     /**

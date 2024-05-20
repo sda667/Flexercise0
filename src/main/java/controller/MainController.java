@@ -88,6 +88,7 @@ public class MainController extends Application implements MainDisplayController
         initControllers(programViewController, exerciseViewController, sessionViewController, musicViewController);
         setDependencies(exerciseViewController, programViewController, sessionViewController, statisticsViewController, musicViewController, exerciseRoot, programRoot, sessionRoot, statisticsRoot, musicRoot);
         setScene(stage, root, exerciseViewController);
+
     }
 
     /**

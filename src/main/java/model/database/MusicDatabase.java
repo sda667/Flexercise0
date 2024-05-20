@@ -31,18 +31,16 @@ public class MusicDatabase {
      *
      * @param name the name of the music.
      * @param artist the artist of the music.
-     * @param image the image of the music.
      * @param music the music file.
      * @throws DatabaseException if a database access error occurs.
      */
-    public void addMusic(String name, String artist, byte[] image, byte[] music) throws DatabaseException {
-        String sql = "INSERT INTO Music (name, artist, image, music) VALUES (?, ?, ?, ?);";
+    public void addMusic(String name, String artist, byte[] music) throws DatabaseException {
+        String sql = "INSERT INTO Music (name, artist, music) VALUES (?, ?, ?);";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, name);
             stmt.setString(2, artist);
-            stmt.setBytes(3, image);
-            stmt.setBytes(4, music);
+            stmt.setBytes(3, music);
             stmt.executeUpdate();
         } catch (SQLException e) {
             throw new DatabaseException("Error adding music: " + e.getMessage(), e);
@@ -79,10 +77,9 @@ public class MusicDatabase {
                 if (resultSet.next()) {
                     String name = resultSet.getString("name");
                     String artist = resultSet.getString("artist");
-                    byte[] image = resultSet.getBytes("image");
                     byte[] music = resultSet.getBytes("music");
 
-                    return new Music(name, artist,image, music);
+                    return new Music(name, artist, music);
                 }
             }
         } catch (SQLException e) {
@@ -98,16 +95,15 @@ public class MusicDatabase {
      */
     public List<Music> getMusics() throws DatabaseException {
         List<Music> musics = new ArrayList<>();
-        String sqlQuery = "SELECT name, artist, image, music FROM Music";
+        String sqlQuery = "SELECT name, artist, music FROM Music";
         try (PreparedStatement preparedStatement = connection.prepareStatement(sqlQuery)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
                 String musicName = resultSet.getString("name");
                 String artistName = resultSet.getString("artist");
-                byte[] image = resultSet.getBytes("image");
                 byte[] musicFile = resultSet.getBytes("music");
 
-                Music music = new Music(musicName, artistName, image, musicFile);
+                Music music = new Music(musicName, artistName, musicFile);
                 musics.add(music);
             }
         } catch (SQLException e) {

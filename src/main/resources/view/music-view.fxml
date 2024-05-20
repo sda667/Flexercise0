@@ -11,8 +11,6 @@
         <TextField fx:id="musicNameTextField" promptText="Song name" styleClass="text-field" />
         <Label styleClass="side-pane-label" text="Artist name" />
         <TextField fx:id="artistNameTextField" promptText="Artist name" styleClass="text-field" />
-        <Button onAction="#loadImagePath" styleClass="save-button" text="Select image" />
-        <Label fx:id="imagePathLabel" styleClass="side-pane-label" />
         <Label styleClass="side-pane-label" text="Upload song" />
         <Button onAction="#loadMusicPath" styleClass="save-button" text="Upload song" />
         <Label fx:id="musicPathLabel" styleClass="side-pane-label" />
