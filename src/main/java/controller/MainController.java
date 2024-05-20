@@ -218,7 +218,6 @@ public class MainController extends Application implements MainDisplayController
         exerciseViewController.postInitialize();
         sessionViewController.postInitialize();
         musicViewController.postInitialize();
-        sessionMusicViewController.postInitialize();
     }
 
     /**

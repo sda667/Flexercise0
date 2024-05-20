@@ -42,8 +42,7 @@ public class SessionMusicViewController {
     public Button nextMusicButton;
     @FXML
     public Label selectPlaylist;
-    @FXML
-    public ComboBox<String> playlistChoice;
+
     @FXML
     public ProgressBar progressBar;
 
@@ -66,7 +65,7 @@ public class SessionMusicViewController {
     public Button getNextMusicButton() {return nextMusicButton;}
     public ProgressBar getProgressBar() {return progressBar;}
     public Label getSelectPlaylist() {return selectPlaylist;}
-    public ComboBox getPlaylistChoice() {return playlistChoice;}
+
     public Label getVolume() {return volume;}
     /**
      * Retrieves the volume slider.
@@ -82,8 +81,7 @@ public class SessionMusicViewController {
     public void setNextMusicButtonVisible(boolean visible) {getNextMusicButton().setVisible(visible);}
     public void setProgressBarVisible(boolean visible) {getProgressBar().setVisible(visible);}
     public void setSelectPlaylistVisible(boolean visible) {getSelectPlaylist().setVisible(visible);}
-    public void setMusicChoiceVisible(boolean visible) {
-        getPlaylistChoice().setVisible(visible);}
+
 
     public void setVolumeVisible(boolean visible) {getVolume().setVisible(visible);}
 
@@ -100,11 +98,6 @@ public class SessionMusicViewController {
     }
 
     public void setListener(MusicViewController.MusicViewListener listener) { this.listener =  listener; }
-
-    @FXML
-    public void postInitialize() {
-        initializeComboBox();
-    }
 
     /**
      * Linked to the button to change the music
@@ -281,18 +274,6 @@ public class SessionMusicViewController {
         this.programRoot = programRoot;
     }
 
-    /**
-     * initialize the add ExerciseListComboBox from the database
-     */
-    public void initializeComboBox() {
-        if (playlistChoice.getItems() != null)
-            playlistChoice.getItems().clear();
-        String[] playListDB = listener.getAllPlayListNames();
-        playlistChoice.getItems().addAll(playListDB);
-        System.out.println(playlistChoice.getItems().toString());
-        for(String s:playListDB)
-            System.out.println(s);
-    }
 
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;

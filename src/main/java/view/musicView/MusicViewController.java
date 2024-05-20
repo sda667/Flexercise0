@@ -227,7 +227,6 @@ public class MusicViewController {
             listener.savePlaylist(playlistName,playlistSongsSelected.getText().split("\n"));
             this.playlistResetDefaultMenu();
         }
-        sessionMusicViewController.initializeComboBox();
     }
 
     /**
