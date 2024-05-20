@@ -45,11 +45,6 @@ public class SessionMusicView {
 
     //Getters
     /**
-     * Retrieves the change music button.
-     * @return the change music button
-     */
-    public Button getChangeMusicButton() {return changeMusicButton;}
-    /**
      * Retrieves the play/pause button.
      * @return the play/pause button
      */
@@ -92,15 +87,10 @@ public class SessionMusicView {
     public void setStyleChangeMusic(String text){styleChangeMusic = text;}
 
 
-    private SessionViewController sessionViewController;
-
     public void setSessionViewController(SessionViewController sessionViewController) {
         this.sessionViewController = sessionViewController;
     }
 
-    MediaPlayer mediaPlayer;
-    boolean isMusicPlaying = false;
-    private final Random random = new Random();
     /**
      * Linked to the button to change the music
      */

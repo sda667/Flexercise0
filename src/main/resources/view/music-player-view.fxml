@@ -8,7 +8,7 @@
     <HBox alignment="BASELINE_LEFT">
         <VBox alignment="CENTER">
             <Label fx:id="selectPlaylist" text="Select playlist :" visible="false"/>
-            <ComboBox fx:id="playlistChoice" styleClass="modify-player-music-button" onAction="#updateSelectedPlaylist" visible="false"/>
+            <ComboBox fx:id="playlistChoice" styleClass="modify-player-music-button" visible="false"/>
         </VBox>
     </HBox>
     <HBox alignment="TOP_CENTER">
