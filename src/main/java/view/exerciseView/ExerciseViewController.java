@@ -66,7 +66,7 @@ public class ExerciseViewController {
 
     // FXML DISPLAY PANE
     protected Parent exerciseRoot;
-    private final String defaultImagePath = "src/main/resources/images/default.png";
+    private static final String DEFAULT_PNG = "src/main/resources/images/default.png";
 
     /**
      * Set the listener for the controller
@@ -225,6 +225,7 @@ public class ExerciseViewController {
         Exercise lastExerciseSelected = listener.getLastExerciseSelected();
         listener.deleteExerciseInDatabase(lastExerciseSelected.getName());
         this.exerciseResetDefaultMenu();
+        this.exerciseDetailsLabel.setVisible(false);
     }
 
     /**
@@ -275,7 +276,7 @@ public class ExerciseViewController {
         exerciseDeleteButton.setVisible(false);
         exerciseDetailsLabel.setText("");
         this.musclesUsed = "";
-        imagePath = defaultImagePath;
+        imagePath = DEFAULT_PNG;
     }
 
     /**
@@ -299,7 +300,7 @@ public class ExerciseViewController {
         );
         File chosenFile = fileChooser.showOpenDialog(new Stage());
         if (chosenFile == null){
-            imagePath = defaultImagePath;
+            imagePath = DEFAULT_PNG;
         } else {
             imagePath = chosenFile.getAbsolutePath();
         }

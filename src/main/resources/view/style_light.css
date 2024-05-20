@@ -103,6 +103,8 @@
     -fx-border-color: #313e5b;
     -fx-border-width: 1px;
     -fx-text-fill: black;
+    -fx-min-width: 100px;
+    -fx-min-height: 100px;
 }
 
 .colored-button:hover {

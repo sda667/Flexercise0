@@ -44,8 +44,8 @@ public class ExerciseViewGridManager {
     private static Button createExerciseButton(String exerciseName, Label exerciseDetailsLabel, Button exerciseModifyButton, @NotNull Button exerciseDeleteButton) {
         Exercise selectedExercise = listener.getExerciseByName(exerciseName);
         Button newExerciseButton = setupButton(selectedExercise.getName(), selectedExercise.getImage());
-        setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
         newExerciseButton.getStyleClass().add("colored-button");
+        setButtonAction(newExerciseButton, selectedExercise, exerciseDetailsLabel, exerciseModifyButton, exerciseDeleteButton);
         return newExerciseButton;
     }
 
@@ -58,12 +58,8 @@ public class ExerciseViewGridManager {
     @NotNull
     private static Button setupButton(String exerciseName, byte[] imageData) {
         Label titre = new Label(exerciseName);
-        titre.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold");
+        titre.setStyle("-fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold");
         Button newExerciseButton = new Button();
-        newExerciseButton.setPrefSize(100, 100);
-        newExerciseButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099");
-        newExerciseButton.setOnMouseEntered(e -> newExerciseButton.setStyle("-fx-background-color: #504099"));
-        newExerciseButton.setOnMouseExited(e -> newExerciseButton.setStyle("-fx-background-color: #313865; -fx-border-color: #504099"));
         ImageView imageView = createImageView(imageData);
         VBox vbox = new VBox(10);
         vbox.getChildren().addAll(imageView, titre);
@@ -110,6 +106,7 @@ public class ExerciseViewGridManager {
         }
         exerciseModifyButton.setVisible(true);
         exerciseDeleteButton.setVisible(true);
+        exerciseDetailsLabel.setVisible(true);
         listener.setLastExerciseSelected(selectedExercise);
     }
 
