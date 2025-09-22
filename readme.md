@@ -10,17 +10,25 @@ Join the FleXercise community today and elevate your fitness experience.
 - **Time Management**: Specify the duration of each exercise to match your cardio.
 - **Sets and Reps**: Set the number of sets and repetitions for each exercise to match your fitness level.
 - **Difficulty**: Set the difficulty of the exercise based on your ease when exercising
+   <img width="1920" height="1080" alt="Screenshot 2025-05-24 at 06 36 14" src="https://github.com/user-attachments/assets/c4743de9-b5ea-4612-9187-3d1a1719929c" />
+
 ### Create a Program
 - **Personalized Programs**: Create personalized exercise programs by selecting exercises that align with your fitness objectives.
 - **Flexibility**: Easily edit, add, or remove exercises from your program as your fitness journey progresses.
+  <img width="1920" height="1080" alt="Screenshot 2025-05-24 at 06 36 21" src="https://github.com/user-attachments/assets/db9a7b2a-57ac-4a9e-938e-132fb17d0484" />
+
 
 ### Create Sessions
 - **Start Your Session**: Utilize your created programs to kickstart your sporting sessions.
 - **Guided Workouts**: Follow along with clear instructions and timers for each exercise to ensure proper form and maximize results.
+ <img width="1920" height="1080" alt="Screenshot 2025-05-24 at 06 37 29" src="https://github.com/user-attachments/assets/f75a655e-2071-4ade-b8ea-22256702f0f9" />
+
 
 ### Statistics
 - **Progress Insights**: Track your performance over time with detailed statistics on exercises completed, sets, reps, and duration.
 - **Visual Representation**: View graphical representations of your progress to identify trends and areas for improvement.
+  <img width="1920" height="1080" alt="Screenshot 2025-05-24 at 06 36 32" src="https://github.com/user-attachments/assets/59b20a4b-7b2c-42b6-a7f6-f6b3c5ae15f0" />
+
 
 
 ## Compilation and launch
